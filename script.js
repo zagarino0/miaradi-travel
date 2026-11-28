@@ -1035,7 +1035,9 @@ document.addEventListener("DOMContentLoaded", () => {
   quoteForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
-    if (!(form instanceof HTMLFormElement) || !validateQuoteDateRange() || !form.reportValidity()) return;
+    if (!(form instanceof HTMLFormElement)) return;
+    validateQuoteDateRange();
+    if (!form.reportValidity()) return;
 
     const data = new FormData(form);
     const rawCircuit = String(data.get("circuit") || "");
