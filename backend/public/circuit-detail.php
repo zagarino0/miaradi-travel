@@ -141,6 +141,32 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     ];
     $found = [];
     foreach ($days as $day) {
+      $explicitLocations = $day['locations'] ?? [];
+      if (is_array($explicitLocations) && $explicitLocations) {
+        // Les lieux saisis dans l’administration sont la source de vérité :
+        // conserver leur ordre et les répétitions (retour dans une ville).
+        foreach ($explicitLocations as $locationName) {
+          if (!is_string($locationName) || trim($locationName) === '') continue;
+          $needle = mb_strtolower(trim($locationName), 'UTF-8');
+          foreach ($places as $place) {
+            $aliases = array_merge([$place['name']], $place['keys']);
+            $matched = false;
+            foreach ($aliases as $alias) {
+              if ($needle === mb_strtolower(trim($alias), 'UTF-8')) { $matched = true; break; }
+            }
+            if ($matched) {
+              $found[] = ['name'=>$place['name'],'lat'=>$place['lat'],'lng'=>$place['lng']];
+              break;
+            }
+          }
+        }
+        // Ne pas deviner une étape si des lieux explicites ont été fournis
+        // mais qu’aucun nom n’est reconnu dans le référentiel géographique.
+        continue;
+      }
+
+      // Compatibilité avec les anciennes journées : extraction indicative depuis
+      // le texte uniquement tant qu’aucune étape explicite n’est enregistrée.
       $text = mb_strtolower(implode(' ', array_map(static fn($v) => is_scalar($v) ? (string)$v : '', [$day['title'] ?? '', $day['subtitle'] ?? '', $day['description'] ?? ''])), 'UTF-8');
       $matches = [];
       foreach ($places as $place) {
@@ -152,8 +178,6 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
         if ($position !== null) $matches[] = ['position'=>$position, 'place'=>$place];
       }
       usort($matches, static fn($a,$b) => $a['position'] <=> $b['position']);
-      // Une étape géographique par jour évite les tracés illisibles causés par
-      // chaque ville citée dans les descriptions.
       if ($matches) {
         $place = $matches[0]['place'];
         $alreadyAdded = false;
