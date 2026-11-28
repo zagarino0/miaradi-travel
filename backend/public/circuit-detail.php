@@ -27,9 +27,9 @@ $intro = $page ? ((string)($page['intro_fr'] ?: $page['summary_fr'])) : 'Cette p
 .itinerary-intro{width:100%;margin:0 0 34px;position:relative;top:24px}
 .itinerary-intro .eyebrow,.itinerary-heading .eyebrow{margin:0 0 14px}
 .itinerary-intro p{width:100%;max-width:100%;margin:0;line-height:1.7;color:#655d58;font-size:clamp(15px,1.1vw,18px)}
-.itinerary-heading{width:100%;margin:0}
+.itinerary-heading{width:100%;margin:0;position:relative;top:24px}
 .itinerary-top .section-head h2{white-space:normal;max-width:100%;font-size:clamp(25px,2.35vw,34px);line-height:1.2;margin:0}
-.itinerary-top .section-head .itinerary-description{width:100%;max-width:620px;margin:18px 0 0;align-self:flex-start}
+.itinerary-top .section-head .itinerary-description{width:100%;max-width:620px;margin:18px 0 0;align-self:flex-start;position:relative;top:24px}
 .circuit-map-card{display:block;min-width:0;width:100%;height:100%;overflow:hidden;border:0;border-radius:0;background:transparent;box-shadow:none}
 .circuit-map{height:500px;min-width:0;width:100%;background:transparent;position:relative;overflow:hidden}
 .circuit-map .map-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:0;width:100%;height:100%}
