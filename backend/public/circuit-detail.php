@@ -141,42 +141,49 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
       ['name'=>'Manakara','lat'=>-22.15,'lng'=>48.0167,'keys'=>['manakara']]
     ];
     $found = [];
-    $seen = [];
-    $isBoenyCircuit = mb_strtolower(trim((string)($mapZone['label'] ?? '')), 'UTF-8') === 'boeny';
-    $firstDayTitle = mb_strtolower(is_scalar($days[0]['title'] ?? null) ? (string)$days[0]['title'] : '', 'UTF-8');
-    $startsInMahajanga = preg_match('/(?<![\\p{L}\\p{N}])(mahajanga|majunga)(?![\\p{L}\\p{N}])/u', $firstDayTitle) === 1;
-
+    $placesByKey = [];
+    foreach ($places as $place) {
+      foreach (array_merge([$place['name']], $place['keys']) as $alias) {
+        $placesByKey[mb_strtolower(trim($alias), 'UTF-8')] = $place;
+      }
+    }
+    $previousKey = null;
     foreach ($days as $day) {
-      // La carte utilise les lieux nommés dans le titre de chaque journée seulement.
-      // Les alias doivent correspondre à un mot complet (ex. "tana" ne doit pas matcher
-      // au milieu d'un autre nom). Une description ne déclenche jamais une étape.
-      $title = mb_strtolower(is_scalar($day['title'] ?? null) ? (string)$day['title'] : '', 'UTF-8');
-      $matches = [];
-      foreach ($places as $place) {
-        // Pour un circuit de Boeny qui commence à Majunga, Antananarivo est exclu :
-        // cela évite de dessiner un trajet interrégional qui n'est pas au programme.
-        if ($isBoenyCircuit && $startsInMahajanga && $place['name'] === 'Antananarivo') continue;
-
-        $position = null;
-        foreach (array_merge([$place['name']], $place['keys']) as $key) {
-          $key = mb_strtolower(trim($key), 'UTF-8');
-          if ($key === '') continue;
-          $pattern = '/(?<![\\p{L}\\p{N}])' . preg_quote($key, '/') . '(?![\\p{L}\\p{N}])/u';
-          if (preg_match($pattern, $title, $hit, PREG_OFFSET_CAPTURE) === 1) {
-            $at = $hit[0][1];
-            if ($position === null || $at < $position) $position = $at;
+      $location = trim((string)($day['location'] ?? ''));
+      $lat = $day['lat'] ?? null;
+      $lng = $day['lng'] ?? null;
+      $place = null;
+      if ($location !== '' && $lat !== null && $lng !== null && is_numeric($lat) && is_numeric($lng)) {
+        $place = ['name'=>$location,'lat'=>(float)$lat,'lng'=>(float)$lng];
+      } elseif ($location !== '') {
+        $key = mb_strtolower($location, 'UTF-8');
+        $place = $placesByKey[$key] ?? null;
+        // Les noms composés sont aussi reconnus lorsqu’ils contiennent un alias connu.
+        if (!$place) {
+          foreach ($places as $candidate) {
+            foreach (array_merge([$candidate['name']], $candidate['keys']) as $alias) {
+              $pattern = '/(?<![\\p{L}\\p{N}])' . preg_quote(mb_strtolower($alias, 'UTF-8'), '/') . '(?![\\p{L}\\p{N}])/u';
+              if (preg_match($pattern, $key) === 1) { $place = $candidate; break 2; }
+            }
           }
         }
-        if ($position !== null) $matches[] = ['position'=>$position, 'place'=>$place];
+      } else {
+        // Compatibilité avec les anciennes pages : avant le champ structuré,
+        // le titre servait de source. Ce mode est conservé uniquement si location est vide.
+        $title = mb_strtolower(is_scalar($day['title'] ?? null) ? (string)$day['title'] : '', 'UTF-8');
+        foreach ($places as $candidate) {
+          foreach (array_merge([$candidate['name']], $candidate['keys']) as $alias) {
+            $pattern = '/(?<![\\p{L}\\p{N}])' . preg_quote(mb_strtolower($alias, 'UTF-8'), '/') . '(?![\\p{L}\\p{N}])/u';
+            if (preg_match($pattern, $title) === 1) { $place = $candidate; break 2; }
+          }
+        }
       }
-      usort($matches, static fn($a,$b) => $a['position'] <=> $b['position']);
-      foreach ($matches as $match) {
-        $place = $match['place'];
-        $key = mb_strtolower($place['name'], 'UTF-8');
-        if (isset($seen[$key])) continue;
-        $seen[$key] = true;
-        $found[] = ['name'=>$place['name'],'lat'=>$place['lat'],'lng'=>$place['lng']];
-      }
+      if (!$place) continue;
+      $key = mb_strtolower($place['name'], 'UTF-8');
+      // Évite seulement les doublons consécutifs : un retour dans une ville reste visible.
+      if ($key === $previousKey) continue;
+      $previousKey = $key;
+      $found[] = ['name'=>$place['name'],'lat'=>(float)$place['lat'],'lng'=>(float)$place['lng']];
     }
     if (!$found) $found = [['name'=>$mapZone['label'],'lat'=>(float)$mapZone['lat'],'lng'=>(float)$mapZone['lng']]];
     return $found;
