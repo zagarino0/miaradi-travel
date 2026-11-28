@@ -87,7 +87,18 @@
     `;
     document.body.append(button);
 
-    // Le bouton reste visible dès l'ouverture, y compris lorsque le hero est visible.
+    // Sur l'accueil, masquer WhatsApp tant que le hero est visible, sur desktop et mobile.
+    if (onHomePage) {
+      const hero = document.querySelector(".hero");
+      if (hero && "IntersectionObserver" in window) {
+        button.classList.add("miaradi-home-contact-hidden");
+        const observer = new IntersectionObserver(([entry]) => {
+          button.classList.toggle("miaradi-home-contact-hidden", entry.isIntersecting);
+        }, { threshold: 0.05 });
+        observer.observe(hero);
+      }
+    }
+
     // When the footer bottom row enters the viewport, lift the WhatsApp button above it.
     const repositionForFooter = () => {
       const footerBottom = document.querySelector(".site-footer .footer-bottom, footer .footer-bottom, .footer-bottom");
