@@ -37,7 +37,7 @@ $intro = $page ? ((string)($page['intro_fr'] ?: $page['summary_fr'])) : 'Cette p
 .circuit-map .map-zoom{width:100%;height:100%}
 .map-zoom-controls{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:5px;z-index:2}
 .map-zoom-controls button{width:34px;height:34px;border:1px solid #d8c8b7;border-radius:50%;background:#FBF8F5;color:#922D20;font-size:23px;line-height:1;cursor:pointer;box-shadow:0 2px 8px #5b392018}
-.map-zoom-controls button:hover,.map-zoom-controls button:focus-visible{background:#922D20;color:#fff;outline:2px solid #922D20;outline-offset:2px}
+.map-zoom-controls button:hover,.map-zoom-controls button:focus-visible{background:#922D20;color:#fff;outline:2px solid #922D20;outline-offset:2px}.map-zoom-wrap:has([data-map-zoom="pan"][aria-pressed="true"]) .map-zoom{cursor:grab;touch-action:none}.map-zoom-wrap:has([data-map-zoom="pan"][aria-pressed="true"]) .map-zoom:active{cursor:grabbing}.map-zoom-controls button[data-map-zoom="pan"]{font-size:17px}
 .circuit-map svg{display:block;width:100%;height:100%;overflow:hidden;font-family:Georgia,"Times New Roman",serif}
 .circuit-map .map-overview,.circuit-map .map-zoom{min-width:0;min-height:0}
 .circuit-map-info{display:none}
@@ -188,7 +188,7 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   const zoomControls = document.createElement('div');
   zoomControls.className = 'map-zoom-controls';
   zoomControls.setAttribute('aria-label','Commandes de zoom de la carte');
-  zoomControls.innerHTML = '<button type="button" data-map-zoom="in" aria-label="Agrandir la carte" title="Agrandir">+</button><button type="button" data-map-zoom="out" aria-label="Réduire la carte" title="Réduire">−</button><button type="button" data-map-zoom="reset" aria-label="Réinitialiser le zoom" title="Réinitialiser">↺</button>';
+  zoomControls.innerHTML = '<button type="button" data-map-zoom="in" aria-label="Zoomer sur l’itinéraire" title="Zoomer sur l’itinéraire">+</button><button type="button" data-map-zoom="out" aria-label="Dézoomer" title="Dézoomer">−</button><button type="button" data-map-zoom="pan" aria-label="Activer le déplacement à la main" aria-pressed="false" title="Déplacer la carte à la main">✋</button><button type="button" data-map-zoom="reset" aria-label="Réinitialiser la carte" title="Réinitialiser">↺</button>';
   const defs = make('defs');
   const shadow = make('filter',{id:'island-shadow',x:'-30%',y:'-20%',width:'160%',height:'150%'});
   shadow.append(make('feDropShadow',{dx:'2',dy:'3',stdDeviation:'3','flood-color':'#8b6a3d','flood-opacity':'.17'}));
@@ -290,24 +290,89 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   });
 
   let mapZoom = 1;
+  let panX = 0;
+  let panY = 0;
+  let handMode = false;
+  let dragging = false;
+  let dragStart = null;
+  const MIN_ZOOM = 1;
+  const MAX_ZOOM = 5;
+  const routeFocus = pts.length
+    ? {x:pts.reduce((sum,p)=>sum+p.x,0)/pts.length,y:pts.reduce((sum,p)=>sum+p.y,0)/pts.length}
+    : {x:260,y:195};
+  const svgPoint = event => {
+    const point = zoom.createSVGPoint();
+    point.x = event.clientX;
+    point.y = event.clientY;
+    const matrix = zoom.getScreenCTM();
+    return matrix ? point.matrixTransform(matrix.inverse()) : {x:260,y:195};
+  };
   const renderZoom = () => {
-    const offsetX = 260 * (1 - mapZoom);
-    const offsetY = 195 * (1 - mapZoom);
-    zoomContent.setAttribute('transform', 'translate('+offsetX+' '+offsetY+') scale('+mapZoom+')');
+    zoomContent.setAttribute('transform', 'translate('+panX+' '+panY+') translate(260 195) scale('+mapZoom+') translate(-260 -195)');
+    zoom.style.cursor = handMode ? (dragging ? 'grabbing' : 'grab') : 'default';
+    zoom.setAttribute('aria-label', handMode
+      ? 'Carte de Madagascar. Faites glisser pour déplacer la carte et utilisez la molette pour zoomer.'
+      : 'Carte de Madagascar. Utilisez la molette ou les commandes pour zoomer.');
+  };
+  const zoomAt = (nextZoom, focus) => {
+    const bounded = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, nextZoom));
+    const ratio = bounded / mapZoom;
+    panX = focus.x - ratio * (focus.x - panX);
+    panY = focus.y - ratio * (focus.y - panY);
+    mapZoom = bounded;
+    if (mapZoom === 1) { panX = 0; panY = 0; }
+    renderZoom();
   };
   zoomControls.addEventListener('click', event => {
     const button = event.target.closest('button[data-map-zoom]');
     if (!button) return;
-    if (button.dataset.mapZoom === 'in') mapZoom = Math.min(3.2, mapZoom + 0.25);
-    else if (button.dataset.mapZoom === 'out') mapZoom = Math.max(1, mapZoom - 0.25);
-    else mapZoom = 1;
-    renderZoom();
+    if (button.dataset.mapZoom === 'pan') {
+      handMode = !handMode;
+      button.setAttribute('aria-pressed', String(handMode));
+      button.style.background = handMode ? '#922D20' : '#FBF8F5';
+      button.style.color = handMode ? '#fff' : '#922D20';
+      renderZoom();
+      return;
+    }
+    if (button.dataset.mapZoom === 'in') zoomAt(mapZoom + 0.35, routeFocus);
+    else if (button.dataset.mapZoom === 'out') zoomAt(mapZoom - 0.35, routeFocus);
+    else {
+      mapZoom = 1;
+      panX = 0;
+      panY = 0;
+      renderZoom();
+    }
   });
   zoom.addEventListener('wheel', event => {
     event.preventDefault();
-    mapZoom = Math.max(1, Math.min(3.2, mapZoom + (event.deltaY < 0 ? 0.12 : -0.12)));
-    renderZoom();
+    zoomAt(mapZoom + (event.deltaY < 0 ? 0.18 : -0.18), svgPoint(event));
   }, {passive:false});
+  zoom.addEventListener('pointerdown', event => {
+    if (!handMode || event.button !== 0) return;
+    dragging = true;
+    dragStart = {x:event.clientX,y:event.clientY,panX,panY};
+    zoom.setPointerCapture(event.pointerId);
+    renderZoom();
+    event.preventDefault();
+  });
+  zoom.addEventListener('pointermove', event => {
+    if (!dragging || !dragStart) return;
+    const matrix = zoom.getScreenCTM();
+    const scaleX = matrix ? Math.hypot(matrix.a,matrix.b) : 1;
+    const scaleY = matrix ? Math.hypot(matrix.c,matrix.d) : 1;
+    panX = dragStart.panX + (event.clientX-dragStart.x) / Math.max(scaleX,0.001);
+    panY = dragStart.panY + (event.clientY-dragStart.y) / Math.max(scaleY,0.001);
+    renderZoom();
+  });
+  const stopDragging = event => {
+    dragging = false;
+    dragStart = null;
+    if (event && zoom.hasPointerCapture?.(event.pointerId)) zoom.releasePointerCapture(event.pointerId);
+    renderZoom();
+  };
+  zoom.addEventListener('pointerup', stopDragging);
+  zoom.addEventListener('pointercancel', stopDragging);
+  zoom.addEventListener('lostpointercapture', () => { dragging = false; dragStart = null; renderZoom(); });
   zoomWrap.append(zoom,fixedLabel,zoomControls);
   mapLayout.append(zoomWrap);
   node.replaceChildren(mapLayout);
