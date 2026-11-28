@@ -87,19 +87,7 @@
     `;
     document.body.append(button);
 
-    // Sur l'accueil mobile, masquer le bouton flottant tant que le hero est visible.
-    if (onHomePage && window.matchMedia("(max-width: 760px)").matches) {
-      const hero = document.querySelector(".hero");
-      if (hero && "IntersectionObserver" in window) {
-        button.classList.add("miaradi-home-contact-hidden");
-        const observer = new IntersectionObserver(([entry]) => {
-          const heroStillVisible = entry.isIntersecting;
-          button.classList.toggle("miaradi-home-contact-hidden", heroStillVisible);
-        }, { threshold: 0.05 });
-        observer.observe(hero);
-      }
-    }
-
+    // Le bouton reste visible dès l'ouverture, y compris lorsque le hero est visible.
     // When the footer bottom row enters the viewport, lift the WhatsApp button above it.
     const repositionForFooter = () => {
       const footerBottom = document.querySelector(".site-footer .footer-bottom, footer .footer-bottom, .footer-bottom");
