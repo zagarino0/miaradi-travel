@@ -33,7 +33,7 @@ const translations = {
     contactEyebrow: "LE PREMIER PAS", contactTitle: "Parlons de<br><em>votre voyage.</em>",
     contactCopy: "Racontez-nous ce qui vous attire à Madagascar. Nous pourrons ensuite construire un itinéraire adapté à vos dates et à vos envies.",
     contactNote: "Chaque demande est étudiée individuellement. Aucun tarif n'est affiché : nous préparons un devis personnalisé selon votre projet.",
-    fieldName: "Nom complet *", fieldEmail: "Adresse e-mail *", fieldDate: "Date de départ souhaitée", fieldPeople: "Nombre de voyageurs",
+    fieldName: "Nom complet *", fieldEmail: "Adresse e-mail *", fieldDate: "Date de départ souhaitée", fieldReturnDate: "Date de retour souhaitée", fieldPeople: "Nombre de voyageurs",
     fieldCircuit: "Circuit qui vous intéresse", optionCustom: "Je souhaite un voyage sur mesure", fieldMessage: "Parlez-nous de votre projet *",
     formSubmit: "Préparer ma demande",
     footerStatement: "Madagascar, plus proche. Le monde, autrement.", footerRights: "Tous droits réservés", backTop: "Retour en haut ↑",
@@ -74,7 +74,7 @@ const translations = {
     contactEyebrow: "THE FIRST STEP", contactTitle: "Tell us about<br><em>your journey.</em>",
     contactCopy: "Tell us what draws you to Madagascar. We can then shape an itinerary around your dates and interests.",
     contactNote: "Every request is considered individually. Prices are not displayed; we prepare a tailored quote for your trip.",
-    fieldName: "Full name *", fieldEmail: "Email address *", fieldDate: "Preferred departure date", fieldPeople: "Number of travellers",
+    fieldName: "Full name *", fieldEmail: "Email address *", fieldDate: "Preferred departure date", fieldReturnDate: "Preferred return date", fieldPeople: "Number of travellers",
     fieldCircuit: "Journey you're interested in", optionCustom: "I'd like a tailor-made journey", fieldMessage: "Tell us about your plans *",
     formSubmit: "Prepare my request", formDisclaimer: "Design preview: real message delivery will be enabled after the email service is configured.",
     footerStatement: "Closer to Madagascar. A different view of the world.", footerRights: "All rights reserved", backTop: "Back to top ↑",
@@ -1018,10 +1018,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  const departureDateInput = document.getElementById("quote-departure-date");
+  const returnDateInput = document.getElementById("quote-return-date");
+  function validateQuoteDateRange() {
+    if (!departureDateInput || !returnDateInput) return true;
+    returnDateInput.min = departureDateInput.value || "";
+    const invalid = Boolean(departureDateInput.value && returnDateInput.value && returnDateInput.value < departureDateInput.value);
+    returnDateInput.setCustomValidity(invalid
+      ? (currentLanguage === "fr" ? "La date de retour doit être égale ou postérieure à la date de départ." : "The return date must be on or after the departure date.")
+      : "");
+    return !invalid;
+  }
+  departureDateInput?.addEventListener("change", validateQuoteDateRange);
+  returnDateInput?.addEventListener("change", validateQuoteDateRange);
+
   quoteForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
-    if (!(form instanceof HTMLFormElement) || !form.reportValidity()) return;
+    if (!(form instanceof HTMLFormElement) || !validateQuoteDateRange() || !form.reportValidity()) return;
 
     const data = new FormData(form);
     const rawCircuit = String(data.get("circuit") || "");
@@ -1034,6 +1048,7 @@ document.addEventListener("DOMContentLoaded", () => {
       fullName: String(data.get("name") || "").trim(),
       email: String(data.get("email") || "").trim(),
       departureDate: String(data.get("date") || "") || null,
+      returnDate: String(data.get("returnDate") || "") || null,
       travelerCount: Number(data.get("people") || 2),
       circuitId: rawCircuit ? Number(rawCircuit) : null,
       message: messageWithInterests,
@@ -1066,6 +1081,8 @@ document.addEventListener("DOMContentLoaded", () => {
           invalid_email: currentLanguage === "fr" ? "Veuillez saisir une adresse e-mail valide." : "Please enter a valid email address.",
           consent_required: currentLanguage === "fr" ? "Votre consentement est nécessaire pour envoyer la demande." : "Your consent is required to submit this request.",
           invalid_departure_date: currentLanguage === "fr" ? "La date de départ est invalide." : "The departure date is invalid.",
+          invalid_return_date: currentLanguage === "fr" ? "La date de retour est invalide." : "The return date is invalid.",
+          return_before_departure: currentLanguage === "fr" ? "La date de retour doit être égale ou postérieure à la date de départ." : "The return date must be on or after the departure date.",
           invalid_traveler_count: currentLanguage === "fr" ? "Le nombre de voyageurs doit être compris entre 1 et 100." : "The number of travellers must be between 1 and 100.",
           circuit_not_found: currentLanguage === "fr" ? "Ce circuit n’est plus disponible. Choisissez un autre circuit ou un voyage sur mesure." : "This circuit is no longer available. Choose another circuit or a tailor-made trip."
         };
