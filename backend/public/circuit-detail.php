@@ -286,22 +286,20 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     zoomContent.append(make('circle',{cx:p.x,cy:p.y,r:index===0||index===route.length-1?5.5:4,class:'map-route-point'+(index===0?' start':'')}));
     const name=stop.name;
     const keepInside=['Antananarivo','Fianarantsoa'].includes(name);
-    const province=['Mahajanga','Antsiranana','Toliara','Toamasina'].includes(name);
-    const major=keepInside||province;
+    const outsideNames=['Mahajanga','Antsiranana','Toliara','Toamasina','Nosy Be'];
     if(keepInside){
       const left=name==='Fianarantsoa';
       zoomContent.append(make('text',{x:p.x+(left?-8:8),y:Math.max(20,Math.min(370,p.y+(name==='Antananarivo'?-10:15))),'text-anchor':left?'end':'start',class:'map-city-label major'},name));
       return;
     }
-    if(province){
-      // Le nom de la province reste juste à l’extérieur du contour, près du point.
-      const left=p.x>=150;
-      const labelX=left?Math.max(8,p.x-10):Math.min(292,p.x+10);
+    if(outsideNames.includes(name)){
+      // Les noms demandés sont ancrés au bord du cadre, clairement hors de l’île.
+      const onLeft=name!=='Toamasina';
+      const labelX=onLeft?8:292;
       const labelY=Math.max(18,Math.min(372,p.y+(index%2===0?-8:12)));
-      zoomContent.append(make('text',{x:labelX,y:labelY,'text-anchor':left?'end':'start',class:'map-city-label major map-city-label-outside'},name));
+      zoomContent.append(make('text',{x:labelX,y:labelY,'text-anchor':onLeft?'start':'end',class:'map-city-label major map-city-label-outside'},name));
       return;
     }
-    // Les autres lieux restent étiquetés près de leur point, à l'intérieur de la carte.
     const left=index%2===0;
     zoomContent.append(make('text',{x:p.x+(left?-8:8),y:Math.max(20,Math.min(370,p.y+(index%3===0?-9:15))),'text-anchor':left?'end':'start',class:'map-city-label'},name));
   });
