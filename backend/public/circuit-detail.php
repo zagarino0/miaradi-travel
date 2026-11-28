@@ -24,7 +24,7 @@ $intro = $page ? ((string)($page['intro_fr'] ?: $page['summary_fr'])) : 'Cette p
 :root{--red:#922D20;--paper:#FBF8F5;--ink:#24211f;--muted:#746d68;--line:#ded7d1;--peach:#eab5a3}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "DM Sans",Inter,system-ui,sans-serif}.nav{height:82px;background:#fffaf8;border-bottom:1px solid #eee5e0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,82px);gap:20px}.nav-brand{display:inline-flex;align-items:center;gap:3px;flex-shrink:0}.logo{width:125px;max-height:55px;object-fit:contain}.nav-brand-travel{color:var(--red);font-size:14px;font-weight:800;letter-spacing:.035em;white-space:nowrap}.nav-links{display:flex;align-items:center;gap:clamp(15px,3vw,38px)}.nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:650}.cta{background:var(--red)!important;color:#fff!important;padding:13px 21px;border-radius:30px}.hero{min-height:590px;display:flex;align-items:center;position:relative;background:#30251f;color:#fff;overflow:hidden}.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,16,15,.78),rgba(20,16,15,.2)),linear-gradient(0deg,rgba(20,16,15,.34),transparent 65%)}.hero-content{position:relative;z-index:1;max-width:1200px;width:100%;margin:auto;padding:80px 7vw}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#f1c6b8;font-weight:800}.hero h1{font-size:clamp(46px,7vw,94px);line-height:.99;letter-spacing:-.055em;max-width:1000px;margin:20px 0}.hero h1 em{font-family:Georgia,serif;font-weight:400;color:var(--peach)}.hero p{font-size:clamp(17px,1.7vw,22px);max-width:700px;color:#f4eeeb}.chips{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.chip{border:1px solid #ffffff80;border-radius:30px;padding:7px 14px;font-size:13px}.intro{max-width:1400px;margin:auto;padding:42px 4vw 8px;font-size:18px;color:#655d58}.intro p{max-width:900px;margin-bottom:0}
 .itinerary-top{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,3.2vw,54px);align-items:start;margin-bottom:12px}
 .itinerary-top .section-head{margin:0;align-self:start;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;width:100%;min-width:0;padding-top:0}
-.itinerary-intro{width:100%;margin:0 0 34px}
+.itinerary-intro{width:100%;margin:0 0 34px;position:relative;top:24px}
 .itinerary-intro .eyebrow,.itinerary-heading .eyebrow{margin:0 0 14px}
 .itinerary-intro p{width:100%;max-width:100%;margin:0;line-height:1.7;color:#655d58;font-size:clamp(15px,1.1vw,18px)}
 .itinerary-heading{width:100%;margin:0}
@@ -33,7 +33,7 @@ $intro = $page ? ((string)($page['intro_fr'] ?: $page['summary_fr'])) : 'Cette p
 .circuit-map-card{display:block;min-width:0;width:100%;height:100%;overflow:hidden;border:0;border-radius:0;background:transparent;box-shadow:none}
 .circuit-map{height:500px;min-width:0;width:100%;background:transparent;position:relative;overflow:hidden}
 .circuit-map .map-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:0;width:100%;height:100%}
-.circuit-map .map-zoom-wrap{position:relative;min-width:0;min-height:0;overflow:hidden;isolation:isolate}.map-fixed-label{position:absolute;z-index:3;top:8px;left:50%;transform:translateX(-50%);max-width:calc(100% - 92px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;font:800 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7f2b1e;text-align:center}
+.circuit-map .map-zoom-wrap{position:relative;min-width:0;min-height:0;overflow:hidden;isolation:isolate}.map-fixed-label{display:none!important}.map-fixed-label{position:absolute;z-index:3;top:8px;left:50%;transform:translateX(-50%);max-width:calc(100% - 92px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;font:800 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7f2b1e;text-align:center}
 .circuit-map .map-zoom{width:100%;height:100%}
 .map-zoom-controls{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:5px;z-index:2}
 .map-zoom-controls button{width:34px;height:34px;border:1px solid #d8c8b7;border-radius:50%;background:#FBF8F5;color:#922D20;font-size:23px;line-height:1;cursor:pointer;box-shadow:0 2px 8px #5b392018}
@@ -184,7 +184,7 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   const zoomContent = make('g');
   const fixedLabel = document.createElement('div');
   fixedLabel.className = 'map-fixed-label';
-  fixedLabel.textContent = zone.label + ' · ITINÉRAIRE';
+  fixedLabel.textContent = ''; // Titre de carte masqué selon la demande éditoriale.
   const zoomControls = document.createElement('div');
   zoomControls.className = 'map-zoom-controls';
   zoomControls.setAttribute('aria-label','Commandes de zoom de la carte');
