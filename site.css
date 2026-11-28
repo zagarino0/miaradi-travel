@@ -7787,3 +7787,37 @@ body:has(.hero) .miaradi-floating-contact.miaradi-home-contact-hidden {
     margin-top: 0 !important;
   }
 }
+
+
+/* Correctif hero accueil : rendre le diaporama visible au-dessus du fond du hero. */
+.hero {
+  position: relative !important;
+  isolation: isolate !important;
+  background-color: #d6e9fa !important;
+}
+.hero .hero-slideshow {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  overflow: hidden !important;
+}
+.hero .hero-image {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 52% !important;
+}
+.hero .hero-shade {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+.hero .hero-content,
+.hero .hero-actions {
+  position: relative;
+  z-index: 2 !important;
+}
