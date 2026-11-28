@@ -8050,3 +8050,11 @@ body:has(.hero) .finder-submit {
     font-size: 13px !important;
   }
 }
+
+
+/* Position uniquement : remonter légèrement le bloc de filtres sous le hero. */
+@media (max-width: 760px) {
+  body:has(.hero) .finder-panel {
+    margin-top: -28px !important;
+  }
+}
