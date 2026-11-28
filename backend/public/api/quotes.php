@@ -14,6 +14,7 @@ $email = api_clean_text($input['email'] ?? null, 254, true);
 $message = api_clean_text($input['message'] ?? null, 5000, true);
 $language = strtolower((string) ($input['language'] ?? 'fr'));
 $date = $input['departureDate'] ?? null;
+$returnDate = $input['returnDate'] ?? null;
 $count = $input['travelerCount'] ?? null;
 $circuitId = $input['circuitId'] ?? null;
 $consent = $input['privacyConsent'] ?? false;
@@ -29,6 +30,12 @@ if ($consent !== true) {
 }
 if ($date !== null && (!is_string($date) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) || !checkdate((int) substr($date, 5, 2), (int) substr($date, 8, 2), (int) substr($date, 0, 4)))) {
     api_json(['error' => ['code' => 'invalid_departure_date', 'message' => 'Departure date must be a valid YYYY-MM-DD date.']], 422);
+}
+if ($returnDate !== null && (!is_string($returnDate) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $returnDate) || !checkdate((int) substr($returnDate, 5, 2), (int) substr($returnDate, 8, 2), (int) substr($returnDate, 0, 4)))) {
+    api_json(['error' => ['code' => 'invalid_return_date', 'message' => 'Return date must be a valid YYYY-MM-DD date.']], 422);
+}
+if ($date !== null && $returnDate !== null && $returnDate < $date) {
+    api_json(['error' => ['code' => 'return_before_departure', 'message' => 'Return date must be on or after departure date.']], 422);
 }
 if ($count !== null && (!is_int($count) || $count < 1 || $count > 100)) {
     api_json(['error' => ['code' => 'invalid_traveler_count', 'message' => 'Traveler count must be between 1 and 100.']], 422);
@@ -58,14 +65,15 @@ try {
 
     $statement = $pdo->prepare(
         'INSERT INTO miaradi_quote_requests
-            (full_name, email, desired_departure_date, traveler_count, circuit_id, message, preferred_language, status, privacy_consent_at)
+            (full_name, email, desired_departure_date, desired_return_date, traveler_count, circuit_id, message, preferred_language, status, privacy_consent_at)
          VALUES
-            (:full_name, :email, :departure_date, :traveler_count, :circuit_id, :message, :language, :status, UTC_TIMESTAMP())'
+            (:full_name, :email, :departure_date, :return_date, :traveler_count, :circuit_id, :message, :language, :status, UTC_TIMESTAMP())'
     );
     $statement->execute([
         'full_name' => $name,
         'email' => $email,
         'departure_date' => $date,
+        'return_date' => $returnDate,
         'traveler_count' => $count,
         'circuit_id' => $circuitId,
         'message' => $message,
@@ -79,6 +87,7 @@ try {
     if ($mailTo && filter_var($mailTo, FILTER_VALIDATE_EMAIL) && $mailFrom && filter_var($mailFrom, FILTER_VALIDATE_EMAIL)) {
         $subject = ($language === 'en' ? 'New MIARADI travel quote request #' : 'Nouvelle demande de devis MIARADI n°') . $quoteId;
         $body = "Request #{$quoteId}\nName: {$name}\nEmail: {$email}\nDeparture: " . ($date ?? 'not specified') .
+            "\nReturn: " . ($returnDate ?? 'not specified') .
             "\nTravellers: " . ($count === null ? 'not specified' : (string) $count) . "\nCircuit ID: " .
             ($circuitId === null ? 'tailor-made' : (string) $circuitId) . "\n\nMessage:\n{$message}";
         $headers = "From: {$mailFrom}\r\nReply-To: {$email}\r\nContent-Type: text/plain; charset=UTF-8";
