@@ -126,6 +126,15 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
       } elseif ($location !== '') {
         $key = mb_strtolower($location, 'UTF-8');
         $place = $placesByKey[$key] ?? null;
+        // Si le lieu renseigné est une région, utiliser son chef-lieu comme repère GPS.
+        if (!$place) {
+          foreach (($geoRegistry['regions'] ?? []) as $region) {
+            if (mb_strtolower(trim((string)$region['name']), 'UTF-8') === $key) {
+              $place = ['name'=>$region['name'],'lat'=>(float)$region['lat'],'lng'=>(float)$region['lng'],'keys'=>[]];
+              break;
+            }
+          }
+        }
         // Les noms composés sont aussi reconnus lorsqu’ils contiennent un alias connu.
         if (!$place) {
           foreach ($places as $candidate) {
