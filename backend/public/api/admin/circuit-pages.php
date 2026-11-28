@@ -92,6 +92,12 @@ try {
         $subtitle=circuit_pages_text($day['subtitle']??null,220);
         $description=circuit_pages_text($day['description']??null,5000);
         $overnight=circuit_pages_text($day['overnight']??null,500);
+        $location=circuit_pages_text($day['location']??null,120);
+        $lat=isset($day['lat']) && $day['lat']!=='' ? filter_var($day['lat'],FILTER_VALIDATE_FLOAT) : null;
+        $lng=isset($day['lng']) && $day['lng']!=='' ? filter_var($day['lng'],FILTER_VALIDATE_FLOAT) : null;
+        if (($lat===false) || ($lng===false) || (($lat===null) !== ($lng===null)) || ($lat!==null && ($lat < -26 || $lat > -11 || $lng < 43 || $lng > 51))) {
+            circuit_pages_json(['error'=>['code'=>'invalid_coordinates','message'=>'Les coordonnées GPS doivent être valides pour Madagascar et renseignées ensemble.']],422);
+        }
         $images=$day['images']??[];
         if (!is_array($images) || count($images)>10) circuit_pages_json(['error'=>['code'=>'invalid_images','message'=>'Chaque journée accepte au maximum 10 images.']],422);
         $cleanImages=[];
@@ -104,7 +110,7 @@ try {
                 $cleanImages[]=['url'=>$url,'alt'=>$alt??$title];
             }
         }
-        $cleanDays[]=['title'=>$title,'subtitle'=>$subtitle,'description'=>$description??'','overnight'=>$overnight??'','images'=>$cleanImages];
+        $cleanDays[]=['title'=>$title,'subtitle'=>$subtitle,'location'=>$location??'','lat'=>$lat===null?null:(float)$lat,'lng'=>$lng===null?null:(float)$lng,'description'=>$description??'','overnight'=>$overnight??'','images'=>$cleanImages];
     }
     if ($method==='POST') {
         $pdo->beginTransaction();
