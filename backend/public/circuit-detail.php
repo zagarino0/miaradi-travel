@@ -292,18 +292,22 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     const province=outsideNames.includes(name);
     const major=keepInside||province;
     const fontSize=major?15:12;
-    const preferredSide=province?(p.x<150?'left':'right'):(index%2===0?'left':'right');
+    // Mahajanga et Katsepy sont proches : on impose des côtés opposés pour éviter leur collision.
+    const preferredSide=name==='Mahajanga'?'left':name==='Katsepy'?'right':
+      province?(p.x<150?'left':'right'):(index%2===0?'left':'right');
     const sides=preferredSide==='left'?['left','right','top','bottom']:['right','left','top','bottom'];
     const candidates=[];
     sides.forEach(side=>{
-      // Plusieurs niveaux d’écartement : les étapes proches peuvent avoir des noms longs.
-      for(const shift of [0,-14,14,-28,28,-42,42,-56,56,-70,70,-84,84,-98,98,-112,112]){
-        let x=p.x,y=p.y,anchor='start';
-        if(side==='left'){x=p.x-10;y=p.y+4+shift;anchor='end';}
-        if(side==='right'){x=p.x+10;y=p.y+4+shift;anchor='start';}
-        if(side==='top'){x=p.x;y=p.y-12+shift;anchor='middle';}
-        if(side==='bottom'){x=p.x;y=p.y+18+shift;anchor='middle';}
-        candidates.push({x,y,anchor,side,shift});
+      // Varier à la fois la distance horizontale et l’écart vertical autour du point.
+      for(const distance of [9,15,23,32]){
+        for(const shift of [0,-12,12,-24,24,-36,36,-48,48,-60,60,-72,72,-84,84,-96,96,-108,108,-120,120,-132,132]){
+          let x=p.x,y=p.y,anchor='start';
+          if(side==='left'){x=p.x-distance;y=p.y+4+shift;anchor='end';}
+          if(side==='right'){x=p.x+distance;y=p.y+4+shift;anchor='start';}
+          if(side==='top'){x=p.x;y=p.y-12-distance+shift;anchor='middle';}
+          if(side==='bottom'){x=p.x;y=p.y+16+distance+shift;anchor='middle';}
+          candidates.push({x,y,anchor,side,shift,distance});
+        }
       }
     });
     let chosen=null, chosenBox=null, bestScore=Infinity;
@@ -314,12 +318,12 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
       try{box=text.getBBox();}catch(e){box={x:candidate.x-name.length*fontSize*.3,y:candidate.y-fontSize,width:name.length*fontSize*.6,height:fontSize*1.3};}
       text.remove();
       if(box.x<3||box.y<3||box.x+box.width>297||box.y+box.height>387) continue;
-      const collisions=placedLabelBoxes.filter(other=>overlaps(box,other,6)).length;
-      // La priorité absolue est d’éviter le chevauchement ; la proximité du point vient ensuite.
-      const sidePenalty=(candidate.side===preferredSide?0:24)+(candidate.shift===0?0:Math.abs(candidate.shift)*.15);
-      const score=collisions*100000+sidePenalty;
+      const collisions=placedLabelBoxes.filter(other=>overlaps(box,other,5)).length;
+      // Ne jamais préférer un chevauchement à un léger décalage supplémentaire.
+      const sidePenalty=(candidate.side===preferredSide?0:30)+(candidate.distance-9)*1.5+Math.abs(candidate.shift)*.2;
+      const score=collisions*1000000+sidePenalty;
       if(score<bestScore){bestScore=score;chosen=candidate;chosenBox=box;}
-      if(collisions===0&&candidate.side===preferredSide&&candidate.shift===0) break;
+      if(collisions===0&&candidate.side===preferredSide&&candidate.shift===0&&candidate.distance===9) break;
     }
     if(!chosen){
       const x=Math.max(5,Math.min(295,p.x+(preferredSide==='left'?-9:9)));
