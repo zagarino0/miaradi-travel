@@ -106,40 +106,8 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   if (!node) return;
   const zone = <?=json_encode(['label' => $mapZone['label'], 'lat' => $mapZone['lat'], 'lng' => $mapZone['lng'], 'zoom' => $mapZone['zoom']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)?>;
   const routeStops = <?=json_encode((function () use ($days, $mapZone) {
-    $places = [
-      ['name'=>'Antananarivo','lat'=>-18.8792,'lng'=>47.5079,'keys'=>['antananarivo','tana','ivato']],
-      ['name'=>'Andasibe','lat'=>-18.9333,'lng'=>48.4167,'keys'=>['andasibe','périnet']],
-      ['name'=>'Moramanga','lat'=>-18.95,'lng'=>48.2333,'keys'=>['moramanga']],
-      ['name'=>'Ambalavao','lat'=>-21.8333,'lng'=>46.9333,'keys'=>['ambalavao']],
-      ['name'=>'Ranomafana','lat'=>-21.25,'lng'=>47.4167,'keys'=>['ranomafana']],
-      ['name'=>'Ambatolampy','lat'=>-19.3833,'lng'=>47.4167,'keys'=>['ambatolampy']],
-      ['name'=>'Antsirabe','lat'=>-19.8659,'lng'=>47.0333,'keys'=>['antsirabe']],
-      ['name'=>'Fianarantsoa','lat'=>-21.45,'lng'=>47.0833,'keys'=>['fianarantsoa']],
-      ['name'=>'Maevatanana','lat'=>-16.95,'lng'=>46.8333,'keys'=>['maevatanana']],
-      ['name'=>'Ambondromamy','lat'=>-16.4333,'lng'=>47.15,'keys'=>['ambondromamy']],
-      ['name'=>'Ankarafantsika','lat'=>-16.3167,'lng'=>46.8167,'keys'=>['ankarafantsika','ankarokaroka']],
-      ['name'=>'Mahajanga','lat'=>-15.7167,'lng'=>46.3167,'keys'=>['mahajanga','majunga']],
-      ['name'=>'Antsanitia','lat'=>-15.65,'lng'=>46.4,'keys'=>['antsanitia']],
-      ['name'=>'Katsepy','lat'=>-15.75,'lng'=>46.25,'keys'=>['katsepy']],
-      ['name'=>'Namoroka','lat'=>-16.4667,'lng'=>45.3333,'keys'=>['namoroka']],
-      ['name'=>'Anjajavy','lat'=>-14.9833,'lng'=>47.25,'keys'=>['anjajavy']],
-      ['name'=>'Marovoay','lat'=>-16.1167,'lng'=>46.6333,'keys'=>['marovoay']],
-      ['name'=>'Fleuve Sofia','lat'=>-15.1,'lng'=>48.0,'keys'=>['fleuve sofia','sofia']],
-      ['name'=>'Antsiranana','lat'=>-12.2765,'lng'=>49.2917,'keys'=>['antsiranana','diégo','diego suarez']],
-      ['name'=>'Nosy Be','lat'=>-13.4,'lng'=>48.2667,'keys'=>['nosy be','nosy-be','hell-ville']],
-      ['name'=>'Toamasina','lat'=>-18.1492,'lng'=>49.4023,'keys'=>['toamasina','tamatave']],
-      ['name'=>'Sainte-Marie','lat'=>-17.0,'lng'=>49.85,'keys'=>['sainte-marie','sainte marie','nosy boraha']],
-      ['name'=>'Sambava','lat'=>-14.2667,'lng'=>50.1667,'keys'=>['sambava']],
-      ['name'=>'Vohemar','lat'=>-13.3667,'lng'=>50.0,'keys'=>['vohemar','vohémar']],
-      ['name'=>'Ifaty','lat'=>-23.15,'lng'=>43.62,'keys'=>['ifaty']],
-      ['name'=>'Anakao','lat'=>-23.6667,'lng'=>43.65,'keys'=>['anakao']],
-      ['name'=>'Morondava','lat'=>-20.2833,'lng'=>44.2833,'keys'=>['morondava','baobab']],
-      ['name'=>'Bekopaka','lat'=>-18.9333,'lng'=>44.8333,'keys'=>['bekopaka','tsingy de bemaraha','bemaraha']],
-      ['name'=>'Manja','lat'=>-21.4333,'lng'=>44.3333,'keys'=>['manja']],
-      ['name'=>'Toliara','lat'=>-23.35,'lng'=>43.6667,'keys'=>['toliara','tuléar']],
-      ['name'=>'Parc national de l’Isalo','lat'=>-22.55,'lng'=>45.4,'keys'=>['isalo','ranohira']],
-      ['name'=>'Manakara','lat'=>-22.15,'lng'=>48.0167,'keys'=>['manakara']]
-    ];
+    $geoRegistry = require dirname(__DIR__) . '/src/geo-registry.php';
+    $places = $geoRegistry['destinations'] ?? [];
     $found = [];
     $placesByKey = [];
     foreach ($places as $place) {
