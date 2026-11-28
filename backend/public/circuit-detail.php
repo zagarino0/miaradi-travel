@@ -179,7 +179,7 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   overview.classList.add('map-overview');
   const zoomWrap = document.createElement('div');
   zoomWrap.className = 'map-zoom-wrap';
-  const zoom = make('svg',{viewBox:'0 0 520 390',role:'img','aria-label':'Carte agrandie de la zone du circuit avec les villes et le tracé',preserveAspectRatio:'xMidYMid meet'});
+  const zoom = make('svg',{viewBox:'0 0 300 390',role:'img','aria-label':'Carte agrandie de la zone du circuit avec les villes et le tracé',preserveAspectRatio:'xMidYMid meet'});
   zoom.classList.add('map-zoom');
   const zoomContent = make('g');
   const fixedLabel = document.createElement('div');
@@ -263,8 +263,8 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   };
   const coastWidth=coastBounds.maxX-coastBounds.minX;
   const coastHeight=coastBounds.maxY-coastBounds.minY;
-  const zoomScale=Math.min(450/coastWidth,410/coastHeight);
-  const tx=260-(coastBounds.minX+coastBounds.maxX)/2*zoomScale;
+  const zoomScale=Math.min(270/coastWidth,380/coastHeight);
+  const tx=150-(coastBounds.minX+coastBounds.maxX)/2*zoomScale;
   const ty=195-(coastBounds.minY+coastBounds.maxY)/2*zoomScale;
   const zoomPoint=p=>({x:p.x*zoomScale+tx,y:p.y*zoomScale+ty});
   const zoomCoast=globalCoast.map(zoomPoint);
@@ -299,16 +299,16 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   const MAX_ZOOM = 5;
   const routeFocus = pts.length
     ? {x:pts.reduce((sum,p)=>sum+p.x,0)/pts.length,y:pts.reduce((sum,p)=>sum+p.y,0)/pts.length}
-    : {x:260,y:195};
+    : {x:150,y:195};
   const svgPoint = event => {
     const point = zoom.createSVGPoint();
     point.x = event.clientX;
     point.y = event.clientY;
     const matrix = zoom.getScreenCTM();
-    return matrix ? point.matrixTransform(matrix.inverse()) : {x:260,y:195};
+    return matrix ? point.matrixTransform(matrix.inverse()) : {x:150,y:195};
   };
   const renderZoom = () => {
-    zoomContent.setAttribute('transform', 'translate('+panX+' '+panY+') translate(260 195) scale('+mapZoom+') translate(-260 -195)');
+    zoomContent.setAttribute('transform', 'translate('+panX+' '+panY+') translate(150 195) scale('+mapZoom+') translate(-150 -195)');
     zoom.style.cursor = handMode ? (dragging ? 'grabbing' : 'grab') : 'default';
     zoom.setAttribute('aria-label', handMode
       ? 'Carte de Madagascar. Faites glisser pour déplacer la carte et utilisez la molette pour zoomer.'
@@ -317,7 +317,7 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   const zoomAt = (nextZoom, focus) => {
     const bounded = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, nextZoom));
     const previousZoom = mapZoom;
-    panX += (previousZoom - bounded) * (focus.x - 260);
+    panX += (previousZoom - bounded) * (focus.x - 150);
     panY += (previousZoom - bounded) * (focus.y - 195);
     mapZoom = bounded;
     if (mapZoom === 1) { panX = 0; panY = 0; }
