@@ -316,9 +316,9 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   };
   const zoomAt = (nextZoom, focus) => {
     const bounded = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, nextZoom));
-    const ratio = bounded / mapZoom;
-    panX = focus.x - ratio * (focus.x - panX);
-    panY = focus.y - ratio * (focus.y - panY);
+    const previousZoom = mapZoom;
+    panX += (previousZoom - bounded) * (focus.x - 260);
+    panY += (previousZoom - bounded) * (focus.y - 195);
     mapZoom = bounded;
     if (mapZoom === 1) { panX = 0; panY = 0; }
     renderZoom();
