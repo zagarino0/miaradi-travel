@@ -277,12 +277,18 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     zoomContent.append(make('path',{d,class:'map-route-line'}));
   }
   const placedLabelBoxes=[];
+  // Un libellé par ville sur la carte, même si l’itinéraire repasse par cette ville plusieurs jours.
+  // Les points et le tracé restent inchangés : seule la répétition visuelle du nom est supprimée.
+  const labeledStops=new Set();
   const overlaps=(a,b,pad=3)=>!(a.x+a.width+pad<b.x||b.x+b.width+pad<a.x||a.y+a.height+pad<b.y||b.y+b.height+pad<a.y);
   route.forEach((stop,index)=>{
     const p=pts[index];
     if(!p) return;
     zoomContent.append(make('circle',{cx:p.x,cy:p.y,r:index===0||index===route.length-1?5.5:4,class:'map-route-point'+(index===0?' start':'')}));
-    const name=stop.name;
+    const name=String(stop.name||'').trim();
+    const labelKey=name.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('fr');
+    if(labeledStops.has(labelKey)) return;
+    labeledStops.add(labelKey);
     const keepInside=['Antananarivo','Fianarantsoa'].includes(name);
     const outsideNames=['Mahajanga','Antsiranana','Toliara','Toamasina','Nosy Be'];
     const province=outsideNames.includes(name);
