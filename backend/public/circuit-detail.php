@@ -140,51 +140,29 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
       ['name'=>'Manakara','lat'=>-22.15,'lng'=>48.0167,'keys'=>['manakara']]
     ];
     $found = [];
+    $seen = [];
     foreach ($days as $day) {
-      $explicitLocations = $day['locations'] ?? [];
-      if (is_array($explicitLocations) && $explicitLocations) {
-        // Les lieux saisis dans l’administration sont la source de vérité :
-        // conserver leur ordre et les répétitions (retour dans une ville).
-        foreach ($explicitLocations as $locationName) {
-          if (!is_string($locationName) || trim($locationName) === '') continue;
-          $needle = mb_strtolower(trim($locationName), 'UTF-8');
-          foreach ($places as $place) {
-            $aliases = array_merge([$place['name']], $place['keys']);
-            $matched = false;
-            foreach ($aliases as $alias) {
-              if ($needle === mb_strtolower(trim($alias), 'UTF-8')) { $matched = true; break; }
-            }
-            if ($matched) {
-              $found[] = ['name'=>$place['name'],'lat'=>$place['lat'],'lng'=>$place['lng']];
-              break;
-            }
-          }
-        }
-        // Ne pas deviner une étape si des lieux explicites ont été fournis
-        // mais qu’aucun nom n’est reconnu dans le référentiel géographique.
-        continue;
-      }
-
-      // Compatibilité avec les anciennes journées : extraction indicative depuis
-      // le texte uniquement tant qu’aucune étape explicite n’est enregistrée.
-      $text = mb_strtolower(implode(' ', array_map(static fn($v) => is_scalar($v) ? (string)$v : '', [$day['title'] ?? '', $day['subtitle'] ?? '', $day['description'] ?? ''])), 'UTF-8');
+      // La carte suit uniquement les villes présentes dans le titre de chaque journée.
+      // Le sous-titre et la description sont ignorés pour éviter les faux positifs.
+      $title = mb_strtolower(is_scalar($day['title'] ?? null) ? (string)$day['title'] : '', 'UTF-8');
       $matches = [];
       foreach ($places as $place) {
         $position = null;
-        foreach ($place['keys'] as $key) {
-          $at = mb_strpos($text, mb_strtolower($key, 'UTF-8'), 0, 'UTF-8');
+        foreach (array_merge([$place['name']], $place['keys']) as $key) {
+          $key = mb_strtolower(trim($key), 'UTF-8');
+          if ($key === '') continue;
+          $at = mb_strpos($title, $key, 0, 'UTF-8');
           if ($at !== false && ($position === null || $at < $position)) $position = $at;
         }
         if ($position !== null) $matches[] = ['position'=>$position, 'place'=>$place];
       }
       usort($matches, static fn($a,$b) => $a['position'] <=> $b['position']);
-      if ($matches) {
-        $place = $matches[0]['place'];
-        $alreadyAdded = false;
-        foreach ($found as $existing) {
-          if ($existing['name'] === $place['name']) { $alreadyAdded = true; break; }
-        }
-        if (!$alreadyAdded) $found[] = ['name'=>$place['name'],'lat'=>$place['lat'],'lng'=>$place['lng']];
+      foreach ($matches as $match) {
+        $place = $match['place'];
+        $key = mb_strtolower($place['name'], 'UTF-8');
+        if (isset($seen[$key])) continue;
+        $seen[$key] = true;
+        $found[] = ['name'=>$place['name'],'lat'=>$place['lat'],'lng'=>$place['lng']];
       }
     }
     if (!$found) $found = [['name'=>$mapZone['label'],'lat'=>(float)$mapZone['lat'],'lng'=>(float)$mapZone['lng']]];
