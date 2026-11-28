@@ -81,6 +81,7 @@ CREATE TABLE IF NOT EXISTS miaradi_quote_requests (
     full_name VARCHAR(180) COLLATE utf8mb4_unicode_ci NOT NULL,
     email VARCHAR(254) COLLATE utf8mb4_unicode_ci NOT NULL,
     desired_departure_date DATE DEFAULT NULL,
+    desired_return_date DATE DEFAULT NULL,
     traveler_count SMALLINT UNSIGNED DEFAULT NULL,
     circuit_id BIGINT UNSIGNED DEFAULT NULL,
     message TEXT COLLATE utf8mb4_unicode_ci NOT NULL,
