@@ -254,22 +254,22 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     }
     overviewRoute.forEach((p,i)=>overview.append(make('circle',{cx:p.x,cy:p.y,r:i===0?3.6:2.6,class:'map-route-point'+(i===0?' start':'')})));
   }
-  // Calculer un cadrage dédié à l’itinéraire pour agrandir la bonne partie de l’île.
-  const routeGeo=(route.length?route:[{lat:zone.lat,lng:zone.lng}]).map(s=>geo(s.lat,s.lng));
-  const bounds={
-    minX:Math.min(...routeGeo.map(p=>p.x)),maxX:Math.max(...routeGeo.map(p=>p.x)),
-    minY:Math.min(...routeGeo.map(p=>p.y)),maxY:Math.max(...routeGeo.map(p=>p.y))
+  // Cadrage initial stable : afficher toute l’île, quel que soit le circuit.
+  // Les étapes restent dessinées sur cette vue nationale ; le zoom utilisateur
+  // permet ensuite d’examiner une région sans couper Madagascar au chargement.
+  const coastBounds={
+    minX:Math.min(...globalCoast.map(p=>p.x)),maxX:Math.max(...globalCoast.map(p=>p.x)),
+    minY:Math.min(...globalCoast.map(p=>p.y)),maxY:Math.max(...globalCoast.map(p=>p.y))
   };
-  const spanX=Math.max(45,bounds.maxX-bounds.minX),spanY=Math.max(55,bounds.maxY-bounds.minY);
-  // Le cadrage est calculé sur les étapes réellement retenues, avec une marge
-  // réduite pour que la région visitée soit plus grande et plus facile à lire.
-  const zoomScale=Math.min(455/(spanX*1.24),350/(spanY*1.24));
-  const tx=260-(bounds.minX+bounds.maxX)/2*zoomScale;
-  const ty=160-(bounds.minY+bounds.maxY)/2*zoomScale;
+  const coastWidth=coastBounds.maxX-coastBounds.minX;
+  const coastHeight=coastBounds.maxY-coastBounds.minY;
+  const zoomScale=Math.min(450/coastWidth,340/coastHeight);
+  const tx=260-(coastBounds.minX+coastBounds.maxX)/2*zoomScale;
+  const ty=195-(coastBounds.minY+coastBounds.maxY)/2*zoomScale;
   const zoomPoint=p=>({x:p.x*zoomScale+tx,y:p.y*zoomScale+ty});
   const zoomCoast=globalCoast.map(zoomPoint);
-  
-  const landGroup=make('g');
+  const routeGeo=(route.length?route:[{lat:zone.lat,lng:zone.lng}]).map(s=>geo(s.lat,s.lng));
+    const landGroup=make('g');
   landGroup.append(make('path',{d:pathFrom(zoomCoast),fill:'#fffdfb',stroke:'#e8d8c6','stroke-width':1.3,filter:'url(#island-shadow)'}));
   zoomContent.append(landGroup);
   const pts=routeGeo.map(zoomPoint);
@@ -292,7 +292,7 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   let mapZoom = 1;
   const renderZoom = () => {
     const offsetX = 260 * (1 - mapZoom);
-    const offsetY = 160 * (1 - mapZoom);
+    const offsetY = 195 * (1 - mapZoom);
     zoomContent.setAttribute('transform', 'translate('+offsetX+' '+offsetY+') scale('+mapZoom+')');
   };
   zoomControls.addEventListener('click', event => {
