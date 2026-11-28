@@ -43,6 +43,8 @@ $intro = $page ? ((string)($page['intro_fr'] ?: $page['summary_fr'])) : 'Cette p
 .circuit-map-info{display:none}
 .map-region-label{font-family:Inter,system-ui,sans-serif;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;fill:#7f2b1e}
 .map-city-label{font-size:12px;font-style:italic;fill:#653021;paint-order:stroke;stroke:#FBF8F5;stroke-width:3px;stroke-linejoin:round}
+.map-city-label-outside{font-size:10px!important;font-style:normal!important;font-weight:650;letter-spacing:0}
+.map-label-leader{fill:none;stroke:#bba48d;stroke-width:.8;stroke-opacity:.8}
 .map-city-label.major{font-size:15px;font-style:normal;font-weight:700;letter-spacing:.01em}
 .map-route-line{fill:none;stroke:#e99a1d;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:7 7}
 .map-route-point{fill:#8f2c1d;stroke:#fff3d4;stroke-width:2}
@@ -283,12 +285,23 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     const p=pts[index];
     if(!p) return;
     zoomContent.append(make('circle',{cx:p.x,cy:p.y,r:index===0||index===route.length-1?5.5:4,class:'map-route-point'+(index===0?' start':'')}));
-    const labelOnLeft=(index%2===0);
-    const labelX=p.x+(labelOnLeft?-8:8);
-    const anchor=labelOnLeft?'end':'start';
-    const labelY=Math.max(20,Math.min(370,p.y+(index%3===0?-9:15)));
+    const keepInside=['Antananarivo','Fianarantsoa'].includes(stop.name);
     const major=['Antananarivo','Mahajanga','Antsiranana','Fianarantsoa','Toliara','Toamasina'].includes(stop.name);
-    zoomContent.append(make('text',{x:labelX,y:labelY,'text-anchor':anchor,class:major?'map-city-label major':'map-city-label'},stop.name));
+    if(keepInside){
+      const labelOnLeft=stop.name==='Fianarantsoa';
+      const labelX=p.x+(labelOnLeft?-8:8);
+      const labelY=Math.max(20,Math.min(370,p.y+(stop.name==='Antananarivo'?-10:15)));
+      zoomContent.append(make('text',{x:labelX,y:labelY,'text-anchor':labelOnLeft?'end':'start',class:'map-city-label major'},stop.name));
+      return;
+    }
+    // Déporter les autres noms à l’extérieur de l’île pour alléger la carte.
+    const onLeft=p.x>=150;
+    const labelX=onLeft?8:292;
+    const anchor=onLeft?'start':'end';
+    const labelY=Math.max(18,Math.min(372,p.y+(index%2===0?-7:10)));
+    const elbowX=onLeft?Math.max(16,p.x-12):Math.min(284,p.x+12);
+    zoomContent.append(make('path',{d:'M '+p.x.toFixed(1)+' '+p.y.toFixed(1)+' L '+elbowX.toFixed(1)+' '+p.y.toFixed(1)+' L '+(onLeft?labelX+2:labelX-2)+' '+labelY.toFixed(1),class:'map-label-leader'}));
+    zoomContent.append(make('text',{x:labelX,y:labelY,'text-anchor':anchor,class:major?'map-city-label major map-city-label-outside':'map-city-label map-city-label-outside'},stop.name));
   });
 
   let mapZoom = 1;
