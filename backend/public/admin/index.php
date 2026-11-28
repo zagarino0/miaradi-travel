@@ -559,6 +559,7 @@ td strong{color:#34303e;font-size:12px}
       ['Adresse e-mail', q.email],
       ['Circuit demandé', q.circuit_title_fr || q.circuit_title_en || 'Voyage sur mesure'],
       ['Date de départ souhaitée', q.desired_departure_date || 'À définir'],
+      ['Date de retour souhaitée', q.desired_return_date || 'À définir'],
       ['Nombre de voyageurs', q.traveler_count ?? 'Non précisé'],
       ['Langue préférée', q.preferred_language === 'en' ? 'Anglais' : 'Français'],
       ['Date de réception', formatQuoteDate(q.created_at)],
