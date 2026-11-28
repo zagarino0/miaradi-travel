@@ -92,16 +92,6 @@ try {
         $subtitle=circuit_pages_text($day['subtitle']??null,220);
         $description=circuit_pages_text($day['description']??null,5000);
         $overnight=circuit_pages_text($day['overnight']??null,500);
-        $locations=$day['locations']??[];
-        if (!is_array($locations) || count($locations)>12) circuit_pages_json(['error'=>['code'=>'invalid_locations','message'=>'Chaque journée accepte au maximum 12 étapes cartographiques.']],422);
-        $cleanLocations=[];
-        foreach ($locations as $location) {
-            if (!is_string($location)) circuit_pages_json(['error'=>['code'=>'invalid_locations','message'=>'Chaque étape cartographique doit être un nom de lieu.']],422);
-            $location=trim($location);
-            if ($location==='') continue;
-            if (mb_strlen($location)>120) circuit_pages_json(['error'=>['code'=>'invalid_locations','message'=>'Le nom d’une étape cartographique est trop long.']],422);
-            $cleanLocations[]=$location;
-        }
         $images=$day['images']??[];
         if (!is_array($images) || count($images)>10) circuit_pages_json(['error'=>['code'=>'invalid_images','message'=>'Chaque journée accepte au maximum 10 images.']],422);
         $cleanImages=[];
@@ -114,7 +104,7 @@ try {
                 $cleanImages[]=['url'=>$url,'alt'=>$alt??$title];
             }
         }
-        $cleanDays[]=['title'=>$title,'subtitle'=>$subtitle,'description'=>$description??'','locations'=>$cleanLocations,'overnight'=>$overnight??'','images'=>$cleanImages];
+        $cleanDays[]=['title'=>$title,'subtitle'=>$subtitle,'description'=>$description??'','overnight'=>$overnight??'','images'=>$cleanImages];
     }
     if ($method==='POST') {
         $pdo->beginTransaction();
