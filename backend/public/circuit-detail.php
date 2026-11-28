@@ -296,12 +296,13 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     const sides=preferredSide==='left'?['left','right','top','bottom']:['right','left','top','bottom'];
     const candidates=[];
     sides.forEach(side=>{
-      for(const shift of [0,-12,12,-24,24,-36,36]){
+      // Plusieurs niveaux d’écartement : les étapes proches peuvent avoir des noms longs.
+      for(const shift of [0,-14,14,-28,28,-42,42,-56,56,-70,70,-84,84,-98,98,-112,112]){
         let x=p.x,y=p.y,anchor='start';
-        if(side==='left'){x=p.x-9;y=p.y+4+shift;anchor='end';}
-        if(side==='right'){x=p.x+9;y=p.y+4+shift;anchor='start';}
-        if(side==='top'){x=p.x;y=p.y-10+shift;anchor='middle';}
-        if(side==='bottom'){x=p.x;y=p.y+16+shift;anchor='middle';}
+        if(side==='left'){x=p.x-10;y=p.y+4+shift;anchor='end';}
+        if(side==='right'){x=p.x+10;y=p.y+4+shift;anchor='start';}
+        if(side==='top'){x=p.x;y=p.y-12+shift;anchor='middle';}
+        if(side==='bottom'){x=p.x;y=p.y+18+shift;anchor='middle';}
         candidates.push({x,y,anchor,side,shift});
       }
     });
@@ -313,11 +314,12 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
       try{box=text.getBBox();}catch(e){box={x:candidate.x-name.length*fontSize*.3,y:candidate.y-fontSize,width:name.length*fontSize*.6,height:fontSize*1.3};}
       text.remove();
       if(box.x<3||box.y<3||box.x+box.width>297||box.y+box.height>387) continue;
-      const collisions=placedLabelBoxes.filter(other=>overlaps(box,other,4)).length;
-      const sidePenalty=(candidate.side===preferredSide?0:18)+(candidate.shift===0?0:Math.abs(candidate.shift)*.4);
-      const score=collisions*1000+sidePenalty;
+      const collisions=placedLabelBoxes.filter(other=>overlaps(box,other,6)).length;
+      // La priorité absolue est d’éviter le chevauchement ; la proximité du point vient ensuite.
+      const sidePenalty=(candidate.side===preferredSide?0:24)+(candidate.shift===0?0:Math.abs(candidate.shift)*.15);
+      const score=collisions*100000+sidePenalty;
       if(score<bestScore){bestScore=score;chosen=candidate;chosenBox=box;}
-      if(collisions===0&&sidePenalty===0) break;
+      if(collisions===0&&candidate.side===preferredSide&&candidate.shift===0) break;
     }
     if(!chosen){
       const x=Math.max(5,Math.min(295,p.x+(preferredSide==='left'?-9:9)));
