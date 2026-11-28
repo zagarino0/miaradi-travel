@@ -7755,15 +7755,16 @@ header.site-header#top {
 
 
 
-/* Accueil : hero plus immersif, filtres plus bas et WhatsApp masqué pendant le hero. */
+/* Accueil : le hero occupe le premier écran ; les filtres arrivent après le hero. */
 body:has(.hero) .hero {
-  height: min(780px, 82svh) !important;
-  min-height: 650px !important;
+  height: calc(100svh - 80px) !important;
+  min-height: 620px !important;
+  max-height: 980px !important;
 }
 body:has(.hero) .finder-panel {
   position: relative !important;
   z-index: 20 !important;
-  margin-top: -20px !important;
+  margin-top: 0 !important;
 }
 body:has(.hero) .miaradi-floating-contact.miaradi-home-contact-hidden {
   opacity: 0 !important;
@@ -7773,8 +7774,9 @@ body:has(.hero) .miaradi-floating-contact.miaradi-home-contact-hidden {
 }
 @media (max-width: 760px) {
   body:has(.hero) .hero {
-    height: 72svh !important;
-    min-height: 560px !important;
+    height: calc(100svh - 72px) !important;
+    min-height: 580px !important;
+    max-height: 900px !important;
   }
   body:has(.hero) .hero-content {
     padding-top: 48px !important;
@@ -7782,6 +7784,6 @@ body:has(.hero) .miaradi-floating-contact.miaradi-home-contact-hidden {
   }
   body:has(.hero) .finder-panel {
     width: calc(100% - 32px) !important;
-    margin-top: -12px !important;
+    margin-top: 0 !important;
   }
 }
