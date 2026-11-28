@@ -142,18 +142,30 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     ];
     $found = [];
     $seen = [];
+    $isBoenyCircuit = mb_strtolower(trim((string)($mapZone['label'] ?? '')), 'UTF-8') === 'boeny';
+    $firstDayTitle = mb_strtolower(is_scalar($days[0]['title'] ?? null) ? (string)$days[0]['title'] : '', 'UTF-8');
+    $startsInMahajanga = preg_match('/(?<![\\p{L}\\p{N}])(mahajanga|majunga)(?![\\p{L}\\p{N}])/u', $firstDayTitle) === 1;
+
     foreach ($days as $day) {
-      // La carte suit uniquement les villes présentes dans le titre de chaque journée.
-      // Le sous-titre et la description sont ignorés pour éviter les faux positifs.
+      // La carte utilise les lieux nommés dans le titre de chaque journée seulement.
+      // Les alias doivent correspondre à un mot complet (ex. "tana" ne doit pas matcher
+      // au milieu d'un autre nom). Une description ne déclenche jamais une étape.
       $title = mb_strtolower(is_scalar($day['title'] ?? null) ? (string)$day['title'] : '', 'UTF-8');
       $matches = [];
       foreach ($places as $place) {
+        // Pour un circuit de Boeny qui commence à Majunga, Antananarivo est exclu :
+        // cela évite de dessiner un trajet interrégional qui n'est pas au programme.
+        if ($isBoenyCircuit && $startsInMahajanga && $place['name'] === 'Antananarivo') continue;
+
         $position = null;
         foreach (array_merge([$place['name']], $place['keys']) as $key) {
           $key = mb_strtolower(trim($key), 'UTF-8');
           if ($key === '') continue;
-          $at = mb_strpos($title, $key, 0, 'UTF-8');
-          if ($at !== false && ($position === null || $at < $position)) $position = $at;
+          $pattern = '/(?<![\\p{L}\\p{N}])' . preg_quote($key, '/') . '(?![\\p{L}\\p{N}])/u';
+          if (preg_match($pattern, $title, $hit, PREG_OFFSET_CAPTURE) === 1) {
+            $at = $hit[0][1];
+            if ($position === null || $at < $position) $position = $at;
+          }
         }
         if ($position !== null) $matches[] = ['position'=>$position, 'place'=>$place];
       }
