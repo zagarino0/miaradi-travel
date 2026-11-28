@@ -7787,3 +7787,59 @@ body:has(.hero) .miaradi-floating-contact.miaradi-home-contact-hidden {
     margin-top: 0 !important;
   }
 }
+
+
+/* Accueil mobile — descendre le bloc éditorial vers les boutons, sans chevauchement. */
+@media (max-width: 760px) {
+  body:has(.hero) .hero-content {
+    position: absolute !important;
+    top: auto !important;
+    right: 20px !important;
+    bottom: 150px !important;
+    left: 20px !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body:has(.hero) .hero-location {
+    margin-bottom: 10px !important;
+  }
+
+  body:has(.hero) .hero h1 {
+    margin: 0 !important;
+    font-size: clamp(2rem, 8.4vw, 2.65rem) !important;
+    line-height: 1.02 !important;
+  }
+
+  body:has(.hero) .hero-copy {
+    margin: 10px 0 0 !important;
+    font-size: .88rem !important;
+    line-height: 1.45 !important;
+  }
+
+  body:has(.hero) .hero-actions {
+    bottom: 44px !important;
+    left: 20px !important;
+    gap: 8px !important;
+    max-width: calc(100% - 40px) !important;
+  }
+}
+
+@media (max-width: 380px) {
+  body:has(.hero) .hero-content {
+    bottom: 142px !important;
+  }
+
+  body:has(.hero) .hero h1 {
+    font-size: clamp(1.85rem, 8vw, 2.2rem) !important;
+  }
+
+  body:has(.hero) .hero-copy {
+    font-size: .82rem !important;
+  }
+
+  body:has(.hero) .hero-actions {
+    bottom: 42px !important;
+  }
+}
