@@ -7753,3 +7753,41 @@ header.site-header#top {
   }
 }
 
+
+
+/* Accueil : garder la recherche de circuits visible dès le premier écran. */
+body:has(.hero) .hero {
+  height: min(660px, calc(100svh - 190px)) !important;
+  min-height: 520px !important;
+}
+body:has(.hero) .finder-panel {
+  position: relative !important;
+  z-index: 20 !important;
+  margin-top: -34px !important;
+}
+body:has(.hero) .miaradi-floating-contact {
+  z-index: 1200 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+body:has(.hero) .miaradi-floating-contact.miaradi-home-contact-hidden {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: none !important;
+}
+@media (max-width: 760px) {
+  body:has(.hero) .hero {
+    height: 390px !important;
+    min-height: 390px !important;
+  }
+  body:has(.hero) .hero-content {
+    padding-top: 36px !important;
+    padding-bottom: 76px !important;
+  }
+  body:has(.hero) .finder-panel {
+    width: calc(100% - 32px) !important;
+    margin-top: -28px !important;
+  }
+}
