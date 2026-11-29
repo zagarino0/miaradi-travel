@@ -1,0 +1,13 @@
+# Defence in depth for uploaded media. File validation remains mandatory in PHP.
+Options -Indexes
+<IfModule mod_authz_core.c>
+  <FilesMatch "\.(?i:php[0-9]?|phtml|phar|cgi|pl|py|sh|asp|aspx|jsp)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  <FilesMatch "\.(?i:php[0-9]?|phtml|phar|cgi|pl|py|sh|asp|aspx|jsp)$">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>
