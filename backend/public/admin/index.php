@@ -249,23 +249,29 @@ td strong{color:#34303e;font-size:12px}
 <div class="app-shell">
   <aside class="sidebar" id="admin-sidebar">
 <div class="side-brand"><img src="../../../assets/miaradi-logo.png" alt="" class="side-logo"><span class="side-brand-copy"><strong>MIARADI</strong><small>ESPACE ADMIN</small></span></div>
-<div class="side-group">
-  <div class="side-label">Catalogue & médias</div>
-  <nav class="side-nav">
+<div class="side-group is-expanded">
+  <button type="button" class="side-section-toggle" aria-expanded="true" aria-controls="side-section-0">
+    <span>Catalogue & médias</span><span class="side-section-chevron" aria-hidden="true">⌄</span>
+  </button>
+  <nav class="side-nav" id="side-section-0">
     <button class="active" data-tab="circuits"><span class="nav-icon">▦</span> Catalogue des circuits</button>
     <a href="circuit-pages.php"><span class="nav-icon">▤</span> Pages détaillées des circuits</a>
     <a href="gallery.php"><span class="nav-icon">▧</span> Galerie médias ↗</a>
   </nav>
 </div>
 <div class="side-group">
-  <div class="side-label">Demandes clients</div>
-  <nav class="side-nav">
+  <button type="button" class="side-section-toggle" aria-expanded="false" aria-controls="side-section-1">
+    <span>Demandes clients</span><span class="side-section-chevron" aria-hidden="true">⌄</span>
+  </button>
+  <nav class="side-nav" id="side-section-1" hidden>
     <button data-tab="quotes"><span class="nav-icon">✉</span> Demandes de devis</button>
   </nav>
 </div>
 <div class="side-group">
-  <div class="side-label">Pages du site à modifier</div>
-  <nav class="side-nav">
+  <button type="button" class="side-section-toggle" aria-expanded="false" aria-controls="side-section-2">
+    <span>Pages du site à modifier</span><span class="side-section-chevron" aria-hidden="true">⌄</span>
+  </button>
+  <nav class="side-nav" id="side-section-2" hidden>
     <a href="content.php"><span class="nav-icon">⌂</span> Page d’accueil</a>
     <a href="about-content.php"><span class="nav-icon">✎</span> Page À propos</a>
     <a href="engagement-pages.php"><span class="nav-icon">♡</span> Pages des engagements</a>
@@ -274,8 +280,10 @@ td strong{color:#34303e;font-size:12px}
   </nav>
 </div>
 <div class="side-group">
-  <div class="side-label">Administration</div>
-  <nav class="side-nav">
+  <button type="button" class="side-section-toggle" aria-expanded="false" aria-controls="side-section-3">
+    <span>Administration</span><span class="side-section-chevron" aria-hidden="true">⌄</span>
+  </button>
+  <nav class="side-nav" id="side-section-3" hidden>
     <button type="button" id="site-management-shortcut"><span class="nav-icon">⚙</span> Paramètres du catalogue</button>
     <a href="users.php"><span class="nav-icon">♙</span> Utilisateurs et rôles</a>
   </nav>
@@ -870,6 +878,37 @@ td strong{color:#34303e;font-size:12px}
   });
   checkSession();
 })();
+</script>
+<style>
+#admin-sidebar { gap:15px; }
+#admin-sidebar .side-group { display:grid; gap:6px; min-width:0; }
+#admin-sidebar .side-section-toggle {
+ display:flex; align-items:center; justify-content:space-between; gap:10px;
+ width:100%; padding:10px 12px; border:1px solid transparent; border-radius:9px;
+ background:transparent; color:#777487; font-size:10px; font-weight:800;
+ letter-spacing:.09em; text-transform:uppercase; text-align:left;
+}
+#admin-sidebar .side-section-toggle:hover,
+#admin-sidebar .side-group.is-expanded .side-section-toggle { background:#f5f3ff; color:#6256c8; }
+#admin-sidebar .side-section-chevron { font-size:16px; letter-spacing:0; transition:transform .18s ease; }
+#admin-sidebar .side-group.is-expanded .side-section-chevron { transform:rotate(180deg); }
+#admin-sidebar .side-nav[hidden] { display:none !important; }
+#admin-sidebar .side-nav { display:grid; gap:4px; }
+#admin-sidebar .side-nav button,#admin-sidebar .side-nav a { min-width:0; line-height:1.4; }
+@media (min-width:761px) { #admin-sidebar { max-height:100vh; overflow-y:auto; scrollbar-width:thin; } }
+@media (max-width:760px) { #admin-sidebar .side-section-toggle { white-space:nowrap; flex:0 0 auto; } #admin-sidebar .side-group { flex:0 0 auto; } }
+</style>
+<script>
+document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle => {
+ toggle.addEventListener('click', () => {
+  const group=toggle.closest('.side-group');
+  const nav=document.getElementById(toggle.getAttribute('aria-controls'));
+  const opening=toggle.getAttribute('aria-expanded')!=='true';
+  toggle.setAttribute('aria-expanded',String(opening));
+  nav.hidden=!opening;
+  group.classList.toggle('is-expanded',opening);
+ });
+});
 </script>
 </body>
 </html>
