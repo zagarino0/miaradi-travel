@@ -8060,15 +8060,21 @@ body:has(.hero) .finder-submit {
 }
 
 
-/* Ajustement mobile : remonter les CTA du hero et élargir légèrement le bloc de filtres. */
+/* Ajustement mobile : CTA remontés et alignés horizontalement, finder légèrement élargi. */
 @media (max-width: 760px) {
   body:has(.hero) .hero .hero-actions {
-    margin-bottom: 18px !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
     gap: 7px !important;
+    margin: auto 0 22px !important;
   }
 
   body:has(.hero) .hero .hero-actions .button {
-    min-height: 40px !important;
+    min-height: 38px !important;
+    padding: 9px 12px !important;
+    white-space: nowrap !important;
+    font-size: 11px !important;
   }
 
   body:has(.hero) .finder-panel {
