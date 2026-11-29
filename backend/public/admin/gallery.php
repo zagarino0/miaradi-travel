@@ -139,3 +139,25 @@ triggers.forEach(button=>button.addEventListener('click',()=>{
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){delete rail.dataset.openMenu;}});
 })();
 </script></body></html>
+
+<style id="admin-design-harmony">
+/* MIARADI admin — harmonisation visuelle avec les autres sections */
+:root{--admin-red:#922D20;--admin-paper:#FBF8F5;--admin-ink:#29231f;--admin-muted:#827a75;--admin-line:#e9e1dc;--admin-radius:14px}
+body{background:var(--admin-paper);color:var(--admin-ink)}
+.content{max-width:1500px;padding:26px 28px 54px}
+.topbar{height:auto;min-height:64px;padding:12px 24px}
+.page-heading{align-items:flex-start;margin-bottom:20px}
+.panel{border-color:var(--admin-line)!important;border-radius:14px!important;box-shadow:0 5px 20px rgba(52,35,24,.045)!important}
+.button{border-radius:9px}
+.field input,.field select,.field textarea{border-radius:9px}
+.media-toolbar{gap:10px;flex-wrap:wrap}
+@media(max-width:760px){
+ .content{padding:18px 12px 36px!important}
+ .topbar{padding:10px 12px;flex-wrap:wrap}
+ .page-heading{flex-direction:column;align-items:stretch;gap:12px}
+ .page-heading h1{font-size:25px}
+ .panel{padding:15px!important}
+ .media-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:420px){.media-grid{grid-template-columns:minmax(0,1fr)!important}}
+</style>
