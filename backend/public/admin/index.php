@@ -1780,3 +1780,18 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
  sync();
 })();
 </script>
+
+<style>
+/* Sur tablette et mobile, ne garder que le formulaire actif pendant l'édition. */
+@media (max-width: 1024px) {
+  body:has(#editor-panel:not(.hidden)) #circuits-panel,
+  body:has(#editor-panel:not(.hidden)) #circuits-panel ~ .filter-options-panel {
+    display: none !important;
+  }
+  body:has(#editor-panel:not(.hidden)) #editor-panel {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+  }
+}
+</style>
