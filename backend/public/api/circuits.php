@@ -4,7 +4,7 @@ declare(strict_types=1);
 require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
 
 header('Content-Type: application/json; charset=utf-8');
-header('Cache-Control: public, max-age=60, stale-while-revalidate=300');
+header('Cache-Control: no-store');
 
 function circuits_json_response(array $payload, int $status = 200): never
 {
