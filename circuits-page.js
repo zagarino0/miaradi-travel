@@ -20,9 +20,9 @@
     {name:'NORD-OUEST', lat:-15.72, lng:46.32, aliases:['nord-ouest','nord ouest','nord-oest','nord oest','boeny','mahajanga','majunga','sofia','antsohihy','betsiboka','maevatanana','fleuve sofia']},
     {name:'OUEST', lat:-20.25, lng:44.55, aliases:['ouest','menabe','morondava','melaky','maintirano','tsiribihina','bemaraha','tsingy de bemaraha','bekopaka']},
     {name:'EST', lat:-18.15, lng:49.40, aliases:['est','atsinanana','toamasina','tamatave','alaotra-mangoro','alaotra mangoro','ambatondrazaka','moramanga','ranomafana']},
-    {name:'SUD', lat:-24.20, lng:46.55, aliases:['sud','androy','ambovombe','ihorombe','ihosy','ranohira','isalo','anosy','tolagnaro','fort-dauphin','fort dauphin','fort-dauphin','taolagnaro']},
+    {name:'SUD', lat:-24.20, lng:46.55, aliases:['sud','androy','ambovombe','ihorombe','ihosy','ranohira','isalo','anosy','tolagnaro','fort-dauphin','fort dauphin','taolagnaro','atsimo-atsinanana','farafangana','vangaindrano']},
     {name:'SUD-OUEST', lat:-23.35, lng:43.67, aliases:['sud-ouest','sud ouest','atsimo-andrefana','toliara','tulear','tuléar']},
-    {name:'SUD-EST', lat:-23.35, lng:47.60, aliases:['sud-est','sud est','atsimo-atsinanana','farafangana','vatovavy','mananjary','fitovinany','manakara','vangaindrano']},
+    {name:'SUD-EST', lat:-21.90, lng:47.75, aliases:['sud-est','sud est','vatovavy','mananjary','fitovinany','manakara']},
     {name:'HAUTE-TERRE', lat:-19.00, lng:47.30, aliases:['haute-terre','haute terre','hautes-terres','hautes terres','haute terres','analamanga','antananarivo','tananarive','vakinankaratra','antsirabe','itasy','mianinarivo','bongolava','tsiroanomandidy','haute matsiatra','fianarantsoa','amoron i mania','amoron mania','ambositra','andringitra','ambalavao']}
   ];
   const nationalLocation = {name:'MADAGASCAR', lat:-19.1, lng:46.7};
