@@ -738,13 +738,15 @@ td strong{color:#34303e;font-size:12px}
     if (quotes) await loadQuotes(); else await loadCircuits();
   }));
   const sidebarToggle = $('#sidebar-toggle');
-  sidebarToggle.addEventListener('click', () => {
-    const opened = $('#admin-sidebar').classList.toggle('is-open');
-    sidebarToggle.setAttribute('aria-expanded', String(opened));
-  });
+  if (sidebarToggle) {
+    sidebarToggle.addEventListener('click', () => {
+      const opened = $('#admin-sidebar').classList.toggle('is-open');
+      sidebarToggle.setAttribute('aria-expanded', String(opened));
+    });
+  }
   document.querySelectorAll('.side-nav [data-tab]').forEach(button => button.addEventListener('click', () => {
-    $('#admin-sidebar').classList.remove('is-open');
-    sidebarToggle.setAttribute('aria-expanded', 'false');
+    $('#admin-sidebar')?.classList.remove('is-open');
+    if (sidebarToggle) sidebarToggle.setAttribute('aria-expanded', 'false');
   }));
   const filterOptionForm = $('#filter-option-form');
   const filterOptionPanel = $('#filter-options-panel');
