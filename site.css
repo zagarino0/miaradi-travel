@@ -8243,3 +8243,44 @@ body:has(.hero) .finder-submit {
     padding-top: 128px !important;
   }
 }
+
+
+/* Test mobile : rapprocher les CTA de la description et les aligner côte à côte. */
+@media (max-width: 760px) {
+  body:has(.hero) .hero .hero-copy {
+    margin-bottom: 6px !important;
+  }
+
+  body:has(.hero) .hero .hero-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-top: auto !important;
+    margin-bottom: 22px !important;
+    transform: translateY(-22px) !important;
+    width: 100% !important;
+  }
+
+  body:has(.hero) .hero .hero-actions .button {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    padding: 9px 10px !important;
+    font-size: 10px !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 380px) {
+  body:has(.hero) .hero .hero-actions {
+    gap: 6px !important;
+    transform: translateY(-22px) !important;
+  }
+
+  body:has(.hero) .hero .hero-actions .button {
+    padding-inline: 8px !important;
+    font-size: 9px !important;
+  }
+}
