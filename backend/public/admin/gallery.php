@@ -23,8 +23,44 @@ require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
 @media(max-width:480px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{gap:9px;padding:12px}.kpi-icon{flex-basis:34px;width:34px;height:34px;font-size:16px}.kpi-value{font-size:19px}.media-grid,.row{grid-template-columns:1fr}.media-card-actions .button{flex:1}.login{padding:22px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 </style>
-</head>
-<body>
+<style>
+.miaradi-global-rail{position:fixed;inset:0 auto 0 0;width:58px;z-index:9999;box-sizing:border-box;background:#111;color:#fff;display:flex;flex-direction:column;align-items:stretch;padding:9px 4px;box-shadow:2px 0 12px #0000000d}
+.miaradi-global-brand{height:49px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid #303030}
+.miaradi-global-brand img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:9px}
+.miaradi-global-icons{display:flex;flex-direction:column;gap:8px}
+.miaradi-global-icons a,.miaradi-global-icons button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 1px;border:0;border-radius:9px;background:transparent;color:#d9d9df;text-decoration:none;font:inherit;cursor:pointer}
+.miaradi-global-icons span{font-size:20px;line-height:1}
+.miaradi-global-icons small{font-size:8px;line-height:1.1;text-align:center;color:inherit}
+.miaradi-global-icons a:hover,.miaradi-global-icons button:hover,.miaradi-global-icons button:focus-visible{background:#292929;color:#fff;box-shadow:inset 3px 0 #922d20;outline:0}
+.miaradi-global-flyout{position:absolute;left:58px;top:68px;width:246px;box-sizing:border-box;display:none;flex-direction:column;gap:4px;padding:12px;background:#fff;color:#343143;border:1px solid #eeeaf3;border-left:0;border-radius:0 12px 12px 0;box-shadow:0 10px 28px #17102020}
+.miaradi-global-rail:has(.miaradi-global-pages:hover) .miaradi-global-flyout,.miaradi-global-rail:has(.miaradi-global-flyout:hover) .miaradi-global-flyout,.miaradi-global-rail:has(.miaradi-global-pages:focus-visible) .miaradi-global-flyout{display:flex}
+.miaradi-global-flyout strong{padding:8px 9px 12px;margin-bottom:3px;border-bottom:1px solid #eeeaf3;font-size:14px}
+.miaradi-global-flyout a{padding:10px 9px;border-radius:8px;color:#686579;text-decoration:none;font-size:13px;line-height:1.3}
+.miaradi-global-flyout a:hover{background:#f2edff;color:#6254ca}
+.miaradi-global-flyout hr{width:100%;border:0;border-top:1px solid #eeeaf3;margin:5px 0}
+body{padding-left:58px!important}
+@media(max-width:760px){.miaradi-global-rail{width:50px;padding:8px 3px}.miaradi-global-brand{height:42px}.miaradi-global-brand img{width:34px;height:34px}.miaradi-global-icons a,.miaradi-global-icons button{min-height:48px}.miaradi-global-flyout{left:50px;width:min(246px,calc(100vw - 50px))}body{padding-left:50px!important}}
+</style></head>
+<body><aside class="miaradi-global-rail" id="miaradi-global-rail" aria-label="Navigation administration">
+<a class="miaradi-global-brand" href="index.php" title="Tableau de bord"><img src="../../../assets/miaradi-logo.png" alt="MIARADI"></a>
+<nav class="miaradi-global-icons">
+<a href="index.php" title="Catalogue & médias"><span>▦</span><small>Catalogue</small></a>
+<a href="index.php#quotes" title="Demandes clients"><span>✉</span><small>Demandes</small></a>
+<button type="button" class="miaradi-global-pages" aria-label="Pages du site à modifier" title="Pages du site"><span>✎</span><small>Pages</small></button>
+<a href="users.php" title="Administration"><span>⚙</span><small>Admin</small></a>
+</nav>
+<div class="miaradi-global-flyout">
+<strong>Pages du site à modifier</strong>
+<a href="content.php">Page d’accueil</a>
+<a href="about-content.php">Page À propos</a>
+<a href="engagement-pages.php">Pages des engagements</a>
+<a href="footer-partners.php">Partenaires du pied de page</a>
+<a href="privacy-policy.php">Politique de confidentialité</a>
+<hr>
+<a href="circuit-pages.php">Pages détaillées des circuits</a>
+<a href="gallery.php">Galerie médias</a>
+</div>
+</aside>
 <section class="login-screen" id="login-screen"><div class="login"><div class="login-brand"><span class="brand-mark">✦</span> MIARADI <span style="font-weight:500;color:#91858a">ADMIN</span></div><h2>Connexion administrateur</h2><p>Accédez à votre bibliothèque de médias MIARADI.</p><form id="login-form"><label class="field">Adresse e-mail<input type="email" name="email" autocomplete="username" required maxlength="254"></label><label class="field">Mot de passe<input type="password" name="password" autocomplete="current-password" required maxlength="1024"></label><button class="button" type="submit">Se connecter</button><p class="notice" id="login-status" role="status"></p></form></div></section>
 <div class="app-shell hidden" id="dashboard"><aside class="sidebar"><div class="side-brand"><span class="brand-mark">✦</span> MIARADI <span style="color:#9b95a1;font-size:10px;font-weight:600;letter-spacing:1px">ADMIN</span></div><div><div class="side-label">Espace de gestion</div><nav class="side-nav" aria-label="Navigation principale"><a href="index.php"><span class="nav-icon">▦</span> Tableau de bord</a><a href="index.php"><span class="nav-icon">⌑</span> Catalogue des circuits</a><a href="index.php"><span class="nav-icon">✉</span> Demandes de devis</a><a class="active" href="gallery.php"><span class="nav-icon">▧</span> Galerie médias</a></nav></div><div class="side-bottom">MIARADI-TRAVEL<br>Administration sécurisée</div></aside>
 <div class="workspace"><header class="topbar"><div class="breadcrumb"><span>Administration</span><span>/</span><strong>Galerie médias</strong></div><div class="top-actions"><span class="hint">Bibliothèque multimédia</span><span class="top-avatar">M</span><button class="button secondary" id="logout" type="button">Déconnexion</button></div></header>
