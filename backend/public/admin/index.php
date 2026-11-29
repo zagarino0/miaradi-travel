@@ -349,10 +349,10 @@ td strong{color:#34303e;font-size:12px}
     <section class="panel hidden" id="editor-panel"><h2 id="editor-title">Modifier un circuit</h2><form id="circuit-form">
       <input type="hidden" name="id">
       <div class="row"><label class="field">Slug (URL)<input name="slug" required maxlength="180" pattern="[a-z0-9]+(-[a-z0-9]+)*"></label><label class="field">Ordre d'affichage<input name="sort_order" type="number" value="0" required></label></div>
-      <div class="row"><label class="field">Titre français<input name="title_fr" required maxlength="200"></label><label class="field">Titre anglais<input name="title_en" maxlength="200"></label></div>
-      <div class="row"><label class="field">Résumé français<textarea name="summary_fr" required maxlength="10000"></textarea></label><label class="field">Résumé anglais<textarea name="summary_en" maxlength="10000"></textarea></label></div>
+      <div class="row"><label class="field">Titre français<input name="title_fr" maxlength="200"></label><label class="field">Titre anglais<input name="title_en" maxlength="200"></label></div>
+      <div class="row"><label class="field">Résumé français<textarea name="summary_fr" maxlength="10000"></textarea></label><label class="field">Résumé anglais<textarea name="summary_en" maxlength="10000"></textarea></label></div>
       <div class="row"><label class="field">Région<select name="region" id="circuit-region"><option value="">Choisir une région</option></select><span class="hint">Options gérées dans les paramètres du catalogue.</span></label><label class="field">Thématique<select name="theme" id="circuit-theme"><option value="">Choisir une thématique</option></select><span class="hint">Options gérées dans les paramètres du catalogue.</span></label></div>
-      <div class="field"><label for="circuit-duration">Durée du circuit</label><select name="duration_option" id="circuit-duration"><option value="">Choisir une durée</option></select><span class="hint">Les durées sont gérées dans les paramètres du catalogue. « Sur mesure » permet de ne pas définir de plage fixe.</span></div>
+      <div class="row"><div class="field"><label for="circuit-duration">Durée du circuit</label><select name="duration_option" id="circuit-duration"><option value="">Choisir une durée</option></select><span class="hint">Les durées sont gérées dans les paramètres du catalogue. « Sur mesure » permet de ne pas définir de plage fixe.</span></div><label class="field">Nombre de nuits<input name="duration_nights" type="number" min="0" max="363" step="1" placeholder="Ex. : 4"></label></div>
       <div class="field"><label for="cover-file">Photo de couverture du circuit</label><div class="cover-tools"><div><div class="cover-actions"><label class="upload-button" for="cover-file">＋ Ajouter une photo de couverture</label><input id="cover-file" type="file" accept="image/jpeg,image/png,image/webp" hidden><span class="hint">JPG, PNG ou WebP · 10 Mo maximum</span></div><p class="hint" id="cover-status" role="status">Sélectionnez une photo pour remplacer la couverture actuelle.</p><label class="field">Chemin de l'image (avancé)<input name="image_path" maxlength="500" placeholder="assets/images/circuits/nom.jpg"></label></div><div class="cover-preview-wrap"><img id="cover-preview" class="cover-preview" alt="Aperçu de la couverture du circuit" hidden><span id="cover-empty" class="hint">Aucun aperçu disponible</span></div></div></div>
       <label class="field"><span><input name="is_published" type="checkbox"> Publier ce circuit</span></label>
       <div class="actions"><button class="button" type="submit">Enregistrer</button><button class="button secondary" type="button" id="cancel-editor">Annuler</button></div>
@@ -524,6 +524,7 @@ td strong{color:#34303e;font-size:12px}
     const c = circuits.find(item => item.id === id);
     $('#editor-title').textContent = c ? 'Modifier un circuit' : 'Ajouter un circuit';
     for (const key of ['id','slug','title_fr','title_en','summary_fr','summary_en','image_path','sort_order']) form.elements[key].value = c?.[key] ?? (key === 'sort_order' ? 0 : '');
+    form.elements.duration_nights.value = c?.duration_nights ?? '';
     fillCircuitSelect('region', circuitFilterOptions.region, c?.region ?? '', 'Choisir une région');
     fillCircuitSelect('theme', circuitFilterOptions.theme, c?.theme ?? '', 'Choisir une thématique');
     fillDurationSelect(durationValue(c?.duration_min ?? null, c?.duration_max ?? null));
@@ -549,7 +550,15 @@ td strong{color:#34303e;font-size:12px}
       if (!match) { notice('La durée sélectionnée est invalide.'); return; }
       durationMin = Number(match[1]); durationMax = match[2] ? Number(match[2]) : Number(match[1]);
     }
-    const payload = {slug:value('slug'),title_fr:value('title_fr'),title_en:value('title_en')||null,summary_fr:value('summary_fr'),summary_en:value('summary_en')||null,region:value('region')||null,theme:value('theme')||null,duration_min:durationMin,duration_max:durationMax,image_path:value('image_path')||null,is_published:f.elements.is_published.checked,sort_order:Number(value('sort_order')||0)};
+    const existing = id ? circuits.find(item => item.id === Number(id)) : null;
+    const slug = value('slug') || existing?.slug || '';
+    const titleFr = value('title_fr') || existing?.title_fr || '';
+    const summaryFr = value('summary_fr') || existing?.summary_fr || '';
+    if (!id && (!slug || !titleFr || !summaryFr)) { notice('Pour créer un circuit, renseignez le slug, le titre français et le résumé français.'); return; }
+    const nightsValue = value('duration_nights');
+    const durationNights = nightsValue === '' ? null : Number(nightsValue);
+    if (durationNights !== null && (!Number.isInteger(durationNights) || durationNights < 0 || durationNights > 363)) { notice('Le nombre de nuits doit être compris entre 0 et 363.'); return; }
+    const payload = {slug,title_fr:titleFr,title_en:value('title_en')||null,summary_fr:summaryFr,summary_en:value('summary_en')||null,region:value('region')||null,theme:value('theme')||null,duration_min:durationMin,duration_max:durationMax,duration_nights:durationNights,image_path:value('image_path')||null,is_published:f.elements.is_published.checked,sort_order:Number(value('sort_order')||0)};
     if (id) payload.id = Number(id);
     try {
       if (selectedCover) {
