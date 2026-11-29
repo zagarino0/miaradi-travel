@@ -249,30 +249,27 @@ td strong{color:#34303e;font-size:12px}
 <div class="app-shell">
   <aside class="sidebar" id="admin-sidebar">
   <div class="sidebar-rail" aria-label="Navigation principale">
-    <button type="button" class="rail-toggle active" data-rail-section="0" aria-label="Catalogue et médias" title="Catalogue & médias"><span>▦</span></button>
-    <button type="button" class="rail-toggle" data-rail-section="1" aria-label="Demandes clients" title="Demandes clients"><span>✉</span></button>
-    <button type="button" class="rail-toggle" data-rail-section="2" aria-label="Pages du site à modifier" title="Pages du site à modifier"><span>✎</span></button>
-    <button type="button" class="rail-toggle" data-rail-section="3" aria-label="Administration" title="Administration"><span>⚙</span></button>
+    <button type="button" class="rail-toggle active" data-rail-section="0" aria-label="Catalogue et médias" title="Catalogue & médias"><span class="rail-icon">▦</span><small>Catalogue</small></button>
+    <button type="button" class="rail-toggle" data-rail-section="1" aria-label="Demandes clients" title="Demandes clients"><span class="rail-icon">✉</span><small>Demandes</small></button>
+    <button type="button" class="rail-toggle" data-rail-section="2" aria-label="Pages du site à modifier" title="Pages du site à modifier"><span class="rail-icon">✎</span><small>Pages du site</small></button>
+    <button type="button" class="rail-toggle" data-rail-section="3" aria-label="Administration" title="Administration"><span class="rail-icon">⚙</span><small>Admin</small></button>
   </div>
   <div class="sidebar-panel">
     <div class="side-brand"><img src="../../../assets/miaradi-logo.png" alt="" class="side-logo"><span class="side-brand-copy"><strong>MIARADI</strong><small>ESPACE ADMIN</small></span></div>
-    <div class="side-panel-heading"><span id="side-panel-title">Catalogue & médias</span><button type="button" id="side-panel-collapse" aria-label="Réduire la section">«</button></div>
-    <div class="side-group is-expanded" data-section="0">
-      <button type="button" class="side-section-toggle" aria-expanded="true" aria-controls="side-section-0"><span>Catalogue & médias</span><span class="side-section-chevron">⌄</span></button>
+    <div class="side-panel-heading"><span id="side-panel-title">Catalogue & médias</span><button type="button" id="side-panel-collapse" aria-label="Réduire le panneau">«</button></div>
+    <div class="side-group is-expanded" data-section="0" data-title="Catalogue & médias">
       <nav class="side-nav" id="side-section-0">
         <button class="active" data-tab="circuits"><span class="nav-icon">▦</span> Catalogue des circuits</button>
         <a href="circuit-pages.php"><span class="nav-icon">▤</span> Pages détaillées des circuits</a>
-        <a href="gallery.php"><span class="nav-icon">▧</span> Galerie médias ↗</a>
+        <a href="gallery.php"><span class="nav-icon">▧</span> Galerie médias</a>
       </nav>
     </div>
-    <div class="side-group" data-section="1">
-      <button type="button" class="side-section-toggle" aria-expanded="false" aria-controls="side-section-1"><span>Demandes clients</span><span class="side-section-chevron">⌄</span></button>
+    <div class="side-group" data-section="1" data-title="Demandes clients">
       <nav class="side-nav" id="side-section-1" hidden>
         <button data-tab="quotes"><span class="nav-icon">✉</span> Demandes de devis</button>
       </nav>
     </div>
-    <div class="side-group" data-section="2">
-      <button type="button" class="side-section-toggle" aria-expanded="false" aria-controls="side-section-2"><span>Pages du site à modifier</span><span class="side-section-chevron">⌄</span></button>
+    <div class="side-group" data-section="2" data-title="Pages du site à modifier">
       <nav class="side-nav" id="side-section-2" hidden>
         <a href="content.php"><span class="nav-icon">⌂</span> Page d’accueil</a>
         <a href="about-content.php"><span class="nav-icon">✎</span> Page À propos</a>
@@ -281,8 +278,7 @@ td strong{color:#34303e;font-size:12px}
         <a href="privacy-policy.php"><span class="nav-icon">▤</span> Politique de confidentialité</a>
       </nav>
     </div>
-    <div class="side-group" data-section="3">
-      <button type="button" class="side-section-toggle" aria-expanded="false" aria-controls="side-section-3"><span>Administration</span><span class="side-section-chevron">⌄</span></button>
+    <div class="side-group" data-section="3" data-title="Administration">
       <nav class="side-nav" id="side-section-3" hidden>
         <button type="button" id="site-management-shortcut"><span class="nav-icon">⚙</span> Paramètres du catalogue</button>
         <a href="users.php"><span class="nav-icon">♙</span> Utilisateurs et rôles</a>
@@ -956,21 +952,21 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
    groups.forEach((group,i)=>{
      const active=i===index;
      group.classList.toggle('is-expanded',active);
-     const toggle=group.querySelector('.side-section-toggle');
      const nav=group.querySelector('.side-nav');
-     toggle.setAttribute('aria-expanded',String(active));
      nav.hidden=!active;
    });
    rails.forEach((button,i)=>button.classList.toggle('active',i===index));
-   title.textContent=groups[index]?.querySelector('.side-section-toggle span')?.textContent || '';
+   title.textContent=groups[index]?.dataset.title || '';
+   sidebar.classList.remove('rail-only');
+   const collapse=document.getElementById('side-panel-collapse');
+   if(collapse){collapse.textContent='«';collapse.setAttribute('aria-label','Réduire le panneau');}
  }
  rails.forEach(button=>button.addEventListener('click',()=>activateSection(Number(button.dataset.railSection))));
- groups.forEach((group,index)=>group.querySelector('.side-section-toggle').addEventListener('click',()=>activateSection(index)));
  const collapse=document.getElementById('side-panel-collapse');
  collapse?.addEventListener('click',()=>{
    const collapsed=sidebar.classList.toggle('rail-only');
    collapse.textContent=collapsed?'»':'«';
-   collapse.setAttribute('aria-label',collapsed?'Afficher le panneau':'Réduire la section');
+   collapse.setAttribute('aria-label',collapsed?'Afficher le panneau':'Réduire le panneau');
  });
 })();
 </script></body>
@@ -1063,5 +1059,46 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
   #admin-sidebar.rail-only { width:54px !important; }
   .app-shell:has(#admin-sidebar.rail-only) { grid-template-columns:54px minmax(0,1fr) !important; }
   #admin-sidebar.rail-only .sidebar-panel { display:none !important; }
+}
+</style>
+
+<style>
+/* Navigation contextuelle inspirée de la vidéo : rail noir étiqueté et panneau de pages associé. */
+@media (min-width:761px) {
+  .app-shell { grid-template-columns:310px minmax(0,1fr) !important; }
+  #admin-sidebar { width:310px !important; padding:0 !important; display:flex; flex-direction:row; gap:0 !important; background:#fff; overflow:hidden !important; }
+  #admin-sidebar .sidebar-rail { width:58px; flex:0 0 58px; min-height:100vh; display:flex; flex-direction:column; align-items:stretch; gap:8px; padding:12px 4px; background:#111; color:#fff; }
+  #admin-sidebar .rail-toggle { width:50px; min-height:58px; padding:7px 2px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; border:0; border-radius:9px; background:transparent; color:#d7d7dc; cursor:pointer; transition:background .16s,color .16s; }
+  #admin-sidebar .rail-toggle .rail-icon { font-size:20px; line-height:1; }
+  #admin-sidebar .rail-toggle small { display:block; max-width:52px; font-size:9px; line-height:1.15; text-align:center; overflow-wrap:anywhere; color:inherit; }
+  #admin-sidebar .rail-toggle:hover { background:#292929; color:#fff; }
+  #admin-sidebar .rail-toggle.active { background:#2b2b2b; color:#fff; box-shadow:inset 3px 0 #922d20; }
+  #admin-sidebar .sidebar-panel { width:252px; min-width:0; height:100vh; overflow-y:auto; padding:20px 12px 16px; display:flex; flex-direction:column; gap:14px; background:#fff; border-right:1px solid #eeedf3; transition:width .18s,padding .18s; }
+  #admin-sidebar .side-brand { padding:0 6px 18px; border-bottom:1px solid #eeeaf3; }
+  #admin-sidebar .side-panel-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 8px 4px; color:#292638; font-size:17px; font-weight:600; }
+  #admin-sidebar #side-panel-collapse { width:34px; height:34px; border:1px solid #e8e5ef; border-radius:9px; background:#fff; color:#777487; cursor:pointer; font-size:18px; }
+  #admin-sidebar .side-group { display:none; gap:8px; }
+  #admin-sidebar .side-group.is-expanded { display:grid; }
+  #admin-sidebar .side-nav { display:grid; padding:0; gap:3px; }
+  #admin-sidebar .side-nav[hidden] { display:none !important; }
+  #admin-sidebar .side-nav button,#admin-sidebar .side-nav a { border-radius:8px; padding:11px 10px; font-size:13px; color:#5f5d6a; line-height:1.35; }
+  #admin-sidebar .side-nav button:hover,#admin-sidebar .side-nav a:hover { background:#f5f3fa; color:#922d20; transform:none; }
+  #admin-sidebar .side-nav button.active { background:#f2edff; color:#6557c8; box-shadow:inset 3px 0 #7667d8; }
+  #admin-sidebar .side-bottom { margin-top:auto; }
+  #admin-sidebar.rail-only { width:58px !important; }
+  .app-shell:has(#admin-sidebar.rail-only) { grid-template-columns:58px minmax(0,1fr) !important; }
+  #admin-sidebar.rail-only .sidebar-panel { display:none !important; }
+}
+@media (max-width:760px) {
+  #admin-sidebar { padding:0 !important; gap:0 !important; flex-direction:row; }
+  #admin-sidebar .sidebar-rail { display:flex; flex-direction:column; align-items:stretch; gap:6px; width:52px; flex:0 0 52px; padding:10px 3px; background:#111; color:#fff; }
+  #admin-sidebar .rail-toggle { width:46px; min-height:50px; padding:5px 1px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:0; border-radius:8px; background:transparent; color:#ddd; }
+  #admin-sidebar .rail-toggle .rail-icon { font-size:18px; }
+  #admin-sidebar .rail-toggle small { display:block; font-size:8px; line-height:1.1; text-align:center; color:inherit; }
+  #admin-sidebar .rail-toggle.active { background:#292929; color:#fff; box-shadow:inset 3px 0 #922d20; }
+  #admin-sidebar .sidebar-panel { flex:1; min-width:0; padding:14px 10px; overflow-y:auto; }
+  #admin-sidebar .side-panel-heading { display:flex; justify-content:space-between; align-items:center; font-weight:700; padding:8px; }
+  #admin-sidebar .side-group { display:none; }
+  #admin-sidebar .side-group.is-expanded { display:grid; }
 }
 </style>
