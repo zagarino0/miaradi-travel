@@ -1727,3 +1727,31 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
   });
 })();
 </script>
+
+
+<style>
+/* Uniformiser la hauteur du champ "Nombre de nuits" avec le select de durée. */
+#circuit-form [name="duration_nights"] {
+  display:block;
+  width:100%;
+  min-width:0;
+  height:48px;
+  min-height:48px;
+  box-sizing:border-box;
+  padding:0 14px;
+  border:1px solid #e5dfef;
+  border-radius:11px;
+  background:#fbfaff;
+  color:#202033;
+  font:inherit;
+  line-height:normal;
+  appearance:auto;
+}
+#circuit-form [name="duration_nights"]:focus {
+  outline:2px solid rgba(146,45,32,.18);
+  border-color:#922d20;
+}
+#circuit-form [name="duration_nights"]::-webkit-inner-spin-button,
+#circuit-form [name="duration_nights"]::-webkit-outer-spin-button {
+  margin:0;
+}
