@@ -313,3 +313,13 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'){delete rail
   #add-day { position: static !important; }
 }
 </style>
+
+<style>
+/* Mobile : masquer le rail noir dans toutes les vues d'administration des circuits. */
+@media (max-width: 760px) {
+  .miaradi-global-rail,
+  #miaradi-global-rail,
+  .miaradi-global-flyout { display: none !important; }
+  body { padding-left: 0 !important; }
+}
+</style>
