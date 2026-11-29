@@ -966,6 +966,15 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
    }
  };
  mobileToggle?.addEventListener('click',()=>{
+   if(window.matchMedia('(max-width:760px)').matches){
+     const collapsed=sidebar.classList.toggle('mobile-sidebar-collapsed');
+     sidebar.classList.remove('mobile-panel-open');
+     mobileToggle.setAttribute('aria-expanded',String(!collapsed));
+     mobileToggle.setAttribute('aria-label',collapsed?'Afficher la barre latérale':'Masquer la barre latérale');
+     mobileToggle.title=collapsed?'Afficher la barre latérale':'Masquer la barre latérale';
+     mobileToggle.innerHTML=collapsed?'<span aria-hidden="true">☰</span>':'<span aria-hidden="true">×</span>';
+     return;
+   }
    sidebar.classList.toggle('mobile-panel-open');
    syncMobileToggle();
  });
@@ -1184,5 +1193,27 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
     transform:translateX(0) !important; visibility:visible !important;
   }
   #admin-sidebar .rail-toggle { flex:0 0 auto !important; }
+  /* Le bouton agit aussi sur la barre noire elle-même. Il reste accessible une fois repliée. */
+  #admin-sidebar .mobile-sidebar-toggle {
+    position:fixed !important; left:4px !important; top:8px !important;
+    z-index:1102 !important; margin:0 !important;
+    box-shadow:0 3px 12px #0003;
+  }
+  #admin-sidebar.mobile-sidebar-collapsed {
+    width:0 !important; overflow:visible !important;
+    pointer-events:none !important;
+  }
+  #admin-sidebar.mobile-sidebar-collapsed .sidebar-rail {
+    width:0 !important; flex-basis:0 !important; padding:0 !important;
+    overflow:visible !important; pointer-events:none !important;
+  }
+  #admin-sidebar.mobile-sidebar-collapsed .rail-toggle { display:none !important; }
+  #admin-sidebar.mobile-sidebar-collapsed .mobile-sidebar-toggle {
+    pointer-events:auto !important; left:4px !important;
+    background:#111 !important; border-color:#393939 !important;
+  }
+  #admin-sidebar.mobile-sidebar-collapsed .sidebar-panel {
+    transform:translateX(-110%) !important; visibility:hidden !important;
+  }
 }
 </style>
