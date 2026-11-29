@@ -14,15 +14,16 @@
   // avant le classement : le nom d'une région ne dépend jamais d'un simple mot
   // générique comme « nord », « est » ou « ouest ».
   const zones = [
-    {name:'NORD', lat:-12.2765, lng:49.2917, aliases:['nord','diana','antsiranana','diego suarez','diego-suarez']},
-    {name:'NORD-EST', lat:-14.2667, lng:50.1667, aliases:['nord-est','nord est','analanjirofo','sava','sambava','antalaha','vohemar','andapa','fenoarivo atsinanana','mananara']},
-    {name:'NORD-OUEST', lat:-15.7167, lng:46.3167, aliases:['nord-ouest','nord ouest','nord-oest','nord oest','boeny','mahajanga','majunga','sofia','antsohihy','betsiboka','maevatanana','fleuve sofia']},
-    {name:'OUEST', lat:-20.2833, lng:44.2833, aliases:['ouest','menabe','morondava','melaky','maintirano','tsiribihina','bemaraha','tsingy de bemaraha','bekopaka']},
-    {name:'EST', lat:-18.1492, lng:49.4023, aliases:['est','atsinanana','toamasina','tamatave','alaotra-mangoro','alaotra mangoro','ambatondrazaka','moramanga','ranomafana']},
-    {name:'SUD', lat:-25.1784, lng:46.0870, aliases:['sud','androy','ambovombe','ihorombe','ihosy','ranohira','isalo']},
-    {name:'SUD-OUEST', lat:-23.3500, lng:43.6667, aliases:['sud-ouest','sud ouest','atsimo-andrefana','toliara','tulear','tulear','tuléar']},
-    {name:'SUD-EST', lat:-25.0319, lng:46.9987, aliases:['sud-est','sud est','atsimo-atsinanana','farafangana','vatovavy','mananjary','fitovinany','manakara','anosy','tolagnaro','fort-dauphin','fort dauphin']},
-    {name:'HAUTE-TERRE', lat:-18.8792, lng:47.5079, aliases:['haute-terre','haute terre','hautes-terres','hautes terres','haute terres','analamanga','antananarivo','tananarive','vakinankaratra','antsirabe','itasy','mianinarivo','bongolava','tsiroanomandidy','haute matsiatra','fianarantsoa','amoron i mania','amoron mania','ambositra','andringitra','ambalavao']}
+    // Coordonnées ajustées pour placer chaque marqueur au cœur approximatif de sa zone géographique.
+    {name:'NORD', lat:-12.30, lng:49.32, aliases:['nord','diana','antsiranana','diego suarez','diego-suarez']},
+    {name:'NORD-EST', lat:-14.00, lng:49.90, aliases:['nord-est','nord est','analanjirofo','sava','sambava','antalaha','vohemar','andapa','fenoarivo atsinanana','mananara']},
+    {name:'NORD-OUEST', lat:-15.72, lng:46.32, aliases:['nord-ouest','nord ouest','nord-oest','nord oest','boeny','mahajanga','majunga','sofia','antsohihy','betsiboka','maevatanana','fleuve sofia']},
+    {name:'OUEST', lat:-20.25, lng:44.55, aliases:['ouest','menabe','morondava','melaky','maintirano','tsiribihina','bemaraha','tsingy de bemaraha','bekopaka']},
+    {name:'EST', lat:-18.15, lng:49.40, aliases:['est','atsinanana','toamasina','tamatave','alaotra-mangoro','alaotra mangoro','ambatondrazaka','moramanga','ranomafana']},
+    {name:'SUD', lat:-24.20, lng:46.55, aliases:['sud','androy','ambovombe','ihorombe','ihosy','ranohira','isalo']},
+    {name:'SUD-OUEST', lat:-23.35, lng:43.67, aliases:['sud-ouest','sud ouest','atsimo-andrefana','toliara','tulear','tuléar']},
+    {name:'SUD-EST', lat:-24.95, lng:47.00, aliases:['sud-est','sud est','atsimo-atsinanana','farafangana','vatovavy','mananjary','fitovinany','manakara','anosy','tolagnaro','fort-dauphin','fort dauphin']},
+    {name:'HAUTE-TERRE', lat:-19.00, lng:47.30, aliases:['haute-terre','haute terre','hautes-terres','hautes terres','haute terres','analamanga','antananarivo','tananarive','vakinankaratra','antsirabe','itasy','mianinarivo','bongolava','tsiroanomandidy','haute matsiatra','fianarantsoa','amoron i mania','amoron mania','ambositra','andringitra','ambalavao']}
   ];
   const nationalLocation = {name:'MADAGASCAR', lat:-19.1, lng:46.7};
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
