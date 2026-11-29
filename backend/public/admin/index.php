@@ -961,7 +961,14 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
    const collapse=document.getElementById('side-panel-collapse');
    if(collapse){collapse.textContent='«';collapse.setAttribute('aria-label','Réduire le panneau');}
  }
- rails.forEach(button=>button.addEventListener('click',()=>activateSection(Number(button.dataset.railSection))));
+ rails.forEach(button=>{
+   const index=Number(button.dataset.railSection);
+   // Survol de l’icône : afficher immédiatement les liens de la rubrique.
+   button.addEventListener('mouseenter',()=>activateSection(index));
+   // Clic conservé pour les écrans tactiles et l’accessibilité.
+   button.addEventListener('click',()=>activateSection(index));
+   button.addEventListener('focusin',()=>activateSection(index));
+ });
  const collapse=document.getElementById('side-panel-collapse');
  collapse?.addEventListener('click',()=>{
    const collapsed=sidebar.classList.toggle('rail-only');
