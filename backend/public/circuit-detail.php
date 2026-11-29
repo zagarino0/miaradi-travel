@@ -162,7 +162,9 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
       $previousKey = $key;
       $found[] = ['name'=>$place['name'],'lat'=>(float)$place['lat'],'lng'=>(float)$place['lng']];
     }
-    if (!$found) $found = [['name'=>$mapZone['label'],'lat'=>(float)$mapZone['lat'],'lng'=>(float)$mapZone['lng']]];
+    // Ne pas inventer un point GPS à partir de la région : afficher uniquement les lieux réels du programme.
+    // Sans lieu reconnu, la carte reste centrée sur Madagascar sans faux marqueur d’itinéraire.
+    if (!$found) return [];
     return $found;
   })(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)?>;
   const NS = 'http://www.w3.org/2000/svg';
@@ -267,7 +269,7 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   const ty=195-(coastBounds.minY+coastBounds.maxY)/2*zoomScale;
   const zoomPoint=p=>({x:p.x*zoomScale+tx,y:p.y*zoomScale+ty});
   const zoomCoast=globalCoast.map(zoomPoint);
-  const routeGeo=(route.length?route:[{lat:zone.lat,lng:zone.lng}]).map(s=>geo(s.lat,s.lng));
+  const routeGeo=route.map(s=>geo(s.lat,s.lng));
     const landGroup=make('g');
   landGroup.append(make('path',{d:pathFrom(zoomCoast),fill:'#fffdfb',stroke:'#e8d8c6','stroke-width':1.3,filter:'url(#island-shadow)'}));
   zoomContent.append(landGroup);
