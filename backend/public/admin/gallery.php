@@ -161,3 +161,18 @@ body{background:var(--admin-paper);color:var(--admin-ink)}
 }
 @media(max-width:420px){.media-grid{grid-template-columns:minmax(0,1fr)!important}}
 </style>
+
+<style id="miaradi-admin-redesign-v2">
+:root{--ink:#25211f;--muted:#817873;--line:#e9e1db;--paper:#f7f4f1;--brand:#922d20;--radius:18px;--shadow:0 12px 34px rgba(46,31,22,.055)}
+html,body{background:var(--paper)!important;color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif!important}
+.topbar{height:auto!important;min-height:70px;padding:12px clamp(14px,3vw,40px)!important;background:#fff!important;border-bottom:1px solid var(--line)!important}
+.content{max-width:1650px!important;margin:0 auto;padding:28px clamp(12px,3vw,40px) 60px!important}
+.page-heading{padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:24px!important}
+.page-heading h1{font-size:clamp(26px,3vw,36px)!important;letter-spacing:-.045em;line-height:1.15}
+.panel{border:1px solid var(--line)!important;border-radius:18px!important;background:#fff!important;box-shadow:var(--shadow)!important;padding:22px!important}
+.button,.btn{border-radius:10px!important;min-height:42px!important;font-weight:750!important}
+.button:not(.secondary),.btn:not(.secondary){background:#922d20!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{border:1px solid #e5dcd6!important;border-radius:10px!important;background:#fdfbf9!important;min-height:43px;padding:10px 12px!important}
+input:focus,select:focus,textarea:focus{outline:0!important;border-color:#cda59a!important;box-shadow:0 0 0 3px rgba(146,45,32,.07)!important}
+@media(max-width:760px){.topbar{padding:10px 12px!important;flex-wrap:wrap}.content{padding:20px 12px 40px!important}.page-heading{flex-direction:column;align-items:stretch}.page-heading h1{font-size:27px!important}.panel{padding:15px!important}}
+</style>
