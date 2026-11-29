@@ -1321,3 +1321,52 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
   #admin-sidebar .sidebar-panel,.kpi,.panel { transition:none !important; }
 }
 </style>
+
+
+<style>
+/* Correctif de superposition : réserver la largeur réelle du rail noir au dashboard. */
+@media (max-width:760px) {
+  .app-shell {
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+    overflow-x:clip !important;
+  }
+  #admin-sidebar {
+    width:52px !important;
+  }
+  .app-shell > .workspace {
+    display:block !important;
+    width:calc(100% - 52px) !important;
+    max-width:calc(100% - 52px) !important;
+    min-width:0 !important;
+    margin-left:52px !important;
+    box-sizing:border-box !important;
+  }
+  #admin-sidebar.mobile-sidebar-collapsed {
+    width:0 !important;
+  }
+  .app-shell:has(#admin-sidebar.mobile-sidebar-collapsed) > .workspace {
+    width:100% !important;
+    max-width:100% !important;
+    margin-left:0 !important;
+  }
+  .workspace .content,
+  .workspace .topbar,
+  #dashboard,
+  #circuits-panel,
+  .circuits-workspace {
+    min-width:0 !important;
+    max-width:100% !important;
+    box-sizing:border-box !important;
+  }
+  .workspace .content { overflow-x:clip; }
+  .catalogue-heading { align-items:flex-start; flex-wrap:wrap; gap:12px; }
+  .catalogue-toolbar { min-width:0; flex-wrap:wrap; gap:10px; }
+  .catalogue-search { min-width:0; width:100%; }
+  .catalogue-filter { min-width:0; max-width:100%; }
+  .catalogue-count { overflow-wrap:anywhere; }
+  .circuit-grid { min-width:0 !important; grid-template-columns:minmax(0,1fr) !important; }
+  .circuit-card { min-width:0; max-width:100%; }
+}
+</style>
