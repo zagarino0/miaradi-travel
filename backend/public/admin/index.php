@@ -1501,3 +1501,100 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
   });
 })();
 </script>
+
+
+<style>
+/* Mobile: masquer toute la barre noire au chargement, garder uniquement le bouton flottant. */
+@media (max-width:760px) {
+  #admin-sidebar {
+    width:0 !important;
+    pointer-events:none !important;
+    background:transparent !important;
+  }
+  #admin-sidebar .sidebar-rail {
+    width:0 !important;
+    flex-basis:0 !important;
+    padding:0 !important;
+    overflow:visible !important;
+    pointer-events:none !important;
+  }
+  #admin-sidebar .rail-toggle {
+    display:none !important;
+  }
+  #admin-sidebar .mobile-sidebar-toggle {
+    display:flex !important;
+    pointer-events:auto !important;
+    left:5px !important;
+    top:8px !important;
+    z-index:1102 !important;
+    background:#171717 !important;
+    color:#fff !important;
+  }
+  #admin-sidebar .sidebar-panel {
+    display:flex !important;
+    left:0 !important;
+    width:min(285px,85vw) !important;
+    transform:translateX(-110%) !important;
+    visibility:hidden !important;
+    pointer-events:none !important;
+    border-radius:0 16px 16px 0;
+  }
+  #admin-sidebar.mobile-panel-open {
+    width:52px !important;
+    pointer-events:auto !important;
+    background:#111 !important;
+  }
+  #admin-sidebar.mobile-panel-open .sidebar-rail {
+    width:52px !important;
+    flex-basis:52px !important;
+    padding:56px 3px 10px !important;
+    pointer-events:auto !important;
+  }
+  #admin-sidebar.mobile-panel-open .rail-toggle {
+    display:flex !important;
+  }
+  #admin-sidebar.mobile-panel-open .sidebar-panel {
+    left:52px !important;
+    width:min(270px,calc(100vw - 52px)) !important;
+    transform:translateX(0) !important;
+    visibility:visible !important;
+    pointer-events:auto !important;
+  }
+  #admin-sidebar.mobile-sidebar-collapsed {
+    width:0 !important;
+    pointer-events:none !important;
+  }
+  #admin-sidebar.mobile-sidebar-collapsed .mobile-sidebar-toggle {
+    pointer-events:auto !important;
+  }
+}
+</style>
+<script>
+(() => {
+  const sidebar = document.getElementById('admin-sidebar');
+  const toggle = document.getElementById('mobile-sidebar-toggle');
+  if (!sidebar || !toggle) return;
+  const mobile = () => window.matchMedia('(max-width:760px)').matches;
+  function setMenuOpen(open) {
+    sidebar.classList.toggle('mobile-panel-open', open);
+    sidebar.classList.toggle('mobile-sidebar-collapsed', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Masquer le menu' : 'Afficher le menu');
+    toggle.title = open ? 'Masquer le menu' : 'Afficher le menu';
+    toggle.innerHTML = open
+      ? '<span aria-hidden="true">×</span>'
+      : '<span aria-hidden="true">☰</span>';
+  }
+  if (mobile()) setMenuOpen(false);
+  toggle.addEventListener('click', () => {
+    if (mobile()) setMenuOpen(!sidebar.classList.contains('mobile-panel-open'));
+  });
+  window.addEventListener('resize', () => {
+    if (mobile() && !sidebar.classList.contains('mobile-panel-open')) setMenuOpen(false);
+    if (!mobile()) {
+      sidebar.classList.remove('mobile-panel-open','mobile-sidebar-collapsed');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+})();
+</script>
