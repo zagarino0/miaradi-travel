@@ -1598,3 +1598,123 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
   });
 })();
 </script>
+
+
+<style>
+/* Stabilisation finale du menu mobile : panneau vertical, largeur stable, fermé par défaut. */
+@media (max-width:760px) {
+  #admin-sidebar .sidebar-panel {
+    position:fixed !important;
+    top:0 !important;
+    bottom:0 !important;
+    left:52px !important;
+    width:min(268px,calc(100vw - 52px)) !important;
+    max-width:none !important;
+    height:100dvh !important;
+    box-sizing:border-box !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    justify-content:flex-start !important;
+    padding:18px 14px 22px !important;
+    overflow-y:auto !important;
+    background:#fff !important;
+    border-radius:0 14px 14px 0 !important;
+    transform:translateX(-110%) !important;
+    visibility:hidden !important;
+    pointer-events:none !important;
+    z-index:1101 !important;
+  }
+  #admin-sidebar.mobile-panel-open .sidebar-panel {
+    left:52px !important;
+    transform:translateX(0) !important;
+    visibility:visible !important;
+    pointer-events:auto !important;
+  }
+  #admin-sidebar .side-brand {
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:10px !important;
+    width:100% !important;
+    box-sizing:border-box !important;
+    text-align:left !important;
+  }
+  #admin-sidebar .side-brand-copy {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    text-align:left !important;
+  }
+  #admin-sidebar .side-panel-heading {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    text-align:left !important;
+    width:100% !important;
+  }
+  #admin-sidebar .side-group.is-expanded {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    width:100% !important;
+  }
+  #admin-sidebar .side-nav {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    width:100% !important;
+    gap:4px !important;
+    padding:4px 0 !important;
+  }
+  #admin-sidebar .side-nav[hidden] { display:none !important; }
+  #admin-sidebar .side-nav a,
+  #admin-sidebar .side-nav button {
+    display:flex !important;
+    width:100% !important;
+    min-width:0 !important;
+    box-sizing:border-box !important;
+    white-space:normal !important;
+    text-align:left !important;
+    justify-content:flex-start !important;
+  }
+  #admin-sidebar:not(.mobile-panel-open) .sidebar-panel {
+    visibility:hidden !important;
+    pointer-events:none !important;
+    transform:translateX(-110%) !important;
+  }
+}
+</style>
+<script>
+(() => {
+  const sidebar = document.getElementById('admin-sidebar');
+  const toggle = document.getElementById('mobile-sidebar-toggle');
+  if (!sidebar || !toggle) return;
+  const isMobile = () => window.matchMedia('(max-width:760px)').matches;
+  function setOpen(open) {
+    sidebar.classList.toggle('mobile-panel-open', open);
+    sidebar.classList.toggle('mobile-sidebar-collapsed', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    toggle.title = open ? 'Fermer le menu' : 'Ouvrir le menu';
+    toggle.innerHTML = open ? '<span aria-hidden="true">×</span>' : '<span aria-hidden="true">☰</span>';
+  }
+  if (isMobile()) setOpen(false);
+  /* Capture le clic avant les anciens écouteurs pour éviter les doubles bascules. */
+  toggle.addEventListener('click', event => {
+    if (!isMobile()) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    setOpen(!sidebar.classList.contains('mobile-panel-open'));
+  }, true);
+  window.addEventListener('resize', () => {
+    if (isMobile()) setOpen(false);
+    else {
+      sidebar.classList.remove('mobile-panel-open','mobile-sidebar-collapsed');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.innerHTML = '<span aria-hidden="true">☰</span>';
+    }
+  });
+})();
+</script>
