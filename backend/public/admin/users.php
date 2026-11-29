@@ -26,3 +26,16 @@ button,.btn{border-radius:9px}
 input,select{border-radius:9px}
 @media(max-width:760px){.wrap{padding:18px 12px 36px}.top{align-items:stretch;flex-direction:column}.panel{padding:15px}.tablewrap{max-width:100%}}
 </style>
+
+<style id="miaradi-admin-redesign-v2">
+:root{--ink:#25211f;--muted:#817873;--line:#e9e1db;--paper:#f7f4f1;--brand:#922d20;--radius:18px;--shadow:0 12px 34px rgba(46,31,22,.055)}
+html,body{background:var(--paper)!important;color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif!important}
+.wrap{max-width:1500px!important;margin:0 auto;padding:28px clamp(12px,3vw,40px) 60px!important}
+.top{padding:16px 0 20px!important;border-bottom:1px solid var(--line)!important;margin-bottom:24px!important}
+h1{font-size:clamp(26px,3vw,36px)!important;letter-spacing:-.045em;line-height:1.15}
+.panel{background:#fff!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:var(--shadow)!important;padding:22px!important;margin:0 0 20px!important}
+button,.btn{border-radius:10px!important;min-height:40px;font-weight:750!important}
+button:not(.secondary),.btn:not(.secondary){background:#922d20!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{border:1px solid #e5dcd6!important;border-radius:10px!important;background:#fdfbf9!important;min-height:43px;padding:10px 12px!important}
+@media(max-width:760px){.wrap{padding:20px 12px 40px!important}.top{align-items:stretch;flex-direction:column}.panel{padding:15px!important}.tablewrap{max-width:100%;overflow-x:auto}}
+</style>
