@@ -90,12 +90,12 @@
 
     if (matchesAny(['nord – nord-ouest','nord-nord-ouest','nord-ouest','nord ouest','nord-oest','nord oest','boeny','mahajanga','majunga','sofia','antsohihy','betsiboka','maevatanana','fleuve sofia','nord-ouest de madagascar'])) return 'NORD-OUEST';
     if (matchesAny(['sud-ouest','sud ouest','atsimo-andrefana','toliara','tulear','tuléar'])) return 'SUD-OUEST';
-    if (matchesAny(['sud-est','sud est','vatovavy','mananjary','fitovinany','manakara'])) return 'SUD-EST';
+    if (matchesAny(['sud-est','sud est','atsimo-atsinanana','farafangana','vangaindrano','vatovavy','mananjary','fitovinany','manakara'])) return 'SUD-EST';
     if (matchesAny(['nord-est','nord est','analanjirofo','sava','sambava','antalaha','vohemar','andapa','fenoarivo atsinanana','mananara'])) return 'NORD-EST';
     if (matchesAny(['haute-terre','haute terre','hautes-terres','hautes terres','haute terres','analamanga','antananarivo','tananarive','vakinankaratra','antsirabe','itasy','mianinarivo','bongolava','tsiroanomandidy','haute matsiatra','fianarantsoa','amoron i mania','amoron mania','ambositra','andringitra','ambalavao'])) return 'HAUTE-TERRE';
     if (matchesAny(['atsinanana','toamasina','tamatave','alaotra-mangoro','alaotra mangoro','ambatondrazaka','moramanga','ranomafana'])) return 'EST';
     if (matchesAny(['menabe','morondava','melaky','maintirano','tsiribihina','bemaraha','tsingy de bemaraha','bekopaka'])) return 'OUEST';
-    if (matchesAny(['androy','ambovombe','ihorombe','ihosy','ranohira','isalo','anosy','tolagnaro','fort-dauphin','fort dauphin','taolagnaro','atsimo-atsinanana','farafangana','vangaindrano'])) return 'SUD';
+    if (matchesAny(['androy','ambovombe','ihorombe','ihosy','ranohira','isalo','anosy','tolagnaro','fort-dauphin','fort dauphin','taolagnaro'])) return 'SUD';
     if (matchesAny(['diana','antsiranana','diego suarez','diego-suarez'])) return 'NORD';
     if (matchesAny(['madagascar','itineraire national','circuit national'])) return 'MADAGASCAR';
     return null;
