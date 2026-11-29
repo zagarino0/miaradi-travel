@@ -17,50 +17,27 @@ foreach ($images as $image) $imageByKey[$image[0]] = $image;
 <style>
 :root{--red:#922D20;--paper:#FBF8F5;--ink:#172033;--muted:#64748b;--line:#e8e2dc}*{box-sizing:border-box}body{margin:0;background:#f6f4f1;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}.wrap{max-width:1250px;margin:0 auto;padding:30px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}.top a{color:var(--red);text-decoration:none}.eyebrow{color:var(--red);font-size:11px;letter-spacing:1.5px;font-weight:800;text-transform:uppercase}h1{font-size:clamp(25px,4vw,36px);margin:5px 0}p{color:var(--muted)}.intro{max-width:760px}.actions-top{display:flex;gap:10px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:12px 19px;background:var(--red);color:#fff;font-weight:750;text-decoration:none;cursor:pointer}.button.secondary{background:#fff;color:var(--red);border:1px solid var(--line)}.button:disabled{background:#e7e3df!important;color:#99918a!important;border-color:#e7e3df!important;cursor:not-allowed;opacity:1}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 8px 30px #17203308}.panel-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:24px;align-items:start}.panel-copy,.panel-media{min-width:0}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}.section-heading h2{margin:0;font-size:20px}.edit-section{padding:8px 14px;font-size:13px}.field input:disabled,.field textarea:disabled{background:#f1efed;color:#7b7773;border-color:#e5e0dc;cursor:not-allowed}.field input:disabled::placeholder,.field textarea:disabled::placeholder{color:#a09a95}.panel-instructions{margin:0 0 18px;padding:11px 13px;background:#fdf8f5;border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:13px;color:#526078}.panel-media{padding-left:20px;border-left:1px solid var(--line)}.media-heading{margin-bottom:12px}.media-heading h3{font-size:16px;margin:0}.media-heading p{margin:4px 0 0;font-size:13px}.media-empty{padding:18px;background:#faf8f6;border:1px dashed #d8cec7;border-radius:12px;font-size:13px}.media-empty p{margin:8px 0 12px}.media-empty a{color:var(--red);font-weight:750;text-decoration:none}.panel-media .images{grid-template-columns:repeat(2,minmax(0,1fr))}.panel-media .image-card img{height:145px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:grid;gap:6px;font-size:13px;font-weight:700}.field input,.field textarea{width:100%;border:1px solid #d8d3cf;border-radius:8px;padding:11px;font:inherit;color:var(--ink);background:#fff}.field textarea{min-height:90px;resize:vertical}.field.wide{grid-column:1/-1}.media-subsection{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.media-heading{margin-bottom:12px}.media-heading h3{font-size:16px;margin:0}.media-heading p{margin:4px 0 0;font-size:13px}.images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.image-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;min-width:0}.image-card img{display:block;width:100%;height:180px;object-fit:cover;background:#f3eee9}.image-card-body{padding:13px}.image-card h3{font-size:15px;margin:0 0 8px}.image-card .field{margin:9px 0}.image-card input[type=file]{font-size:12px}.status{font-size:13px;color:var(--muted)}.sticky-save{position:sticky;bottom:10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;padding:12px;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px #17203322;z-index:5}.sticky-save .status{flex:1}.help{background:#fdf8f5;border:1px solid var(--line);border-radius:12px;padding:14px}.help a{color:var(--red);font-weight:700}@media(max-width:900px){.panel-layout{grid-template-columns:1fr}.panel-media{padding:18px 0 0;border-left:0;border-top:1px solid var(--line)}.panel-media .images{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.fields,.images,.panel-media .images{grid-template-columns:1fr}.panel{padding:15px}.top{align-items:flex-start;flex-direction:column}}
 </style><style>
-/* Rail d’administration persistant sur les pages de modification. */
-.edit-admin-rail { position:fixed; inset:0 auto 0 0; z-index:1000; width:58px; background:#111; color:#fff; display:flex; flex-direction:column; align-items:stretch; padding:10px 4px; box-sizing:border-box; }
-.edit-rail-brand { height:48px; display:flex; align-items:center; justify-content:center; margin-bottom:12px; border-bottom:1px solid #333; padding-bottom:10px; }
-.edit-rail-brand img { width:38px; height:38px; object-fit:contain; border-radius:9px; background:#fff; }
-.edit-rail-icons { display:flex; flex-direction:column; gap:8px; }
-.edit-rail-icons a,.edit-rail-icons button { min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:0; border-radius:9px; background:transparent; color:#ddd; text-decoration:none; cursor:pointer; padding:5px 1px; font:inherit; }
-.edit-rail-icons a span,.edit-rail-icons button span { font-size:20px; line-height:1; }
-.edit-rail-icons small { display:block; font-size:8px; line-height:1.1; text-align:center; color:inherit; }
-.edit-rail-icons a:hover,.edit-rail-icons button:hover,.edit-rail-icons .active { background:#292929; color:#fff; box-shadow:inset 3px 0 #922d20; }
-.edit-rail-flyout { position:absolute; top:68px; left:58px; width:245px; padding:12px; box-sizing:border-box; display:none; flex-direction:column; gap:4px; background:#fff; color:#343143; border:1px solid #eeeaf3; border-left:0; border-radius:0 12px 12px 0; box-shadow:0 10px 28px #17102020; }
-.edit-admin-rail:has(.edit-rail-trigger:hover) .edit-rail-flyout,.edit-admin-rail:has(.edit-rail-flyout:hover) .edit-rail-flyout,.edit-admin-rail:has(.edit-rail-trigger:focus-visible) .edit-rail-flyout { display:flex; }
-.edit-flyout-title { padding:8px 9px 12px; margin-bottom:3px; border-bottom:1px solid #eeeaf3; font-size:14px; font-weight:700; }
-.edit-rail-flyout a { padding:10px 9px; border-radius:8px; color:#686579; text-decoration:none; font-size:13px; line-height:1.3; }
-.edit-rail-flyout a:hover,.edit-rail-flyout a.current { background:#f2edff; color:#6254ca; }
-.edit-flyout-divider { border-top:1px solid #eeeaf3; margin:5px 0; }
-body > main.wrap { box-sizing:border-box; width:calc(100% - 58px); margin-left:58px; margin-right:0; }
-@media (max-width:760px) {
- .edit-admin-rail { width:50px; padding:8px 3px; }
- .edit-rail-brand { height:42px; }
- .edit-rail-brand img { width:34px; height:34px; }
- .edit-rail-icons a,.edit-rail-icons button { min-height:48px; }
- .edit-rail-flyout { left:50px; width:min(245px, calc(100vw - 50px)); }
- body > main.wrap { width:calc(100% - 50px); margin-left:50px; padding-left:12px; padding-right:12px; }
-}
+.miaradi-global-rail{position:fixed;inset:0 auto 0 0;width:58px;z-index:9999;box-sizing:border-box;background:#111;color:#fff;display:flex;flex-direction:column;align-items:stretch;padding:9px 4px;box-shadow:2px 0 12px #0000000d}
+.miaradi-global-brand{height:49px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid #303030}.miaradi-global-brand img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:9px}
+.miaradi-global-icons{display:flex;flex-direction:column;gap:8px}.miaradi-global-icons a,.miaradi-global-icons button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 1px;border:0;border-radius:9px;background:transparent;color:#d9d9df;text-decoration:none;font:inherit;cursor:pointer}.miaradi-global-icons span{font-size:20px;line-height:1}.miaradi-global-icons small{font-size:8px;line-height:1.1;text-align:center;color:inherit}
+.miaradi-global-icons a:hover,.miaradi-global-icons button:hover,.miaradi-global-icons button.active,.miaradi-global-icons button:focus-visible{background:#292929;color:#fff;box-shadow:inset 3px 0 #922d20;outline:0}
+.miaradi-global-flyout{position:absolute;left:58px;top:68px;width:246px;box-sizing:border-box;display:none;flex-direction:column;gap:4px;padding:12px;background:#fff;color:#343143;border:1px solid #eeeaf3;border-left:0;border-radius:0 12px 12px 0;box-shadow:0 10px 28px #17102020}
+.miaradi-global-rail:has([data-menu="catalogue"]:hover) [data-flyout="catalogue"],.miaradi-global-rail:has([data-menu="requests"]:hover) [data-flyout="requests"],.miaradi-global-rail:has([data-menu="pages"]:hover) [data-flyout="pages"],.miaradi-global-rail:has([data-menu="admin"]:hover) [data-flyout="admin"],.miaradi-global-rail:has(.miaradi-global-flyout:hover) .miaradi-global-flyout,.miaradi-global-rail:has(.miaradi-global-trigger:focus-visible) .miaradi-global-flyout{display:flex}
+.miaradi-global-flyout strong{padding:8px 9px 12px;margin-bottom:3px;border-bottom:1px solid #eeeaf3;font-size:14px}.miaradi-global-flyout a{padding:10px 9px;border-radius:8px;color:#686579;text-decoration:none;font-size:13px;line-height:1.3}.miaradi-global-flyout a:hover{background:#f2edff;color:#6254ca}
+body{padding-left:58px!important}@media(max-width:760px){.miaradi-global-rail{width:50px;padding:8px 3px}.miaradi-global-brand{height:42px}.miaradi-global-brand img{width:34px;height:34px}.miaradi-global-icons a,.miaradi-global-icons button{min-height:48px}.miaradi-global-flyout{left:50px;width:min(246px,calc(100vw - 50px))}body{padding-left:50px!important}}
 </style></head><body>
-<aside class="edit-admin-rail" id="edit-admin-rail" aria-label="Navigation administration">
-  <a class="edit-rail-brand" href="index.php" title="Tableau de bord MIARADI"><img src="../../../assets/miaradi-logo.png" alt="MIARADI"></a>
-  <nav class="edit-rail-icons">
-    <a href="index.php" title="Catalogue et médias" aria-label="Catalogue et médias"><span>▦</span><small>Catalogue</small></a>
-    <a href="index.php#quotes" title="Demandes clients" aria-label="Demandes clients"><span>✉</span><small>Demandes</small></a>
-    <button type="button" class="edit-rail-trigger active" data-edit-menu="pages" title="Pages du site" aria-label="Pages du site"><span>✎</span><small>Pages</small></button>
-    <a href="users.php" title="Administration" aria-label="Administration"><span>⚙</span><small>Admin</small></a>
-  </nav>
-  <div class="edit-rail-flyout" id="edit-rail-flyout">
-    <div class="edit-flyout-title">Pages du site à modifier</div>
-    <a href="content.php" class="current">Page d’accueil</a>
-    <a href="about-content.php">Page À propos</a>
-    <a href="engagement-pages.php">Pages des engagements</a>
-    <a href="footer-partners.php">Partenaires du pied de page</a>
-    <a href="privacy-policy.php">Politique de confidentialité</a>
-    <div class="edit-flyout-divider"></div>
-    <a href="gallery.php">Galerie médias</a>
-    <a href="circuit-pages.php">Pages détaillées des circuits</a>
-  </div>
+<aside class="miaradi-global-rail" id="miaradi-global-rail" aria-label="Navigation administration">
+<a class="miaradi-global-brand" href="index.php" title="Tableau de bord"><img src="../../../assets/miaradi-logo.png" alt="MIARADI"></a>
+<nav class="miaradi-global-icons">
+<button type="button" class="miaradi-global-trigger" data-menu="catalogue" title="Catalogue et médias"><span>▦</span><small>Catalogue</small></button>
+<button type="button" class="miaradi-global-trigger" data-menu="requests" title="Demandes clients"><span>✉</span><small>Demandes</small></button>
+<button type="button" class="miaradi-global-trigger active" data-menu="pages" title="Pages du site"><span>✎</span><small>Pages</small></button>
+<button type="button" class="miaradi-global-trigger" data-menu="admin" title="Administration"><span>⚙</span><small>Admin</small></button>
+</nav>
+<div class="miaradi-global-flyout" data-flyout="catalogue"><strong>Catalogue & médias</strong><a href="index.php">Tableau de bord / Catalogue des circuits</a><a href="circuit-pages.php">Pages détaillées des circuits</a><a href="gallery.php">Galerie médias</a><a href="network.php">Images du réseau local</a></div>
+<div class="miaradi-global-flyout" data-flyout="requests"><strong>Demandes clients</strong><a href="index.php#quotes">Demandes de devis</a><a href="index.php#quotes">Suivi des demandes</a></div>
+<div class="miaradi-global-flyout" data-flyout="pages"><strong>Pages du site à modifier</strong><a href="content.php">Page d’accueil</a><a href="about-content.php">Page À propos</a><a href="engagement-pages.php">Pages des engagements</a><a href="footer-partners.php">Partenaires du pied de page</a><a href="privacy-policy.php">Politique de confidentialité</a><a href="circuit-pages.php">Pages détaillées des circuits</a><a href="gallery.php">Galerie médias</a></div>
+<div class="miaradi-global-flyout" data-flyout="admin"><strong>Administration</strong><a href="users.php">Utilisateurs et rôles</a><a href="network.php">Images du réseau local</a><a href="index.php">Retour au tableau de bord</a></div>
 </aside>
 <main class="wrap">
 <header class="top"><div><div class="eyebrow">ADMINISTRATION MIARADI</div><h1>Contenu complet de la page d’accueil</h1><p class="intro">Modifiez les textes et les images du site, du hero jusqu’au pied de page. Le design et les fonctionnalités restent en place.</p></div><div class="actions-top"><a class="button secondary" href="index.php">← Tableau de bord</a><a class="button secondary" href="../../../index.html" target="_blank" rel="noopener">Voir le site public ↗</a></div></header>
