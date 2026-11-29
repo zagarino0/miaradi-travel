@@ -18,7 +18,43 @@ function field_label(string $key, array $labels): string {
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contenu de la page À propos — MIARADI</title>
 <style>
 :root{--ink:#172238;--red:#922d20;--paper:#fbf8f5;--muted:#64748b;--line:#e8ded8;--white:#fff}*{box-sizing:border-box}body{margin:0;background:#f6f3f0;color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,sans-serif}.shell{max-width:1440px;margin:auto;padding:36px 28px 100px}.top{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--red);text-transform:uppercase}h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:8px 0}h2{font-size:24px;line-height:1.2;margin:0 0 10px}.muted{color:var(--muted);max-width:780px}.top a,.media-empty a{color:var(--red);text-decoration:none}.notice{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:20px 0}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;margin:18px 0;overflow:hidden;box-shadow:0 8px 30px #17223808}.panel-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr)}.panel-copy{padding:28px}.panel-media{background:#fbf8f5;border-left:1px solid var(--line);padding:24px}.instructions{color:var(--muted);margin:0 0 22px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:700}.field.wide{grid-column:1/-1}input,textarea{width:100%;border:1px solid #d8cec8;border-radius:9px;padding:12px 13px;background:#fff;color:var(--ink);font:inherit;font-weight:500;min-width:0}textarea{min-height:95px;resize:vertical}.field small,.hint{font-size:12px;color:var(--muted);font-weight:400}.media-heading{margin-bottom:16px}.media-heading h3{margin:0;font-size:18px}.media-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-bottom:16px}.media-card img{display:block;width:100%;height:190px;object-fit:cover;background:#e7e1dc}.media-body{padding:15px}.media-body h4{margin:0 0 10px}.sticky{position:fixed;bottom:0;left:0;right:0;background:#fffF;border-top:1px solid var(--line);backdrop-filter:blur(12px);padding:14px max(24px,calc((100vw - 1384px)/2));display:flex;align-items:center;gap:18px;z-index:10}.button{border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:750;padding:13px 22px;cursor:pointer}.button:disabled{opacity:.6;cursor:wait}.status{color:var(--muted);font-size:13px}.helper{font-size:13px;color:var(--muted)}@media(max-width:850px){.shell{padding:22px 14px 100px}.top{align-items:start;flex-direction:column}.panel-layout{grid-template-columns:1fr}.panel-media{border-left:0;border-top:1px solid var(--line)}.fields{grid-template-columns:1fr}.field.wide{grid-column:auto}.sticky{padding:12px 14px;align-items:flex-start;flex-direction:column;gap:6px}}
-</style></head><body><main class="shell"><header class="top"><div><div class="eyebrow">Administration MIARADI · Paramètres du site</div><h1>Contenu de la page « À propos »</h1><p class="muted">Modifiez les textes de la page a-propos.html et les images qui leur correspondent. Chaque panneau suit l’ordre de lecture de la page publique. Les changements sont publiés après enregistrement.</p></div><a href="index.php">← Retour au tableau de bord</a></header>
+</style><style>
+.miaradi-global-rail{position:fixed;inset:0 auto 0 0;width:58px;z-index:9999;box-sizing:border-box;background:#111;color:#fff;display:flex;flex-direction:column;align-items:stretch;padding:9px 4px;box-shadow:2px 0 12px #0000000d}
+.miaradi-global-brand{height:49px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid #303030}
+.miaradi-global-brand img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:9px}
+.miaradi-global-icons{display:flex;flex-direction:column;gap:8px}
+.miaradi-global-icons a,.miaradi-global-icons button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 1px;border:0;border-radius:9px;background:transparent;color:#d9d9df;text-decoration:none;font:inherit;cursor:pointer}
+.miaradi-global-icons span{font-size:20px;line-height:1}
+.miaradi-global-icons small{font-size:8px;line-height:1.1;text-align:center;color:inherit}
+.miaradi-global-icons a:hover,.miaradi-global-icons button:hover,.miaradi-global-icons button:focus-visible{background:#292929;color:#fff;box-shadow:inset 3px 0 #922d20;outline:0}
+.miaradi-global-flyout{position:absolute;left:58px;top:68px;width:246px;box-sizing:border-box;display:none;flex-direction:column;gap:4px;padding:12px;background:#fff;color:#343143;border:1px solid #eeeaf3;border-left:0;border-radius:0 12px 12px 0;box-shadow:0 10px 28px #17102020}
+.miaradi-global-rail:has(.miaradi-global-pages:hover) .miaradi-global-flyout,.miaradi-global-rail:has(.miaradi-global-flyout:hover) .miaradi-global-flyout,.miaradi-global-rail:has(.miaradi-global-pages:focus-visible) .miaradi-global-flyout{display:flex}
+.miaradi-global-flyout strong{padding:8px 9px 12px;margin-bottom:3px;border-bottom:1px solid #eeeaf3;font-size:14px}
+.miaradi-global-flyout a{padding:10px 9px;border-radius:8px;color:#686579;text-decoration:none;font-size:13px;line-height:1.3}
+.miaradi-global-flyout a:hover{background:#f2edff;color:#6254ca}
+.miaradi-global-flyout hr{width:100%;border:0;border-top:1px solid #eeeaf3;margin:5px 0}
+body{padding-left:58px!important}
+@media(max-width:760px){.miaradi-global-rail{width:50px;padding:8px 3px}.miaradi-global-brand{height:42px}.miaradi-global-brand img{width:34px;height:34px}.miaradi-global-icons a,.miaradi-global-icons button{min-height:48px}.miaradi-global-flyout{left:50px;width:min(246px,calc(100vw - 50px))}body{padding-left:50px!important}}
+</style></head><body><aside class="miaradi-global-rail" id="miaradi-global-rail" aria-label="Navigation administration">
+<a class="miaradi-global-brand" href="index.php" title="Tableau de bord"><img src="../../../assets/miaradi-logo.png" alt="MIARADI"></a>
+<nav class="miaradi-global-icons">
+<a href="index.php" title="Catalogue & médias"><span>▦</span><small>Catalogue</small></a>
+<a href="index.php#quotes" title="Demandes clients"><span>✉</span><small>Demandes</small></a>
+<button type="button" class="miaradi-global-pages" aria-label="Pages du site à modifier" title="Pages du site"><span>✎</span><small>Pages</small></button>
+<a href="users.php" title="Administration"><span>⚙</span><small>Admin</small></a>
+</nav>
+<div class="miaradi-global-flyout">
+<strong>Pages du site à modifier</strong>
+<a href="content.php">Page d’accueil</a>
+<a href="about-content.php">Page À propos</a>
+<a href="engagement-pages.php">Pages des engagements</a>
+<a href="footer-partners.php">Partenaires du pied de page</a>
+<a href="privacy-policy.php">Politique de confidentialité</a>
+<hr>
+<a href="circuit-pages.php">Pages détaillées des circuits</a>
+<a href="gallery.php">Galerie médias</a>
+</div>
+</aside><main class="shell"><header class="top"><div><div class="eyebrow">Administration MIARADI · Paramètres du site</div><h1>Contenu de la page « À propos »</h1><p class="muted">Modifiez les textes de la page a-propos.html et les images qui leur correspondent. Chaque panneau suit l’ordre de lecture de la page publique. Les changements sont publiés après enregistrement.</p></div><a href="index.php">← Retour au tableau de bord</a></header>
 <div class="notice"><strong>Conseil :</strong> gardez les titres courts. Pour les questions fréquentes, modifiez l’intitulé et la réponse dans le même panneau afin de repérer facilement chaque paire.</div>
 <form id="about-form">
 <?php foreach ($groups as $groupName => $keys): ?>
