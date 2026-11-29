@@ -944,3 +944,52 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
   }
 }
 </style>
+
+
+<style>
+/* Style visuel des boutons de section : le comportement d’ouverture reste inchangé. */
+#admin-sidebar .side-section-toggle {
+  min-height: 44px;
+  padding: 12px 13px;
+  border: 1px solid #eeeaf7;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #4b4860;
+  box-shadow: 0 2px 8px rgba(31, 24, 58, .035);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .075em;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+#admin-sidebar .side-section-toggle:hover {
+  border-color: #dcd4ff;
+  background: #faf9ff;
+  color: #6557d2;
+  box-shadow: 0 4px 12px rgba(75, 58, 150, .07);
+}
+#admin-sidebar .side-group.is-expanded > .side-section-toggle {
+  border-color: #e5deff;
+  background: #f3f0ff;
+  color: #5d50c9;
+  box-shadow: inset 3px 0 0 #7565ed;
+}
+#admin-sidebar .side-section-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border-radius: 7px;
+  background: #f4f2fa;
+  color: #77718e;
+  font-size: 15px;
+}
+#admin-sidebar .side-group.is-expanded .side-section-chevron {
+  background: #e6e0ff;
+  color: #5d50c9;
+}
+#admin-sidebar .side-nav {
+  padding: 4px 0 2px 8px;
+}
+</style>
