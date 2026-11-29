@@ -346,7 +346,7 @@ td strong{color:#34303e;font-size:12px}
         <section class="panel quote-conversation hidden" id="quote-detail-panel" aria-labelledby="quote-detail-title"><div class="actions" style="justify-content:space-between;align-items:center"><h2 id="quote-detail-title">Détail de la demande</h2><button class="button secondary" id="close-quote-detail" type="button">Fermer</button></div><div id="quote-detail-content"></div><form id="quote-reply-form" style="margin-top:20px;border-top:1px solid var(--line);padding-top:18px"><h3>Répondre au client</h3><label class="field">Objet de l’e-mail<input id="quote-reply-subject" name="subject" required maxlength="200" value="Votre demande de voyage — MIARADI-TRAVEL"></label><label class="field">Message<textarea id="quote-reply-message" name="message" required maxlength="10000" rows="8" placeholder="Rédigez votre réponse au client…"></textarea></label><div class="actions"><button class="button" id="quote-send-reply" type="submit">Envoyer la réponse</button><span class="hint">Le statut et la date ne changent que si le serveur de messagerie accepte l’envoi.</span></div><p class="notice" id="quote-reply-status" role="status"></p></form><div class="actions" style="margin-top:18px"><button class="button secondary" id="quote-detail-close-status" type="button">Clôturer la demande</button></div></section>
       </div>
     </section>
-    <section class="panel hidden" id="editor-panel"><h2 id="editor-title">Modifier un circuit</h2><form id="circuit-form">
+    <section class="panel hidden" id="editor-panel"><div class="editor-heading"><h2 id="editor-title">Modifier un circuit</h2><button type="button" class="button secondary" id="manage-circuit-program" disabled>Gérer le programme</button></div><form id="circuit-form">
       <input type="hidden" name="id">
       <div class="row"><label class="field">Slug (URL)<input name="slug" required maxlength="180" pattern="[a-z0-9]+(-[a-z0-9]+)*"></label><label class="field">Ordre d'affichage<input name="sort_order" type="number" value="0" required></label></div>
       <div class="row"><label class="field">Titre français<input name="title_fr" maxlength="200"></label><label class="field">Titre anglais<input name="title_en" maxlength="200"></label></div>
@@ -1755,3 +1755,28 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
 #circuit-form [name="duration_nights"]::-webkit-outer-spin-button {
   margin:0;
 }
+
+<style>
+#editor-panel .editor-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#editor-panel .editor-heading h2{margin:0}
+#manage-circuit-program{white-space:nowrap}
+#manage-circuit-program:disabled{opacity:.45;cursor:not-allowed}
+</style>
+<script>
+(()=>{
+ const form=document.getElementById('circuit-form');
+ const button=document.getElementById('manage-circuit-program');
+ if(!form||!button)return;
+ const sync=()=>{const id=Number(form.elements.id?.value||0);button.disabled=!id;};
+ form.addEventListener('input',sync);
+ form.addEventListener('change',sync);
+ button.addEventListener('click',()=>{
+   const id=Number(form.elements.id?.value||0);
+   if(!id)return;
+   window.location.href='circuit-pages.php?circuit_id='+encodeURIComponent(String(id));
+ });
+ const observer=new MutationObserver(sync);
+ observer.observe(form,{subtree:true,childList:true,attributes:true});
+ sync();
+})();
+</script>
