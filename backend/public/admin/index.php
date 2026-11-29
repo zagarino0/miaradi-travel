@@ -1396,3 +1396,23 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
   }
 }
 </style>
+
+
+<style>
+/* Réserver la place du bouton fixe au-dessus des icônes de la barre noire. */
+@media (max-width:760px) {
+  #admin-sidebar .sidebar-rail {
+    padding-top:56px !important;
+    box-sizing:border-box !important;
+  }
+  #admin-sidebar .mobile-sidebar-toggle {
+    position:fixed !important;
+    top:8px !important;
+    left:5px !important;
+    z-index:1102 !important;
+  }
+  #admin-sidebar .rail-toggle:first-of-type {
+    margin-top:0 !important;
+  }
+}
+</style>
