@@ -1056,3 +1056,12 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
   padding: 4px 0 2px 8px;
 }
 </style>
+
+
+<style>
+@media (min-width:761px) {
+  #admin-sidebar.rail-only { width:54px !important; }
+  .app-shell:has(#admin-sidebar.rail-only) { grid-template-columns:54px minmax(0,1fr) !important; }
+  #admin-sidebar.rail-only .sidebar-panel { display:none !important; }
+}
+</style>
