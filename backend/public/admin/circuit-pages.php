@@ -235,7 +235,11 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'){delete rail
 @media(max-width:1024px){
   .toggle-saved-pages{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;margin:10px 0 12px;padding:10px 14px;border:1px solid #e6dff0;border-radius:10px;background:#fff;color:#343143;font:inherit;font-weight:700;cursor:pointer}
   .layout:not(.show-saved-pages) > #saved-pages-panel{display:none!important}
-  .layout.show-saved-pages > #saved-pages-panel{display:block!important;position:static!important;top:auto!important;max-height:38vh!important;overflow:auto}
+  .layout.show-saved-pages > #saved-pages-panel{display:block!important;position:static!important;top:auto!important;width:100%!important;max-height:65vh!important;min-height:45vh;overflow:auto;padding:20px!important;box-sizing:border-box}
+  .layout.show-saved-pages > #saved-pages-panel h2{font-size:20px;margin-bottom:16px}
+  .layout.show-saved-pages > #saved-pages-panel .list{display:grid;grid-template-columns:1fr!important;gap:12px}
+  .layout.show-saved-pages > #saved-pages-panel .page-item{padding:16px!important;min-height:92px}
+  .layout.show-saved-pages > #saved-pages-panel .help{font-size:13px;line-height:1.6}
   .layout:has(> #editor-panel:not(.hidden)) + #toggle-saved-pages,
   body:has(.layout > #editor-panel:not(.hidden)) .toggle-saved-pages{display:none!important}
   .layout:has(> #editor-panel:not(.hidden)) > #saved-pages-panel{display:none!important}
