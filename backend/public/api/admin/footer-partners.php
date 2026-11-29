@@ -40,8 +40,11 @@ try {
         $stmt->execute([$id]); $row=$stmt->fetch();
         if (!$row) api_json(['error'=>['code'=>'not_found','message'=>'Partenaire introuvable.']],404);
         $pdo->prepare('DELETE FROM miaradi_footer_partners WHERE id=?')->execute([$id]);
-        $path=dirname(__DIR__,2).'/'.ltrim((string)$row['logo_path'],'/');
-        if (is_file($path)) @unlink($path);
+        $base = realpath($uploadDir);
+        $path = realpath(dirname(__DIR__, 2) . '/' . ltrim((string) $row['logo_path'], '/'));
+        if ($base && $path && str_starts_with($path, $base . DIRECTORY_SEPARATOR) && is_file($path)) {
+            @unlink($path);
+        }
         api_json(['success'=>true]);
     }
     $id = (int)($_POST['id'] ?? 0);
