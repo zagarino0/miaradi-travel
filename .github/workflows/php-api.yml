@@ -84,3 +84,32 @@ jobs:
           php -r '$d=json_decode(file_get_contents("/tmp/circuits-en.json"), true, 512, JSON_THROW_ON_ERROR); if (($d["data"][0]["title"] ?? "") !== "Test circuit") exit(1);'
           status=$(curl --silent --output /tmp/invalid-language.json --write-out '%{http_code}' 'http://127.0.0.1:8080/api/circuits.php?lang=xx')
           test "$status" = "400"
+      - name: Smoke-test unauthenticated admin and upload boundaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          check_status() {
+            local method="$1" path="$2" expected="$3"
+            local status
+            status=$(curl --silent --output /tmp/admin-security-response.json --write-out '%{http_code}' -X "$method" "http://127.0.0.1:8080$path")
+            if [[ "$status" != "$expected" ]]; then
+              echo "Expected $method $path to return $expected, got $status"
+              cat /tmp/admin-security-response.json
+              exit 1
+            fi
+          }
+          for path in \
+            /api/admin/circuits.php \
+            /api/admin/gallery.php \
+            /api/admin/partner-media.php \
+            /api/admin/footer-partners.php \
+            /api/admin/circuit-pages.php \
+            /api/admin/filter-options.php \
+            /api/admin/users.php \
+            /api/admin/quotes.php; do
+            check_status GET "$path" 401
+          done
+          check_status POST /api/admin/quote-reply.php 401
+          check_status POST /api/admin/circuit-cover.php 401
+          check_status POST /api/admin/circuit-page-image.php 401
+          check_status POST /api/page-content-image.php 401
