@@ -744,8 +744,8 @@ td strong{color:#34303e;font-size:12px}
       sidebarToggle.setAttribute('aria-expanded', String(opened));
     });
   }
-  document.querySelectorAll('.side-nav [data-tab]').forEach(button => button.addEventListener('click', () => {
-    $('#admin-sidebar')?.classList.remove('is-open');
+  document.querySelectorAll('.side-nav [data-tab], .side-nav a').forEach(button => button.addEventListener('click', () => {
+    $('#admin-sidebar')?.classList.remove('is-open', 'mobile-panel-open');
     if (sidebarToggle) sidebarToggle.setAttribute('aria-expanded', 'false');
   }));
   const filterOptionForm = $('#filter-option-form');
@@ -972,7 +972,10 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
  rails.forEach(button=>{
    const index=Number(button.dataset.railSection);
    // La rubrique change au clic ou au focus clavier, pas au simple passage de la souris.
-   button.addEventListener('click',()=>activateSection(index));
+   button.addEventListener('click',()=>{
+     activateSection(index);
+     if (window.matchMedia('(max-width: 760px)').matches) sidebar.classList.add('mobile-panel-open');
+   });
    button.addEventListener('focusin',()=>activateSection(index));
    button.setAttribute('aria-pressed', String(button.classList.contains('active')));
  });
@@ -1115,5 +1118,34 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
   #admin-sidebar .side-panel-heading { display:flex; justify-content:space-between; align-items:center; font-weight:700; padding:8px; }
   #admin-sidebar .side-group { display:none; }
   #admin-sidebar .side-group.is-expanded { display:grid; }
+}
+</style>
+
+<style>
+/* Navigation mobile : rail fixe visible et panneau ouvert au toucher. */
+@media (max-width:760px) {
+  #admin-sidebar {
+    position:fixed !important; inset:0 auto 0 0 !important;
+    width:52px !important; height:100dvh !important; min-height:0 !important;
+    display:flex !important; flex-direction:row !important; padding:0 !important;
+    gap:0 !important; transform:none !important; visibility:visible !important;
+    overflow:visible !important; z-index:1000 !important; background:#111 !important;
+  }
+  #admin-sidebar .sidebar-rail {
+    position:relative !important; inset:auto !important; width:52px !important;
+    height:100% !important; min-height:0 !important; flex:0 0 52px !important;
+  }
+  #admin-sidebar .sidebar-panel {
+    position:fixed !important; left:52px !important; top:0 !important; bottom:0 !important;
+    width:min(270px,calc(100vw - 52px)) !important; height:100dvh !important;
+    transform:translateX(-110%) !important; visibility:hidden !important;
+    z-index:1001 !important; background:#fff !important;
+    box-shadow:0 10px 28px #17102020 !important;
+    transition:transform .18s ease,visibility .18s ease !important;
+  }
+  #admin-sidebar.mobile-panel-open .sidebar-panel {
+    transform:translateX(0) !important; visibility:visible !important;
+  }
+  #admin-sidebar .rail-toggle { flex:0 0 auto !important; }
 }
 </style>
