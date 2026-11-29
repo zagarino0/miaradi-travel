@@ -8060,10 +8060,19 @@ body:has(.hero) .finder-submit {
 }
 
 
-/* Finder mobile : bloc légèrement plus compact et descendu, avec un chevauchement discret du hero. */
+/* Ajustement mobile : remonter les CTA du hero et élargir légèrement le bloc de filtres. */
 @media (max-width: 760px) {
+  body:has(.hero) .hero .hero-actions {
+    margin-bottom: 18px !important;
+    gap: 7px !important;
+  }
+
+  body:has(.hero) .hero .hero-actions .button {
+    min-height: 40px !important;
+  }
+
   body:has(.hero) .finder-panel {
-    width: calc(100% - 48px) !important;
+    width: calc(100% - 36px) !important;
     margin-top: -20px !important;
     border-radius: 14px !important;
   }
