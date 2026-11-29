@@ -249,12 +249,13 @@ td strong{color:#34303e;font-size:12px}
 <div class="app-shell">
   <aside class="sidebar" id="admin-sidebar">
   <div class="sidebar-rail" aria-label="Navigation principale">
+    <button type="button" id="mobile-sidebar-toggle" class="mobile-sidebar-toggle" aria-expanded="false" aria-controls="admin-sidebar-panel" aria-label="Afficher le menu" title="Afficher / masquer le menu"><span aria-hidden="true">☰</span></button>
     <button type="button" class="rail-toggle active" data-rail-section="0" aria-label="Catalogue et médias" title="Catalogue & médias"><span class="rail-icon">▦</span><small>Catalogue</small></button>
     <button type="button" class="rail-toggle" data-rail-section="1" aria-label="Demandes clients" title="Demandes clients"><span class="rail-icon">✉</span><small>Demandes</small></button>
     <button type="button" class="rail-toggle" data-rail-section="2" aria-label="Pages du site à modifier" title="Pages du site à modifier"><span class="rail-icon">✎</span><small>Pages du site</small></button>
     <button type="button" class="rail-toggle" data-rail-section="3" aria-label="Administration" title="Administration"><span class="rail-icon">⚙</span><small>Admin</small></button>
   </div>
-  <div class="sidebar-panel">
+  <div class="sidebar-panel" id="admin-sidebar-panel">
     <div class="side-brand"><img src="../../../assets/miaradi-logo.png" alt="" class="side-logo"><span class="side-brand-copy"><strong>MIARADI</strong><small>ESPACE ADMIN</small></span></div>
     <div class="side-panel-heading"><span id="side-panel-title">Catalogue & médias</span><button type="button" id="side-panel-collapse" aria-label="Réduire le panneau">«</button></div>
     <div class="side-group is-expanded" data-section="0" data-title="Catalogue & médias">
@@ -747,6 +748,12 @@ td strong{color:#34303e;font-size:12px}
   document.querySelectorAll('.side-nav [data-tab], .side-nav a').forEach(button => button.addEventListener('click', () => {
     $('#admin-sidebar')?.classList.remove('is-open', 'mobile-panel-open');
     if (sidebarToggle) sidebarToggle.setAttribute('aria-expanded', 'false');
+    const mobileToggle = $('#mobile-sidebar-toggle');
+    if (mobileToggle) {
+      mobileToggle.setAttribute('aria-expanded', 'false');
+      mobileToggle.setAttribute('aria-label', 'Afficher le menu');
+      mobileToggle.innerHTML = '<span aria-hidden="true">☰</span>';
+    }
   }));
   const filterOptionForm = $('#filter-option-form');
   const filterOptionPanel = $('#filter-options-panel');
@@ -949,6 +956,19 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
 (() => {
  const sidebar=document.getElementById('admin-sidebar');
  if(!sidebar) return;
+ const mobileToggle=document.getElementById('mobile-sidebar-toggle');
+ const syncMobileToggle=()=>{
+   const opened=sidebar.classList.contains('mobile-panel-open');
+   if(mobileToggle){
+     mobileToggle.setAttribute('aria-expanded',String(opened));
+     mobileToggle.setAttribute('aria-label',opened?'Masquer le menu':'Afficher le menu');
+     mobileToggle.innerHTML=opened?'<span aria-hidden="true">×</span>':'<span aria-hidden="true">☰</span>';
+   }
+ };
+ mobileToggle?.addEventListener('click',()=>{
+   sidebar.classList.toggle('mobile-panel-open');
+   syncMobileToggle();
+ });
  const groups=[...sidebar.querySelectorAll('.side-group[data-section]')];
  const rails=[...sidebar.querySelectorAll('.rail-toggle')];
  const title=document.getElementById('side-panel-title');
@@ -974,7 +994,10 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
    // La rubrique change au clic ou au focus clavier, pas au simple passage de la souris.
    button.addEventListener('click',()=>{
      activateSection(index);
-     if (window.matchMedia('(max-width: 760px)').matches) sidebar.classList.add('mobile-panel-open');
+     if (window.matchMedia('(max-width: 760px)').matches) {
+       sidebar.classList.add('mobile-panel-open');
+       syncMobileToggle();
+     }
    });
    button.addEventListener('focusin',()=>activateSection(index));
    button.setAttribute('aria-pressed', String(button.classList.contains('active')));
@@ -1122,6 +1145,20 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
 </style>
 
 <style>
+/* Bouton dédié pour afficher/masquer le panneau de navigation sur mobile. */
+.mobile-sidebar-toggle { display:none; }
+@media (max-width:760px) {
+  #admin-sidebar .mobile-sidebar-toggle {
+    display:flex !important; flex:0 0 44px !important; width:44px !important;
+    height:42px !important; align-items:center; justify-content:center;
+    margin:0 0 8px; border:1px solid #393939; border-radius:9px;
+    background:#242424; color:#fff; font-size:21px; line-height:1;
+    cursor:pointer;
+  }
+  #admin-sidebar .mobile-sidebar-toggle[aria-expanded="true"] {
+    background:#922d20; border-color:#922d20;
+  }
+}
 /* Navigation mobile : rail fixe visible et panneau ouvert au toucher. */
 @media (max-width:760px) {
   #admin-sidebar {
