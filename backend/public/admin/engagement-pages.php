@@ -22,7 +22,7 @@ fieldset{border:1px solid var(--line);border-radius:14px;background:#fff;padding
 .miaradi-global-icons span{font-size:20px;line-height:1}.miaradi-global-icons small{font-size:8px;line-height:1.1;text-align:center;color:inherit}
 .miaradi-global-icons a:hover,.miaradi-global-icons button:hover,.miaradi-global-icons button.active,.miaradi-global-icons button:focus-visible{background:#292929;color:#fff;box-shadow:inset 3px 0 #922d20;outline:0}
 .miaradi-global-flyout{position:absolute;left:58px;top:68px;width:246px;box-sizing:border-box;display:none;flex-direction:column;gap:4px;padding:12px;background:#fff;color:#343143;border:1px solid #eeeaf3;border-left:0;border-radius:0 12px 12px 0;box-shadow:0 10px 28px #17102020}
-.miaradi-global-rail:has([data-menu="catalogue"]:hover) [data-flyout="catalogue"],.miaradi-global-rail:has([data-menu="requests"]:hover) [data-flyout="requests"],.miaradi-global-rail:has([data-menu="pages"]:hover) [data-flyout="pages"],.miaradi-global-rail:has([data-menu="admin"]:hover) [data-flyout="admin"],.miaradi-global-rail:has(.miaradi-global-flyout:hover) .miaradi-global-flyout,.miaradi-global-rail:has(.miaradi-global-trigger:focus-visible) .miaradi-global-flyout{display:flex}
+.miaradi-global-rail:has([data-menu="catalogue"]:hover) [data-flyout="catalogue"],.miaradi-global-rail:has([data-menu="requests"]:hover) [data-flyout="requests"],.miaradi-global-rail:has([data-menu="pages"]:hover) [data-flyout="pages"],.miaradi-global-rail:has([data-menu="admin"]:hover) [data-flyout="admin"],.miaradi-global-rail[data-open-menu="catalogue"] [data-flyout="catalogue"],.miaradi-global-rail[data-open-menu="requests"] [data-flyout="requests"],.miaradi-global-rail[data-open-menu="pages"] [data-flyout="pages"],.miaradi-global-rail[data-open-menu="admin"] [data-flyout="admin"],.miaradi-global-rail:has([data-menu="catalogue"]:focus-visible) [data-flyout="catalogue"],.miaradi-global-rail:has([data-menu="requests"]:focus-visible) [data-flyout="requests"],.miaradi-global-rail:has([data-menu="pages"]:focus-visible) [data-flyout="pages"],.miaradi-global-rail:has([data-menu="admin"]:focus-visible) [data-flyout="admin"]{display:flex}
 .miaradi-global-flyout strong{padding:8px 9px 12px;margin-bottom:3px;border-bottom:1px solid #eeeaf3;font-size:14px}
 .miaradi-global-flyout a{padding:10px 9px;border-radius:8px;color:#686579;text-decoration:none;font-size:13px;line-height:1.3}
 .miaradi-global-flyout a:hover{background:#f2edff;color:#6254ca}.miaradi-global-flyout hr{width:100%;border:0;border-top:1px solid #eeeaf3;margin:5px 0}
@@ -100,4 +100,15 @@ async function api(method='GET',data=null){const response=await fetch('../api/ho
 (async()=>{try{const payload=await api();for(const key of keys){const field=form.elements[key];if(field)field.value=payload.data?.[key]||'';}statusNode.textContent='Textes chargés. Vous pouvez modifier les champs.';}catch(error){statusNode.textContent=error.message;}})();
 for(const key of keys){const field=form.elements[key];field.addEventListener('input',()=>{dirty.add(key);saveButton.disabled=false;statusNode.textContent=dirty.size+' champ(s) modifié(s), non enregistré(s).';});}
 form.addEventListener('submit',async event=>{event.preventDefault();if(!dirty.size)return;saveButton.disabled=true;statusNode.textContent='Enregistrement…';const data=Object.fromEntries([...dirty].map(key=>[key,form.elements[key].value]));try{await api('PUT',data);dirty.clear();statusNode.textContent='Modifications enregistrées. Les pages publiques afficheront les nouveaux textes.';}catch(error){statusNode.textContent=error.message;saveButton.disabled=false;}});
+</script><script>
+(()=>{const rail=document.getElementById('miaradi-global-rail');if(!rail)return;
+const triggers=[...rail.querySelectorAll('[data-menu]')];
+triggers.forEach(button=>button.addEventListener('click',()=>{
+ const key=button.dataset.menu;
+ const next=rail.dataset.openMenu===key?'':key;
+ rail.dataset.openMenu=next;
+ triggers.forEach(item=>item.classList.toggle('active',item.dataset.menu===next || (!next && item.dataset.menu==='pages')));
+}));
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){delete rail.dataset.openMenu;}});
+})();
 </script></body></html>
