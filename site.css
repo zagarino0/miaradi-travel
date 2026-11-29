@@ -8284,3 +8284,17 @@ body:has(.hero) .finder-submit {
     font-size: 9px !important;
   }
 }
+
+
+/* Mobile : descendre légèrement le bloc texte du hero sans déplacer les boutons. */
+@media (max-width: 760px) {
+  body:has(.hero) .hero .hero-content {
+    padding-top: 156px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  body:has(.hero) .hero .hero-content {
+    padding-top: 140px !important;
+  }
+}
