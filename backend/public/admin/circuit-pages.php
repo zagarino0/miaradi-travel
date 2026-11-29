@@ -349,3 +349,29 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'){delete rail
   body { padding-left: 0 !important; }
 }
 </style>
+
+<style id="admin-design-harmony">
+/* MIARADI admin — styles cohérents avec le tableau de bord */
+:root{--admin-red:#922D20;--admin-paper:#FBF8F5;--admin-ink:#29231f;--admin-muted:#827a75;--admin-line:#e9e1dc;--admin-radius:14px}
+body{background:var(--admin-paper);color:var(--admin-ink)}
+.top{min-height:68px;height:auto;padding:10px 24px;gap:12px}
+.wrap{max-width:1500px;padding:26px 24px 64px}
+.heading{position:relative;top:auto;padding:8px 0 18px;margin-bottom:20px}
+.heading h1{font-size:clamp(24px,2.3vw,31px);line-height:1.2}
+.layout{grid-template-columns:minmax(250px,300px) minmax(0,1fr);gap:18px}
+.layout>.panel{border-radius:14px;box-shadow:0 5px 20px rgba(52,35,24,.045);border-color:var(--admin-line)}
+.panel{border-radius:14px}
+.btn{border-radius:9px}
+.field input,.field select,.field textarea{border-radius:9px}
+@media(max-width:760px){
+ .top{position:relative;min-height:0;padding:10px 12px;align-items:flex-start}
+ .wrap{padding:18px 12px 36px!important}
+ .heading{position:relative;top:auto;padding:8px 0 14px;margin-bottom:14px}
+ .heading h1{font-size:24px}
+ .layout{display:block!important}
+ .layout>#saved-pages-panel{display:none!important}
+ .layout>#editor-panel:not(.hidden){width:100%!important;max-width:100%!important;padding:14px 12px!important}
+ .panel{padding:15px!important}
+ .grid2{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
