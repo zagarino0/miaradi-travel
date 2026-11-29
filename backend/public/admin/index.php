@@ -935,7 +935,8 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
   #admin-sidebar .sidebar-rail { display:flex; flex-direction:column; align-items:center; gap:8px; width:48px; flex:0 0 48px; padding:12px 4px; background:#111; color:#fff; }
   #admin-sidebar .rail-toggle { width:38px; height:38px; border:0; border-radius:9px; background:transparent; color:#ddd; font-size:18px; }
   #admin-sidebar .rail-toggle.active { background:#fff; color:#922d20; }
-  #admin-sidebar .sidebar-panel { flex:1; min-width:0; padding:14px 10px; overflow-y:auto; }
+  #admin-sidebar .sidebar-panel { position:fixed; left:52px; top:0; bottom:0; z-index:25; width:min(252px,calc(100vw - 52px)); min-width:0; height:100vh; padding:14px 10px; overflow-y:auto; background:#fff; box-shadow:0 10px 28px #17102020; transform:translateX(-110%); visibility:hidden; transition:transform .18s ease,visibility .18s; }
+  #admin-sidebar:hover .sidebar-panel,#admin-sidebar:focus-within .sidebar-panel { transform:translateX(0); visibility:visible; }
   #admin-sidebar .side-panel-heading { display:flex; justify-content:space-between; align-items:center; font-weight:700; padding:8px; }
   #admin-sidebar .side-group { display:none; }
   #admin-sidebar .side-group.is-expanded { display:grid; }
@@ -1072,15 +1073,16 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
 <style>
 /* Navigation contextuelle inspirée de la vidéo : rail noir étiqueté et panneau de pages associé. */
 @media (min-width:761px) {
-  .app-shell { grid-template-columns:310px minmax(0,1fr) !important; }
-  #admin-sidebar { width:310px !important; padding:0 !important; display:flex; flex-direction:row; gap:0 !important; background:#fff; overflow:hidden !important; }
-  #admin-sidebar .sidebar-rail { width:58px; flex:0 0 58px; min-height:100vh; display:flex; flex-direction:column; align-items:stretch; gap:8px; padding:12px 4px; background:#111; color:#fff; }
+  .app-shell { grid-template-columns:58px minmax(0,1fr) !important; }
+  #admin-sidebar { position:relative; width:58px !important; min-height:100vh; padding:0 !important; display:flex; flex-direction:row; gap:0 !important; background:#111; overflow:visible !important; z-index:20; }
+  #admin-sidebar .sidebar-rail { position:fixed; inset:0 auto 0 0; width:58px; flex:0 0 58px; min-height:100vh; display:flex; flex-direction:column; align-items:stretch; gap:8px; padding:12px 4px; background:#111; color:#fff; z-index:30; }
   #admin-sidebar .rail-toggle { width:50px; min-height:58px; padding:7px 2px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; border:0; border-radius:9px; background:transparent; color:#d7d7dc; cursor:pointer; transition:background .16s,color .16s; }
   #admin-sidebar .rail-toggle .rail-icon { font-size:20px; line-height:1; }
   #admin-sidebar .rail-toggle small { display:block; max-width:52px; font-size:9px; line-height:1.15; text-align:center; overflow-wrap:anywhere; color:inherit; }
   #admin-sidebar .rail-toggle:hover { background:#292929; color:#fff; }
   #admin-sidebar .rail-toggle.active { background:#2b2b2b; color:#fff; box-shadow:inset 3px 0 #922d20; }
-  #admin-sidebar .sidebar-panel { width:252px; min-width:0; height:100vh; overflow-y:auto; padding:20px 12px 16px; display:flex; flex-direction:column; gap:14px; background:#fff; border-right:1px solid #eeedf3; transition:width .18s,padding .18s; }
+  #admin-sidebar .sidebar-panel { position:fixed; left:58px; top:0; bottom:0; z-index:25; width:252px; min-width:0; height:100vh; overflow-y:auto; padding:20px 12px 16px; display:flex; flex-direction:column; gap:14px; background:#fff; border-right:1px solid #eeedf3; box-shadow:0 10px 28px #17102020; transform:translateX(-110%); visibility:hidden; transition:transform .18s ease,visibility .18s; }
+  #admin-sidebar:hover .sidebar-panel,#admin-sidebar:focus-within .sidebar-panel { transform:translateX(0); visibility:visible; }
   #admin-sidebar .side-brand { padding:0 6px 18px; border-bottom:1px solid #eeeaf3; }
   #admin-sidebar .side-panel-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 8px 4px; color:#292638; font-size:17px; font-weight:600; }
   #admin-sidebar #side-panel-collapse { width:34px; height:34px; border:1px solid #e8e5ef; border-radius:9px; background:#fff; color:#777487; cursor:pointer; font-size:18px; }
@@ -1094,7 +1096,7 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
   #admin-sidebar .side-bottom { margin-top:auto; }
   #admin-sidebar.rail-only { width:58px !important; }
   .app-shell:has(#admin-sidebar.rail-only) { grid-template-columns:58px minmax(0,1fr) !important; }
-  #admin-sidebar.rail-only .sidebar-panel { display:none !important; }
+  #admin-sidebar.rail-only .sidebar-panel { transform:translateX(-110%); visibility:hidden; }
 }
 @media (max-width:760px) {
   #admin-sidebar { padding:0 !important; gap:0 !important; flex-direction:row; }
