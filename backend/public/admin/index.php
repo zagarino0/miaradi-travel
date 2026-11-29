@@ -1812,3 +1812,26 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
   body { padding-left: 0 !important; }
 }
 </style>
+
+<style id="admin-design-harmony">
+/* MIARADI admin — harmonisation visuelle, sans toucher aux comportements métier */
+:root{--admin-red:#922D20;--admin-red-dark:#762218;--admin-paper:#FBF8F5;--admin-ink:#29231f;--admin-muted:#827a75;--admin-line:#e9e1dc;--admin-surface:#fff;--admin-radius:14px}
+body{background:var(--admin-paper)}
+.page-heading,.catalogue-heading{gap:18px}
+.page-heading h1,.catalogue-heading h1{line-height:1.2}
+.panel,.kpi,.circuit-card,.crm-list-panel,.crm-detail-panel{border-radius:var(--admin-radius)!important}
+.panel{border-color:var(--admin-line)!important;box-shadow:0 5px 20px rgba(52,35,24,.045)!important}
+button.button,button.btn,.button:not(.secondary){border-radius:9px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{border-radius:9px}
+.tabs{gap:8px;flex-wrap:wrap}
+@media(max-width:760px){
+ .content{padding:18px 12px 36px!important}
+ .page-heading{align-items:stretch;flex-direction:column;gap:12px;margin-bottom:18px}
+ .page-heading h1{font-size:clamp(23px,6vw,29px)}
+ .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .panel{padding:16px!important}
+ .catalogue-toolbar{gap:9px;flex-wrap:wrap}
+ .circuit-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:390px){.kpi-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
