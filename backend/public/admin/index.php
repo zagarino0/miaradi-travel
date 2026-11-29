@@ -1795,3 +1795,13 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
   }
 }
 </style>
+
+<style>
+/* Mobile : masquer le rail noir dans toutes les vues du tableau de bord. */
+@media (max-width: 760px) {
+  .miaradi-global-rail,
+  #miaradi-global-rail,
+  .miaradi-global-flyout { display: none !important; }
+  body { padding-left: 0 !important; }
+}
+</style>
