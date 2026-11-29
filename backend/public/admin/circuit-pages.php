@@ -25,6 +25,32 @@ $geoRegions = $geoRegistry['regions'] ?? [];
 .miaradi-global-flyout a:hover{background:#f2edff;color:#6254ca}.miaradi-global-flyout hr{width:100%;border:0;border-top:1px solid #eeeaf3;margin:5px 0}
 body{padding-left:58px!important}
 @media(max-width:760px){.miaradi-global-rail{width:50px;padding:8px 3px}.miaradi-global-brand{height:42px}.miaradi-global-brand img{width:34px;height:34px}.miaradi-global-icons a,.miaradi-global-icons button{min-height:48px}.miaradi-global-flyout{left:50px;width:min(246px,calc(100vw - 50px))}body{padding-left:50px!important}}
+
+/* Navigation mobile des pages détaillées : header lisible et sans rail latéral. */
+@media (max-width: 760px) {
+  html body { padding-left: 0 !important; margin-left: 0 !important; }
+  html body aside#miaradi-global-rail,
+  html body .miaradi-global-rail,
+  html body .miaradi-global-flyout { display: none !important; visibility: hidden !important; pointer-events: none !important; }
+  html body > .top {
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+    min-height: 64px;
+    width: 100% !important;
+    padding: 10px 12px !important;
+    gap: 8px 12px !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+  }
+  html body > .top .brand { flex: 1 1 135px; min-width: 0; gap: 8px; }
+  html body > .top .brand img { width: 34px; height: 34px; flex: 0 0 34px; }
+  html body > .top .brand > div { min-width: 0; overflow-wrap: anywhere; }
+  html body > .top .brand small { font-size: 8px; line-height: 1.35; letter-spacing: .1em; }
+  html body > .top > a,
+  html body > .top > .top-actions { flex: 0 1 auto; max-width: 100%; font-size: 12px; }
+  html body > .wrap { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
+}
 </style></head><body><aside class="miaradi-global-rail" id="miaradi-global-rail" aria-label="Navigation administration">
 <a class="miaradi-global-brand" href="index.php" title="Tableau de bord"><img src="../../../assets/miaradi-logo.png" alt="MIARADI"></a>
 <nav class="miaradi-global-icons">
