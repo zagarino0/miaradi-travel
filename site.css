@@ -8229,3 +8229,17 @@ body:has(.hero) .finder-submit {
     padding-top: 116px !important;
   }
 }
+
+
+/* Mobile : descendre légèrement le bloc de texte entouré dans le hero. */
+@media (max-width: 760px) {
+  body:has(.hero) .hero .hero-content {
+    padding-top: 144px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  body:has(.hero) .hero .hero-content {
+    padding-top: 128px !important;
+  }
+}
