@@ -247,8 +247,41 @@ td strong{color:#34303e;font-size:12px}
 </head>
 <body>
 <div class="app-shell">
-  <aside class="sidebar" id="admin-sidebar"><div class="side-brand"><img src="../../../assets/miaradi-logo.png" alt="" class="side-logo"><span class="side-brand-copy"><strong>MIARADI</strong><small>ESPACE ADMIN</small></span></div><div><div class="side-label">Espace de gestion</div><nav class="side-nav"><button class="active" data-tab="circuits"><span class="nav-icon">▦</span> Catalogue des circuits</button><a href="circuit-pages.php"><span class="nav-icon">▤</span> Pages détaillées des circuits</a>
-<a href="users.php"><span class="nav-icon">♙</span> Utilisateurs et rôles</a><button data-tab="quotes"><span class="nav-icon">✉</span> Demandes de devis</button></nav></div><div><div class="side-label">Paramètres du site</div><nav class="side-nav"><button type="button" id="site-management-shortcut"><span class="nav-icon">⚙</span> Paramètres du catalogue</button><a href="gallery.php"><span class="nav-icon">▧</span> Galerie médias ↗</a><a href="content.php"><span class="nav-icon">✎</span> Contenu de la page d’accueil</a><a href="about-content.php"><span class="nav-icon">✎</span> Contenu de la page À propos</a><a href="engagement-pages.php"><span class="nav-icon">✎</span> Pages des engagements</a><a href="footer-partners.php"><span class="nav-icon">♧</span> Partenaires du pied de page</a><a href="privacy-policy.php"><span class="nav-icon">▤</span> Politique de confidentialité</a></nav></div><div class="side-bottom">MIARADI-TRAVEL<br>Administration sécurisée</div></aside>
+  <aside class="sidebar" id="admin-sidebar">
+<div class="side-brand"><img src="../../../assets/miaradi-logo.png" alt="" class="side-logo"><span class="side-brand-copy"><strong>MIARADI</strong><small>ESPACE ADMIN</small></span></div>
+<div class="side-group">
+  <div class="side-label">Catalogue & médias</div>
+  <nav class="side-nav">
+    <button class="active" data-tab="circuits"><span class="nav-icon">▦</span> Catalogue des circuits</button>
+    <a href="circuit-pages.php"><span class="nav-icon">▤</span> Pages détaillées des circuits</a>
+    <a href="gallery.php"><span class="nav-icon">▧</span> Galerie médias ↗</a>
+  </nav>
+</div>
+<div class="side-group">
+  <div class="side-label">Demandes clients</div>
+  <nav class="side-nav">
+    <button data-tab="quotes"><span class="nav-icon">✉</span> Demandes de devis</button>
+  </nav>
+</div>
+<div class="side-group">
+  <div class="side-label">Pages du site à modifier</div>
+  <nav class="side-nav">
+    <a href="content.php"><span class="nav-icon">⌂</span> Page d’accueil</a>
+    <a href="about-content.php"><span class="nav-icon">✎</span> Page À propos</a>
+    <a href="engagement-pages.php"><span class="nav-icon">♡</span> Pages des engagements</a>
+    <a href="footer-partners.php"><span class="nav-icon">♧</span> Partenaires du pied de page</a>
+    <a href="privacy-policy.php"><span class="nav-icon">▤</span> Politique de confidentialité</a>
+  </nav>
+</div>
+<div class="side-group">
+  <div class="side-label">Administration</div>
+  <nav class="side-nav">
+    <button type="button" id="site-management-shortcut"><span class="nav-icon">⚙</span> Paramètres du catalogue</button>
+    <a href="users.php"><span class="nav-icon">♙</span> Utilisateurs et rôles</a>
+  </nav>
+</div>
+<div class="side-bottom">MIARADI-TRAVEL<br>Administration sécurisée</div>
+</aside>
   <div class="workspace"><header class="topbar"><div class="topbar-left"><button class="topbar-menu" id="sidebar-toggle" type="button" aria-label="Afficher ou masquer le menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="crumb">Espace de travail <span class="crumb-divider">/</span> <strong id="breadcrumb-current">Tableau de bord</strong></span></div><div class="topbar-actions"><span class="topbar-status"><span></span> Administration sécurisée</span><span class="avatar" title="Administrateur">M</span><button class="button secondary hidden" id="logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg> Déconnexion</button></div></header><div class="content"><div class="page-heading"><div><div class="eyebrow">Vue d’ensemble</div><h1>Tableau de bord</h1><p class="muted">Suivez le catalogue et les demandes de voyage MIARADI.</p></div></div>
   <section id="admin-startup-status" role="status" style="margin:28px 30px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:7px;color:var(--muted)">
   <strong style="display:block;color:var(--ink);margin-bottom:5px">Ouverture de l’espace administrateur…</strong>
@@ -840,3 +873,35 @@ td strong{color:#34303e;font-size:12px}
 </script>
 </body>
 </html>
+
+
+<style>
+/* Sidebar admin : sections organisées par type de gestion et par page éditable. */
+#admin-sidebar {
+  gap: 22px;
+}
+#admin-sidebar .side-group {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+}
+#admin-sidebar .side-label {
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+#admin-sidebar .side-nav {
+  gap: 4px;
+}
+#admin-sidebar .side-nav button,
+#admin-sidebar .side-nav a {
+  min-width: 0;
+  line-height: 1.4;
+}
+@media (min-width: 761px) {
+  #admin-sidebar {
+    max-height: 100vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+</style>
