@@ -1370,3 +1370,29 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
   .circuit-card { min-width:0; max-width:100%; }
 }
 </style>
+
+
+<style>
+/* Mobile: laisser une zone de sécurité sous le bouton flottant du menu. */
+@media (max-width:760px) {
+  .workspace .topbar {
+    padding-left:64px !important;
+  }
+  .workspace .content {
+    padding-left:14px !important;
+    padding-right:12px !important;
+  }
+  .workspace .page-heading {
+    padding-left:2px;
+  }
+  .workspace .catalogue-heading {
+    padding-left:2px;
+  }
+  #admin-sidebar .mobile-sidebar-toggle {
+    left:5px !important;
+    top:8px !important;
+    width:38px !important;
+    height:38px !important;
+  }
+}
+</style>
