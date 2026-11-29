@@ -8117,3 +8117,11 @@ body:has(.hero) .finder-submit {
     padding: 6px 9px !important;
   }
 }
+
+
+/* Desktop/web : remonter légèrement les boutons d'action du hero sans modifier le mobile. */
+@media (min-width: 761px) {
+  body:has(.hero) .hero .hero-actions {
+    transform: translateY(-14px) !important;
+  }
+}
