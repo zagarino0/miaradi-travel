@@ -794,8 +794,9 @@ td strong{color:#34303e;font-size:12px}
     await loadFilterOptions();
   }
   $('#site-management-shortcut').addEventListener('click', async () => {
-    $('#admin-sidebar').classList.remove('is-open');
-    $('#sidebar-toggle').setAttribute('aria-expanded', 'false');
+    $('#admin-sidebar')?.classList.remove('is-open');
+    const toggle = $('#sidebar-toggle');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
     await openCatalogSettings();
   });
   $('#close-filter-options').addEventListener('click', () => {
