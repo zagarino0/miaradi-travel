@@ -959,7 +959,11 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
      const nav=group.querySelector('.side-nav');
      nav.hidden=!active;
    });
-   rails.forEach((button,i)=>button.classList.toggle('active',i===index));
+   rails.forEach((button,i)=>{
+     const active=i===index;
+     button.classList.toggle('active',active);
+     button.setAttribute('aria-pressed',String(active));
+   });
    title.textContent=groups[index]?.dataset.title || '';
    sidebar.classList.remove('rail-only');
    const collapse=document.getElementById('side-panel-collapse');
@@ -967,11 +971,10 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
  }
  rails.forEach(button=>{
    const index=Number(button.dataset.railSection);
-   // Survol de l’icône : afficher immédiatement les liens de la rubrique.
-   button.addEventListener('mouseenter',()=>activateSection(index));
-   // Clic conservé pour les écrans tactiles et l’accessibilité.
+   // La rubrique change au clic ou au focus clavier, pas au simple passage de la souris.
    button.addEventListener('click',()=>activateSection(index));
    button.addEventListener('focusin',()=>activateSection(index));
+   button.setAttribute('aria-pressed', String(button.classList.contains('active')));
  });
  const collapse=document.getElementById('side-panel-collapse');
  collapse?.addEventListener('click',()=>{
