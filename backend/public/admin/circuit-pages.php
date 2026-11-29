@@ -213,3 +213,18 @@ triggers.forEach(button=>button.addEventListener('click',()=>{
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){delete rail.dataset.openMenu;}});
 })();
 </script></body></html>
+<style>
+/* Sur tablette et mobile, masquer la liste des pages pendant l'édition du programme. */
+@media (max-width: 1024px) {
+  .layout:has(> #editor-panel:not(.hidden)) > aside.panel {
+    display: none !important;
+  }
+  .layout:has(> #editor-panel:not(.hidden)) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .layout:has(> #editor-panel:not(.hidden)) > #editor-panel {
+    width: 100%;
+    min-width: 0;
+  }
+}
+</style>
