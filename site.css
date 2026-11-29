@@ -8126,8 +8126,12 @@ body:has(.hero) .finder-submit {
   }
 }
 
-/* Desktop/web : finder plus compact et légèrement superposé au bas du hero. */
+/* Desktop/web : boutons légèrement redescendus et bloc finder moins haut. */
 @media (min-width: 761px) {
+  body:has(.hero) .hero .hero-actions {
+    transform: translateY(4px) !important;
+  }
+
   body:has(.hero) .finder-panel {
     width: min(1120px, calc(100% - 64px)) !important;
     margin-top: -28px !important;
@@ -8135,38 +8139,38 @@ body:has(.hero) .finder-submit {
   }
 
   body:has(.hero) .finder-panel .finder-inner {
-    padding: 10px 14px !important;
-    gap: 8px !important;
+    padding: 6px 14px !important;
+    gap: 6px !important;
   }
 
   body:has(.hero) .finder-panel .finder-field,
   body:has(.hero) .finder-panel .finder-field:first-child {
-    min-height: 50px !important;
-    gap: 10px !important;
-    padding: 6px 8px !important;
+    min-height: 42px !important;
+    gap: 8px !important;
+    padding: 3px 8px !important;
   }
 
   body:has(.hero) .finder-panel .finder-icon {
-    width: 34px !important;
-    height: 34px !important;
-    min-width: 34px !important;
-    flex-basis: 34px !important;
-    font-size: 22px !important;
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    flex-basis: 30px !important;
+    font-size: 20px !important;
   }
 
   body:has(.hero) .finder-panel .finder-field strong {
-    font-size: 13px !important;
-  }
-
-  body:has(.hero) .finder-panel .finder-field select {
-    min-height: 24px !important;
     font-size: 12px !important;
   }
 
+  body:has(.hero) .finder-panel .finder-field select {
+    min-height: 22px !important;
+    font-size: 11px !important;
+  }
+
   body:has(.hero) .finder-panel .finder-submit {
-    min-height: 42px !important;
+    min-height: 38px !important;
     margin-top: 0 !important;
-    padding: 9px 18px !important;
-    font-size: 13px !important;
+    padding: 7px 16px !important;
+    font-size: 12px !important;
   }
 }
