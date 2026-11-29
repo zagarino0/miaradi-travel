@@ -268,3 +268,48 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'){delete rail
  sync();
 })();
 </script>
+
+<style>
+/* Mobile : le formulaire de modification doit être une page fluide, sans panneau coincé ni boutons superposés. */
+@media (max-width: 760px) {
+  body { overflow-x: hidden; }
+  .wrap { width: 100%; max-width: 100%; padding: 14px 10px 32px !important; }
+  .heading { position: static !important; margin-bottom: 14px !important; }
+  .layout { display: block !important; width: 100%; min-width: 0; }
+  .layout > #saved-pages-panel { display: none !important; }
+  .layout > #editor-panel:not(.hidden) {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 14px 12px !important;
+  }
+  #page-form { width: 100%; min-width: 0; }
+  #page-form .grid2,
+  #page-form .image-row { display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 12px !important; }
+  #page-form input,
+  #page-form select,
+  #page-form textarea { width: 100%; max-width: 100%; min-width: 0; }
+  #days, #days .day { min-width: 0; width: 100%; }
+  #days .day { padding: 12px 10px !important; }
+  .form-actions {
+    position: static !important;
+    bottom: auto !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    margin: 18px 0 0 !important;
+    padding: 10px !important;
+    gap: 8px !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  .form-actions .btn { flex: 1 1 125px; min-width: 0; white-space: normal; }
+  #add-day { position: static !important; }
+}
+</style>
