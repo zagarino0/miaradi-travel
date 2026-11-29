@@ -1416,3 +1416,88 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
   }
 }
 </style>
+
+
+<style>
+/* Les rubriques de la barre noire ouvrent leur menu au survol (desktop) et au toucher (mobile). */
+@media (min-width:761px) {
+  #admin-sidebar .sidebar-panel {
+    transform:translateX(-110%);
+    visibility:hidden;
+    pointer-events:none;
+  }
+  #admin-sidebar .sidebar-rail:hover + .sidebar-panel,
+  #admin-sidebar .sidebar-rail:focus-within + .sidebar-panel,
+  #admin-sidebar .sidebar-panel:hover,
+  #admin-sidebar .sidebar-panel:focus-within {
+    transform:translateX(0);
+    visibility:visible;
+    pointer-events:auto;
+  }
+  #admin-sidebar .rail-toggle {
+    position:relative;
+  }
+  #admin-sidebar .rail-toggle:hover,
+  #admin-sidebar .rail-toggle:focus-visible {
+    background:#303030;
+    color:#fff;
+  }
+  #admin-sidebar .rail-toggle:hover::after {
+    content:attr(title);
+    position:absolute;
+    left:calc(100% + 8px);
+    top:50%;
+    transform:translateY(-50%);
+    z-index:1200;
+    padding:7px 10px;
+    border-radius:7px;
+    background:#242424;
+    color:#fff;
+    font-size:11px;
+    white-space:nowrap;
+    box-shadow:0 5px 16px #0003;
+    pointer-events:none;
+  }
+}
+@media (max-width:760px) {
+  /* Sur écran tactile, les rubriques s'ouvrent au clic; pas de survol fiable. */
+  #admin-sidebar .sidebar-panel { pointer-events:auto; }
+}
+</style>
+
+<script>
+(() => {
+  const sidebar = document.getElementById('admin-sidebar');
+  if (!sidebar) return;
+  const rail = sidebar.querySelector('.sidebar-rail');
+  const groups = [...sidebar.querySelectorAll('.side-group[data-section]')];
+  const rails = [...sidebar.querySelectorAll('.rail-toggle[data-rail-section]')];
+  const title = document.getElementById('side-panel-title');
+  if (!rail || !groups.length || !rails.length) return;
+
+  function openSection(button) {
+    const index = Number(button.dataset.railSection);
+    groups.forEach((group, i) => {
+      const active = i === index;
+      group.classList.toggle('is-expanded', active);
+      const nav = group.querySelector('.side-nav');
+      if (nav) nav.hidden = !active;
+    });
+    rails.forEach((item, i) => {
+      const active = i === index;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
+    if (title) title.textContent = groups[index]?.dataset.title || '';
+  }
+
+  rails.forEach(button => {
+    button.addEventListener('mouseenter', () => {
+      if (window.matchMedia('(min-width:761px)').matches) openSection(button);
+    });
+    button.addEventListener('focus', () => {
+      if (window.matchMedia('(min-width:761px)').matches) openSection(button);
+    });
+  });
+})();
+</script>
