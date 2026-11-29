@@ -283,12 +283,13 @@ td strong{color:#34303e;font-size:12px}
       <nav class="side-nav" id="side-section-3" hidden>
         <button type="button" id="site-management-shortcut"><span class="nav-icon">⚙</span> Paramètres du catalogue</button>
         <a href="users.php"><span class="nav-icon">♙</span> Utilisateurs et rôles</a>
+        <button type="button" data-tab="account"><span class="nav-icon">♙</span> Mon compte</button>
       </nav>
     </div>
     <div class="side-bottom">MIARADI-TRAVEL<br>Administration sécurisée</div>
   </div>
 </aside>
-  <div class="workspace"><header class="topbar"><div class="topbar-left"><span class="crumb"><strong id="breadcrumb-current">Tableau de bord</strong></span></div><div class="topbar-actions"><button class="button secondary hidden" id="logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg> Déconnexion</button></div></header><div class="content"><div class="page-heading"><div><div class="eyebrow">Vue d’ensemble</div><h1>Tableau de bord</h1><p class="muted">Suivez le catalogue et les demandes de voyage MIARADI.</p></div></div>
+  <div class="workspace"><header class="topbar"><div class="topbar-left"><span class="crumb"><strong id="breadcrumb-current">Tableau de bord</strong></span></div><div class="topbar-actions"></div></header><div class="content"><div class="page-heading"><div><div class="eyebrow">Vue d’ensemble</div><h1>Tableau de bord</h1><p class="muted">Suivez le catalogue et les demandes de voyage MIARADI.</p></div></div>
   <section id="admin-startup-status" role="status" style="margin:28px 30px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:7px;color:var(--muted)">
   <strong style="display:block;color:var(--ink);margin-bottom:5px">Ouverture de l’espace administrateur…</strong>
   <span id="admin-startup-message">Vérification de la session sécurisée et connexion à l’API.</span>
@@ -297,6 +298,7 @@ td strong{color:#34303e;font-size:12px}
 <main id="dashboard" class="hidden">
     <section class="kpi-grid" aria-label="Indicateurs du site"><article class="kpi"><span class="kpi-mark">▦</span><div class="kpi-label">Circuits au catalogue</div><div class="kpi-value" id="kpi-circuits">—</div><div class="kpi-note" id="kpi-circuits-note">Chargement des données</div></article><article class="kpi"><span class="kpi-mark">✉</span><div class="kpi-label">Demandes de devis</div><div class="kpi-value" id="kpi-quotes">—</div><div class="kpi-note">Demandes enregistrées en base</div></article><article class="kpi"><span class="kpi-mark">◷</span><div class="kpi-label">À traiter</div><div class="kpi-value" id="kpi-pending">—</div><div class="kpi-note">Nouvelles demandes et en cours</div></article><article class="kpi"><span class="kpi-mark">✓</span><div class="kpi-label">Clients contactés</div><div class="kpi-value" id="kpi-replied">—</div><div class="kpi-note">Réponses enregistrées</div></article></section>
     <nav class="tabs"><button class="active" data-tab="circuits">Catalogue des circuits</button><button data-tab="quotes">Demandes de devis</button></nav>
+    <section class="panel hidden" id="account-panel"><div class="eyebrow">Espace personnel</div><h2>Mon compte</h2><p class="muted">Gérez votre session d’administration MIARADI-TRAVEL.</p><div class="account-card" style="margin-top:18px;padding:20px;border:1px solid var(--line);border-radius:12px;background:#fff"><h3>Session administrateur</h3><p class="muted">Votre session est actuellement authentifiée.</p><button class="button" type="button" id="account-logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg> Déconnexion</button></div></section>
     <p class="notice" id="notice" role="status"></p>
     <section class="panel circuits-workspace" id="circuits-panel">
       <div class="catalogue-heading">
@@ -405,7 +407,7 @@ td strong{color:#34303e;font-size:12px}
   function showDashboard(session) {
     csrf = session.csrfToken || '';
     $('#admin-startup-status').classList.add('hidden');
-    $('#dashboard').classList.remove('hidden'); $('#logout').classList.remove('hidden');
+    $('#dashboard').classList.remove('hidden');
     loadCircuits(); loadQuotes();
   }
   async function checkSession() {
@@ -428,7 +430,7 @@ td strong{color:#34303e;font-size:12px}
     }
   }
   $('#admin-startup-retry').addEventListener('click', checkSession);
-  $('#logout').addEventListener('click', async () => {
+  $('#account-logout').addEventListener('click', async () => {
     try { await request('admin/session.php', {method:'POST', mutate:true, body:JSON.stringify({action:'logout'})}); } catch (_) {}
     location.replace('login.php');
   });
@@ -739,13 +741,18 @@ td strong{color:#34303e;font-size:12px}
   $('#refresh-quotes').addEventListener('click', loadQuotes);
   $('#close-quote-detail').addEventListener('click', () => $('#quote-detail-panel').classList.add('hidden'));
   document.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', async () => {
-    document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===button.dataset.tab));
-    $('#breadcrumb-current').textContent = button.dataset.tab === 'quotes' ? 'Demandes de devis' : 'Catalogue des circuits';
-    document.querySelector('.page-heading h1').textContent = button.dataset.tab === 'quotes' ? 'Demandes de devis' : 'Catalogue des circuits';
-    document.querySelector('.page-heading .eyebrow').textContent = button.dataset.tab === 'quotes' ? 'Service clientèle' : 'Vue d’ensemble';
-    const quotes = button.dataset.tab === 'quotes';
-    $('#circuits-panel').classList.toggle('hidden',quotes); $('#quotes-panel').classList.toggle('hidden',!quotes); $('#filter-options-panel').classList.add('hidden'); $('#site-management-shortcut').classList.remove('active'); $('#editor-panel').classList.add('hidden'); if (!quotes) $('#quote-detail-panel').classList.add('hidden');
-    if (quotes) await loadQuotes(); else await loadCircuits();
+    const tab=button.dataset.tab;
+    document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+    const account=tab==='account', quotes=tab==='quotes';
+    const title=account?'Mon compte':quotes?'Demandes de devis':'Catalogue des circuits';
+    $('#breadcrumb-current').textContent=title;
+    document.querySelector('.page-heading h1').textContent=title;
+    document.querySelector('.page-heading .eyebrow').textContent=account?'Espace personnel':quotes?'Service clientèle':'Vue d’ensemble';
+    $('#account-panel').classList.toggle('hidden',!account);
+    $('#circuits-panel').classList.toggle('hidden',quotes||account);
+    $('#quotes-panel').classList.toggle('hidden',!quotes);
+    $('#filter-options-panel').classList.add('hidden'); $('#site-management-shortcut').classList.remove('active'); $('#editor-panel').classList.add('hidden'); $('#quote-detail-panel').classList.add('hidden');
+    if(quotes) await loadQuotes(); else if(!account) await loadCircuits();
   }));
   const sidebarToggle = $('#sidebar-toggle');
   if (sidebarToggle) {
