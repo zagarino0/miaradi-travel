@@ -23,6 +23,13 @@ require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
 @media(max-width:480px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{gap:9px;padding:12px}.kpi-icon{flex-basis:34px;width:34px;height:34px;font-size:16px}.kpi-value{font-size:19px}.media-grid,.row{grid-template-columns:1fr}.media-card-actions .button{flex:1}.login{padding:22px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 </style>
+
+<style id="miaradi-gallery-single-navbar">
+/* La navigation partagée remplace l'ancien menu latéral et la barre breadcrumb de la galerie. */
+.app-shell{display:block!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;min-width:0!important}
+.app-shell>.sidebar,.app-shell>.workspace>.topbar{display:none!important}
+.app-shell>.workspace{display:block!important;width:100%!important;min-width:0!important}
+</style>
 </head>
 <body>
 <?php require_once __DIR__ . '/_navbar.php'; ?>
