@@ -2984,5 +2984,41 @@ html body .workspace {
   }
 }
 </style>
+
+<style id="miaradi-compact-dashboard-kpis">
+@media screen and (max-width: 480px) {
+  body .miaradi-admin-navbar ~ .app-shell .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell .kpi-grid > .kpi {
+    min-height: 104px !important;
+    height: auto !important;
+    padding: 9px 8px !important;
+    border-radius: 10px !important;
+    gap: 5px !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell .kpi-mark,
+  body .miaradi-admin-navbar ~ .app-shell .kpi-icon {
+    width: 25px !important;
+    height: 25px !important;
+    flex-basis: 25px !important;
+    margin-bottom: 4px !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell .kpi-label {
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell .kpi-value {
+    font-size: 21px !important;
+    line-height: 1.1 !important;
+    margin-bottom: 2px !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell .kpi-note {
+    font-size: 9px !important;
+    line-height: 1.3 !important;
+  }
+}
+</style>
 </body>
 </html>
