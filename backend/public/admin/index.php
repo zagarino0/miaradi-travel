@@ -2242,14 +2242,13 @@ html body .workspace > .topbar {
   justify-content: flex-start !important;
   gap: 8px !important;
   width: 100% !important;
-  height: 64px !important;
+  height: auto !important;
   min-height: 64px !important;
-  max-height: 64px !important;
+  max-height: none !important;
   box-sizing: border-box !important;
   margin: 0 !important;
   padding: 8px 16px !important;
-  overflow-x: auto !important;
-  overflow-y: hidden !important;
+  overflow: visible !important;
   white-space: nowrap !important;
 }
 html body .workspace > .topbar > .topbar-left {
