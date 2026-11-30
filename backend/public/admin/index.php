@@ -562,6 +562,48 @@ html body .workspace > .topbar .topbar-settings-button span:first-child {
 }
 </style>
 
+
+<style id="miaradi-navbar-borderless-icons-v2">
+/* Navbar épurée : aucune bordure autour des boutons ou des sous-menus, avec icônes. */
+html body .workspace > .topbar .topnav-trigger,
+html body .workspace > .topbar .topbar-settings-button {
+  border: 0 !important;
+  outline-offset: 3px;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: #34312f !important;
+}
+html body .workspace > .topbar .topnav-trigger::before {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  flex: 0 0 18px;
+  font-size: 16px;
+  line-height: 1;
+  color: #6f6b66;
+}
+html body .workspace > .topbar .topnav-group[data-topnav-group="0"] > .topnav-trigger::before { content: "▦"; }
+html body .workspace > .topbar .topnav-group[data-topnav-group="1"] > .topnav-trigger::before { content: "✉"; }
+html body .workspace > .topbar .topnav-group[data-topnav-group="2"] > .topnav-trigger::before { content: "⌂"; }
+html body .workspace > .topbar .topnav-group[data-topnav-group="3"] > .topnav-trigger::before { content: "♙"; }
+html body .workspace > .topbar .topnav-trigger:hover,
+html body .workspace > .topbar .topnav-trigger:focus-visible,
+html body .workspace > .topbar .topnav-group.is-open > .topnav-trigger,
+html body .workspace > .topbar .topnav-trigger[aria-expanded="true"],
+html body .workspace > .topbar .topbar-settings-button:hover {
+  border: 0 !important;
+  background: #f5f4f2 !important;
+  color: #34312f !important;
+}
+html body .workspace > .topbar .topnav-dropdown {
+  border: 0 !important;
+  box-shadow: 0 12px 32px rgba(25,20,35,.12) !important;
+}
+html body .workspace > .topbar .topbar-settings-button span:first-child {
+  color: #6f6b66 !important;
+}
+</style>
+
 </head>
 <body>
 <div class="app-shell">
