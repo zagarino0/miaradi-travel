@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const api = "backend/public/api/public-site-settings.php";
+  const api = new URL("backend/public/api/public-site-settings.php", document.baseURI).toString();
   const cleanPhone = value => String(value || "").replace(/[^\d]/g, "");
   const setLink = (selector, value, prefix = "") => {
     const el = document.querySelector(selector);
@@ -113,5 +113,5 @@
         window.setLanguage(s.default_language);
       }
     })
-    .catch(() => { /* Keep the public site usable when settings are unavailable. */ });
+    .catch(error => { console.warn("[MIARADI-TRAVEL] Impossible de charger les paramètres du pied de page :", error); });
 })();
