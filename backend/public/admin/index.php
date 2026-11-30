@@ -3020,5 +3020,34 @@ html body .workspace {
   }
 }
 </style>
+
+<style id="miaradi-remove-empty-kpi-space">
+@media (max-width: 480px) {
+  .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; }
+  .kpi-grid > .kpi {
+    position:relative !important;
+    min-height:0 !important;
+    height:auto !important;
+    padding:10px 9px 11px !important;
+    gap:0 !important;
+  }
+  .kpi-grid > .kpi > .kpi-mark,
+  .kpi-grid > .kpi > .kpi-icon {
+    position:absolute !important;
+    top:9px !important;
+    right:9px !important;
+    left:auto !important;
+    width:25px !important;
+    height:25px !important;
+    min-width:25px !important;
+    flex:0 0 25px !important;
+    margin:0 !important;
+    display:flex !important;
+  }
+  .kpi-grid > .kpi > .kpi-label { margin:0 32px 3px 0 !important; line-height:1.25 !important; }
+  .kpi-grid > .kpi > .kpi-value { margin:2px 0 3px !important; line-height:1.1 !important; }
+  .kpi-grid > .kpi > .kpi-note { line-height:1.3 !important; }
+}
+</style>
 </body>
 </html>
