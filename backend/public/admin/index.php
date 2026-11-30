@@ -1931,3 +1931,18 @@ table{width:100%;border-collapse:separate!important;border-spacing:0!important}t
  document.querySelectorAll('.admin-topnav .side-nav a,.admin-topnav .side-nav button').forEach(link=>link.addEventListener('click',()=>{groups.forEach(group=>{group.classList.remove('is-open');group.querySelector('.topnav-trigger').setAttribute('aria-expanded','false')})}));
 })();
 </script>
+<style id="miaradi-navbar-spacing-fix">
+/* Navbar continue sur toute la largeur et paramètres près des autres rubriques */
+.app-shell{display:block!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+#admin-sidebar.legacy-sidebar{display:none!important;width:0!important;min-width:0!important}
+.workspace{display:block!important;grid-column:1/-1!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-width:0!important}
+.topbar{width:100%!important;box-sizing:border-box!important;gap:8px!important;padding-left:24px!important;padding-right:24px!important}
+.admin-topnav{flex:0 1 auto!important;min-width:0!important;gap:5px!important}
+.topbar-actions{display:flex!important;align-items:center!important;flex:0 0 auto!important;margin-left:0!important}
+.topbar-settings-button{white-space:nowrap!important;margin-left:0!important}
+@media(max-width:850px){
+ .topbar{gap:7px!important;padding-left:12px!important;padding-right:12px!important}
+ .admin-topnav{flex:1 0 100%!important;order:3!important}
+ .topbar-actions{margin-left:0!important}
+}
+</style>
