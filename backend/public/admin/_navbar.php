@@ -13,11 +13,11 @@ declare(strict_types=1);
   .miaradi-admin-brand img{display:block;width:40px;height:40px;object-fit:contain;border-radius:9px;background:#fff}
   .miaradi-admin-brand-label{display:flex;flex-direction:column;gap:3px;letter-spacing:.08em;font-weight:850}
   .miaradi-admin-brand-label small{color:var(--miaradi-nav-muted);font-size:9px;letter-spacing:.14em}
-  .miaradi-admin-menu{display:flex;align-items:center;justify-content:center;gap:clamp(4px,.65vw,10px);min-width:0;margin:0;padding:0;list-style:none}
+  .miaradi-admin-menu{display:flex;align-items:center;justify-content:center;gap:clamp(2px,.4vw,7px);min-width:0;margin:0;padding:0;list-style:none}
   .miaradi-admin-menu-item{position:relative;display:flex;align-items:center;height:44px;flex:0 0 auto}
-  .miaradi-admin-menu-trigger,.miaradi-admin-menu-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--miaradi-nav-ink);font:inherit;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+  .miaradi-admin-menu-trigger,.miaradi-admin-menu-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px;padding:0 10px;border:0;border-radius:0;background:transparent;color:var(--miaradi-nav-ink);font:inherit;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
   .miaradi-admin-menu-icon{display:inline-flex;align-items:center;justify-content:center;width:17px;flex:0 0 17px;font-size:15px;line-height:1;color:var(--miaradi-nav-muted)}
-  .miaradi-admin-menu-trigger:hover,.miaradi-admin-menu-trigger:focus-visible,.miaradi-admin-menu-item:hover>.miaradi-admin-menu-trigger,.miaradi-admin-menu-item:focus-within>.miaradi-admin-menu-trigger,.miaradi-admin-menu-item.is-active>.miaradi-admin-menu-trigger,.miaradi-admin-menu-link:hover,.miaradi-admin-menu-link:focus-visible{background:var(--miaradi-nav-hover);color:var(--miaradi-nav-accent);outline:none}
+  .miaradi-admin-menu-trigger:hover,.miaradi-admin-menu-trigger:focus-visible,.miaradi-admin-menu-item:hover>.miaradi-admin-menu-trigger,.miaradi-admin-menu-item:focus-within>.miaradi-admin-menu-trigger,.miaradi-admin-menu-item.is-active>.miaradi-admin-menu-trigger,.miaradi-admin-menu-link:hover,.miaradi-admin-menu-link:focus-visible{background:transparent;color:var(--miaradi-nav-accent);outline:none}
   .miaradi-admin-dropdown{position:absolute;top:calc(100% + 1px);left:0;display:none;flex-direction:column;gap:3px;min-width:255px;max-width:min(340px,calc(100vw - 24px));padding:8px;background:#fff;border:1px solid var(--miaradi-nav-line);border-radius:12px;box-shadow:0 16px 36px rgba(35,27,22,.14)}
   .miaradi-admin-menu-item:hover>.miaradi-admin-dropdown,.miaradi-admin-menu-item:focus-within>.miaradi-admin-dropdown,.miaradi-admin-menu-item[aria-expanded="true"]>.miaradi-admin-dropdown{display:flex}
   .miaradi-admin-dropdown a{display:flex;align-items:center;gap:10px;min-height:40px;padding:9px 11px;border:0;border-radius:8px;background:transparent;color:var(--miaradi-nav-ink);font-size:12px;font-weight:550;line-height:1.35;text-decoration:none}
@@ -44,8 +44,7 @@ declare(strict_types=1);
           <a href="index.php">Catalogue des circuits</a>
           <a href="circuit-pages.php">Pages détaillées des circuits</a>
           <a href="gallery.php">Galerie médias</a>
-          <a href="network.php">Images du réseau local</a>
-        </div>
+            </div>
       </li>
       <li class="miaradi-admin-menu-item">
         <button class="miaradi-admin-menu-trigger" type="button"><span class="miaradi-admin-menu-icon" aria-hidden="true">✉</span>Demandes clients</button>
@@ -70,12 +69,12 @@ declare(strict_types=1);
         <div class="miaradi-admin-dropdown">
           <a href="users.php">Gestion des utilisateurs</a>
           <a href="network.php">Images du réseau local</a>
-          <a href="login.php">Connexion / déconnexion</a>
+          <a href="login.php">Déconnexion / connexion</a>
         </div>
       </li>
     </ul>
   </nav>
-  <div class="miaradi-admin-nav-right"><a href="index.php"><span class="miaradi-admin-menu-icon" aria-hidden="true">⌂</span>Tableau de bord</a></div>
+  <div class="miaradi-admin-nav-right"><a href="../index.php" target="_blank" rel="noopener"><span class="miaradi-admin-menu-icon" aria-hidden="true">↗</span>Voir le site</a></div>
 </header>
 <script>
 (() => {
