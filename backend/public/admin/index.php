@@ -1285,10 +1285,6 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
 }
 </style>
 
-</body>
-</html>
-
-
 <style>
 /* Sidebar admin : sections organisées par type de gestion et par page éditable. */
 #admin-sidebar {
@@ -2232,3 +2228,114 @@ table{width:100%;border-collapse:separate!important;border-spacing:0!important}t
  .topbar-actions .topbar-settings-button{max-width:100%!important}
 }
 </style>
+
+<style id="miaradi-navbar-structure-fix">
+/* Navbar fix: keep all primary navigation in one aligned row; scroll horizontally if needed. */
+html body .workspace > .topbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  width: 100% !important;
+  height: 64px !important;
+  min-height: 64px !important;
+  max-height: 64px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 8px 16px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  white-space: nowrap !important;
+}
+html body .workspace > .topbar > .topbar-left {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  order: 0 !important;
+  width: max-content !important;
+  min-width: max-content !important;
+  height: 40px !important;
+  margin: 0 !important;
+}
+html body .workspace > .topbar > .admin-topnav {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  order: 1 !important;
+  gap: 6px !important;
+  width: max-content !important;
+  min-width: max-content !important;
+  height: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+html body .workspace > .topbar > .admin-topnav > .topnav-group {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  height: 40px !important;
+  margin: 0 !important;
+}
+html body .workspace > .topbar .topnav-trigger,
+html body .workspace > .topbar .topbar-settings-button {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  margin: 0 !important;
+  padding: 0 11px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+html body .workspace > .topbar > .topbar-actions {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  order: 2 !important;
+  width: max-content !important;
+  min-width: max-content !important;
+  height: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html body .workspace > .topbar .topnav-group .topnav-dropdown {
+  overflow: auto !important;
+}
+@media (max-width: 1100px) {
+  html body .workspace > .topbar {
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  html body .workspace > .topbar > .admin-topnav {
+    flex-wrap: nowrap !important;
+    flex: 0 0 auto !important;
+    order: 1 !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    overflow: visible !important;
+  }
+  html body .workspace > .topbar .topnav-trigger,
+  html body .workspace > .topbar .topbar-settings-button {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    font-size: 11px !important;
+  }
+}
+</style>
+
+</body>
+</html>
