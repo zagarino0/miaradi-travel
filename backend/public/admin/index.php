@@ -555,6 +555,83 @@ body { background: var(--paper) !important; color: var(--ink) !important; }
 }
 </style>
 
+
+<style id="miaradi-navbar-one-row-equal-height">
+/* Keep the breadcrumb and every navigation button on one aligned horizontal line. */
+.topbar {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  padding: 10px 16px !important;
+  scrollbar-width: thin;
+}
+.topbar-left {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  height: 40px !important;
+  white-space: nowrap !important;
+}
+.admin-topnav {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: max-content !important;
+  height: 40px !important;
+  overflow: visible !important;
+}
+.admin-topnav .topnav-group {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  height: 40px !important;
+}
+.admin-topnav .topnav-trigger,
+.topbar-settings-button {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+.topbar-actions {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  height: 40px !important;
+  min-width: max-content !important;
+  margin: 0 !important;
+}
+@media (max-width: 720px) {
+  .topbar { gap: 6px !important; padding: 8px 10px !important; }
+  .admin-topnav { gap: 5px !important; }
+  .admin-topnav .topnav-trigger,
+  .topbar-settings-button {
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 9px !important;
+    font-size: 11px !important;
+  }
+  .topbar-left, .admin-topnav, .admin-topnav .topnav-group,
+  .topbar-actions { height: 36px !important; }
+}
+</style>
+
 </head>
 <body>
 <div class="app-shell">
