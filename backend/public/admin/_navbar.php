@@ -233,6 +233,7 @@ header.miaradi-admin-navbar .miaradi-admin-menu-icon {
         <button class="miaradi-admin-menu-trigger" type="button"><span class="miaradi-admin-menu-icon" aria-hidden="true">⚙</span>Administration</button>
         <div class="miaradi-admin-dropdown">
           <a href="users.php">Gestion des utilisateurs</a>
+          <a href="site-settings.php">Paramètres du site</a>
                     <a href="index.php?tab=account">Mon compte et déconnexion</a>
         </div>
       </li>
