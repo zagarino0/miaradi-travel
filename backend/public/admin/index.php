@@ -604,6 +604,71 @@ html body .workspace > .topbar .topbar-settings-button span:first-child {
 }
 </style>
 
+
+<style id="miaradi-navbar-centered-hover-v3">
+/* Navigation centrée, sans chevrons, avec ouverture automatique au survol. */
+html body .workspace > .topbar {
+  justify-content: space-between !important;
+  gap: 14px !important;
+}
+html body .workspace > .topbar > .admin-topnav {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  justify-content: center !important;
+  overflow: visible !important;
+}
+html body .workspace > .topbar > .topbar-actions {
+  margin-left: auto !important;
+}
+html body .workspace > .topbar .topnav-chevron {
+  display: none !important;
+}
+html body .workspace > .topbar .topnav-trigger {
+  gap: 7px !important;
+}
+html body .workspace > .topbar .topnav-group:hover > .topnav-dropdown,
+html body .workspace > .topbar .topnav-group:focus-within > .topnav-dropdown,
+html body .workspace > .topbar .topnav-group.is-open > .topnav-dropdown {
+  display: block !important;
+}
+html body .workspace > .topbar .topnav-dropdown {
+  top: calc(100% + 2px) !important;
+}
+@media (max-width: 1100px) {
+  html body .workspace > .topbar > .admin-topnav {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    justify-content: center !important;
+    overflow: visible !important;
+  }
+}
+@media (max-width: 850px) {
+  html body .workspace > .topbar {
+    flex-wrap: wrap !important;
+  }
+  html body .workspace > .topbar > .admin-topnav {
+    order: 3 !important;
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    justify-content: center !important;
+    overflow-x: auto !important;
+  }
+  html body .workspace > .topbar .topnav-dropdown {
+    position: absolute !important;
+    top: calc(100% + 2px) !important;
+    left: 0 !important;
+    right: auto !important;
+    width: max-content !important;
+    min-width: 230px !important;
+    max-width: min(320px, calc(100vw - 24px)) !important;
+    max-height: 65vh !important;
+    overflow: auto !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="app-shell">
