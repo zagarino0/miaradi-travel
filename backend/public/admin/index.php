@@ -2795,5 +2795,49 @@ html body .workspace {
 }
 </style>
 
+
+<style id="miaradi-mobile-quote-layout-fix">
+/* Empêche les règles desktop du CRM de forcer une largeur minimale sur téléphone. */
+@media (max-width: 760px) {
+  html body .miaradi-admin-navbar ~ .app-shell,
+  html body .miaradi-admin-navbar ~ .app-shell > .workspace,
+  html body .miaradi-admin-navbar ~ .app-shell .content,
+  html body .miaradi-admin-navbar ~ .app-shell #quotes-panel,
+  html body .miaradi-admin-navbar ~ .app-shell .crm-layout,
+  html body .miaradi-admin-navbar ~ .app-shell .crm-list-panel,
+  html body .miaradi-admin-navbar ~ .app-shell .quote-list {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html body .miaradi-admin-navbar ~ .app-shell .content {
+    margin: 0 !important;
+    padding: 14px 10px 32px !important;
+  }
+  html body .miaradi-admin-navbar ~ .app-shell #quotes-panel {
+    padding: 12px 8px !important;
+    overflow: visible !important;
+  }
+  html body .miaradi-admin-navbar ~ .app-shell .crm-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+    margin: 0 !important;
+  }
+  html body .miaradi-admin-navbar ~ .app-shell .crm-list-panel {
+    padding: 10px 0 !important;
+    border-right: 0 !important;
+  }
+  html body .miaradi-admin-navbar ~ .app-shell .quote-list-item {
+    grid-template-columns: 30px minmax(0, 1fr) !important;
+    gap: 8px !important;
+    padding: 10px 8px !important;
+  }
+  html body .miaradi-admin-navbar ~ .app-shell .quote-client-meta {
+    display: none !important;
+  }
+}
+</style>
 </body>
 </html>
