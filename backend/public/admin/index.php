@@ -2951,5 +2951,38 @@ html body .workspace {
   }
 }
 </style>
+
+<style id="miaradi-dashboard-two-column-mobile">
+/* Requested layout: keep dashboard KPI cards in two columns on mobile. */
+@media screen and (max-width: 480px) {
+  body .miaradi-admin-navbar ~ .app-shell .kpi-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell .kpi-grid > .kpi {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 112px !important;
+    padding: 10px 8px !important;
+    overflow-wrap: anywhere !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell .kpi-label {
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell .kpi-note {
+    font-size: 9px !important;
+    line-height: 1.35 !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell .kpi-value {
+    font-size: 22px !important;
+  }
+}
+</style>
 </body>
 </html>
