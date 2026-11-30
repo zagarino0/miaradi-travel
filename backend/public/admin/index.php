@@ -2582,5 +2582,133 @@ html body .workspace > .topbar .topnav-group .topnav-dropdown {
 }
 </style>
 
+
+<style id="miaradi-navbar-center-all-sections-v2">
+/* Centrer réellement la navigation et la conserver visible dans l'administration. */
+html body .workspace > .topbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 2000 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) !important;
+  align-items: center !important;
+  justify-content: stretch !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-height: 68px !important;
+  height: auto !important;
+  padding: 10px 22px !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+  background: rgba(255,255,255,.98) !important;
+}
+html body .workspace > .topbar > .topbar-left {
+  grid-column: 1 !important;
+  justify-self: start !important;
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: 100% !important;
+}
+html body .workspace > .topbar > .admin-topnav {
+  grid-column: 2 !important;
+  justify-self: center !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+html body .workspace > .topbar > .topbar-actions {
+  grid-column: 3 !important;
+  justify-self: end !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  min-width: 0 !important;
+  width: auto !important;
+  margin: 0 !important;
+}
+html body .workspace > .topbar .topnav-group {
+  position: relative !important;
+  flex: 0 0 auto !important;
+}
+html body .workspace > .topbar .topnav-trigger,
+html body .workspace > .topbar .topbar-settings-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+}
+html body .workspace > .topbar .topnav-dropdown {
+  z-index: 2100 !important;
+  max-height: min(65vh, 480px) !important;
+  overflow-y: auto !important;
+}
+/* Le bandeau reste disponible dans toutes les vues/sections de l'administration. */
+html body .workspace {
+  min-width: 0 !important;
+}
+@media (max-width: 1250px) {
+  html body .workspace > .topbar {
+    grid-template-columns: minmax(0,1fr) auto !important;
+    gap: 8px !important;
+  }
+  html body .workspace > .topbar > .topbar-left {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+  html body .workspace > .topbar > .topbar-actions {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
+  html body .workspace > .topbar > .admin-topnav {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    justify-self: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    scrollbar-width: thin;
+  }
+}
+@media (max-width: 600px) {
+  html body .workspace > .topbar {
+    grid-template-columns: minmax(0,1fr) auto !important;
+    padding: 9px 12px !important;
+    gap: 7px !important;
+  }
+  html body .workspace > .topbar > .admin-topnav {
+    justify-content: flex-start !important;
+    width: 100% !important;
+  }
+  html body .workspace > .topbar .topnav-trigger {
+    font-size: 11px !important;
+    padding: 0 9px !important;
+  }
+  html body .workspace > .topbar .topnav-dropdown {
+    position: fixed !important;
+    top: auto !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: 65vh !important;
+  }
+}
+</style>
+
 </body>
 </html>
