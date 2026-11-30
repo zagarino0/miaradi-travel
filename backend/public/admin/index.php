@@ -1946,3 +1946,24 @@ table{width:100%;border-collapse:separate!important;border-spacing:0!important}t
  .topbar-actions{margin-left:0!important}
 }
 </style>
+<style id="miaradi-navbar-settings-adjacent-v2">
+/* Keep catalogue settings alongside the section buttons instead of at the far edge */
+.topbar{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center!important;gap:10px!important;padding-inline:24px!important}
+.topbar-left{flex:0 0 auto!important;min-width:max-content!important}
+.admin-topnav{order:0!important;flex:0 1 auto!important;width:auto!important;min-width:0!important}
+.topbar-actions{order:0!important;flex:0 0 auto!important;margin:0!important}
+.topbar-settings-button{margin:0!important}
+.topbar::after{content:none!important;display:none!important}
+@media(max-width:1100px){
+ .topbar{flex-wrap:wrap!important;justify-content:flex-start!important;gap:8px!important;padding:10px 14px!important}
+ .topbar-left{flex:0 0 auto!important}
+ .admin-topnav{order:2!important;flex:1 0 100%!important;width:100%!important;overflow:visible!important}
+ .topbar-actions{order:1!important;margin-left:0!important}
+ .topnav-group{flex:0 0 auto}
+}
+@media(max-width:600px){
+ .admin-topnav{display:flex!important;flex-wrap:wrap!important;overflow:visible!important}
+ .topnav-trigger{white-space:normal!important;max-width:48vw!important}
+ .topbar-actions .topbar-settings-button{max-width:100%!important}
+}
+</style>
