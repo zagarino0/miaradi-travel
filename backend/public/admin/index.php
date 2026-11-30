@@ -788,7 +788,7 @@ html body .miaradi-admin-navbar .miaradi-admin-nav-right a:hover {
 <main id="dashboard" class="hidden">
     <section class="kpi-grid" aria-label="Indicateurs du site"><article class="kpi"><span class="kpi-mark">▦</span><div class="kpi-label">Circuits au catalogue</div><div class="kpi-value" id="kpi-circuits">—</div><div class="kpi-note" id="kpi-circuits-note">Chargement des données</div></article><article class="kpi"><span class="kpi-mark">✉</span><div class="kpi-label">Demandes de devis</div><div class="kpi-value" id="kpi-quotes">—</div><div class="kpi-note">Demandes enregistrées en base</div></article><article class="kpi"><span class="kpi-mark">◷</span><div class="kpi-label">À traiter</div><div class="kpi-value" id="kpi-pending">—</div><div class="kpi-note">Nouvelles demandes et en cours</div></article><article class="kpi"><span class="kpi-mark">✓</span><div class="kpi-label">Clients contactés</div><div class="kpi-value" id="kpi-replied">—</div><div class="kpi-note">Réponses enregistrées</div></article></section>
     <nav class="tabs"><button class="active" data-tab="circuits">Catalogue des circuits</button><button data-tab="quotes">Demandes de devis</button></nav>
-    <section class="panel hidden" id="account-panel"><div class="eyebrow">Espace personnel</div><h2>Mon compte</h2><p class="muted">Gérez votre session d’administration MIARADI-TRAVEL.</p><div class="account-card" style="margin-top:18px;padding:20px;border:1px solid var(--line);border-radius:12px;background:#fff"><h3>Session administrateur</h3><p class="muted">Votre session est actuellement authentifiée.</p><button class="button" type="button" id="account-logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg> Déconnexion</button></div></section>
+    <section class="panel hidden" id="account-panel"><div class="eyebrow">Espace sécurisé</div><h2>Administration du compte</h2><p class="muted">Consultez l’état de votre session et gérez votre accès à l’espace d’administration MIARADI-TRAVEL.</p><div class="account-card"><div class="account-card-icon" aria-hidden="true">♙</div><div class="account-card-copy"><h3>Session administrateur</h3><p class="muted">Votre session est actuellement authentifiée. Déconnectez-vous lorsque vous avez terminé vos opérations.</p></div><button class="button" type="button" id="account-logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg> Déconnexion</button></div></section>
     <p class="notice" id="notice" role="status"></p>
     <section class="panel circuits-workspace" id="circuits-panel">
       <div class="catalogue-heading">
@@ -1234,10 +1234,11 @@ html body .miaradi-admin-navbar .miaradi-admin-nav-right a:hover {
     const tab=button.dataset.tab;
     document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
     const account=tab==='account', quotes=tab==='quotes';
-    const title=account?'Mon compte':quotes?'Demandes de devis':'Catalogue des circuits';
+    $('#dashboard').classList.toggle('account-active',account);
+    const title=account?'Administration':quotes?'Demandes de devis':'Catalogue des circuits';
     $('#breadcrumb-current').textContent=title;
     document.querySelector('.page-heading h1').textContent=title;
-    document.querySelector('.page-heading .eyebrow').textContent=account?'Espace personnel':quotes?'Service clientèle':'Vue d’ensemble';
+    document.querySelector('.page-heading .eyebrow').textContent=account?'Administration':quotes?'Service clientèle':'Vue d’ensemble';
     $('#account-panel').classList.toggle('hidden',!account);
     $('#circuits-panel').classList.toggle('hidden',quotes||account);
     $('#quotes-panel').classList.toggle('hidden',!quotes);
@@ -3175,5 +3176,50 @@ html body .workspace {
   }
 }
 </style>
+
+<style id="miaradi-admin-account-page-v1">
+/* La rubrique Administration devient une page dédiée, sans indicateurs ni raccourcis du tableau de bord. */
+#dashboard.account-active > .kpi-grid,
+#dashboard.account-active > nav.tabs { display: none !important; }
+#dashboard.account-active > .page-heading { margin-bottom: 22px; }
+#dashboard.account-active #account-panel {
+  display: block;
+  max-width: 900px;
+  margin-top: 0;
+  padding: clamp(22px, 4vw, 36px);
+  border-radius: 16px;
+}
+#dashboard.account-active #account-panel[hidden],
+#dashboard.account-active #account-panel.hidden { display: none !important; }
+#account-panel > h2 { margin-top: 6px; font-size: clamp(22px, 3vw, 28px); }
+#account-panel > p { max-width: 650px; line-height: 1.75; }
+#account-panel .account-card {
+  display: grid;
+  grid-template-columns: 48px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 18px;
+  margin-top: 26px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fcfbfe;
+}
+#account-panel .account-card-icon {
+  width: 46px; height: 46px; display: grid; place-items: center;
+  border-radius: 13px; background: #f2edff; color: #7568d8; font-size: 22px;
+}
+#account-panel .account-card-copy h3 { margin: 0 0 6px; font-size: 15px; }
+#account-panel .account-card-copy p { margin: 0; line-height: 1.65; }
+#account-panel #account-logout { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap; }
+#account-panel #account-logout svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 600px) {
+  #dashboard.account-active #account-panel { padding: 20px 15px; }
+  #account-panel .account-card { grid-template-columns: 40px minmax(0,1fr); gap: 12px; padding: 16px; }
+  #account-panel .account-card-icon { width: 40px; height: 40px; }
+  #account-panel .account-card-copy { min-width: 0; }
+  #account-panel #account-logout { grid-column: 1 / -1; width: 100%; }
+}
+</style>
+
 </body>
 </html>
