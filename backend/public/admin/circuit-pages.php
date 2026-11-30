@@ -10,86 +10,8 @@ $geoRegions = $geoRegistry['regions'] ?? [];
 :root{--red:#922D20;--paper:#f7f6fb;--ink:#292633;--muted:#898596;--line:#e9e6ef;--lav:#f2edff;--purple:#7061d3}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:2}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.06em}.brand img{width:42px;height:42px;object-fit:contain;background:#fbf4f0;border-radius:12px;padding:4px}.brand small{display:block;font-size:9px;color:#9993a4;letter-spacing:.16em}.top a{color:var(--red);text-decoration:none;font-weight:700}.wrap{max-width:1450px;margin:auto;padding:30px 26px 70px}.heading{position:sticky;top:70px;z-index:6;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px;padding:12px 0;background:var(--paper);border-bottom:1px solid var(--line)}.eyebrow{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--red);font-weight:800}.heading h1{font-size:30px;letter-spacing:-.04em;margin:5px 0}.heading p{margin:0;color:var(--muted)}.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px;align-items:start}.layout>.panel{position:sticky;top:164px;max-height:calc(100vh - 180px);overflow-y:auto;overscroll-behavior:contain}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 22px #30205a05}.panel h2{position:sticky;top:-22px;z-index:3;background:#fff;font-size:19px;margin:-22px -22px 15px;padding:22px 22px 12px;border-radius:16px 16px 0 0;border-bottom:1px solid var(--line)}.list{display:grid;gap:8px}.page-item{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px;color:var(--ink)}.page-item.active,.page-item:hover{border-color:#cfc6fa;background:#f7f4ff}.page-item strong{display:block;font-size:13px}.page-item small{color:var(--muted);display:block;margin-top:3px}.empty{color:var(--muted);font-size:12px;padding:15px 0}.btn{border:1px solid var(--red);background:var(--red);color:#fff;border-radius:10px;padding:10px 14px;font-weight:750;font-size:12px}.btn:hover{filter:brightness(.94)}.btn.secondary{background:#fff;border-color:var(--line);color:#5e596b}.btn.soft{background:var(--lav);border-color:var(--lav);color:var(--purple)}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.field{display:grid;gap:6px;margin:13px 0;font-weight:700;font-size:12px}.field input,.field select,.field textarea{width:100%;border:1px solid #e4e0ea;background:#fdfcff;border-radius:9px;padding:11px 12px;color:var(--ink);font-weight:400;min-width:0}.field textarea{min-height:90px;resize:vertical}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.separator{height:1px;background:var(--line);margin:22px 0}.day{border:1px solid var(--line);border-radius:13px;padding:16px;margin:13px 0;background:#fff}.day-content[hidden]{display:none}.day-toggle{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--ink);font-weight:800;padding:8px 0;text-align:left}.day-toggle .chevron{display:inline-block;transition:transform .18s}.day.is-collapsed .day-toggle .chevron{transform:rotate(-90deg)}#add-day{position:fixed;right:22px;bottom:92px;z-index:25;box-shadow:0 6px 20px #30205a25}.images>.day-head{position:sticky;top:76px;z-index:4;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);padding:8px 0;border-bottom:1px solid var(--line)}.images>.day-head .add-image{box-shadow:0 4px 14px #30205a12}.day-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}.day-head strong{font-size:14px}.image-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;gap:8px;align-items:end}.image-file{display:none}.image-preview{display:block;max-width:190px;max-height:110px;object-fit:cover;border-radius:8px;margin-top:6px}.hero-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hero-preview{display:block;max-width:220px;max-height:130px;object-fit:cover;border-radius:8px;margin-top:8px}.notice{min-height:22px;margin:10px 0;color:var(--red);font-weight:700;font-size:12px}.help{font-size:11px;color:var(--muted);font-weight:400}.toggle{display:flex;align-items:center;gap:9px;font-weight:700;font-size:12px}.toggle input{width:17px;height:17px;accent-color:var(--red)}.tag{display:inline-flex;padding:4px 8px;background:#eaf7ef;color:#23824b;border-radius:7px;font-size:10px;font-weight:800}.preview-link{display:inline-block;margin-top:10px;color:var(--red);font-weight:750;text-decoration:none}.hidden{display:none!important}.form-actions{position:sticky;bottom:10px;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);padding:12px;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #30205a18;margin:18px -4px 12px}.form-actions .btn{min-height:42px}@media(max-width:600px){.wrap{padding:18px 14px 70px}.heading{top:70px;gap:10px;padding:10px 0}.heading h1{font-size:23px}.layout{grid-template-columns:minmax(0,1fr)}.layout>.panel{top:150px;max-height:34vh}.form-actions{bottom:6px;padding:9px;gap:6px}.form-actions .btn{flex:1}}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.top{padding:0 13px}.wrap{padding:20px 12px 115px}.panel{padding:16px}.heading{display:block}.heading h1{font-size:25px}.grid2,.image-row{grid-template-columns:1fr}.list{grid-template-columns:1fr}#add-day{right:12px;bottom:104px;max-width:calc(100vw - 24px)}}
-</style><style>
-.miaradi-global-rail{position:fixed;inset:0 auto 0 0;width:58px;z-index:9999;box-sizing:border-box;background:#111;color:#fff;display:flex;flex-direction:column;align-items:stretch;padding:9px 4px;box-shadow:2px 0 12px #0000000d}
-.miaradi-global-brand{height:49px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid #303030}
-.miaradi-global-brand img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:9px}
-.miaradi-global-icons{display:flex;flex-direction:column;gap:8px}
-.miaradi-global-icons a,.miaradi-global-icons button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 1px;border:0;border-radius:9px;background:transparent;color:#d9d9df;text-decoration:none;font:inherit;cursor:pointer}
-.miaradi-global-icons span{font-size:20px;line-height:1}.miaradi-global-icons small{font-size:8px;line-height:1.1;text-align:center;color:inherit}
-.miaradi-global-icons a:hover,.miaradi-global-icons button:hover,.miaradi-global-icons button.active,.miaradi-global-icons button:focus-visible{background:#292929;color:#fff;box-shadow:inset 3px 0 #922d20;outline:0}
-.miaradi-global-flyout{position:absolute;left:58px;top:68px;width:246px;box-sizing:border-box;display:none;flex-direction:column;gap:4px;padding:12px;background:#fff;color:#343143;border:1px solid #eeeaf3;border-left:0;border-radius:0 12px 12px 0;box-shadow:0 10px 28px #17102020}
-.miaradi-global-rail:has([data-menu="catalogue"]:hover) [data-flyout="catalogue"],.miaradi-global-rail:has([data-menu="requests"]:hover) [data-flyout="requests"],.miaradi-global-rail:has([data-menu="pages"]:hover) [data-flyout="pages"],.miaradi-global-rail:has([data-menu="admin"]:hover) [data-flyout="admin"],.miaradi-global-rail[data-open-menu="catalogue"] [data-flyout="catalogue"],.miaradi-global-rail[data-open-menu="requests"] [data-flyout="requests"],.miaradi-global-rail[data-open-menu="pages"] [data-flyout="pages"],.miaradi-global-rail[data-open-menu="admin"] [data-flyout="admin"],.miaradi-global-rail:has([data-menu="catalogue"]:focus-visible) [data-flyout="catalogue"],.miaradi-global-rail:has([data-menu="requests"]:focus-visible) [data-flyout="requests"],.miaradi-global-rail:has([data-menu="pages"]:focus-visible) [data-flyout="pages"],.miaradi-global-rail:has([data-menu="admin"]:focus-visible) [data-flyout="admin"]{display:flex}
-.miaradi-global-flyout strong{padding:8px 9px 12px;margin-bottom:3px;border-bottom:1px solid #eeeaf3;font-size:14px}
-.miaradi-global-flyout a{padding:10px 9px;border-radius:8px;color:#686579;text-decoration:none;font-size:13px;line-height:1.3}
-.miaradi-global-flyout a:hover{background:#f2edff;color:#6254ca}.miaradi-global-flyout hr{width:100%;border:0;border-top:1px solid #eeeaf3;margin:5px 0}
-body{padding-left:58px!important}
-@media(max-width:760px){.miaradi-global-rail{width:50px;padding:8px 3px}.miaradi-global-brand{height:42px}.miaradi-global-brand img{width:34px;height:34px}.miaradi-global-icons a,.miaradi-global-icons button{min-height:48px}.miaradi-global-flyout{left:50px;width:min(246px,calc(100vw - 50px))}body{padding-left:50px!important}}
-
-/* Navigation mobile des pages détaillées : header lisible et sans rail latéral. */
-@media (max-width: 760px) {
-  html body { padding-left: 0 !important; margin-left: 0 !important; }
-  html body aside#miaradi-global-rail,
-  html body .miaradi-global-rail,
-  html body .miaradi-global-flyout { display: none !important; visibility: hidden !important; pointer-events: none !important; }
-  html body > .top {
-    position: relative !important;
-    top: auto !important;
-    height: auto !important;
-    min-height: 64px;
-    width: 100% !important;
-    padding: 10px 12px !important;
-    gap: 8px 12px !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-  }
-  html body > .top .brand { flex: 1 1 135px; min-width: 0; gap: 8px; }
-  html body > .top .brand img { width: 34px; height: 34px; flex: 0 0 34px; }
-  html body > .top .brand > div { min-width: 0; overflow-wrap: anywhere; }
-  html body > .top .brand small { font-size: 8px; line-height: 1.35; letter-spacing: .1em; }
-  html body > .top > a,
-  html body > .top > .top-actions { flex: 0 1 auto; max-width: 100%; font-size: 12px; }
-  html body > .wrap { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
-}
 </style></head><body>
-<?php require_once __DIR__ . '/_navbar.php'; ?><aside class="miaradi-global-rail" id="miaradi-global-rail" aria-label="Navigation administration">
-<a class="miaradi-global-brand" href="index.php" title="Tableau de bord"><img src="../../../assets/miaradi-logo.png" alt="MIARADI"></a>
-<nav class="miaradi-global-icons">
-<button type="button" class="miaradi-global-trigger" data-menu="catalogue" aria-label="Catalogue et médias" title="Catalogue et médias"><span>▦</span><small>Catalogue</small></button>
-<button type="button" class="miaradi-global-trigger" data-menu="requests" aria-label="Demandes clients" title="Demandes clients"><span>✉</span><small>Demandes</small></button>
-<button type="button" class="miaradi-global-trigger active" data-menu="pages" aria-label="Pages du site à modifier" title="Pages du site"><span>✎</span><small>Pages</small></button>
-<button type="button" class="miaradi-global-trigger" data-menu="admin" aria-label="Administration" title="Administration"><span>⚙</span><small>Admin</small></button>
-</nav>
-<div class="miaradi-global-flyout" data-flyout="catalogue">
-<strong>Catalogue & médias</strong>
-<a href="index.php">Tableau de bord / Catalogue des circuits</a>
-<a href="circuit-pages.php">Pages détaillées des circuits</a>
-<a href="gallery.php">Galerie médias</a>
-<a href="network.php">Images du réseau local</a>
-</div>
-<div class="miaradi-global-flyout" data-flyout="requests">
-<strong>Demandes clients</strong>
-<a href="index.php#quotes">Demandes de devis</a>
-<a href="index.php#quotes">Suivi des demandes</a>
-</div>
-<div class="miaradi-global-flyout" data-flyout="pages">
-<strong>Pages du site à modifier</strong>
-<a href="content.php">Page d’accueil</a>
-<a href="about-content.php">Page À propos</a>
-<a href="engagement-pages.php">Pages des engagements</a>
-<a href="footer-partners.php">Partenaires du pied de page</a>
-<a href="privacy-policy.php">Politique de confidentialité</a>
-<a href="circuit-pages.php">Pages détaillées des circuits</a>
-<a href="gallery.php">Galerie médias</a>
-</div>
-<div class="miaradi-global-flyout" data-flyout="admin">
-<strong>Administration</strong>
-<a href="users.php">Utilisateurs et rôles</a>
-<a href="network.php">Images du réseau local</a>
-<a href="index.php">Retour au tableau de bord</a>
-<a href="index.php">Mon compte</a>
-</div>
-</aside>
+<?php require_once __DIR__ . '/_navbar.php'; ?>
 <header class="top"><div class="brand"><img src="../../../assets/miaradi-logo.png" alt=""><span>MIARADI<small>ESPACE ADMIN · PAGES CIRCUITS</small></span></div><div class="toolbar"><a href="index.php">← Retour à l’administration</a></div></header>
 <main class="wrap"><div class="heading"><div><div class="eyebrow">Éditeur de pages de voyage</div><h1>Pages détaillées des circuits</h1><p>Créez des pages immersives avec une introduction, un hero et un programme jour par jour.</p></div><button class="btn" id="new-page">＋ Nouvelle page</button></div>
 <div id="global-notice" class="notice hidden" role="status" aria-live="polite"></div><datalist id="geo-destination-list"><?php foreach ($geoDestinations as $destination): ?><option value="<?= htmlspecialchars((string)$destination['name'], ENT_QUOTES, 'UTF-8') ?>"></option><?php endforeach; ?><?php foreach ($geoRegions as $region): ?><option value="<?= htmlspecialchars((string)$region['name'], ENT_QUOTES, 'UTF-8') ?>"></option><?php endforeach; ?></datalist><button type="button" id="toggle-saved-pages" class="toggle-saved-pages" aria-expanded="false">Afficher les pages enregistrées</button><div class="layout"><aside class="panel" id="saved-pages-panel"><h2>Pages enregistrées</h2><div id="pages-list" class="list"><div class="empty">Chargement…</div></div><div class="separator"></div><p class="help">Une page détaillée est associée à un circuit du catalogue. Le contenu peut rester en brouillon jusqu’à sa publication.</p></aside>
@@ -227,17 +149,6 @@ $('#delete').addEventListener('click',async()=>{if(!selected||!confirm('Supprime
 
 document.addEventListener('change',event=>{const input=event.target;if(!input.matches('.day-location'))return;const section=input.closest('.day');if(!section)return;const name=input.value.trim().toLocaleLowerCase('fr');const destinations=<?=json_encode(array_map(static fn($d)=>['name'=>$d['name'],'lat'=>$d['lat'],'lng'=>$d['lng'],'keys'=>$d['keys']??[]],$geoDestinations),JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)?>;const regions=<?=json_encode(array_map(static fn($g)=>['name'=>$g['name'],'capital'=>$g['capital'],'lat'=>$g['lat'],'lng'=>$g['lng']],$geoRegions),JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)?>;const destination=destinations.find(d=>[d.name,...d.keys].some(k=>String(k).toLocaleLowerCase('fr')===name));const region=regions.find(r=>r.name.toLocaleLowerCase('fr')===name||r.capital.toLocaleLowerCase('fr')===name);const point=destination||region;if(point){section.querySelector('.day-lat').value=point.lat;section.querySelector('.day-lng').value=point.lng;}});
 load();
-})();
-</script><script>
-(()=>{const rail=document.getElementById('miaradi-global-rail');if(!rail)return;
-const triggers=[...rail.querySelectorAll('[data-menu]')];
-triggers.forEach(button=>button.addEventListener('click',()=>{
- const key=button.dataset.menu;
- const next=rail.dataset.openMenu===key?'':key;
- rail.dataset.openMenu=next;
- triggers.forEach(item=>item.classList.toggle('active',item.dataset.menu===next || (!next && item.dataset.menu==='pages')));
-}));
-document.addEventListener('keydown',event=>{if(event.key==='Escape'){delete rail.dataset.openMenu;}});
 })();
 </script></body></html>
 <style>
