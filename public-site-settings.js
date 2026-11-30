@@ -31,20 +31,52 @@
         }
         label.textContent = s.footer_text;
       }
-      const footerBrandBlock = document.querySelector(".footer-brand-block");
-      if (footerBrandBlock && (s.address || s.city || s.country || s.public_email || s.phone)) {
-        let contacts = footerBrandBlock.querySelector(".site-settings-contact");
-        if (!contacts) {
-          contacts = document.createElement("div");
-          contacts.className = "site-settings-contact";
-          contacts.style.cssText = "display:grid;gap:5px;margin-top:12px;font-size:13px";
-          footerBrandBlock.append(contacts);
+      const footer = document.querySelector(".site-footer");
+      if (footer) {
+        let details = footer.querySelector(".site-settings-footer");
+        if (!details) {
+          details = document.createElement("div");
+          details.className = "container site-settings-footer";
+          details.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding-top:18px;padding-bottom:18px;border-top:1px solid #e8ded6;font-size:13px";
+          const bottom = footer.querySelector(".footer-bottom");
+          if (bottom) footer.insertBefore(details, bottom);
+          else footer.append(details);
         }
-        contacts.replaceChildren();
+        details.replaceChildren();
+        const info = document.createElement("div");
+        info.style.cssText = "display:grid;gap:5px";
+        const agency = s.agency_name || "MIARADI-TRAVEL";
+        const title = document.createElement("strong");
+        title.textContent = agency;
+        info.append(title);
         const location = [s.address, s.city, s.country].filter(Boolean).join(", ");
-        if (location) { const p=document.createElement("p"); p.textContent=location; p.style.margin="0"; contacts.append(p); }
-        if (s.public_email) { const a=document.createElement("a"); a.href="mailto:"+s.public_email; a.textContent=s.public_email; contacts.append(a); }
-        if (s.phone) { const a=document.createElement("a"); a.href="tel:"+s.phone.replace(/[^\d+]/g,""); a.textContent=s.phone; contacts.append(a); }
+        if (location) { const p=document.createElement("p"); p.textContent=location; p.style.margin="0"; info.append(p); }
+        if (s.phone) { const p=document.createElement("p"); p.style.margin="0"; const a=document.createElement("a"); a.href="tel:"+s.phone.replace(/[^\\d+]/g,""); a.textContent=s.phone; p.append(a); info.append(p); }
+        const languages = Array.isArray(s.enabled_languages) ? s.enabled_languages : ["fr","en"];
+        if (languages.length) {
+          const p=document.createElement("p"); p.style.margin="0";
+          p.textContent="Langues : "+languages.map(code => ({fr:"Français",en:"English",mg:"Malagasy"}[String(code).toLowerCase()] || String(code).toUpperCase()).join(" · "));
+          info.append(p);
+        }
+        details.append(info);
+        const socials = document.createElement("div");
+        socials.style.cssText = "display:flex;flex-wrap:wrap;gap:12px";
+        [["Facebook",s.facebook_url],["Instagram",s.instagram_url],["LinkedIn",s.linkedin_url]].forEach(([label,url]) => {
+          if (!url) return;
+          try { const parsed=new URL(url); if (!["https:","http:"].includes(parsed.protocol)) return; } catch (_) { return; }
+          const a=document.createElement("a"); a.href=url; a.textContent=label; a.target="_blank"; a.rel="noopener noreferrer"; socials.append(a);
+        });
+        if (socials.childElementCount) details.append(socials);
+      }
+      const footerBottom = document.querySelector(".site-footer .footer-bottom");
+      if (footerBottom && s.footer_text) {
+        let label = footerBottom.querySelector("[data-site-footer-text]");
+        if (!label) {
+          label = document.createElement("span");
+          label.dataset.siteFooterText = "";
+          footerBottom.prepend(label);
+        }
+        label.textContent = s.footer_text;
       }
       const whatsapp = document.querySelector(".miaradi-floating-contact");
       const number = cleanPhone(s.whatsapp);
