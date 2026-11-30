@@ -1,0 +1,104 @@
+<?php
+declare(strict_types=1);
+?>
+<style id="miaradi-admin-shared-navbar">
+  :root{--miaradi-nav-ink:#34312f;--miaradi-nav-muted:#77716c;--miaradi-nav-line:#ece8e4;--miaradi-nav-hover:#f7f3f0;--miaradi-nav-accent:#922d20}
+  body{padding-left:0!important}
+  .miaradi-global-rail{display:none!important}
+  .layout:has(>.side){display:block!important}
+  .layout>.side{display:none!important}
+  .miaradi-admin-navbar{position:sticky;top:0;z-index:10000;display:grid;grid-template-columns:minmax(120px,1fr) auto minmax(120px,1fr);align-items:center;gap:16px;width:100%;min-height:68px;padding:10px clamp(14px,2.5vw,36px);box-sizing:border-box;background:rgba(255,255,255,.97);border-bottom:1px solid var(--miaradi-nav-line);backdrop-filter:blur(12px);font:600 12px/1.2 Inter,"Segoe UI",system-ui,sans-serif;color:var(--miaradi-nav-ink)}
+  .miaradi-admin-navbar *{box-sizing:border-box}
+  .miaradi-admin-brand{display:inline-flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;white-space:nowrap}
+  .miaradi-admin-brand img{display:block;width:40px;height:40px;object-fit:contain;border-radius:9px;background:#fff}
+  .miaradi-admin-brand-label{display:flex;flex-direction:column;gap:3px;letter-spacing:.08em;font-weight:850}
+  .miaradi-admin-brand-label small{color:var(--miaradi-nav-muted);font-size:9px;letter-spacing:.14em}
+  .miaradi-admin-menu{display:flex;align-items:center;justify-content:center;gap:clamp(4px,.65vw,10px);min-width:0;margin:0;padding:0;list-style:none}
+  .miaradi-admin-menu-item{position:relative;display:flex;align-items:center;height:44px;flex:0 0 auto}
+  .miaradi-admin-menu-trigger,.miaradi-admin-menu-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--miaradi-nav-ink);font:inherit;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+  .miaradi-admin-menu-icon{display:inline-flex;align-items:center;justify-content:center;width:17px;flex:0 0 17px;font-size:15px;line-height:1;color:var(--miaradi-nav-muted)}
+  .miaradi-admin-menu-trigger:hover,.miaradi-admin-menu-trigger:focus-visible,.miaradi-admin-menu-item:hover>.miaradi-admin-menu-trigger,.miaradi-admin-menu-item:focus-within>.miaradi-admin-menu-trigger,.miaradi-admin-menu-item.is-active>.miaradi-admin-menu-trigger,.miaradi-admin-menu-link:hover,.miaradi-admin-menu-link:focus-visible{background:var(--miaradi-nav-hover);color:var(--miaradi-nav-accent);outline:none}
+  .miaradi-admin-dropdown{position:absolute;top:calc(100% + 1px);left:0;display:none;flex-direction:column;gap:3px;min-width:255px;max-width:min(340px,calc(100vw - 24px));padding:8px;background:#fff;border:1px solid var(--miaradi-nav-line);border-radius:12px;box-shadow:0 16px 36px rgba(35,27,22,.14)}
+  .miaradi-admin-menu-item:hover>.miaradi-admin-dropdown,.miaradi-admin-menu-item:focus-within>.miaradi-admin-dropdown,.miaradi-admin-menu-item[aria-expanded="true"]>.miaradi-admin-dropdown{display:flex}
+  .miaradi-admin-dropdown a{display:flex;align-items:center;gap:10px;min-height:40px;padding:9px 11px;border:0;border-radius:8px;background:transparent;color:var(--miaradi-nav-ink);font-size:12px;font-weight:550;line-height:1.35;text-decoration:none}
+  .miaradi-admin-dropdown a:hover,.miaradi-admin-dropdown a:focus-visible,.miaradi-admin-dropdown a[aria-current="page"]{background:var(--miaradi-nav-hover);color:var(--miaradi-nav-accent);outline:none}
+  .miaradi-admin-dropdown .miaradi-nav-section{padding:8px 11px 5px;color:var(--miaradi-nav-muted);font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+  .miaradi-admin-nav-right{display:flex;justify-content:flex-end;align-items:center;min-width:0}
+  .miaradi-admin-nav-right a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 10px;border-radius:9px;color:var(--miaradi-nav-ink);text-decoration:none;white-space:nowrap}
+  .miaradi-admin-nav-right a:hover{background:var(--miaradi-nav-hover);color:var(--miaradi-nav-accent)}
+  @media(max-width:1050px){.miaradi-admin-navbar{grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:8px 12px}.miaradi-admin-navbar>nav{min-width:0;overflow:visible}.miaradi-admin-menu{grid-column:auto;grid-row:auto;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;scrollbar-width:thin;max-width:100%}.miaradi-admin-nav-right{grid-column:3;grid-row:1}.miaradi-admin-brand-label{display:none}.miaradi-admin-menu-trigger,.miaradi-admin-menu-link{padding:0 9px;font-size:11px}.miaradi-admin-nav-right a{padding:0 6px;font-size:11px}}
+  @media(max-width:560px){.miaradi-admin-navbar{gap:5px}.miaradi-admin-menu{gap:2px}.miaradi-admin-menu-trigger,.miaradi-admin-menu-link{gap:6px;padding:0 9px;font-size:11px}.miaradi-admin-menu-icon{width:15px;flex-basis:15px}.miaradi-admin-dropdown{position:fixed;top:auto;left:8px;right:8px;max-width:none;max-height:65vh;overflow:auto}.miaradi-admin-nav-right a{font-size:11px}}
+  @media(prefers-reduced-motion:reduce){.miaradi-admin-menu-trigger,.miaradi-admin-menu-link{transition:none}}
+</style>
+<header class="miaradi-admin-navbar" aria-label="Navigation principale de l'administration MIARADI">
+  <a class="miaradi-admin-brand" href="index.php" title="Tableau de bord MIARADI">
+    <img src="../../../assets/miaradi-logo.png" alt="MIARADI">
+    <span class="miaradi-admin-brand-label">MIARADI<small>ESPACE ADMIN</small></span>
+  </a>
+  <nav aria-label="Menu principal">
+    <ul class="miaradi-admin-menu">
+      <li class="miaradi-admin-menu-item">
+        <button class="miaradi-admin-menu-trigger" type="button"><span class="miaradi-admin-menu-icon" aria-hidden="true">▦</span>Catalogue &amp; médias</button>
+        <div class="miaradi-admin-dropdown">
+          <span class="miaradi-nav-section">Catalogue</span>
+          <a href="index.php">Catalogue des circuits</a>
+          <a href="circuit-pages.php">Pages détaillées des circuits</a>
+          <a href="gallery.php">Galerie médias</a>
+          <a href="network.php">Images du réseau local</a>
+        </div>
+      </li>
+      <li class="miaradi-admin-menu-item">
+        <button class="miaradi-admin-menu-trigger" type="button"><span class="miaradi-admin-menu-icon" aria-hidden="true">✉</span>Demandes clients</button>
+        <div class="miaradi-admin-dropdown">
+          <a href="index.php#quotes">Demandes de devis</a>
+          <a href="index.php#quotes">Suivi des demandes</a>
+        </div>
+      </li>
+      <li class="miaradi-admin-menu-item">
+        <button class="miaradi-admin-menu-trigger" type="button"><span class="miaradi-admin-menu-icon" aria-hidden="true">✎</span>Pages du site</button>
+        <div class="miaradi-admin-dropdown">
+          <span class="miaradi-nav-section">Contenu du site</span>
+          <a href="content.php">Page d’accueil</a>
+          <a href="about-content.php">Page À propos</a>
+          <a href="engagement-pages.php">Pages des engagements</a>
+          <a href="footer-partners.php">Partenaires du pied de page</a>
+          <a href="privacy-policy.php">Politique de confidentialité</a>
+        </div>
+      </li>
+      <li class="miaradi-admin-menu-item">
+        <button class="miaradi-admin-menu-trigger" type="button"><span class="miaradi-admin-menu-icon" aria-hidden="true">⚙</span>Administration</button>
+        <div class="miaradi-admin-dropdown">
+          <a href="users.php">Gestion des utilisateurs</a>
+          <a href="network.php">Images du réseau local</a>
+          <a href="login.php">Connexion / déconnexion</a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+  <div class="miaradi-admin-nav-right"><a href="index.php"><span class="miaradi-admin-menu-icon" aria-hidden="true">⌂</span>Tableau de bord</a></div>
+</header>
+<script>
+(() => {
+  const nav = document.querySelector('.miaradi-admin-navbar');
+  if (!nav) return;
+  const current = new URL(window.location.href);
+  nav.querySelectorAll('.miaradi-admin-dropdown a').forEach(link => {
+    const target = new URL(link.href, window.location.href);
+    if (target.pathname === current.pathname && (!target.hash || target.hash === current.hash)) {
+      link.setAttribute('aria-current', 'page');
+      link.closest('.miaradi-admin-menu-item')?.classList.add('is-active');
+    }
+  });
+  nav.querySelectorAll('.miaradi-admin-menu-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.miaradi-admin-menu-item');
+      const open = item.getAttribute('aria-expanded') === 'true';
+      nav.querySelectorAll('.miaradi-admin-menu-item').forEach(other => other.setAttribute('aria-expanded', 'false'));
+      item.setAttribute('aria-expanded', String(!open));
+    });
+  });
+  document.addEventListener('click', event => {
+    if (!nav.contains(event.target)) nav.querySelectorAll('.miaradi-admin-menu-item').forEach(item => item.setAttribute('aria-expanded', 'false'));
+  });
+})();
+</script>

@@ -669,6 +669,57 @@ html body .workspace > .topbar .topnav-dropdown {
 }
 </style>
 
+
+<style id="miaradi-navbar-final-layout-fix">
+  html body .app-shell>.workspace>.topbar{
+    position:sticky!important;top:0!important;z-index:9000!important;
+    display:grid!important;grid-template-columns:minmax(145px,1fr) auto minmax(190px,1fr)!important;
+    align-items:center!important;justify-content:initial!important;gap:12px!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    height:auto!important;min-height:64px!important;padding:10px clamp(12px,2vw,28px)!important;
+    box-sizing:border-box!important;overflow:visible!important;
+  }
+  html body .app-shell>.workspace>.topbar>.topbar-left{grid-column:1;grid-row:1;min-width:0!important;height:40px!important}
+  html body .app-shell>.workspace>.topbar>.admin-topnav{
+    grid-column:2;grid-row:1;display:flex!important;flex:0 1 auto!important;
+    flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;
+    justify-content:center!important;gap:clamp(2px,.45vw,8px)!important;
+    width:max-content!important;min-width:0!important;max-width:100%!important;height:44px!important;
+    margin:0 auto!important;overflow:visible!important;
+  }
+  html body .app-shell>.workspace>.topbar>.topbar-actions{grid-column:3;grid-row:1;justify-self:end;min-width:0!important;height:44px!important;margin:0!important}
+  html body .app-shell>.workspace>.topbar .topnav-group{height:44px!important;min-width:0!important}
+  html body .app-shell>.workspace>.topbar .topnav-trigger,
+  html body .app-shell>.workspace>.topbar .topbar-settings-button{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    height:44px!important;min-height:44px!important;padding:0 10px!important;margin:0!important;
+    border:0!important;border-radius:9px!important;background:transparent!important;
+    color:#34312f!important;box-shadow:none!important;font-size:12px!important;
+    line-height:1!important;white-space:nowrap!important;
+  }
+  html body .app-shell>.workspace>.topbar .topnav-trigger:hover,
+  html body .app-shell>.workspace>.topbar .topnav-trigger:focus-visible,
+  html body .app-shell>.workspace>.topbar .topnav-group:hover>.topnav-trigger,
+  html body .app-shell>.workspace>.topbar .topnav-group:focus-within>.topnav-trigger,
+  html body .app-shell>.workspace>.topbar .topnav-group.is-open>.topnav-trigger,
+  html body .app-shell>.workspace>.topbar .topbar-settings-button:hover{
+    background:#f7f3f0!important;color:#922d20!important;
+  }
+  html body .app-shell>.workspace>.topbar .topnav-dropdown{z-index:10001!important;top:calc(100% + 1px)!important}
+  @media(max-width:1100px) and (min-width:851px){
+    html body .app-shell>.workspace>.topbar{grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important}
+    html body .app-shell>.workspace>.topbar>.topbar-left{grid-column:1;grid-row:1}
+    html body .app-shell>.workspace>.topbar>.admin-topnav{grid-column:1/-1;grid-row:2;justify-self:center;width:100%!important;overflow-x:auto!important;justify-content:center!important}
+    html body .app-shell>.workspace>.topbar>.topbar-actions{grid-column:2;grid-row:1}
+  }
+  @media(max-width:850px){
+    html body .app-shell>.workspace>.topbar{display:flex!important;flex-wrap:wrap!important;gap:5px!important;min-height:0!important}
+    html body .app-shell>.workspace>.topbar>.topbar-left{flex:1 1 auto!important}
+    html body .app-shell>.workspace>.topbar>.topbar-actions{margin-left:auto!important}
+    html body .app-shell>.workspace>.topbar>.admin-topnav{order:3!important;flex:1 0 100%!important;width:100%!important;max-width:100%!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:visible!important}
+  }
+</style>
+
 </head>
 <body>
 <div class="app-shell">

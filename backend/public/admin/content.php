@@ -26,6 +26,7 @@ foreach ($images as $image) $imageByKey[$image[0]] = $image;
 .miaradi-global-flyout strong{padding:8px 9px 12px;margin-bottom:3px;border-bottom:1px solid #eeeaf3;font-size:14px}.miaradi-global-flyout a{padding:10px 9px;border-radius:8px;color:#686579;text-decoration:none;font-size:13px;line-height:1.3}.miaradi-global-flyout a:hover{background:#f2edff;color:#6254ca}
 body{padding-left:58px!important}@media(max-width:760px){.miaradi-global-rail{width:50px;padding:8px 3px}.miaradi-global-brand{height:42px}.miaradi-global-brand img{width:34px;height:34px}.miaradi-global-icons a,.miaradi-global-icons button{min-height:48px}.miaradi-global-flyout{left:50px;width:min(246px,calc(100vw - 50px))}body{padding-left:50px!important}}
 </style></head><body>
+<?php require_once __DIR__ . '/_navbar.php'; ?>
 <aside class="miaradi-global-rail" id="miaradi-global-rail" aria-label="Navigation administration">
 <a class="miaradi-global-brand" href="index.php" title="Tableau de bord"><img src="../../../assets/miaradi-logo.png" alt="MIARADI"></a>
 <nav class="miaradi-global-icons">

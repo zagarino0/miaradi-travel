@@ -51,7 +51,8 @@ body{padding-left:58px!important}
   html body > .top > .top-actions { flex: 0 1 auto; max-width: 100%; font-size: 12px; }
   html body > .wrap { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
 }
-</style></head><body><aside class="miaradi-global-rail" id="miaradi-global-rail" aria-label="Navigation administration">
+</style></head><body>
+<?php require_once __DIR__ . '/_navbar.php'; ?><aside class="miaradi-global-rail" id="miaradi-global-rail" aria-label="Navigation administration">
 <a class="miaradi-global-brand" href="index.php" title="Tableau de bord"><img src="../../../assets/miaradi-logo.png" alt="MIARADI"></a>
 <nav class="miaradi-global-icons">
 <button type="button" class="miaradi-global-trigger" data-menu="catalogue" aria-label="Catalogue et médias" title="Catalogue et médias"><span>▦</span><small>Catalogue</small></button>
