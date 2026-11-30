@@ -83,6 +83,15 @@ try {
 
     $quoteId = (int) $pdo->lastInsertId();
     $mailTo = app_env('MAIL_TO');
+    // Prefer the recipient configured in the administration page; keep MAIL_TO as a safe fallback.
+    try {
+        $settingsMail = $pdo->query("SELECT setting_value FROM miaradi_site_settings WHERE setting_key = 'quote_email' LIMIT 1")->fetchColumn();
+        if (is_string($settingsMail) && filter_var($settingsMail, FILTER_VALIDATE_EMAIL)) {
+            $mailTo = $settingsMail;
+        }
+    } catch (Throwable $settingsException) {
+        // Older installations may not have migration 021 yet; environment configuration remains available.
+    }
     $mailFrom = app_env('MAIL_FROM');
     if ($mailTo && filter_var($mailTo, FILTER_VALIDATE_EMAIL) && $mailFrom && filter_var($mailFrom, FILTER_VALIDATE_EMAIL)) {
         $subject = ($language === 'en' ? 'New MIARADI travel quote request #' : 'Nouvelle demande de devis MIARADI n°') . $quoteId;
