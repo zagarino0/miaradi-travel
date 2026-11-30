@@ -1199,7 +1199,93 @@ document.querySelectorAll('#admin-sidebar .side-section-toggle').forEach(toggle 
    collapse.setAttribute('aria-label',collapsed?'Afficher le panneau':'Réduire le panneau');
  });
 })();
-</script></body>
+</script>
+<style id="miaradi-navbar-force-final">
+/* FINAL OVERRIDE: one row, natural order, equal-height buttons, scroll instead of wrapping. */
+.workspace > .topbar {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 64px !important;
+  padding: 10px 20px !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  white-space: nowrap !important;
+}
+.workspace > .topbar > .topbar-left {
+  order: 0 !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  width: max-content !important;
+  min-width: max-content !important;
+  height: 40px !important;
+  overflow: visible !important;
+}
+.workspace > .topbar > .admin-topnav {
+  order: 1 !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: max-content !important;
+  min-width: max-content !important;
+  height: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+.workspace > .topbar > .admin-topnav > .topnav-group {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  height: 40px !important;
+}
+.workspace > .topbar > .admin-topnav .topnav-trigger,
+.workspace > .topbar > .topbar-actions .topbar-settings-button {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 11px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+.workspace > .topbar > .topbar-actions {
+  order: 2 !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  width: max-content !important;
+  min-width: max-content !important;
+  height: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+@media (max-width: 1100px) {
+  .workspace > .topbar { gap: 6px !important; padding-left: 12px !important; padding-right: 12px !important; }
+  .workspace > .topbar > .admin-topnav { gap: 4px !important; }
+  .workspace > .topbar > .admin-topnav .topnav-trigger,
+  .workspace > .topbar > .topbar-actions .topbar-settings-button {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    font-size: 11px !important;
+  }
+}
+</style>
+
+</body>
 </html>
 
 
