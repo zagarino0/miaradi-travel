@@ -29,6 +29,33 @@ declare(strict_types=1);
   @media(max-width:1050px){.miaradi-admin-navbar{grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:8px 12px}.miaradi-admin-navbar>nav{min-width:0;overflow:visible}.miaradi-admin-menu{grid-column:auto;grid-row:auto;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;scrollbar-width:thin;max-width:100%}.miaradi-admin-nav-right{grid-column:3;grid-row:1}.miaradi-admin-brand-label{display:none}.miaradi-admin-menu-trigger,.miaradi-admin-menu-link{padding:0 9px;font-size:11px}.miaradi-admin-nav-right a{padding:0 6px;font-size:11px}}
   @media(max-width:560px){.miaradi-admin-navbar{gap:5px}.miaradi-admin-menu{gap:2px}.miaradi-admin-menu-trigger,.miaradi-admin-menu-link{gap:6px;padding:0 9px;font-size:11px}.miaradi-admin-menu-icon{width:15px;flex-basis:15px}.miaradi-admin-dropdown{position:fixed;top:auto;left:8px;right:8px;max-width:none;max-height:65vh;overflow:auto}.miaradi-admin-nav-right a{font-size:11px}}
   @media(prefers-reduced-motion:reduce){.miaradi-admin-menu-trigger,.miaradi-admin-menu-link{transition:none}}
+
+  /* Verrouille le même style sur toutes les pages admin, même si une feuille locale stylise les boutons. */
+  header.miaradi-admin-navbar button.miaradi-admin-menu-trigger,
+  header.miaradi-admin-navbar a.miaradi-admin-menu-link,
+  header.miaradi-admin-navbar .miaradi-admin-nav-right a {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: var(--miaradi-nav-ink) !important;
+    border-radius: 0 !important;
+  }
+  header.miaradi-admin-navbar button.miaradi-admin-menu-trigger:hover,
+  header.miaradi-admin-navbar button.miaradi-admin-menu-trigger:focus-visible,
+  header.miaradi-admin-navbar .miaradi-admin-menu-item:hover > button.miaradi-admin-menu-trigger,
+  header.miaradi-admin-navbar .miaradi-admin-menu-item:focus-within > button.miaradi-admin-menu-trigger,
+  header.miaradi-admin-navbar .miaradi-admin-menu-item.is-active > button.miaradi-admin-menu-trigger,
+  header.miaradi-admin-navbar a.miaradi-admin-menu-link:hover,
+  header.miaradi-admin-navbar .miaradi-admin-nav-right a:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--miaradi-nav-accent) !important;
+  }
+  header.miaradi-admin-navbar button.miaradi-admin-menu-trigger > span,
+  header.miaradi-admin-navbar a.miaradi-admin-menu-link > span {
+    color: inherit;
+  }
 </style>
 <header class="miaradi-admin-navbar" aria-label="Navigation principale de l'administration MIARADI">
   <a class="miaradi-admin-brand" href="index.php" title="Tableau de bord MIARADI">
