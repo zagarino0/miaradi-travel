@@ -23,61 +23,9 @@ require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
 @media(max-width:480px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{gap:9px;padding:12px}.kpi-icon{flex-basis:34px;width:34px;height:34px;font-size:16px}.kpi-value{font-size:19px}.media-grid,.row{grid-template-columns:1fr}.media-card-actions .button{flex:1}.login{padding:22px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<style>
-.miaradi-global-rail{position:fixed;inset:0 auto 0 0;width:58px;z-index:9999;box-sizing:border-box;background:#111;color:#fff;display:flex;flex-direction:column;align-items:stretch;padding:9px 4px;box-shadow:2px 0 12px #0000000d}
-.miaradi-global-brand{height:49px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid #303030}
-.miaradi-global-brand img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:9px}
-.miaradi-global-icons{display:flex;flex-direction:column;gap:8px}
-.miaradi-global-icons a,.miaradi-global-icons button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 1px;border:0;border-radius:9px;background:transparent;color:#d9d9df;text-decoration:none;font:inherit;cursor:pointer}
-.miaradi-global-icons span{font-size:20px;line-height:1}.miaradi-global-icons small{font-size:8px;line-height:1.1;text-align:center;color:inherit}
-.miaradi-global-icons a:hover,.miaradi-global-icons button:hover,.miaradi-global-icons button.active,.miaradi-global-icons button:focus-visible{background:#292929;color:#fff;box-shadow:inset 3px 0 #922d20;outline:0}
-.miaradi-global-flyout{position:absolute;left:58px;top:68px;width:246px;box-sizing:border-box;display:none;flex-direction:column;gap:4px;padding:12px;background:#fff;color:#343143;border:1px solid #eeeaf3;border-left:0;border-radius:0 12px 12px 0;box-shadow:0 10px 28px #17102020}
-.miaradi-global-rail:has([data-menu="catalogue"]:hover) [data-flyout="catalogue"],.miaradi-global-rail:has([data-menu="requests"]:hover) [data-flyout="requests"],.miaradi-global-rail:has([data-menu="pages"]:hover) [data-flyout="pages"],.miaradi-global-rail:has([data-menu="admin"]:hover) [data-flyout="admin"],.miaradi-global-rail[data-open-menu="catalogue"] [data-flyout="catalogue"],.miaradi-global-rail[data-open-menu="requests"] [data-flyout="requests"],.miaradi-global-rail[data-open-menu="pages"] [data-flyout="pages"],.miaradi-global-rail[data-open-menu="admin"] [data-flyout="admin"],.miaradi-global-rail:has([data-menu="catalogue"]:focus-visible) [data-flyout="catalogue"],.miaradi-global-rail:has([data-menu="requests"]:focus-visible) [data-flyout="requests"],.miaradi-global-rail:has([data-menu="pages"]:focus-visible) [data-flyout="pages"],.miaradi-global-rail:has([data-menu="admin"]:focus-visible) [data-flyout="admin"]{display:flex}
-.miaradi-global-flyout strong{padding:8px 9px 12px;margin-bottom:3px;border-bottom:1px solid #eeeaf3;font-size:14px}
-.miaradi-global-flyout a{padding:10px 9px;border-radius:8px;color:#686579;text-decoration:none;font-size:13px;line-height:1.3}
-.miaradi-global-flyout a:hover{background:#f2edff;color:#6254ca}.miaradi-global-flyout hr{width:100%;border:0;border-top:1px solid #eeeaf3;margin:5px 0}
-body{padding-left:58px!important}
-@media(max-width:760px){.miaradi-global-rail{width:50px;padding:8px 3px}.miaradi-global-brand{height:42px}.miaradi-global-brand img{width:34px;height:34px}.miaradi-global-icons a,.miaradi-global-icons button{min-height:48px}.miaradi-global-flyout{left:50px;width:min(246px,calc(100vw - 50px))}body{padding-left:50px!important}}
-</style></head>
+</head>
 <body>
-<?php require_once __DIR__ . '/_navbar.php'; ?><aside class="miaradi-global-rail" id="miaradi-global-rail" aria-label="Navigation administration">
-<a class="miaradi-global-brand" href="index.php" title="Tableau de bord"><img src="../../../assets/miaradi-logo.png" alt="MIARADI"></a>
-<nav class="miaradi-global-icons">
-<button type="button" class="miaradi-global-trigger" data-menu="catalogue" aria-label="Catalogue et médias" title="Catalogue et médias"><span>▦</span><small>Catalogue</small></button>
-<button type="button" class="miaradi-global-trigger" data-menu="requests" aria-label="Demandes clients" title="Demandes clients"><span>✉</span><small>Demandes</small></button>
-<button type="button" class="miaradi-global-trigger active" data-menu="pages" aria-label="Pages du site à modifier" title="Pages du site"><span>✎</span><small>Pages</small></button>
-<button type="button" class="miaradi-global-trigger" data-menu="admin" aria-label="Administration" title="Administration"><span>⚙</span><small>Admin</small></button>
-</nav>
-<div class="miaradi-global-flyout" data-flyout="catalogue">
-<strong>Catalogue & médias</strong>
-<a href="index.php">Tableau de bord / Catalogue des circuits</a>
-<a href="circuit-pages.php">Pages détaillées des circuits</a>
-<a href="gallery.php">Galerie médias</a>
-<a href="network.php">Images du réseau local</a>
-</div>
-<div class="miaradi-global-flyout" data-flyout="requests">
-<strong>Demandes clients</strong>
-<a href="index.php#quotes">Demandes de devis</a>
-<a href="index.php#quotes">Suivi des demandes</a>
-</div>
-<div class="miaradi-global-flyout" data-flyout="pages">
-<strong>Pages du site à modifier</strong>
-<a href="content.php">Page d’accueil</a>
-<a href="about-content.php">Page À propos</a>
-<a href="engagement-pages.php">Pages des engagements</a>
-<a href="footer-partners.php">Partenaires du pied de page</a>
-<a href="privacy-policy.php">Politique de confidentialité</a>
-<a href="circuit-pages.php">Pages détaillées des circuits</a>
-<a href="gallery.php">Galerie médias</a>
-</div>
-<div class="miaradi-global-flyout" data-flyout="admin">
-<strong>Administration</strong>
-<a href="users.php">Utilisateurs et rôles</a>
-<a href="network.php">Images du réseau local</a>
-<a href="index.php">Retour au tableau de bord</a>
-<a href="login.php">Déconnexion / Connexion</a>
-</div>
-</aside>
+<?php require_once __DIR__ . '/_navbar.php'; ?>
 <section class="login-screen" id="login-screen"><div class="login"><div class="login-brand"><span class="brand-mark">✦</span> MIARADI <span style="font-weight:500;color:#91858a">ADMIN</span></div><h2>Connexion administrateur</h2><p>Accédez à votre bibliothèque de médias MIARADI.</p><form id="login-form"><label class="field">Adresse e-mail<input type="email" name="email" autocomplete="username" required maxlength="254"></label><label class="field">Mot de passe<input type="password" name="password" autocomplete="current-password" required maxlength="1024"></label><button class="button" type="submit">Se connecter</button><p class="notice" id="login-status" role="status"></p></form></div></section>
 <div class="app-shell hidden" id="dashboard"><aside class="sidebar"><div class="side-brand"><span class="brand-mark">✦</span> MIARADI <span style="color:#9b95a1;font-size:10px;font-weight:600;letter-spacing:1px">ADMIN</span></div><div><div class="side-label">Espace de gestion</div><nav class="side-nav" aria-label="Navigation principale"><a href="index.php"><span class="nav-icon">▦</span> Tableau de bord</a><a href="index.php"><span class="nav-icon">⌑</span> Catalogue des circuits</a><a href="index.php"><span class="nav-icon">✉</span> Demandes de devis</a><a class="active" href="gallery.php"><span class="nav-icon">▧</span> Galerie médias</a></nav></div><div class="side-bottom">MIARADI-TRAVEL<br>Administration sécurisée</div></aside>
 <div class="workspace"><header class="topbar"><div class="breadcrumb"><span>Administration</span><span>/</span><strong>Galerie médias</strong></div><div class="top-actions"><span class="hint">Bibliothèque multimédia</span><span class="top-avatar">M</span><button class="button secondary" id="logout" type="button">Déconnexion</button></div></header>
@@ -127,17 +75,6 @@ async function remove(id){if(!confirm('Supprimer définitivement ce média ?'))r
 $('#filter').addEventListener('change',render);$('#media-search').addEventListener('input',render);
 $('#media-form').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget;const id=f.elements.id.value;const type=f.elements.media_type.value;const source=$('#video-source').value;const status=$('#form-status');status.textContent='Enregistrement…';try{let result;if(!id&&!(type==='video'&&source==='external')){const data=new FormData(f);data.delete('video-source');data.set('media_type',type);data.set('circuit_id',f.elements.circuit_id.value);data.set('is_published',f.elements.is_published.checked?'1':'0');data.set('is_hero',f.elements.is_hero.checked?'1':'0');result=await request('admin/gallery.php',{method:'POST',mutate:true,body:data});}else{const body={media_type:type,circuit_id:f.elements.circuit_id.value||null,region:f.elements.region.value||null,title_fr:f.elements.title_fr.value.trim(),title_en:f.elements.title_en.value.trim()||null,description_fr:f.elements.description_fr.value.trim()||null,description_en:f.elements.description_en.value.trim()||null,alt_text:f.elements.alt_text.value.trim()||null,sort_order:Number(f.elements.sort_order.value||0),is_published:f.elements.is_published.checked,is_hero:f.elements.is_hero.checked};if(id)body.id=Number(id);if(type==='video'&&source==='external')body.external_url=f.elements.external_url.value.trim();else if(!id){status.textContent='Choisissez un fichier média ou un lien vidéo.';return;}result=await request('admin/gallery.php',{method:id?'PATCH':'POST',json:true,mutate:true,body:JSON.stringify(body)});}status.textContent='';notice('Média enregistré.');resetForm();$('#media-form-panel').classList.add('hidden');await loadItems();}catch(err){status.textContent=err.message;}});
 updateSourceFields();session();
-})();
-</script><script>
-(()=>{const rail=document.getElementById('miaradi-global-rail');if(!rail)return;
-const triggers=[...rail.querySelectorAll('[data-menu]')];
-triggers.forEach(button=>button.addEventListener('click',()=>{
- const key=button.dataset.menu;
- const next=rail.dataset.openMenu===key?'':key;
- rail.dataset.openMenu=next;
- triggers.forEach(item=>item.classList.toggle('active',item.dataset.menu===next || (!next && item.dataset.menu==='pages')));
-}));
-document.addEventListener('keydown',event=>{if(event.key==='Escape'){delete rail.dataset.openMenu;}});
 })();
 </script></body></html>
 

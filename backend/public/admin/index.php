@@ -720,8 +720,36 @@ html body .workspace > .topbar .topnav-dropdown {
   }
 </style>
 
+<style id="miaradi-dashboard-navbar-adapter">.miaradi-admin-navbar{position:sticky!important;top:0!important}.miaradi-admin-navbar+.app-shell{min-height:calc(100vh - 68px)}.miaradi-admin-navbar~.app-shell>.sidebar{display:none!important}.miaradi-admin-navbar~.app-shell{grid-template-columns:minmax(0,1fr)!important}.miaradi-admin-navbar~.app-shell .topbar{display:none!important}.miaradi-admin-navbar~.app-shell .content{max-width:1680px!important;padding:26px clamp(13px,2.3vw,36px) 52px!important}@media(max-width:760px){.miaradi-admin-navbar~.app-shell{grid-template-columns:minmax(0,1fr)!important}.miaradi-admin-navbar~.app-shell .content{padding:18px 12px 40px!important}}</style>
+<style id="miaradi-dashboard-single-navbar">
+/* Une seule navigation visible sur le tableau de bord : celle de _navbar.php */
+/* Hide the dashboard legacy navigation row; keep the shared navbar above .app-shell. */
+html body .app-shell .workspace .topbar,
+html body .app-shell .topbar,
+html body .workspace .topbar {
+  display: none !important;
+}
+html body .miaradi-admin-navbar .miaradi-admin-menu-trigger,
+html body .miaradi-admin-navbar .miaradi-admin-menu-link,
+html body .miaradi-admin-navbar .miaradi-admin-nav-right a {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body .miaradi-admin-navbar .miaradi-admin-menu-trigger:hover,
+html body .miaradi-admin-navbar .miaradi-admin-menu-trigger:focus-visible,
+html body .miaradi-admin-navbar .miaradi-admin-menu-item:hover > .miaradi-admin-menu-trigger,
+html body .miaradi-admin-navbar .miaradi-admin-menu-item:focus-within > .miaradi-admin-menu-trigger,
+html body .miaradi-admin-navbar .miaradi-admin-menu-item.is-active > .miaradi-admin-menu-trigger,
+html body .miaradi-admin-navbar .miaradi-admin-menu-link:hover,
+html body .miaradi-admin-navbar .miaradi-admin-nav-right a:hover {
+  background: transparent !important;
+  color: var(--miaradi-nav-accent) !important;
+}
+</style>
 </head>
 <body>
+<?php require_once __DIR__ . '/_navbar.php'; ?>
 <div class="app-shell">
   <aside class="sidebar legacy-sidebar" id="admin-sidebar" hidden aria-hidden="true"></aside>
   <div class="workspace"><header class="topbar"><div class="topbar-left"><span class="crumb"><strong id="breadcrumb-current">Tableau de bord</strong></span></div><nav class="admin-topnav" aria-label="Navigation administration"><div class="topnav-group" data-topnav-group="0"><button type="button" class="topnav-trigger" aria-expanded="false"><span>Catalogue & médias</span><span class="topnav-chevron" aria-hidden="true">⌄</span></button><div class="topnav-dropdown">
@@ -1361,6 +1389,12 @@ html body .workspace > .topbar .topnav-dropdown {
       button.disabled = false;
     }
   });
+  const requestedTab = new URLSearchParams(window.location.search).get('tab');
+  if (['circuits', 'quotes', 'account'].includes(requestedTab)) {
+    const requestedTabButton = document.querySelector('[data-tab="' + requestedTab + '"]');
+    requestedTabButton?.click();
+    if (requestedTab) history.replaceState(null, '', window.location.pathname);
+  }
   checkSession();
 })();
 </script>
