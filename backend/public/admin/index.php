@@ -1362,6 +1362,12 @@ html body .workspace > .topbar .topnav-dropdown {
       button.disabled = false;
     }
   });
+  const requestedTab = new URLSearchParams(window.location.search).get('tab');
+  if (['circuits', 'quotes', 'account'].includes(requestedTab)) {
+    const requestedTabButton = document.querySelector('[data-tab="' + requestedTab + '"]');
+    requestedTabButton?.click();
+    if (requestedTab) history.replaceState(null, '', window.location.pathname);
+  }
   checkSession();
 })();
 </script>
