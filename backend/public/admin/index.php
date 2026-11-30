@@ -423,6 +423,106 @@ body { background: var(--paper) !important; color: var(--ink) !important; }
 }
 </style>
 
+
+<style id="miaradi-dropdown-unified-style-v1">
+/* Tous les sous-menus de la navbar partagent le même style MIARADI */
+html body .workspace > .topbar .topnav-group {
+  position: relative !important;
+}
+html body .workspace > .topbar .topnav-group .topnav-dropdown {
+  display: none;
+  position: absolute !important;
+  top: calc(100% + 7px) !important;
+  left: 0 !important;
+  z-index: 1300 !important;
+  width: max-content !important;
+  min-width: 265px !important;
+  max-width: min(340px, calc(100vw - 24px)) !important;
+  padding: 7px !important;
+  overflow: auto !important;
+  background: #fff !important;
+  border: 1px solid #eee6e1 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 14px 34px rgba(40, 30, 25, .14) !important;
+}
+html body .workspace > .topbar .topnav-group.is-open > .topnav-dropdown {
+  display: block !important;
+}
+html body .workspace > .topbar .topnav-dropdown .side-nav {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 3px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+}
+html body .workspace > .topbar .topnav-dropdown .side-nav > a,
+html body .workspace > .topbar .topnav-dropdown .side-nav > button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 11px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 42px !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  color: #302c2a !important;
+  box-shadow: none !important;
+  font: inherit !important;
+  font-size: 12px !important;
+  font-weight: 550 !important;
+  line-height: 1.45 !important;
+  text-align: left !important;
+  text-decoration: none !important;
+  white-space: normal !important;
+  cursor: pointer !important;
+  transform: none !important;
+}
+html body .workspace > .topbar .topnav-dropdown .side-nav > a:hover,
+html body .workspace > .topbar .topnav-dropdown .side-nav > button:hover,
+html body .workspace > .topbar .topnav-dropdown .side-nav > a:focus-visible,
+html body .workspace > .topbar .topnav-dropdown .side-nav > button:focus-visible,
+html body .workspace > .topbar .topnav-dropdown .side-nav > .active {
+  background: #f8eeeb !important;
+  border-color: #f3e1dc !important;
+  color: #922d20 !important;
+  box-shadow: none !important;
+}
+html body .workspace > .topbar .topnav-dropdown .side-nav .nav-icon {
+  display: inline-grid !important;
+  place-items: center !important;
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  margin: 0 !important;
+  color: inherit !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+}
+@media (max-width: 850px) {
+  html body .workspace > .topbar .topnav-group .topnav-dropdown {
+    position: fixed !important;
+    top: auto !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    max-height: 65vh !important;
+    overflow: auto !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="app-shell">
