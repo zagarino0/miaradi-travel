@@ -349,242 +349,40 @@ body { background: var(--paper) !important; color: var(--ink) !important; }
 </style>
 
 
-<style id="miaradi-navbar-alignment-fix">
-/* Keep the admin navigation controls aligned as a single, intentional row. */
+
+<style id="miaradi-navbar-horizontal-fix">
+/* One horizontal navbar row; equal-height controls and no clipping at the left edge. */
 .topbar {
   display: flex !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-  gap: 12px !important;
-  padding: 10px 20px !important;
-}
-.topbar-left {
-  flex: 0 0 auto !important;
-  white-space: nowrap !important;
-}
-.admin-topnav {
-  display: flex !important;
-  flex: 1 1 auto !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-  gap: 6px !important;
-  min-width: 0 !important;
-}
-.topnav-group { flex: 0 0 auto !important; }
-.topnav-trigger {
-  min-height: 40px !important;
-  padding: 9px 11px !important;
-  white-space: nowrap !important;
-}
-.topbar-actions {
-  display: flex !important;
-  flex: 0 0 auto !important;
-  align-items: center !important;
-  margin-left: auto !important;
-}
-.topbar-settings-button {
-  min-height: 40px !important;
-  padding: 9px 12px !important;
-  white-space: nowrap !important;
-}
-@media (max-width: 1180px) {
-  .topbar {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) auto !important;
-    gap: 10px !important;
-    padding: 10px 16px !important;
-  }
-  .topbar-left {
-    grid-column: 1 / -1 !important;
-    grid-row: 1 !important;
-  }
-  .admin-topnav {
-    grid-column: 1 !important;
-    grid-row: 2 !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    overflow-y: visible !important;
-    scrollbar-width: thin;
-    padding: 1px 0 5px !important;
-  }
-  .topbar-actions {
-    grid-column: 2 !important;
-    grid-row: 2 !important;
-    margin-left: 0 !important;
-  }
-}
-@media (max-width: 720px) {
-  .topbar {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 8px !important;
-    padding: 10px 12px !important;
-  }
-  .topbar-left { grid-column: 1 !important; grid-row: 1 !important; }
-  .admin-topnav {
-    grid-column: 1 !important;
-    grid-row: 2 !important;
-    width: 100% !important;
-  }
-  .topbar-actions {
-    grid-column: 1 !important;
-    grid-row: 3 !important;
-    justify-self: start !important;
-  }
-  .topnav-trigger { font-size: 11px !important; padding: 8px 10px !important; }
-}
-</style>
-
-
-<style id="miaradi-navbar-single-row-final">
-/* Final override: all navbar buttons share one horizontal row. */
-.topbar {
-  display: flex !important;
+  flex-direction: row !important;
   flex-wrap: nowrap !important;
   align-items: center !important;
   justify-content: flex-start !important;
   gap: 10px !important;
   box-sizing: border-box !important;
-  width: 100% !important;
+  width: max-content !important;
+  min-width: 100% !important;
+  height: auto !important;
+  min-height: 64px !important;
   padding: 10px 20px !important;
+  overflow: visible !important;
 }
 .topbar-left {
+  display: flex !important;
   flex: 0 0 auto !important;
-  min-width: max-content !important;
+  align-items: center !important;
+  height: 40px !important;
   white-space: nowrap !important;
 }
 .admin-topnav {
   display: flex !important;
-  flex: 1 1 auto !important;
+  flex: 0 0 auto !important;
+  flex-direction: row !important;
   flex-wrap: nowrap !important;
   align-items: center !important;
   justify-content: flex-start !important;
   gap: 6px !important;
-  min-width: 0 !important;
-  overflow: visible !important;
-}
-.admin-topnav .topnav-group {
-  flex: 0 0 auto !important;
-}
-.admin-topnav .topnav-trigger {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  min-height: 40px !important;
-  height: 40px !important;
-  padding: 8px 11px !important;
-  white-space: nowrap !important;
-  box-sizing: border-box !important;
-}
-.topbar-actions {
-  display: flex !important;
-  flex: 0 0 auto !important;
-  align-items: center !important;
-  justify-content: flex-end !important;
-  gap: 0 !important;
-  min-width: max-content !important;
-  margin: 0 0 0 auto !important;
-}
-.topbar-settings-button {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  min-height: 40px !important;
-  height: 40px !important;
-  padding: 8px 12px !important;
-  white-space: nowrap !important;
-  box-sizing: border-box !important;
-}
-@media (max-width: 1180px) {
-  .topbar {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) auto !important;
-    grid-template-rows: auto auto !important;
-    align-items: center !important;
-    gap: 8px 10px !important;
-    padding: 10px 14px !important;
-  }
-  .topbar-left {
-    grid-column: 1 / -1 !important;
-    grid-row: 1 !important;
-  }
-  .admin-topnav {
-    grid-column: 1 !important;
-    grid-row: 2 !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    scrollbar-width: thin;
-    padding: 1px 0 4px !important;
-  }
-  .topbar-actions {
-    grid-column: 2 !important;
-    grid-row: 2 !important;
-    margin: 0 !important;
-    align-self: center !important;
-  }
-}
-@media (max-width: 720px) {
-  .topbar {
-    grid-template-columns: minmax(0, 1fr) auto !important;
-    padding: 9px 10px !important;
-    gap: 7px !important;
-  }
-  .topbar-left { grid-column: 1 / -1 !important; grid-row: 1 !important; }
-  .admin-topnav {
-    grid-column: 1 !important;
-    grid-row: 2 !important;
-    gap: 5px !important;
-  }
-  .admin-topnav .topnav-trigger {
-    min-height: 36px !important;
-    height: 36px !important;
-    padding: 7px 9px !important;
-    font-size: 11px !important;
-  }
-  .topbar-actions {
-    grid-column: 2 !important;
-    grid-row: 2 !important;
-  }
-  .topbar-settings-button {
-    min-height: 36px !important;
-    height: 36px !important;
-    padding: 7px 9px !important;
-    font-size: 11px !important;
-  }
-}
-</style>
-
-
-<style id="miaradi-navbar-one-row-equal-height">
-/* Keep the breadcrumb and every navigation button on one aligned horizontal line. */
-.topbar {
-  display: flex !important;
-  flex-flow: row nowrap !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 8px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  box-sizing: border-box !important;
-  overflow-x: auto !important;
-  overflow-y: visible !important;
-  padding: 10px 16px !important;
-  scrollbar-width: thin;
-}
-.topbar-left {
-  display: flex !important;
-  flex: 0 0 auto !important;
-  align-items: center !important;
-  height: 40px !important;
-  white-space: nowrap !important;
-}
-.admin-topnav {
-  display: flex !important;
-  flex: 0 0 auto !important;
-  flex-flow: row nowrap !important;
-  align-items: center !important;
-  gap: 6px !important;
+  width: max-content !important;
   min-width: max-content !important;
   height: 40px !important;
   overflow: visible !important;
@@ -605,7 +403,7 @@ body { background: var(--paper) !important; color: var(--ink) !important; }
   min-height: 40px !important;
   box-sizing: border-box !important;
   margin: 0 !important;
-  padding: 0 12px !important;
+  padding: 0 11px !important;
   line-height: 1 !important;
   white-space: nowrap !important;
 }
@@ -617,18 +415,11 @@ body { background: var(--paper) !important; color: var(--ink) !important; }
   min-width: max-content !important;
   margin: 0 !important;
 }
-@media (max-width: 720px) {
-  .topbar { gap: 6px !important; padding: 8px 10px !important; }
+@media (max-width: 1100px) {
+  .topbar { gap: 7px !important; padding-left: 12px !important; padding-right: 12px !important; }
   .admin-topnav { gap: 5px !important; }
   .admin-topnav .topnav-trigger,
-  .topbar-settings-button {
-    height: 36px !important;
-    min-height: 36px !important;
-    padding: 0 9px !important;
-    font-size: 11px !important;
-  }
-  .topbar-left, .admin-topnav, .admin-topnav .topnav-group,
-  .topbar-actions { height: 36px !important; }
+  .topbar-settings-button { padding-left: 8px !important; padding-right: 8px !important; font-size: 11px !important; }
 }
 </style>
 
