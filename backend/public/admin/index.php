@@ -720,7 +720,29 @@ html body .workspace > .topbar .topnav-dropdown {
   }
 </style>
 
-<style id="miaradi-dashboard-navbar-adapter">.miaradi-admin-navbar{position:sticky!important;top:0!important}.miaradi-admin-navbar+.app-shell{min-height:calc(100vh - 68px)}.miaradi-admin-navbar~.app-shell>.sidebar{display:none!important}.miaradi-admin-navbar~.app-shell{grid-template-columns:minmax(0,1fr)!important}.miaradi-admin-navbar~.app-shell .topbar{display:none!important}.miaradi-admin-navbar~.app-shell .content{max-width:1680px!important;padding:26px clamp(13px,2.3vw,36px) 52px!important}@media(max-width:760px){.miaradi-admin-navbar~.app-shell{grid-template-columns:minmax(0,1fr)!important}.miaradi-admin-navbar~.app-shell .content{padding:18px 12px 40px!important}}</style></head>
+<style id="miaradi-dashboard-navbar-adapter">.miaradi-admin-navbar{position:sticky!important;top:0!important}.miaradi-admin-navbar+.app-shell{min-height:calc(100vh - 68px)}.miaradi-admin-navbar~.app-shell>.sidebar{display:none!important}.miaradi-admin-navbar~.app-shell{grid-template-columns:minmax(0,1fr)!important}.miaradi-admin-navbar~.app-shell .topbar{display:none!important}.miaradi-admin-navbar~.app-shell .content{max-width:1680px!important;padding:26px clamp(13px,2.3vw,36px) 52px!important}@media(max-width:760px){.miaradi-admin-navbar~.app-shell{grid-template-columns:minmax(0,1fr)!important}.miaradi-admin-navbar~.app-shell .content{padding:18px 12px 40px!important}}</style>
+<style id="miaradi-dashboard-single-navbar">
+/* Une seule navigation visible sur le tableau de bord : celle de _navbar.php */
+html body .workspace > .topbar { display: none !important; }
+html body .miaradi-admin-navbar .miaradi-admin-menu-trigger,
+html body .miaradi-admin-navbar .miaradi-admin-menu-link,
+html body .miaradi-admin-navbar .miaradi-admin-nav-right a {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body .miaradi-admin-navbar .miaradi-admin-menu-trigger:hover,
+html body .miaradi-admin-navbar .miaradi-admin-menu-trigger:focus-visible,
+html body .miaradi-admin-navbar .miaradi-admin-menu-item:hover > .miaradi-admin-menu-trigger,
+html body .miaradi-admin-navbar .miaradi-admin-menu-item:focus-within > .miaradi-admin-menu-trigger,
+html body .miaradi-admin-navbar .miaradi-admin-menu-item.is-active > .miaradi-admin-menu-trigger,
+html body .miaradi-admin-navbar .miaradi-admin-menu-link:hover,
+html body .miaradi-admin-navbar .miaradi-admin-nav-right a:hover {
+  background: transparent !important;
+  color: var(--miaradi-nav-accent) !important;
+}
+</style>
+</head>
 <body>
 <?php require_once __DIR__ . '/_navbar.php'; ?>
 <div class="app-shell">
