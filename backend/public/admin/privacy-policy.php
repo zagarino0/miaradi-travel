@@ -14,7 +14,7 @@ $csrf = (string) ($_SESSION['csrf_token'] ?? '');
 <style>
 :root{--red:#922d20;--paper:#fbf8f5;--ink:#172238;--muted:#65738a;--line:#eadfdd;--white:#fff;--soft:#f4efff}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,"Segoe UI",Arial,sans-serif}
-header{background:#fff;border-bottom:1px solid var(--line);padding:16px clamp(18px,4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.privacy-page-header{background:#fff;border-bottom:1px solid var(--line);padding:16px clamp(18px,4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:18px}
 .brand{font-weight:850;letter-spacing:.05em;color:var(--red)}a{color:var(--red)}.back{font-size:13px;text-decoration:none;font-weight:700}
 main{max-width:1180px;margin:auto;padding:34px clamp(16px,4vw,44px) 60px}.kicker{font-size:11px;letter-spacing:.17em;font-weight:800;color:var(--red)}
 h1{font-size:clamp(27px,4vw,38px);line-height:1.15;letter-spacing:-.04em;margin:8px 0 10px}.intro{max-width:760px;color:var(--muted);margin:0 0 24px}
@@ -26,12 +26,12 @@ textarea{min-height:340px;resize:vertical;line-height:1.65}.hint{font-size:12px;
 .publish input{margin-top:5px;accent-color:var(--red);width:17px;height:17px}.publish strong{display:block}.publish span{font-size:13px;color:var(--muted)}
 .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.button{appearance:none;border:0;border-radius:10px;background:var(--red);color:white;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer}.button:disabled{opacity:.55;cursor:wait}
 .status{font-size:13px;color:var(--muted)}.status.error{color:#a52a24}.status.success{color:#247447}.preview{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}.preview h2{font:clamp(23px,3vw,32px)/1.2 Georgia,serif;margin:0 0 12px}.preview-copy{white-space:pre-wrap;color:#514c4a;max-width:850px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}textarea{min-height:250px}header{align-items:flex-start}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}textarea{min-height:250px}.privacy-page-header{align-items:flex-start}}
 </style>
 </head>
 <body>
 <?php require_once __DIR__ . '/_navbar.php'; ?>
-<header><div class="brand">MIARADI <span style="font-size:11px;color:var(--muted);font-weight:650">· ESPACE ADMIN</span></div><a class="back" href="index.php">← Retour au tableau de bord</a></header>
+
 <main>
 <p class="kicker">PARAMÈTRES DU SITE</p>
 <h1>Politique de confidentialité</h1>
