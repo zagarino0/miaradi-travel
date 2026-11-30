@@ -68,8 +68,7 @@ declare(strict_types=1);
         <button class="miaradi-admin-menu-trigger" type="button"><span class="miaradi-admin-menu-icon" aria-hidden="true">⚙</span>Administration</button>
         <div class="miaradi-admin-dropdown">
           <a href="users.php">Gestion des utilisateurs</a>
-          <a href="network.php">Images du réseau local</a>
-          <a href="login.php">Déconnexion / connexion</a>
+                    <a href="login.php">Déconnexion / connexion</a>
         </div>
       </li>
     </ul>
