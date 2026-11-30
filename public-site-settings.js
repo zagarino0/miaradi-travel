@@ -83,16 +83,6 @@
         });
         if (socials.childElementCount) details.append(socials);
       }
-      const footerBottom = document.querySelector(".site-footer .footer-bottom");
-      if (footerBottom && s.footer_text) {
-        let label = footerBottom.querySelector("[data-site-footer-text]");
-        if (!label) {
-          label = document.createElement("span");
-          label.dataset.siteFooterText = "";
-          footerBottom.prepend(label);
-        }
-        label.textContent = s.footer_text;
-      }
       const whatsapp = document.querySelector(".miaradi-floating-contact");
       const number = cleanPhone(s.whatsapp);
       if (whatsapp) {
