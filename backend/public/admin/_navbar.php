@@ -57,6 +57,144 @@ declare(strict_types=1);
     color: inherit;
   }
 </style>
+
+<style id="miaradi-navbar-responsive-v2">
+/* Navigation commune : alignements cohérents sur ordinateur, tablette et mobile. */
+header.miaradi-admin-navbar {
+  grid-template-columns: minmax(110px, 1fr) auto minmax(100px, 1fr);
+  gap: clamp(8px, 1.5vw, 20px);
+}
+header.miaradi-admin-navbar > nav { min-width: 0; }
+header.miaradi-admin-navbar .miaradi-admin-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: clamp(3px, .65vw, 12px);
+}
+header.miaradi-admin-navbar .miaradi-admin-menu-trigger,
+header.miaradi-admin-navbar .miaradi-admin-menu-link {
+  gap: 7px;
+  padding-inline: clamp(6px, .8vw, 12px);
+  font-size: 12px;
+}
+header.miaradi-admin-navbar .miaradi-admin-menu-icon {
+  width: 16px;
+  flex-basis: 16px;
+}
+@media (min-width: 561px) and (max-width: 1100px) {
+  header.miaradi-admin-navbar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+  header.miaradi-admin-navbar .miaradi-admin-brand img { width: 34px; height: 34px; }
+  header.miaradi-admin-navbar .miaradi-admin-brand-label { display: none; }
+  header.miaradi-admin-navbar .miaradi-admin-menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 8px;
+  }
+  header.miaradi-admin-navbar .miaradi-admin-menu-item { height: 40px; }
+  header.miaradi-admin-navbar .miaradi-admin-menu-trigger,
+  header.miaradi-admin-navbar .miaradi-admin-menu-link {
+    height: 40px;
+    min-height: 40px;
+    font-size: 11px;
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 560px) {
+  header.miaradi-admin-navbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+    min-height: 0;
+    padding: 8px 12px 9px;
+  }
+  header.miaradi-admin-navbar .miaradi-admin-brand {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+  header.miaradi-admin-navbar .miaradi-admin-brand img {
+    width: 34px;
+    height: 34px;
+  }
+  header.miaradi-admin-navbar .miaradi-admin-brand-label { display: none; }
+  header.miaradi-admin-navbar .miaradi-admin-nav-right {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  header.miaradi-admin-navbar .miaradi-admin-nav-right a {
+    min-height: 34px;
+    padding: 0 4px;
+    font-size: 11px;
+  }
+  header.miaradi-admin-navbar > nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+  }
+  header.miaradi-admin-navbar .miaradi-admin-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px 6px;
+    justify-content: stretch;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  header.miaradi-admin-navbar .miaradi-admin-menu-item {
+    display: block;
+    position: relative;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+  }
+  header.miaradi-admin-navbar .miaradi-admin-menu-trigger,
+  header.miaradi-admin-navbar .miaradi-admin-menu-link {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    min-height: 38px;
+    padding: 0 5px;
+    gap: 6px;
+    font-size: 11px;
+    line-height: 1.15;
+    white-space: normal;
+    text-align: left;
+  }
+  header.miaradi-admin-navbar .miaradi-admin-menu-icon {
+    width: 15px;
+    min-width: 15px;
+    flex-basis: 15px;
+    font-size: 14px;
+  }
+  header.miaradi-admin-navbar .miaradi-admin-dropdown {
+    position: fixed;
+    top: 150px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    max-height: min(60vh, 380px);
+    overflow-y: auto;
+    z-index: 10002;
+  }
+}
+@media (max-width: 360px) {
+  header.miaradi-admin-navbar { padding-inline: 8px; }
+  header.miaradi-admin-navbar .miaradi-admin-menu-trigger,
+  header.miaradi-admin-navbar .miaradi-admin-menu-link { font-size: 10px; }
+}
+</style>
+
 <header class="miaradi-admin-navbar" aria-label="Navigation principale de l'administration MIARADI">
   <a class="miaradi-admin-brand" href="index.php" title="Tableau de bord MIARADI">
     <img src="../../../assets/miaradi-logo.png" alt="MIARADI">
