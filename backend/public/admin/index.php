@@ -2895,5 +2895,61 @@ html body .workspace {
   }
 }
 </style>
+
+<style id="miaradi-dashboard-viewport-width-fix">
+/* Mobile: use the viewport width, without a clipped second KPI column. */
+@media screen and (max-width: 480px) {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow-x: clip !important;
+  }
+  body .miaradi-admin-navbar,
+  body .miaradi-admin-navbar + .app-shell,
+  body .miaradi-admin-navbar ~ .app-shell,
+  body .miaradi-admin-navbar ~ .app-shell > .workspace,
+  body .miaradi-admin-navbar ~ .app-shell .content,
+  body .miaradi-admin-navbar ~ .app-shell #dashboard {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell .content {
+    padding: 18px 12px 36px !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell .page-heading {
+    min-width: 0 !important;
+    width: 100% !important;
+    overflow-wrap: anywhere !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell .kpi-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 10px !important;
+    box-sizing: border-box !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell .kpi-grid > .kpi {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell .panel,
+  body .miaradi-admin-navbar ~ .app-shell .circuits-workspace,
+  body .miaradi-admin-navbar ~ .app-shell .circuit-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
+</style>
 </body>
 </html>
