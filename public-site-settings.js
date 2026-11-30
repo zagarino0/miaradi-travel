@@ -60,11 +60,26 @@
         }
         details.append(info);
         const socials = document.createElement("div");
-        socials.style.cssText = "display:flex;flex-wrap:wrap;gap:12px";
-        [["Facebook",s.facebook_url],["Instagram",s.instagram_url],["LinkedIn",s.linkedin_url]].forEach(([label,url]) => {
+        socials.setAttribute("aria-label", "Réseaux sociaux");
+        socials.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:12px";
+        const socialItems = [
+          { label:"Facebook", url:s.facebook_url, path:"M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1V10H7.7v3h2.7v8h3.1Z" },
+          { label:"Instagram", url:s.instagram_url, path:"M7 2.8h10A4.2 4.2 0 0 1 21.2 7v10a4.2 4.2 0 0 1-4.2 4.2H7A4.2 4.2 0 0 1 2.8 17V7A4.2 4.2 0 0 1 7 2.8Zm0 2A2.2 2.2 0 0 0 4.8 7v10A2.2 2.2 0 0 0 7 19.2h10a2.2 2.2 0 0 0 2.2-2.2V7A2.2 2.2 0 0 0 17 4.8H7Zm5 2.4a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6Zm0 2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Zm5.1-3.1a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z" },
+          { label:"LinkedIn", url:s.linkedin_url, path:"M5.2 3.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM3.6 8.5h3.2V20H3.6V8.5Zm5.2 0h3.1v1.6h.1a3.4 3.4 0 0 1 3.1-1.8c3.3 0 3.9 2.2 3.9 5V20h-3.2v-5.9c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V20H8.8V8.5Z" }
+        ];
+        socialItems.forEach(({label,url,path}) => {
           if (!url) return;
           try { const parsed=new URL(url); if (!["https:","http:"].includes(parsed.protocol)) return; } catch (_) { return; }
-          const a=document.createElement("a"); a.href=url; a.textContent=label; a.target="_blank"; a.rel="noopener noreferrer"; socials.append(a);
+          const a=document.createElement("a");
+          a.href=url; a.setAttribute("aria-label",label); a.title=label;
+          a.target="_blank"; a.rel="noopener noreferrer";
+          a.style.cssText="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid #e8ded6;border-radius:50%;color:#922d20;background:#fff;transition:background .2s,color .2s";
+          const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+          svg.setAttribute("viewBox","0 0 24 24"); svg.setAttribute("width","19"); svg.setAttribute("height","19"); svg.setAttribute("aria-hidden","true");
+          const shape=document.createElementNS("http://www.w3.org/2000/svg","path"); shape.setAttribute("d",path); shape.setAttribute("fill","currentColor"); svg.append(shape); a.append(svg);
+          a.addEventListener("mouseenter",()=>{a.style.background="#922d20";a.style.color="#fff";});
+          a.addEventListener("mouseleave",()=>{a.style.background="#fff";a.style.color="#922d20";});
+          socials.append(a);
         });
         if (socials.childElementCount) details.append(socials);
       }
