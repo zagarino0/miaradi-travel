@@ -523,6 +523,45 @@ html body .workspace > .topbar .topnav-dropdown .side-nav .nav-icon {
 }
 </style>
 
+
+<style id="miaradi-navbar-neutral-menu-v1">
+/* Navbar : retirer les couleurs accentuées des boutons de menu et sous-menus. */
+html body .workspace > .topbar .topnav-trigger,
+html body .workspace > .topbar .topbar-settings-button {
+  background: #fff !important;
+  border-color: #e6e3df !important;
+  color: #34312f !important;
+  box-shadow: none !important;
+}
+html body .workspace > .topbar .topnav-trigger:hover,
+html body .workspace > .topbar .topnav-trigger:focus-visible,
+html body .workspace > .topbar .topnav-group.is-open > .topnav-trigger,
+html body .workspace > .topbar .topnav-trigger[aria-expanded="true"],
+html body .workspace > .topbar .topbar-settings-button:hover {
+  background: #f5f4f2 !important;
+  border-color: #dcd8d3 !important;
+  color: #34312f !important;
+}
+html body .workspace > .topbar .topnav-dropdown {
+  background: #fff !important;
+  border-color: #e6e3df !important;
+}
+html body .workspace > .topbar .admin-topnav .side-nav a,
+html body .workspace > .topbar .admin-topnav .side-nav button {
+  background: transparent !important;
+  color: #34312f !important;
+}
+html body .workspace > .topbar .admin-topnav .side-nav a:hover,
+html body .workspace > .topbar .admin-topnav .side-nav button:hover,
+html body .workspace > .topbar .admin-topnav .side-nav .active {
+  background: #f5f4f2 !important;
+  color: #34312f !important;
+}
+html body .workspace > .topbar .topbar-settings-button span:first-child {
+  color: inherit !important;
+}
+</style>
+
 </head>
 <body>
 <div class="app-shell">
