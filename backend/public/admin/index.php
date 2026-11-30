@@ -348,6 +348,92 @@ body { background: var(--paper) !important; color: var(--ink) !important; }
 }
 </style>
 
+
+<style id="miaradi-navbar-alignment-fix">
+/* Keep the admin navigation controls aligned as a single, intentional row. */
+.topbar {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 10px 20px !important;
+}
+.topbar-left {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+.admin-topnav {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+.topnav-group { flex: 0 0 auto !important; }
+.topnav-trigger {
+  min-height: 40px !important;
+  padding: 9px 11px !important;
+  white-space: nowrap !important;
+}
+.topbar-actions {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  margin-left: auto !important;
+}
+.topbar-settings-button {
+  min-height: 40px !important;
+  padding: 9px 12px !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 1180px) {
+  .topbar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 10px !important;
+    padding: 10px 16px !important;
+  }
+  .topbar-left {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+  }
+  .admin-topnav {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    scrollbar-width: thin;
+    padding: 1px 0 5px !important;
+  }
+  .topbar-actions {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    margin-left: 0 !important;
+  }
+}
+@media (max-width: 720px) {
+  .topbar {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+    padding: 10px 12px !important;
+  }
+  .topbar-left { grid-column: 1 !important; grid-row: 1 !important; }
+  .admin-topnav {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+  }
+  .topbar-actions {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+    justify-self: start !important;
+  }
+  .topnav-trigger { font-size: 11px !important; padding: 8px 10px !important; }
+}
+</style>
+
 </head>
 <body>
 <div class="app-shell">
