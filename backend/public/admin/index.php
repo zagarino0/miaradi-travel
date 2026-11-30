@@ -3049,5 +3049,87 @@ html body .workspace {
   .kpi-grid > .kpi > .kpi-note { line-height:1.3 !important; }
 }
 </style>
+
+<style id="miaradi-dashboard-kpi-match-gallery">
+/* Match the compact KPI card style used by the media gallery on phones. */
+@media (max-width: 480px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    align-items: stretch !important;
+  }
+  .kpi-grid > .kpi {
+    display: block !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 11px 10px 12px !important;
+    border: 1px solid var(--admin-line, #e7e5ee) !important;
+    border-radius: 11px !important;
+    background: #fff !important;
+    color: var(--admin-ink, #292638) !important;
+    box-shadow: 0 3px 12px rgba(35, 29, 55, .05) !important;
+    overflow: hidden !important;
+  }
+  .kpi-grid > .kpi:before,
+  .kpi-grid > .kpi:after {
+    display: none !important;
+    content: none !important;
+  }
+  .kpi-grid > .kpi > .kpi-mark {
+    position: absolute !important;
+    top: 9px !important;
+    right: 9px !important;
+    left: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 26px !important;
+    height: 26px !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+    opacity: 1 !important;
+    border-radius: 8px !important;
+    background: #f8eeeb !important;
+    color: var(--admin-accent, #922d20) !important;
+  }
+  .kpi-grid > .kpi:nth-child(2) > .kpi-mark {
+    background: #e4f5ef !important;
+    color: #168875 !important;
+  }
+  .kpi-grid > .kpi:nth-child(3) > .kpi-mark {
+    background: #fff3df !important;
+    color: #bd7b18 !important;
+  }
+  .kpi-grid > .kpi:nth-child(4) > .kpi-mark {
+    background: #efedff !important;
+    color: #6558d9 !important;
+  }
+  .kpi-grid > .kpi > .kpi-label {
+    margin: 0 29px 5px 0 !important;
+    padding: 0 !important;
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+    color: var(--admin-muted, #898596) !important;
+    overflow-wrap: anywhere !important;
+  }
+  .kpi-grid > .kpi > .kpi-value {
+    margin: 0 0 4px !important;
+    font-size: 22px !important;
+    line-height: 1.1 !important;
+    color: var(--admin-ink, #292638) !important;
+  }
+  .kpi-grid > .kpi > .kpi-note {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 9px !important;
+    line-height: 1.35 !important;
+    color: var(--admin-muted, #898596) !important;
+    overflow-wrap: anywhere !important;
+  }
+}
+</style>
 </body>
 </html>
