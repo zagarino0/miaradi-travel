@@ -2839,5 +2839,61 @@ html body .workspace {
   }
 }
 </style>
+
+<style id="miaradi-dashboard-mobile-fit-final">
+/* Ajustement final : le tableau de bord doit utiliser toute la largeur du téléphone. */
+@media (max-width: 600px) {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell,
+  body .miaradi-admin-navbar ~ .app-shell > .workspace,
+  body .miaradi-admin-navbar ~ .app-shell > .workspace > .content,
+  body .miaradi-admin-navbar ~ .app-shell #dashboard {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell > .workspace > .content {
+    padding: 16px 12px 32px !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell .kpi-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    box-sizing: border-box !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell .kpi {
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 12px 9px !important;
+    overflow-wrap: anywhere !important;
+    box-sizing: border-box !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell .kpi-label,
+  body .miaradi-admin-navbar ~ .app-shell .kpi-note {
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+  }
+  body .miaradi-admin-navbar ~ .app-shell .panel,
+  body .miaradi-admin-navbar ~ .app-shell .circuits-workspace {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+@media (max-width: 360px) {
+  body .miaradi-admin-navbar ~ .app-shell .kpi-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+</style>
 </body>
 </html>
