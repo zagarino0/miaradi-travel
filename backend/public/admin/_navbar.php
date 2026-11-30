@@ -41,7 +41,7 @@ declare(strict_types=1);
         <button class="miaradi-admin-menu-trigger" type="button"><span class="miaradi-admin-menu-icon" aria-hidden="true">▦</span>Catalogue &amp; médias</button>
         <div class="miaradi-admin-dropdown">
           <span class="miaradi-nav-section">Catalogue</span>
-          <a href="index.php">Catalogue des circuits</a>
+          <a href="index.php?tab=circuits">Catalogue des circuits</a>
           <a href="circuit-pages.php">Pages détaillées des circuits</a>
           <a href="gallery.php">Galerie médias</a>
             </div>
@@ -49,8 +49,8 @@ declare(strict_types=1);
       <li class="miaradi-admin-menu-item">
         <button class="miaradi-admin-menu-trigger" type="button"><span class="miaradi-admin-menu-icon" aria-hidden="true">✉</span>Demandes clients</button>
         <div class="miaradi-admin-dropdown">
-          <a href="index.php#quotes">Demandes de devis</a>
-          <a href="index.php#quotes">Suivi des demandes</a>
+          <a href="index.php?tab=quotes">Demandes de devis</a>
+          <a href="index.php?tab=quotes">Suivi des demandes</a>
         </div>
       </li>
       <li class="miaradi-admin-menu-item">
@@ -68,7 +68,7 @@ declare(strict_types=1);
         <button class="miaradi-admin-menu-trigger" type="button"><span class="miaradi-admin-menu-icon" aria-hidden="true">⚙</span>Administration</button>
         <div class="miaradi-admin-dropdown">
           <a href="users.php">Gestion des utilisateurs</a>
-                    <a href="login.php">Déconnexion / connexion</a>
+                    <a href="index.php?tab=account">Mon compte et déconnexion</a>
         </div>
       </li>
     </ul>
