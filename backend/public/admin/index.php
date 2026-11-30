@@ -434,6 +434,127 @@ body { background: var(--paper) !important; color: var(--ink) !important; }
 }
 </style>
 
+
+<style id="miaradi-navbar-single-row-final">
+/* Final override: all navbar buttons share one horizontal row. */
+.topbar {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  padding: 10px 20px !important;
+}
+.topbar-left {
+  flex: 0 0 auto !important;
+  min-width: max-content !important;
+  white-space: nowrap !important;
+}
+.admin-topnav {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+.admin-topnav .topnav-group {
+  flex: 0 0 auto !important;
+}
+.admin-topnav .topnav-trigger {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 40px !important;
+  height: 40px !important;
+  padding: 8px 11px !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+}
+.topbar-actions {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 0 !important;
+  min-width: max-content !important;
+  margin: 0 0 0 auto !important;
+}
+.topbar-settings-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 40px !important;
+  height: 40px !important;
+  padding: 8px 12px !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 1180px) {
+  .topbar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    gap: 8px 10px !important;
+    padding: 10px 14px !important;
+  }
+  .topbar-left {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+  }
+  .admin-topnav {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: thin;
+    padding: 1px 0 4px !important;
+  }
+  .topbar-actions {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    margin: 0 !important;
+    align-self: center !important;
+  }
+}
+@media (max-width: 720px) {
+  .topbar {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    padding: 9px 10px !important;
+    gap: 7px !important;
+  }
+  .topbar-left { grid-column: 1 / -1 !important; grid-row: 1 !important; }
+  .admin-topnav {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    gap: 5px !important;
+  }
+  .admin-topnav .topnav-trigger {
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 7px 9px !important;
+    font-size: 11px !important;
+  }
+  .topbar-actions {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+  }
+  .topbar-settings-button {
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 7px 9px !important;
+    font-size: 11px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="app-shell">
