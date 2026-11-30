@@ -244,6 +244,110 @@ td strong{color:#34303e;font-size:12px}
 
 .filter-options-panel{margin-top:22px;background:#fffdfc;border-color:#e8d9d4}.filter-options-panel .catalogue-heading{margin-bottom:16px}.filter-options-panel form{padding:18px;background:#fbf8f6;border:1px solid #eee3df;border-radius:12px}.filter-options-panel .table-wrap{margin-top:18px}.filter-options-panel table{min-width:560px}.filter-options-panel .button.secondary{box-shadow:none}.filter-option-delete{padding:7px 10px!important;color:#922D20!important;background:#fff!important;border:1px solid #ecd2cb!important;border-radius:8px!important}
 </style>
+
+<style id="miaradi-dashboard-style-fix">
+/* Dashboard visual consistency: MIARADI ivory + terracotta */
+:root {
+  --paper: #f7f5f1;
+  --ink: #282522;
+  --muted: #817a73;
+  --line: #e9e2dc;
+}
+html, body, body * {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif !important;
+}
+body { background: var(--paper) !important; color: var(--ink) !important; }
+.topbar {
+  min-height: 68px !important;
+  height: auto !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 10px 24px !important;
+  background: rgba(255,255,255,.96) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+.topbar-left { min-width: max-content !important; }
+.admin-topnav {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 5px !important;
+  min-width: 0 !important;
+}
+.topnav-trigger {
+  min-height: 38px !important;
+  padding: 9px 12px !important;
+  border: 1px solid #e8dfd8 !important;
+  border-radius: 9px !important;
+  background: #fff !important;
+  color: #514941 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  box-shadow: none !important;
+}
+.topnav-trigger:hover,
+.topnav-group.is-open > .topnav-trigger,
+.topnav-trigger[aria-expanded="true"] {
+  background: #f8ece7 !important;
+  border-color: #e5c9bf !important;
+  color: #922d20 !important;
+}
+.topnav-dropdown {
+  background: #fff !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 16px 42px rgba(40,30,20,.13) !important;
+}
+.topbar-settings-button {
+  min-height: 38px !important;
+  border: 1px solid #922d20 !important;
+  border-radius: 9px !important;
+  background: #922d20 !important;
+  color: #fff !important;
+  font-weight: 750 !important;
+}
+.topbar-settings-button span:first-child { color: #fff !important; }
+.topbar-settings-button:hover {
+  background: #762218 !important;
+  border-color: #762218 !important;
+  color: #fff !important;
+}
+.content { max-width: 1700px !important; padding: 30px 32px 56px !important; }
+.page-heading h1 { font-family: Inter, ui-sans-serif, system-ui, sans-serif !important; }
+.kpi-label, .kpi-note, .catalogue-count, .catalogue-filter,
+.page-heading p, .eyebrow, .catalogue-heading p {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+}
+.kpi {
+  border: 1px solid #eee6df !important;
+  border-radius: 15px !important;
+  box-shadow: 0 5px 20px rgba(48,35,25,.045) !important;
+}
+.panel, .circuit-card, .crm-list-panel {
+  border-color: #eae3dd !important;
+  box-shadow: 0 5px 20px rgba(48,35,25,.04) !important;
+}
+.catalogue-search, .catalogue-filter {
+  background: #fff !important;
+  border-color: #e8e0d9 !important;
+}
+@media (max-width: 1100px) {
+  .topbar { padding: 10px 18px !important; }
+  .admin-topnav { flex: 1 1 100% !important; order: 3 !important; }
+  .topbar-actions { margin-left: 0 !important; }
+  .content { padding: 24px 20px 44px !important; }
+}
+@media (max-width: 600px) {
+  .topbar { padding: 10px 12px !important; gap: 7px !important; }
+  .admin-topnav { flex-wrap: wrap !important; overflow: visible !important; }
+  .topnav-trigger { font-size: 11px !important; padding: 8px 9px !important; }
+  .content { padding: 20px 12px 36px !important; }
+}
+</style>
+
 </head>
 <body>
 <div class="app-shell">
