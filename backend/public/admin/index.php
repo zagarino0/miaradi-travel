@@ -247,49 +247,35 @@ td strong{color:#34303e;font-size:12px}
 </head>
 <body>
 <div class="app-shell">
-  <aside class="sidebar" id="admin-sidebar">
-  <div class="sidebar-rail" aria-label="Navigation principale">
-    <button type="button" id="mobile-sidebar-toggle" class="mobile-sidebar-toggle" aria-expanded="false" aria-controls="admin-sidebar-panel" aria-label="Afficher le menu" title="Afficher / masquer le menu"><span aria-hidden="true">☰</span></button>
-    <button type="button" class="rail-toggle active" data-rail-section="0" aria-label="Catalogue et médias" title="Catalogue & médias"><span class="rail-icon">▦</span><small>Catalogue</small></button>
-    <button type="button" class="rail-toggle" data-rail-section="1" aria-label="Demandes clients" title="Demandes clients"><span class="rail-icon">✉</span><small>Demandes</small></button>
-    <button type="button" class="rail-toggle" data-rail-section="2" aria-label="Pages du site à modifier" title="Pages du site à modifier"><span class="rail-icon">✎</span><small>Pages du site</small></button>
-    <button type="button" class="rail-toggle" data-rail-section="3" aria-label="Administration" title="Administration"><span class="rail-icon">⚙</span><small>Admin</small></button>
-  </div>
-  <div class="sidebar-panel" id="admin-sidebar-panel">
-    <div class="side-brand"><img src="../../../assets/miaradi-logo.png" alt="" class="side-logo"><span class="side-brand-copy"><strong>MIARADI</strong><small>ESPACE ADMIN</small></span></div>
-    <div class="side-panel-heading"><span id="side-panel-title">Catalogue & médias</span><button type="button" id="side-panel-collapse" aria-label="Réduire le panneau">«</button></div>
-    <div class="side-group is-expanded" data-section="0" data-title="Catalogue & médias">
-      <nav class="side-nav" id="side-section-0">
+  <aside class="sidebar legacy-sidebar" id="admin-sidebar" hidden aria-hidden="true"></aside>
+  <div class="workspace"><header class="topbar"><div class="topbar-left"><span class="crumb"><strong id="breadcrumb-current">Tableau de bord</strong></span></div><nav class="admin-topnav" aria-label="Navigation administration"><div class="topnav-group" data-topnav-group="0"><button type="button" class="topnav-trigger" aria-expanded="false"><span>Catalogue & médias</span><span class="topnav-chevron" aria-hidden="true">⌄</span></button><div class="topnav-dropdown">
+      <nav class="side-nav">
         <button class="active" data-tab="circuits"><span class="nav-icon">▦</span> Catalogue des circuits</button>
         <a href="circuit-pages.php"><span class="nav-icon">▤</span> Pages détaillées des circuits</a>
         <a href="gallery.php"><span class="nav-icon">▧</span> Galerie médias</a>
       </nav>
-    </div>
-    <div class="side-group" data-section="1" data-title="Demandes clients">
-      <nav class="side-nav" id="side-section-1" hidden>
+    </div></div>
+<div class="topnav-group" data-topnav-group="1"><button type="button" class="topnav-trigger" aria-expanded="false"><span>Demandes clients</span><span class="topnav-chevron" aria-hidden="true">⌄</span></button><div class="topnav-dropdown">
+      <nav class="side-nav">
         <button data-tab="quotes"><span class="nav-icon">✉</span> Demandes de devis</button>
       </nav>
-    </div>
-    <div class="side-group" data-section="2" data-title="Pages du site à modifier">
-      <nav class="side-nav" id="side-section-2" hidden>
+    </div></div>
+<div class="topnav-group" data-topnav-group="2"><button type="button" class="topnav-trigger" aria-expanded="false"><span>Pages du site à modifier</span><span class="topnav-chevron" aria-hidden="true">⌄</span></button><div class="topnav-dropdown">
+      <nav class="side-nav">
         <a href="content.php"><span class="nav-icon">⌂</span> Page d’accueil</a>
         <a href="about-content.php"><span class="nav-icon">✎</span> Page À propos</a>
         <a href="engagement-pages.php"><span class="nav-icon">♡</span> Pages des engagements</a>
         <a href="footer-partners.php"><span class="nav-icon">♧</span> Partenaires du pied de page</a>
         <a href="privacy-policy.php"><span class="nav-icon">▤</span> Politique de confidentialité</a>
       </nav>
-    </div>
-    <div class="side-group" data-section="3" data-title="Administration">
-      <nav class="side-nav" id="side-section-3" hidden>
+    </div></div>
+<div class="topnav-group" data-topnav-group="3"><button type="button" class="topnav-trigger" aria-expanded="false"><span>Administration</span><span class="topnav-chevron" aria-hidden="true">⌄</span></button><div class="topnav-dropdown">
+      <nav class="side-nav">
         
         <a href="users.php"><span class="nav-icon">♙</span> Utilisateurs et rôles</a>
         <button type="button" data-tab="account"><span class="nav-icon">♙</span> Mon compte</button>
       </nav>
-    </div>
-    <div class="side-bottom">MIARADI-TRAVEL<br>Administration sécurisée</div>
-  </div>
-</aside>
-  <div class="workspace"><header class="topbar"><div class="topbar-left"><span class="crumb"><strong id="breadcrumb-current">Tableau de bord</strong></span></div><div class="topbar-actions"><button type="button" id="site-management-shortcut" class="topbar-settings-button" title="Ouvrir les paramètres du catalogue"><span aria-hidden="true">⚙</span><span>Paramètres du catalogue</span></button></div></header><div class="content"><div class="page-heading"><div><div class="eyebrow">Vue d’ensemble</div><h1>Tableau de bord</h1><p class="muted">Suivez le catalogue et les demandes de voyage MIARADI.</p></div></div>
+    </div></div></nav><div class="topbar-actions"><button type="button" id="site-management-shortcut" class="topbar-settings-button" title="Ouvrir les paramètres du catalogue"><span aria-hidden="true">⚙</span><span>Paramètres du catalogue</span></button></div></header><div class="content"><div class="page-heading"><div><div class="eyebrow">Vue d’ensemble</div><h1>Tableau de bord</h1><p class="muted">Suivez le catalogue et les demandes de voyage MIARADI.</p></div></div>
   <section id="admin-startup-status" role="status" style="margin:28px 30px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:7px;color:var(--muted)">
   <strong style="display:block;color:var(--ink);margin-bottom:5px">Ouverture de l’espace administrateur…</strong>
   <span id="admin-startup-message">Vérification de la session sécurisée et connexion à l’API.</span>
@@ -1898,3 +1884,50 @@ table{width:100%;border-collapse:separate!important;border-spacing:0!important}t
 @media(max-width:600px){.topbar-settings-button{min-height:35px!important;padding:7px 9px!important;font-size:11px!important;gap:6px!important}.topbar{padding-left:12px!important;padding-right:12px!important}.topbar-left{min-width:0}.crumb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media(max-width:390px){.topbar-settings-button span:last-child{max-width:105px;overflow:hidden;text-overflow:ellipsis}}
 </style>
+<style id="miaradi-all-sections-navbar-v1">
+/* Navigation principale déplacée de la barre latérale vers la navbar */
+#admin-sidebar.legacy-sidebar,[hidden]#admin-sidebar{display:none!important}
+.workspace{margin-left:0!important;width:100%!important;min-width:0!important}
+.topbar{position:sticky;top:0;z-index:1000;display:flex!important;align-items:center;gap:18px;min-height:68px;padding:10px 24px!important;background:rgba(255,255,255,.97)!important;border-bottom:1px solid var(--line,#e8e8ef)!important;backdrop-filter:blur(12px)}
+.topbar-left{flex:0 0 auto;min-width:max-content}
+.admin-topnav{display:flex;align-items:center;gap:5px;flex:1;min-width:0}
+.topnav-group{position:relative}
+.topnav-trigger{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--ink,#242431);font:inherit;font-size:12px;font-weight:650;white-space:nowrap;cursor:pointer}
+.topnav-trigger:hover,.topnav-group.is-open>.topnav-trigger,.topnav-trigger[aria-expanded="true"]{background:#f8eeeb;border-color:#edd8d2;color:var(--red,#922D20)}
+.topnav-chevron{font-size:15px;transition:transform .18s ease}
+.topnav-group.is-open .topnav-chevron{transform:rotate(180deg)}
+.topnav-dropdown{display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:1200;min-width:250px;max-width:min(320px,90vw);padding:7px;background:#fff;border:1px solid var(--line,#e8e8ef);border-radius:12px;box-shadow:0 16px 42px rgba(25,20,35,.13)}
+.topnav-group.is-open .topnav-dropdown{display:block}
+.admin-topnav .side-nav{display:flex!important;flex-direction:column;gap:3px}
+.admin-topnav .side-nav[hidden]{display:flex!important}
+.admin-topnav .side-nav a,.admin-topnav .side-nav button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink,#242431);text-align:left;text-decoration:none;font:inherit;font-size:12px;font-weight:550;cursor:pointer}
+.admin-topnav .side-nav a:hover,.admin-topnav .side-nav button:hover,.admin-topnav .side-nav .active{background:#f8eeeb;color:var(--red,#922D20)}
+.admin-topnav .nav-icon{width:18px;flex:0 0 18px;text-align:center}
+.topbar-actions{margin-left:auto;flex:0 0 auto}
+@media(max-width:850px){
+ .topbar{flex-wrap:wrap;gap:8px;padding:10px 12px!important}
+ .topbar-left{flex:1}
+ .admin-topnav{order:3;flex:1 0 100%;overflow-x:auto;overflow-y:visible;padding:2px 0 4px;gap:4px}
+ .topnav-trigger{padding:8px 10px;min-height:36px}
+ .topnav-dropdown{position:fixed;top:auto;left:12px;right:12px;max-width:none;max-height:65vh;overflow:auto}
+ .topbar-actions{margin-left:auto}
+}
+@media(max-width:420px){.topnav-trigger{font-size:11px;padding:7px 8px;gap:5px}.topbar{min-height:auto}.topbar-actions .topbar-settings-button span:last-child{max-width:90px}}
+</style>
+<script id="miaradi-all-sections-navbar-js">
+(function(){
+ const groups=[...document.querySelectorAll('.topnav-group')];
+ groups.forEach(group=>{
+   const trigger=group.querySelector('.topnav-trigger');
+   trigger.addEventListener('click',event=>{
+     event.stopPropagation();
+     const open=!group.classList.contains('is-open');
+     groups.forEach(other=>{other.classList.remove('is-open');other.querySelector('.topnav-trigger').setAttribute('aria-expanded','false')});
+     if(open){group.classList.add('is-open');trigger.setAttribute('aria-expanded','true')}
+   });
+ });
+ document.addEventListener('click',event=>{if(!event.target.closest('.admin-topnav'))groups.forEach(group=>{group.classList.remove('is-open');group.querySelector('.topnav-trigger').setAttribute('aria-expanded','false')})});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')groups.forEach(group=>{group.classList.remove('is-open');group.querySelector('.topnav-trigger').setAttribute('aria-expanded','false')})});
+ document.querySelectorAll('.admin-topnav .side-nav a,.admin-topnav .side-nav button').forEach(link=>link.addEventListener('click',()=>{groups.forEach(group=>{group.classList.remove('is-open');group.querySelector('.topnav-trigger').setAttribute('aria-expanded','false')})}));
+})();
+</script>
