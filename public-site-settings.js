@@ -55,7 +55,7 @@
         const languages = Array.isArray(s.enabled_languages) ? s.enabled_languages : ["fr","en"];
         if (languages.length) {
           const p=document.createElement("p"); p.style.margin="0";
-          p.textContent="Langues : "+languages.map(code => ({fr:"Français",en:"English",mg:"Malagasy"}[String(code).toLowerCase()] || String(code).toUpperCase()).join(" · "));
+          p.textContent="Langues : "+languages.map(code => { const key=String(code).toLowerCase(); return ({fr:"Français",en:"English",mg:"Malagasy"}[key] || String(code).toUpperCase()); }).join(" · ");
           info.append(p);
         }
         details.append(info);
