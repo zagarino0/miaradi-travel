@@ -281,7 +281,7 @@ td strong{color:#34303e;font-size:12px}
     </div>
     <div class="side-group" data-section="3" data-title="Administration">
       <nav class="side-nav" id="side-section-3" hidden>
-        <button type="button" id="site-management-shortcut"><span class="nav-icon">⚙</span> Paramètres du catalogue</button>
+        
         <a href="users.php"><span class="nav-icon">♙</span> Utilisateurs et rôles</a>
         <button type="button" data-tab="account"><span class="nav-icon">♙</span> Mon compte</button>
       </nav>
@@ -289,7 +289,7 @@ td strong{color:#34303e;font-size:12px}
     <div class="side-bottom">MIARADI-TRAVEL<br>Administration sécurisée</div>
   </div>
 </aside>
-  <div class="workspace"><header class="topbar"><div class="topbar-left"><span class="crumb"><strong id="breadcrumb-current">Tableau de bord</strong></span></div><div class="topbar-actions"></div></header><div class="content"><div class="page-heading"><div><div class="eyebrow">Vue d’ensemble</div><h1>Tableau de bord</h1><p class="muted">Suivez le catalogue et les demandes de voyage MIARADI.</p></div></div>
+  <div class="workspace"><header class="topbar"><div class="topbar-left"><span class="crumb"><strong id="breadcrumb-current">Tableau de bord</strong></span></div><div class="topbar-actions"><button type="button" id="site-management-shortcut" class="topbar-settings-button" title="Ouvrir les paramètres du catalogue"><span aria-hidden="true">⚙</span><span>Paramètres du catalogue</span></button></div></header><div class="content"><div class="page-heading"><div><div class="eyebrow">Vue d’ensemble</div><h1>Tableau de bord</h1><p class="muted">Suivez le catalogue et les demandes de voyage MIARADI.</p></div></div>
   <section id="admin-startup-status" role="status" style="margin:28px 30px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:7px;color:var(--muted)">
   <strong style="display:block;color:var(--ink);margin-bottom:5px">Ouverture de l’espace administrateur…</strong>
   <span id="admin-startup-message">Vérification de la session sécurisée et connexion à l’API.</span>
@@ -1889,4 +1889,12 @@ table{width:100%;border-collapse:separate!important;border-spacing:0!important}t
 @media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.circuit-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:760px){.content,.wrap{padding:17px 12px 34px!important}.page-heading,.heading{align-items:flex-start!important;flex-direction:column!important;gap:11px!important;padding-bottom:16px!important;margin-bottom:17px!important}.page-heading h1,.heading h1,h1{font-size:26px!important}.panel{padding:14px!important}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.kpi{min-height:122px!important;padding:12px!important;border-radius:10px!important}.kpi-mark,.kpi-icon{width:28px!important;height:28px!important;flex-basis:28px!important;margin-bottom:8px!important}.kpi-value{font-size:23px!important}.circuit-grid,.media-grid{grid-template-columns:minmax(0,1fr)!important}.circuits-workspace{padding:11px!important}.catalogue-heading{align-items:flex-start!important;flex-direction:column!important}.catalogue-toolbar{align-items:stretch!important;flex-wrap:wrap!important}.catalogue-search{flex-basis:100%!important;width:100%!important}.form-actions,.actions,.sticky-save{flex-wrap:wrap!important}.topbar,.top{min-height:52px!important}.layout,.panel-layout,.grid2{grid-template-columns:minmax(0,1fr)!important}.sticky-save,.sticky{position:sticky;bottom:0;background:#fff!important;padding:10px!important;border-top:1px solid var(--m-line)!important;z-index:10}.tablewrap,.table-wrap{overflow-x:auto!important}.tablewrap table,.table-wrap table{min-width:560px}.miaradi-global-flyout{max-width:calc(100vw - 54px)!important}.miaradi-global-rail{z-index:40!important}.miaradi-global-trigger{min-height:42px!important}}
 @media(max-width:420px){.kpi-grid{gap:8px!important}.kpi{padding:10px!important}.kpi-value{font-size:21px!important}.page-heading h1,.heading h1,h1{font-size:24px!important}}
+</style>
+<style id="miaradi-settings-navbar-v1">
+.topbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
+.topbar-settings-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:38px!important;padding:8px 13px!important;border:1px solid var(--line,#e8e8ef)!important;border-radius:9px!important;background:#fff!important;color:var(--ink,#242431)!important;font-size:12px!important;font-weight:700!important;white-space:nowrap!important;box-shadow:none!important}
+.topbar-settings-button span:first-child{font-size:16px;color:var(--red,#922D20)}
+.topbar-settings-button:hover{background:#f8eeeb!important;border-color:#e8cfc8!important;color:var(--red,#922D20)!important}
+@media(max-width:600px){.topbar-settings-button{min-height:35px!important;padding:7px 9px!important;font-size:11px!important;gap:6px!important}.topbar{padding-left:12px!important;padding-right:12px!important}.topbar-left{min-width:0}.crumb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(max-width:390px){.topbar-settings-button span:last-child{max-width:105px;overflow:hidden;text-overflow:ellipsis}}
 </style>
