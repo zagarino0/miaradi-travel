@@ -8716,3 +8716,115 @@ body:has(.hero) .finder-submit {
     padding-inline: 14px !important;
   }
 }
+
+
+/* Footer mobile final : présentation pleine largeur puis trois colonnes équilibrées. */
+@media (max-width: 600px) {
+  .site-footer .footer-editorial {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    gap: 22px 14px !important;
+    padding: 24px 16px !important;
+  }
+  .site-footer .footer-editorial > .footer-brand-block {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+  }
+  .site-footer .footer-editorial > .footer-link-group:nth-of-type(1) {
+    grid-column: auto !important;
+  }
+  .site-footer .footer-editorial > .footer-link-group:nth-of-type(2) {
+    grid-column: auto !important;
+  }
+  .site-footer .footer-editorial > .footer-agency-info {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+  .site-footer .footer-brand-block .brand-logo-footer {
+    width: 112px;
+    max-width: 100%;
+  }
+  .site-footer .footer-brand-block > p {
+    max-width: 340px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .site-footer .footer-link-group,
+  .site-footer .footer-agency-info {
+    min-width: 0;
+    gap: 8px;
+  }
+  .site-footer .footer-link-group h2,
+  .site-footer .footer-agency-info strong {
+    font-size: 11px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .site-footer .footer-link-group a,
+  .site-footer .footer-agency-info,
+  .site-footer .footer-agency-info p {
+    font-size: 10px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .site-footer .footer-agency-socials {
+    gap: 6px;
+  }
+  .site-footer .footer-agency-socials a {
+    width: 26px;
+    height: 26px;
+  }
+  .site-footer .footer-partners {
+    padding: 14px 12px 16px !important;
+  }
+  .site-footer .footer-partners h2 {
+    margin-bottom: 8px;
+  }
+  .site-footer .footer-partner img {
+    max-width: 86px;
+    max-height: 30px;
+  }
+  .site-footer .footer-bottom {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    padding: 16px !important;
+    font-size: 10px;
+  }
+  .site-footer .footer-bottom .footer-credit,
+  .site-footer .footer-bottom .footer-legal,
+  .site-footer .footer-bottom > a[href="#top"] {
+    align-self: flex-start !important;
+    justify-self: auto !important;
+    text-align: left !important;
+  }
+  .site-footer .footer-bottom .footer-credit {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .site-footer .footer-bottom .footer-developer img {
+    max-width: 104px;
+    max-height: 34px;
+  }
+}
+@media (max-width: 360px) {
+  .site-footer .footer-editorial {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px 9px !important;
+    padding-inline: 12px !important;
+  }
+  .site-footer .footer-link-group h2,
+  .site-footer .footer-agency-info strong {
+    font-size: 10px;
+  }
+  .site-footer .footer-link-group a,
+  .site-footer .footer-agency-info,
+  .site-footer .footer-agency-info p {
+    font-size: 9px;
+    line-height: 1.4;
+  }
+  .site-footer .footer-brand-block > p {
+    font-size: 11px;
+  }
+}
