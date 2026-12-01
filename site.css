@@ -9043,7 +9043,7 @@ body:has(.hero) .finder-submit {
 }
 
 /* Quote request popup: the full form opens only when a visitor requests a quote. */
-body > #contact #quote-form { display: none; }
+#contact #quote-form { display: none; }
 dialog.quote-dialog {
   width: min(760px, calc(100vw - 28px));
   max-width: 760px;
