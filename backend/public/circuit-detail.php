@@ -8,7 +8,7 @@ if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug)) { http_response_code(404
 $page=null;
 if ($slug !== '') {
     try {
-        $stmt=database_connection()->prepare('SELECT c.slug,c.title_fr,c.title_en,c.summary_fr,c.summary_en,c.region,c.duration_min,c.duration_max,p.hero_title_fr,p.hero_title_en,p.intro_fr,p.intro_en,p.hero_image,p.itinerary_json FROM miaradi_circuit_pages p INNER JOIN miaradi_circuits c ON c.id=p.circuit_id WHERE c.slug=:slug AND c.is_published=1 AND p.is_published=1 LIMIT 1');
+        $stmt=database_connection()->prepare('SELECT c.id AS circuit_id,c.slug,c.title_fr,c.title_en,c.summary_fr,c.summary_en,c.region,c.duration_min,c.duration_max,p.hero_title_fr,p.hero_title_en,p.intro_fr,p.intro_en,p.hero_image,p.itinerary_json FROM miaradi_circuit_pages p INNER JOIN miaradi_circuits c ON c.id=p.circuit_id WHERE c.slug=:slug AND c.is_published=1 AND p.is_published=1 LIMIT 1');
         $stmt->execute(['slug'=>$slug]); $page=$stmt->fetch();
     } catch (Throwable $e) { error_log('[miaradi] Public circuit detail unavailable: '.$e->getMessage()); }
 }
@@ -65,10 +65,21 @@ $intro = $page ? ((string)($page['intro_fr'] ?: $page['summary_fr'])) : 'Cette p
 /* Identité commune du pied de page MIARADI-TRAVEL */
 .site-footer{background:#172033;color:#f6e8df;padding:44px clamp(20px,5vw,80px) 22px;width:100%;box-sizing:border-box}.site-footer .container{width:100%;max-width:1600px;margin:0 auto}.site-footer .footer-editorial{display:grid;grid-template-columns:minmax(220px,1.4fr) minmax(140px,.8fr) minmax(180px,1fr);gap:clamp(24px,5vw,80px);padding-bottom:34px}.site-footer .footer-brand-block p{max-width:350px;line-height:1.6;color:#e8d7ce;font-size:14px}.site-footer .brand-logo-footer{width:135px;max-height:60px;object-fit:contain}.site-footer .footer-link-group{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.site-footer .footer-link-group h2{font-size:15px;font-weight:700;margin:0 0 5px;color:#fff}.site-footer a{color:inherit;text-decoration:none}.site-footer a:hover{text-decoration:underline;text-underline-offset:4px}.site-footer .footer-bottom{border-top:1px solid #ffffff2b;padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px}.site-footer .footer-credit{display:flex;align-items:center;gap:18px}.site-footer .footer-developer img{width:130px;max-height:48px;object-fit:contain}.site-footer .footer-legal a{color:#e8d7ce}.site-footer .copyright-admin-access{display:inline-flex;vertical-align:middle;margin-left:8px;opacity:.6}.site-footer .copyright-admin-access svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}.site-footer .footer-year{display:inline}
 @media(max-width:760px){.site-footer{padding:32px 20px 20px}.site-footer .footer-editorial{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;padding-bottom:24px}.site-footer .footer-brand-block{grid-column:1/-1}.site-footer .footer-link-group{min-width:0}.site-footer .footer-link-group h2{font-size:13px}.site-footer .footer-link-group a{font-size:13px;overflow-wrap:anywhere}.site-footer .footer-bottom{align-items:flex-start;flex-direction:column;gap:16px}.site-footer .footer-credit{flex-wrap:wrap;gap:12px}.site-footer .footer-developer img{width:112px}}
+
+/* Demande de devis contextualisée au circuit affiché */
+.cta.quote-open,.quote-bottom-button{font:inherit;font-weight:750;border:0;cursor:pointer}
+.quote-bottom-button{display:inline-block;margin-top:15px;background:var(--red);color:#fff;padding:13px 24px;border-radius:30px;text-decoration:none;font-weight:750}
+.quote-modal[hidden]{display:none!important}.quote-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(24,20,18,.68);backdrop-filter:blur(5px);overflow-y:auto}
+.quote-dialog{position:relative;width:min(100%,680px);max-height:min(92vh,900px);overflow:auto;background:var(--paper);color:var(--ink);border:1px solid #e5d9d0;border-radius:18px;padding:clamp(22px,4vw,38px);box-shadow:0 24px 80px #0004}
+.quote-close{position:absolute;right:16px;top:16px;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font-size:27px;line-height:1;cursor:pointer}
+.quote-dialog .eyebrow{color:var(--red);padding-right:48px}.quote-dialog h2{font-size:clamp(27px,4vw,38px);line-height:1.1;letter-spacing:-.04em;margin:10px 50px 8px 0}.quote-dialog-intro{color:var(--muted);margin:0 0 22px}
+.quote-selected-circuit{padding:13px 15px;margin:0 0 20px;background:#f2e7df;border-left:3px solid var(--red);font-weight:750}
+.quote-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.quote-field{display:flex;flex-direction:column;gap:6px;min-width:0}.quote-field.full{grid-column:1/-1}.quote-field label{font-size:13px;font-weight:750;color:#453b36}.quote-field input,.quote-field textarea{width:100%;min-width:0;border:1px solid #d8ccc3;border-radius:8px;background:#fff;padding:12px 13px;color:var(--ink);font:inherit;font-size:15px}.quote-field input:focus,.quote-field textarea:focus{outline:2px solid #922d2045;border-color:var(--red)}.quote-field textarea{min-height:115px;resize:vertical}.quote-consent{display:flex;align-items:flex-start;gap:10px;margin:18px 0;font-size:12px;color:var(--muted);line-height:1.5}.quote-consent input{margin-top:3px;accent-color:var(--red)}.quote-submit{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:30px;background:var(--red);color:#fff;font:inherit;font-weight:800;cursor:pointer}.quote-submit:disabled{opacity:.65;cursor:wait}.quote-feedback{margin:14px 0 0;padding:12px 14px;border-radius:8px;font-size:14px}.quote-feedback:empty{display:none}.quote-feedback.error{background:#fff0eb;color:#922d20}.quote-feedback.success{background:#eaf4e9;color:#20552a}.quote-body-lock{overflow:hidden}
+@media(max-width:560px){.quote-modal{padding:10px;align-items:end}.quote-dialog{max-height:94vh;border-radius:16px 16px 10px 10px;padding:24px 18px}.quote-form-grid{grid-template-columns:1fr;gap:12px}.quote-field.full{grid-column:auto}.quote-close{right:12px;top:12px;width:38px;height:38px}.quote-dialog h2{font-size:29px}}
 </style></head><body>
 <header class="nav"><a class="nav-brand" href="../../index.html" aria-label="Accueil MIARADI-TRAVEL"><img class="logo" src="../../assets/miaradi-logo.png" alt="MIARADI — Tour Operator Madagascar"><span class="nav-brand-travel">-TRAVEL</span></a><nav class="nav-links"><a href="../../index.html">Accueil</a><a href="../../a-propos.html">L’esprit MIARADI</a><a href="../../index.html#circuits">Circuits</a><a class="cta" href="../../index.html#contact">Demander un devis ↗</a></nav></header>
 <?php if (!$page): ?><main class="not-found"><h1>Cette page de circuit n’est pas disponible.</h1><p>Elle n’existe pas ou n’a pas encore été publiée.</p><a href="../../index.html#circuits">Retour aux circuits</a></main>
-<?php else: ?><main><section class="hero"><?php if(!empty($page['hero_image'])): ?><img class="hero-bg" src="<?=page_escape(page_image_src($page['hero_image']))?>" alt=""><?php endif; ?><div class="hero-content"><div class="eyebrow">Voyage signature · Madagascar</div><h1><?=page_escape($title)?></h1><p><?=nl2br(page_escape($intro))?></p><div class="chips"><?php if($page['duration_min']): ?><span class="chip"><?=page_escape($page['duration_min'])?><?=($page['duration_max'] && (int)$page['duration_max']!==(int)$page['duration_min'])?'–'.page_escape($page['duration_max']):''?> jours</span><?php endif; ?><span class="chip">Tarif sur devis</span><span class="chip"><?=count($days)?> étapes</span></div><a class="cta" href="../../index.html#contact" style="display:inline-block;text-decoration:none">Imaginons votre voyage ↗</a></div></section>
+<?php else: ?><main><section class="hero"><?php if(!empty($page['hero_image'])): ?><img class="hero-bg" src="<?=page_escape(page_image_src($page['hero_image']))?>" alt=""><?php endif; ?><div class="hero-content"><div class="eyebrow">Voyage signature · Madagascar</div><h1><?=page_escape($title)?></h1><p><?=nl2br(page_escape($intro))?></p><div class="chips"><?php if($page['duration_min']): ?><span class="chip"><?=page_escape($page['duration_min'])?><?=($page['duration_max'] && (int)$page['duration_max']!==(int)$page['duration_min'])?'–'.page_escape($page['duration_max']):''?> jours</span><?php endif; ?><span class="chip">Tarif sur devis</span><span class="chip"><?=count($days)?> étapes</span></div><button class="cta quote-open" type="button" data-open-quote>Imaginons votre voyage ↗</button></div></section>
 <?php
 $regionName = trim((string)($page['region'] ?? 'Madagascar'));
 $regionKey = mb_strtolower($regionName, 'UTF-8');
@@ -93,13 +104,38 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     <div class="circuit-map-info"><span class="circuit-map-kicker">Région du circuit</span><h3><?=page_escape($mapZone['label'])?></h3><div class="map-legend"><span class="map-legend-dot" aria-hidden="true"></span>Itinéraire en pointillés</div><p><?=page_escape($mapZone['note'])?></p></div>
   </div>
 </div>
-<?php foreach($days as $i=>$day): $images=is_array($day['images']??null)?$day['images']:[]; ?><article class="day <?=($i%2===0?'image-left':'image-right')?>"><div class="day-heading"><span class="day-num"><?=str_pad((string)($i+1),2,'0',STR_PAD_LEFT)?></span><span class="day-title"><?=page_escape($day['title']??'Étape du voyage')?></span><span class="day-subtitle"><?=page_escape($day['subtitle']??'')?></span></div><div class="day-content"><div class="day-copy"><p><?=nl2br(page_escape($day['description']??''))?></p><?php if(!empty($day['overnight'])): ?><p class="overnight"><strong>Nuitée :</strong> <?=page_escape($day['overnight'])?></p><?php endif; ?></div><div class="gallery"><div class="gallery-main" data-gallery><?php if($images): foreach($images as $j=>$img): ?><img class="<?= $j===0?'active':'' ?>" src="<?=page_escape(page_image_src($img['url']??''))?>" alt="<?=page_escape($img['alt']??$day['title']??'Photo du circuit')?>" loading="lazy" decoding="async"><?php endforeach; ?><button type="button" class="gallery-arrow prev" aria-label="Photo précédente">‹</button><button type="button" class="gallery-arrow next" aria-label="Photo suivante">›</button><span class="gallery-count">1 / <?=count($images)?></span><?php else: ?><div class="no-image">Ajoutez des photos depuis l’administration</div><?php endif; ?></div><div class="gallery-caption">Jour <?=str_pad((string)($i+1),2,'0',STR_PAD_LEFT)?> · <?=page_escape($day['title']??'Étape du voyage')?></div></div></div></article><?php endforeach; ?></section><section class="bottom-cta"><h2>Prêts à imaginer votre voyage ?</h2><p>Parlons de vos envies et construisons ensemble un itinéraire qui vous ressemble.</p><a href="../../index.html#contact">Demander un devis ↗</a></section></main><footer class="site-footer">
+<?php foreach($days as $i=>$day): $images=is_array($day['images']??null)?$day['images']:[]; ?><article class="day <?=($i%2===0?'image-left':'image-right')?>"><div class="day-heading"><span class="day-num"><?=str_pad((string)($i+1),2,'0',STR_PAD_LEFT)?></span><span class="day-title"><?=page_escape($day['title']??'Étape du voyage')?></span><span class="day-subtitle"><?=page_escape($day['subtitle']??'')?></span></div><div class="day-content"><div class="day-copy"><p><?=nl2br(page_escape($day['description']??''))?></p><?php if(!empty($day['overnight'])): ?><p class="overnight"><strong>Nuitée :</strong> <?=page_escape($day['overnight'])?></p><?php endif; ?></div><div class="gallery"><div class="gallery-main" data-gallery><?php if($images): foreach($images as $j=>$img): ?><img class="<?= $j===0?'active':'' ?>" src="<?=page_escape(page_image_src($img['url']??''))?>" alt="<?=page_escape($img['alt']??$day['title']??'Photo du circuit')?>" loading="lazy" decoding="async"><?php endforeach; ?><button type="button" class="gallery-arrow prev" aria-label="Photo précédente">‹</button><button type="button" class="gallery-arrow next" aria-label="Photo suivante">›</button><span class="gallery-count">1 / <?=count($images)?></span><?php else: ?><div class="no-image">Ajoutez des photos depuis l’administration</div><?php endif; ?></div><div class="gallery-caption">Jour <?=str_pad((string)($i+1),2,'0',STR_PAD_LEFT)?> · <?=page_escape($day['title']??'Étape du voyage')?></div></div></div></article><?php endforeach; ?></section><section class="bottom-cta"><h2>Prêts à imaginer votre voyage ?</h2><p>Parlons de vos envies et construisons ensemble un itinéraire qui vous ressemble.</p><button class="quote-bottom-button" type="button" data-open-quote>Imaginons votre voyage ↗</button></section></main><footer class="site-footer">
   <div class="container footer-editorial">
     <div class="footer-brand-block"><a class="brand brand-footer" href="../../index.html#top"><img class="brand-logo brand-logo-footer" src="../../assets/miaradi-logo.png" alt="MIARADI-TRAVEL — Tour Operator Madagascar"></a><p>Madagascar se découvre mieux quand le voyage a du sens.</p></div>
     <div class="footer-link-group"><h2>Explorer</h2><a href="../../a-propos.html">Esprit MIARADI</a><a href="../../index.html#circuits">Nos circuits</a><a href="../../galerie.html">Galerie de voyage</a><a href="../../index.html#contact">Contact</a></div>
     <div class="footer-link-group"><h2>Préparer son voyage</h2><a href="../../index.html#contact">Voyage sur mesure</a><a href="../../index.html#contact">Demande de devis</a><a href="../../a-propos.html#faq">Questions fréquentes</a><a href="../../a-propos.html">Français / English</a></div>
   </div>
   <div class="container footer-bottom"><span>© <span class="footer-year"><?=date('Y')?></span> MIARADI-TRAVEL <a class="copyright-admin-access" href="admin/login.php" aria-label="Accès administrateur" title="Accès administrateur"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></a></span><span class="footer-credit"><span class="footer-developer-label">Développé par :</span><a class="footer-developer" href="https://zagarino0.github.io/site-digital-work/" target="_blank" rel="noopener noreferrer"><img src="../../assets/02-logo-horizontal-fond-noir-removebg-preview (1).png" alt="Digital Work"></a></span></div></div></footer>
+
+<div class="quote-modal" id="quote-modal" hidden>
+  <section class="quote-dialog" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title" aria-describedby="quote-modal-description">
+    <button class="quote-close" type="button" data-close-quote aria-label="Fermer la fenêtre">×</button>
+    <p class="eyebrow">Votre projet de voyage</p>
+    <h2 id="quote-modal-title">Imaginons votre voyage.</h2>
+    <p class="quote-dialog-intro" id="quote-modal-description">Parlez-nous de vos envies. Nous reviendrons vers vous pour préparer votre séjour.</p>
+    <p class="quote-selected-circuit">Circuit choisi : <span id="quote-circuit-title"><?=page_escape($title)?></span></p>
+    <form id="quote-request-form" novalidate>
+      <input type="hidden" name="circuitId" value="<?= (int)$page['circuit_id'] ?>">
+      <input type="hidden" name="language" value="fr">
+      <div class="quote-form-grid">
+        <div class="quote-field"><label for="quote-full-name">Nom complet *</label><input id="quote-full-name" name="fullName" autocomplete="name" maxlength="180" required></div>
+        <div class="quote-field"><label for="quote-email">Adresse e-mail *</label><input id="quote-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+        <div class="quote-field"><label for="quote-departure">Date de départ souhaitée</label><input id="quote-departure" name="departureDate" type="date"></div>
+        <div class="quote-field"><label for="quote-return">Date de retour souhaitée</label><input id="quote-return" name="returnDate" type="date"></div>
+        <div class="quote-field full"><label for="quote-travelers">Nombre de voyageurs</label><input id="quote-travelers" name="travelerCount" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="Ex. : 2"></div>
+        <div class="quote-field full"><label for="quote-message">Parlez-nous de votre projet *</label><textarea id="quote-message" name="message" maxlength="5000" required placeholder="Vos envies, les activités souhaitées, votre rythme de voyage…"></textarea></div>
+      </div>
+      <label class="quote-consent"><input type="checkbox" name="privacyConsent" required><span>J’accepte que mes informations soient utilisées pour traiter ma demande de voyage. *</span></label>
+      <button class="quote-submit" type="submit">Envoyer ma demande ↗</button>
+      <p class="quote-feedback" id="quote-feedback" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</div>
 <script>
 (() => {
   const node = document.getElementById('circuit-madagascar-map');
@@ -460,4 +496,105 @@ document.querySelectorAll('[data-gallery]').forEach((gallery, galleryIndex) => {
   show(index);
 });
 
-</script><?php endif; ?></body></html>
+</script>
+<script>
+(() => {
+  const modal = document.getElementById('quote-modal');
+  const form = document.getElementById('quote-request-form');
+  if (!modal || !form) return;
+  const closeButton = modal.querySelector('[data-close-quote]');
+  const feedback = document.getElementById('quote-feedback');
+  const submitButton = form.querySelector('[type="submit"]');
+  const departure = form.elements.departureDate;
+  const returnDate = form.elements.returnDate;
+  let previousFocus = null;
+  const setFeedback = (message, type = '') => {
+    feedback.textContent = message;
+    feedback.className = 'quote-feedback' + (type ? ' ' + type : '');
+  };
+  function openModal() {
+    previousFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('quote-body-lock');
+    setFeedback('');
+    window.setTimeout(() => form.elements.fullName.focus(), 20);
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove('quote-body-lock');
+    if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+  }
+  document.querySelectorAll('[data-open-quote]').forEach(button => button.addEventListener('click', openModal));
+  closeButton.addEventListener('click', closeModal);
+  modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !modal.hidden) closeModal();
+  });
+  departure.addEventListener('change', () => {
+    returnDate.min = departure.value || '';
+    if (returnDate.value && departure.value && returnDate.value < departure.value) returnDate.value = '';
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    setFeedback('');
+    if (!form.reportValidity()) return;
+    if (returnDate.value && departure.value && returnDate.value < departure.value) {
+      setFeedback('La date de retour doit être égale ou postérieure à la date de départ.', 'error');
+      returnDate.focus();
+      return;
+    }
+    const travelersValue = form.elements.travelerCount.value.trim();
+    const payload = {
+      fullName: form.elements.fullName.value.trim(),
+      email: form.elements.email.value.trim(),
+      departureDate: departure.value || null,
+      returnDate: returnDate.value || null,
+      travelerCount: travelersValue ? Number(travelersValue) : null,
+      circuitId: Number(form.elements.circuitId.value),
+      message: form.elements.message.value.trim(),
+      language: document.documentElement.lang.toLowerCase().startsWith('en') ? 'en' : 'fr',
+      privacyConsent: form.elements.privacyConsent.checked
+    };
+    submitButton.disabled = true;
+    submitButton.textContent = 'Envoi en cours…';
+    try {
+      const response = await fetch('api/quotes.php', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const messages = {
+          invalid_email: 'Vérifiez votre adresse e-mail.',
+          consent_required: 'Veuillez accepter l’utilisation de vos informations pour envoyer la demande.',
+          invalid_departure_date: 'La date de départ n’est pas valide.',
+          invalid_return_date: 'La date de retour n’est pas valide.',
+          return_before_departure: 'La date de retour doit être égale ou postérieure à la date de départ.',
+          invalid_traveler_count: 'Le nombre de voyageurs doit être compris entre 1 et 100.',
+          circuit_not_found: 'Ce circuit n’est plus disponible. Actualisez la page puis réessayez.',
+          rate_limited: 'Trop de demandes ont été envoyées. Réessayez un peu plus tard.'
+        };
+        const code = result?.error?.code;
+        throw new Error(messages[code] || result?.error?.message || 'Votre demande n’a pas pu être enregistrée. Réessayez.');
+      }
+      const reference = result?.data?.id;
+      form.reset();
+      form.elements.circuitId.value = String(payload.circuitId);
+      form.elements.language.value = payload.language;
+      returnDate.min = '';
+      form.querySelector('.quote-form-grid').hidden = true;
+      form.querySelector('.quote-consent').hidden = true;
+      submitButton.hidden = true;
+      setFeedback('Merci pour votre confiance ! ' + payload.fullName + ', votre demande pour « ' + document.getElementById('quote-circuit-title').textContent.trim() + ' » a bien été enregistrée.' + (reference ? ' Référence #' + reference + '.' : ''), 'success');
+    } catch (error) {
+      setFeedback(error.message || 'Une erreur est survenue. Veuillez réessayer.', 'error');
+    } finally {
+      submitButton.disabled = false;
+      if (!submitButton.hidden) submitButton.textContent = 'Envoyer ma demande ↗';
+    }
+  });
+  modal.addEventListener('transitionend', () => {});
+})();
+</script>
+<?php endif; ?></body></html>
