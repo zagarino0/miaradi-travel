@@ -477,6 +477,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!link) return;
     const card = link.closest(".circuit-card");
     applyQuoteCircuit(link.dataset.circuit, card?.querySelector("h3")?.textContent?.trim() || "");
+    if (link.classList.contains("button-quote")) openQuoteModal();
   });
   loadPublicCircuits();
   loadPublicFilterOptions();
@@ -976,6 +977,42 @@ document.addEventListener("DOMContentLoaded", () => {
   const quoteForm = document.getElementById("quote-form");
   const quoteStatus = document.getElementById("form-status");
   const circuitSelect = document.getElementById("circuit-select");
+  let quoteDialog = null;
+  const openQuoteModal = () => {
+    if (!quoteForm) return;
+    if (!quoteDialog) {
+      quoteDialog = document.createElement("dialog");
+      quoteDialog.className = "quote-dialog";
+      quoteDialog.setAttribute("aria-labelledby", "quote-dialog-title");
+      const panel = document.createElement("div");
+      panel.className = "quote-dialog-panel";
+      const header = document.createElement("div");
+      header.className = "quote-dialog-header";
+      const title = document.createElement("h2");
+      title.id = "quote-dialog-title";
+      title.textContent = currentLanguage === "fr" ? "Demander un devis" : "Request a quote";
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "quote-dialog-close";
+      close.setAttribute("aria-label", currentLanguage === "fr" ? "Fermer le formulaire" : "Close form");
+      close.textContent = "×";
+      close.addEventListener("click", () => quoteDialog.close());
+      header.append(title, close);
+      panel.append(header, quoteForm);
+      quoteDialog.append(panel);
+      quoteDialog.addEventListener("click", (event) => { if (event.target === quoteDialog) quoteDialog.close(); });
+      document.body.append(quoteDialog);
+    }
+    if (typeof quoteDialog.showModal === "function") quoteDialog.showModal();
+    else quoteDialog.setAttribute("open", "");
+    window.setTimeout(() => quoteForm.querySelector('input[name="name"]')?.focus(), 50);
+  };
+  document.querySelectorAll('a[href="#contact"]').forEach((link) => {
+    if (link.classList.contains("circuit-link") || link.classList.contains("button-quote")) return;
+    if (/devis|voyage sur mesure/i.test(link.textContent || "")) {
+      link.addEventListener("click", () => window.setTimeout(openQuoteModal, 0));
+    }
+  });
   const requestedCircuit = new URLSearchParams(window.location.search).get("circuit");
   let requestedCircuitApplied = false;
   const quoteApiBase = document.documentElement.dataset.apiBase || "backend/public/api";
