@@ -8946,3 +8946,50 @@ body:has(.hero) .finder-submit {
     opacity: 1 !important;
   }
 }
+
+
+/* Pied de page clair pour améliorer le contraste du logo MIARADI et des textes. */
+.site-footer {
+  background: #fbf8f5 !important;
+  color: #172137 !important;
+}
+.site-footer .footer-brand-block > p,
+.site-footer .footer-link-group a,
+.site-footer .footer-agency-info,
+.site-footer .footer-agency-info p,
+.site-footer .footer-bottom,
+.site-footer .footer-bottom a,
+.site-footer .site-settings-footer,
+.site-footer .site-settings-footer a {
+  color: #424957 !important;
+}
+.site-footer .footer-link-group h2,
+.site-footer .footer-agency-info strong,
+.site-footer .footer-partners h2 {
+  color: #172137 !important;
+}
+.site-footer .footer-editorial,
+.site-footer .site-settings-footer,
+.site-footer .footer-partners,
+.site-footer .footer-bottom {
+  border-color: rgba(23, 33, 55, .18) !important;
+}
+.site-footer .footer-agency-socials a {
+  background: #172137 !important;
+  color: #fbf8f5 !important;
+}
+.site-footer .footer-agency-socials a:hover {
+  background: #922d20 !important;
+  color: #fff !important;
+}
+.site-footer .footer-link-group a:hover,
+.site-footer .footer-bottom a:hover,
+.site-footer .site-settings-footer a:hover {
+  color: #922d20 !important;
+}
+.site-footer .site-settings-footer a {
+  border-color: rgba(23, 33, 55, .25) !important;
+}
+.site-footer .footer-partner {
+  color: #424957 !important;
+}
