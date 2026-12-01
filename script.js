@@ -978,9 +978,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const quoteStatus = document.getElementById("form-status");
   const circuitSelect = document.getElementById("circuit-select");
   let quoteDialog = null;
+  let quoteFormPlaceholder = null;
   const openQuoteModal = () => {
     if (!quoteForm) return;
     if (!quoteDialog) {
+      // Keep the form's original position so it returns to the homepage contact section when the popup closes.
+      quoteFormPlaceholder = document.createComment("Homepage quote form position");
+      quoteForm.parentNode?.insertBefore(quoteFormPlaceholder, quoteForm);
       quoteDialog = document.createElement("dialog");
       quoteDialog.className = "quote-dialog";
       quoteDialog.setAttribute("aria-labelledby", "quote-dialog-title");
@@ -1001,6 +1005,11 @@ document.addEventListener("DOMContentLoaded", () => {
       panel.append(header, quoteForm);
       quoteDialog.append(panel);
       quoteDialog.addEventListener("click", (event) => { if (event.target === quoteDialog) quoteDialog.close(); });
+      quoteDialog.addEventListener("close", () => {
+        if (quoteFormPlaceholder?.parentNode) {
+          quoteFormPlaceholder.parentNode.insertBefore(quoteForm, quoteFormPlaceholder.nextSibling);
+        }
+      });
       document.body.append(quoteDialog);
     }
     if (typeof quoteDialog.showModal === "function") quoteDialog.showModal();
