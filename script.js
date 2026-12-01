@@ -1007,12 +1007,8 @@ document.addEventListener("DOMContentLoaded", () => {
     else quoteDialog.setAttribute("open", "");
     window.setTimeout(() => quoteForm.querySelector('input[name="name"]')?.focus(), 50);
   };
-  document.querySelectorAll('a[href="#contact"]').forEach((link) => {
-    if (link.classList.contains("circuit-link") || link.classList.contains("button-quote")) return;
-    if (/devis|voyage sur mesure/i.test(link.textContent || "")) {
-      link.addEventListener("click", () => window.setTimeout(openQuoteModal, 0));
-    }
-  });
+  // On the homepage, quote links should scroll to the visible contact form.
+  // Circuit detail pages keep their own quote-request flow.
   const requestedCircuit = new URLSearchParams(window.location.search).get("circuit");
   let requestedCircuitApplied = false;
   const quoteApiBase = document.documentElement.dataset.apiBase || "backend/public/api";
