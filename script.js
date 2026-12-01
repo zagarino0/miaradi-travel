@@ -447,14 +447,36 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  let pendingQuoteCircuitId = "";
+  const applyQuoteCircuit = (circuitId, circuitTitle = "") => {
+    const select = document.getElementById("circuit-select");
+    if (!select || !circuitId) return false;
+    const option = Array.from(select.options).find((item) => item.value === String(circuitId));
+    if (!option) {
+      pendingQuoteCircuitId = String(circuitId);
+      return false;
+    }
+    select.value = option.value;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    const messageField = document.querySelector('#quote-form textarea[name="message"]');
+    const title = circuitTitle || option.textContent.trim();
+    if (messageField && title) {
+      const prefix = currentLanguage === "fr" ? "Je souhaite recevoir un devis pour le circuit : " : "I would like a quote for the circuit: ";
+      if (!messageField.value.trim() || messageField.dataset.autoCircuitMessage === "true") {
+        messageField.value = prefix + title + ".";
+        messageField.dataset.autoCircuitMessage = "true";
+      } else if (!messageField.value.includes(title)) {
+        messageField.value += "\n\n" + prefix + title + ".";
+      }
+    }
+    pendingQuoteCircuitId = "";
+    return true;
+  };
   circuitGrid?.addEventListener("click", (event) => {
     const link = event.target.closest("[data-circuit]");
     if (!link) return;
-    const select = document.getElementById("circuit-select");
-    const circuitId = link.dataset.circuit;
-    if (select && Array.from(select.options).some((option) => option.value === circuitId)) {
-      select.value = circuitId;
-    }
+    const card = link.closest(".circuit-card");
+    applyQuoteCircuit(link.dataset.circuit, card?.querySelector("h3")?.textContent?.trim() || "");
   });
   loadPublicCircuits();
   loadPublicFilterOptions();
@@ -985,6 +1007,7 @@ document.addEventListener("DOMContentLoaded", () => {
         option.dataset.slug = circuit.slug;
         circuitSelect.add(option);
       });
+      if (pendingQuoteCircuitId) applyQuoteCircuit(pendingQuoteCircuitId);
       if (requestedCircuit && !requestedCircuitApplied) {
         const matchingOption = Array.from(circuitSelect.options).find((option) =>
           option.value === requestedCircuit ||
