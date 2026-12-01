@@ -514,6 +514,16 @@ document.querySelectorAll('[data-gallery]').forEach((gallery, galleryIndex) => {
   };
   function openModal() {
     previousFocus = document.activeElement;
+    if (submitButton.hidden) {
+      form.querySelector('.quote-form-grid').hidden = false;
+      form.querySelector('.quote-consent').hidden = false;
+      submitButton.hidden = false;
+      submitButton.textContent = 'Envoyer ma demande ↗';
+      form.reset();
+      form.elements.circuitId.value = String(<?= (int)$page['circuit_id'] ?>);
+      form.elements.language.value = 'fr';
+      returnDate.min = '';
+    }
     modal.hidden = false;
     document.body.classList.add('quote-body-lock');
     setFeedback('');
