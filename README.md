@@ -124,3 +124,8 @@ Avant de tester cette fonction en local ou sur OVH :
 5. Vérifier aussi les cas d'adresse inconnue, de lien expiré, de jeton déjà utilisé et de mot de passe trop court.
 
 Les liens de réinitialisation ne sont jamais affichés dans la réponse HTTP et ne sont pas journalisés. Si l'envoi e-mail échoue, l'API conserve volontairement une réponse générique ; consulter le journal PHP côté serveur et la configuration du service de messagerie. Cette fonction n'a pas été testée sur le serveur XAMPP/OVH de l'utilisateur depuis GitHub.
+
+
+## Traduction automatique du site avec LibreTranslate
+
+Le site public peut traduire les textes affichés à la demande sans fichiers JSON de traduction. Voir `docs/TRADUCTION-AUTOMATIQUE.md` pour la configuration de l'instance LibreTranslate et des secrets côté serveur. La liste du sélecteur est obtenue dynamiquement depuis le serveur de traduction. Les langues disponibles dépendent de l'instance configurée.
