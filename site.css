@@ -9009,3 +9009,35 @@ body:has(.hero) .finder-submit {
 .site-footer .footer-partner {
   color: #424957 !important;
 }
+
+/* Homepage featured circuits: keep every card the same height within a row. */
+#circuits .circuit-grid {
+  align-items: stretch !important;
+}
+#circuits .circuit-grid > .circuit-card {
+  height: 100% !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+#circuits .circuit-grid > .circuit-card > .circuit-image-link {
+  flex: 0 0 auto !important;
+  aspect-ratio: 16 / 10 !important;
+}
+#circuits .circuit-grid > .circuit-card > .circuit-overlay {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+#circuits .circuit-grid > .circuit-card .circuit-card-actions {
+  margin-top: auto !important;
+}
+@media (min-width: 701px) {
+  #circuits .circuit-grid > .circuit-card {
+    min-height: 410px !important;
+  }
+  #circuits .circuit-grid > .circuit-card > .circuit-overlay {
+    min-height: 210px !important;
+  }
+}
