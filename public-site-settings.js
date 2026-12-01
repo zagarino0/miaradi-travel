@@ -1,7 +1,6 @@
 (() => {
   "use strict";
   const api = new URL("backend/public/api/public-site-settings.php", document.baseURI).toString();
-  const cleanPhone = value => String(value || "").replace(/[^\d]/g, "");
   const setLink = (selector, value, prefix = "") => {
     const el = document.querySelector(selector);
     if (!el) return;
@@ -84,15 +83,10 @@
         }
       }
       const whatsapp = document.querySelector(".miaradi-floating-contact");
-      const number = cleanPhone(s.whatsapp);
       if (whatsapp) {
-        if (number.length >= 8 && number.length <= 15) {
-          whatsapp.href = "https://wa.me/" + number + "?text=" + encodeURIComponent("Bonjour MIARADI-TRAVEL, je souhaite obtenir des informations sur vos voyages à Madagascar.");
-          whatsapp.setAttribute("aria-label", "Contacter MIARADI-TRAVEL sur WhatsApp");
-        } else {
-          whatsapp.href = s.phone ? "tel:" + s.phone.replace(/[^\d+]/g,"") : "#contact";
-          whatsapp.setAttribute("aria-label", "Contacter MIARADI-TRAVEL");
-        }
+        // Le numéro reste privé côté API ; le point de redirection lit le numéro enregistré en administration.
+        whatsapp.href = new URL("backend/public/api/whatsapp.php", document.baseURI).toString();
+        whatsapp.setAttribute("aria-label", "Contacter MIARADI-TRAVEL sur WhatsApp");
       }
       const languages = Array.isArray(s.enabled_languages) ? s.enabled_languages : ["fr","en"];
       const toggle = document.querySelector(".language-toggle");
