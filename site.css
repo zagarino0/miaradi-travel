@@ -8320,3 +8320,162 @@ body:has(.hero) .finder-submit {
     transform: translateY(-34px) !important;
   }
 }
+
+
+/* Footer MIARADI-TRAVEL — structure compacte et cohérente */
+.site-footer {
+  background: #172137;
+  color: #f0ede5;
+}
+.site-footer .footer-editorial {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.35fr) minmax(150px, .8fr) minmax(190px, .9fr);
+  gap: clamp(28px, 5vw, 76px);
+  padding-top: 42px;
+  padding-bottom: 34px;
+}
+.site-footer .footer-brand-block > p {
+  max-width: 330px;
+  line-height: 1.65;
+  color: #d4d5dc;
+}
+.site-footer .footer-link-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.site-footer .footer-link-group h2 {
+  margin: 0 0 5px;
+  color: #fff;
+  font-size: 14px;
+}
+.site-footer .footer-link-group a,
+.site-footer .footer-bottom a,
+.site-footer .site-settings-footer a {
+  color: #d4d5dc;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.site-footer .footer-link-group a:hover,
+.site-footer .footer-bottom a:hover,
+.site-footer .site-settings-footer a:hover {
+  color: #fff;
+}
+.site-footer .site-settings-footer {
+  border-top: 1px solid rgba(240,237,229,.22) !important;
+  border-bottom: 1px solid rgba(240,237,229,.22);
+  color: #d4d5dc;
+  padding-top: 18px !important;
+  padding-bottom: 18px !important;
+}
+.site-footer .site-settings-footer strong { color: #fff; }
+.site-footer .site-settings-footer a {
+  border-color: rgba(240,237,229,.3) !important;
+  background: transparent !important;
+  color: #f0ede5 !important;
+}
+.site-footer .site-settings-footer a:hover {
+  background: #922d20 !important;
+  color: #fff !important;
+}
+.site-footer .footer-partners {
+  padding: 18px 24px 20px;
+  border-bottom: 1px solid rgba(240,237,229,.22);
+  text-align: center;
+}
+.site-footer .footer-partners h2 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: 13px;
+}
+.site-footer .footer-partners-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+.site-footer .footer-partner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #d4d5dc;
+}
+.site-footer .footer-partner img {
+  display: block;
+  width: auto;
+  max-width: 110px;
+  max-height: 38px;
+  object-fit: contain;
+}
+.site-footer .footer-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px 24px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+  color: #d4d5dc;
+  font-size: 12px;
+}
+.site-footer .footer-bottom > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.site-footer .footer-bottom .footer-credit {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.site-footer .footer-bottom .footer-developer img {
+  display: block;
+  width: auto;
+  max-width: 132px;
+  max-height: 42px;
+  object-fit: contain;
+}
+.site-footer .footer-bottom .footer-legal {
+  justify-self: end;
+  text-align: right;
+}
+.site-footer .footer-bottom > a[href="#top"] {
+  justify-self: end;
+}
+@media (max-width: 760px) {
+  .site-footer .footer-editorial {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px;
+    padding-top: 30px;
+    padding-bottom: 26px;
+  }
+  .site-footer .footer-brand-block {
+    grid-column: 1 / -1;
+  }
+  .site-footer .site-settings-footer {
+    gap: 16px !important;
+  }
+  .site-footer .footer-bottom {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 14px;
+  }
+  .site-footer .footer-bottom .footer-credit,
+  .site-footer .footer-bottom .footer-legal,
+  .site-footer .footer-bottom > a[href="#top"] {
+    justify-self: start;
+    text-align: left;
+  }
+}
+@media (max-width: 420px) {
+  .site-footer .footer-editorial {
+    grid-template-columns: 1fr;
+  }
+  .site-footer .footer-brand-block {
+    grid-column: auto;
+  }
+  .site-footer .footer-link-group { gap: 9px; }
+  .site-footer .footer-partners-list { gap: 12px; }
+}
