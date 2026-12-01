@@ -9,7 +9,7 @@ Configurer ces variables dans l'environnement PHP/Apache/PHP-FPM (recommandé) :
 - `LIBRETRANSLATE_URL` : origine HTTPS de l'instance, par exemple `https://libretranslate.com` ou l'URL de votre instance LibreTranslate auto-hébergée.
 - `LIBRETRANSLATE_API_KEY` : clé API fournie par le service, si l'instance l'exige. Laisser absente/vide si l'instance n'utilise pas de clé.
 
-Ne jamais placer la clé dans JavaScript, HTML, le dépôt Git ou une réponse API. L'endpoint refuse les URL qui ne sont pas une origine HTTPS simple et n'accepte pas d'URL fournie par le navigateur.
+Ne jamais placer la clé dans JavaScript, HTML, le dépôt Git ou une réponse API. Un exemple de variables est fourni dans `backend/.env.example` ; ce fichier est un modèle, il n'est pas chargé automatiquement par PHP. Configurez ces valeurs dans l'environnement du serveur ou dans le tableau `miaradi-local-config.php` privé, par exemple avec les clés `LIBRETRANSLATE_URL` et `LIBRETRANSLATE_API_KEY`. L'endpoint refuse les URL qui ne sont pas une origine HTTPS simple et n'accepte pas d'URL fournie par le navigateur.
 
 Ce projet lit aussi sa configuration locale via `miaradi-local-config.php` (voir `backend/src/bootstrap.php`). Si l'hébergeur ne permet pas les variables d'environnement, ajoutez les clés `LIBRETRANSLATE_URL` et `LIBRETRANSLATE_API_KEY` au tableau de configuration local non versionné, et assurez-vous que ce fichier n'est pas accessible publiquement. Ne commitez jamais ce fichier avec des secrets.
 
