@@ -42,14 +42,6 @@
             p.textContent = location;
             details.append(p);
           }
-          if (s.phone) {
-            const p = document.createElement("p");
-            const a = document.createElement("a");
-            a.href = "tel:" + s.phone.replace(/[^\\d+]/g, "");
-            a.textContent = s.phone;
-            p.append(a);
-            details.append(p);
-          }
           const languages = Array.isArray(s.enabled_languages) ? s.enabled_languages : ["fr","en"];
           if (languages.length) {
             const p = document.createElement("p");
