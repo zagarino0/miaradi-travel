@@ -146,7 +146,40 @@
     }
   }
 
+  function installSelectorStyles() {
+    if (document.getElementById("miaradi-translation-styles")) return;
+    const style = document.createElement("style");
+    style.id = "miaradi-translation-styles";
+    style.textContent = `
+      .miaradi-language-selector {
+        appearance: auto;
+        display: inline-block;
+        max-width: 190px;
+        min-height: 36px;
+        margin: 4px 8px;
+        padding: 7px 28px 7px 11px;
+        border: 1px solid #e6ded7;
+        border-radius: 999px;
+        background: #fffdfb;
+        color: #272333;
+        font: inherit;
+        font-size: 13px;
+        line-height: 1.2;
+        cursor: pointer;
+      }
+      .miaradi-language-selector:focus-visible {
+        outline: 2px solid #8f3021;
+        outline-offset: 2px;
+      }
+      @media (max-width: 760px) {
+        .miaradi-language-selector { max-width: 145px; margin: 4px 2px; font-size: 12px; }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
   function makeSelector(languages) {
+    installSelectorStyles();
     const oldToggle = document.querySelector(".language-toggle");
     const selector = document.createElement("select");
     selector.className = "miaradi-language-selector";
