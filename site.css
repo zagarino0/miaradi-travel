@@ -8520,3 +8520,16 @@ body:has(.hero) .finder-submit {
 @media (max-width: 420px) {
   .site-footer .footer-editorial { grid-template-columns: 1fr; }
 }
+
+
+/* Nettoyage footer : retirer le séparateur entouré et le lien de langue redondant. */
+.site-footer .footer-editorial {
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+.site-footer .footer-partners {
+  border-top: 0 !important;
+}
+.site-footer .footer-link-group:nth-child(3) a:last-child {
+  display: none !important;
+}
