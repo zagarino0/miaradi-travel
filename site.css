@@ -8533,3 +8533,91 @@ body:has(.hero) .finder-submit {
 .site-footer .footer-link-group:nth-child(3) a:last-child {
   display: none !important;
 }
+
+
+/* Footer final : colonnes maintenues sur une seule ligne à toutes les largeurs. */
+.site-footer .footer-editorial {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  align-items: start;
+  gap: clamp(8px, 2.5vw, 36px) !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+.site-footer .footer-editorial > .footer-brand-block,
+.site-footer .footer-editorial > .footer-link-group,
+.site-footer .footer-editorial > .footer-agency-info {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  min-width: 0;
+}
+.site-footer .footer-brand-block .brand-logo-footer {
+  max-width: min(100%, 145px);
+  height: auto;
+}
+.site-footer .footer-brand-block > p {
+  font-size: clamp(10px, 1.15vw, 14px);
+  overflow-wrap: anywhere;
+}
+.site-footer .footer-link-group {
+  min-width: 0;
+  gap: clamp(5px, 1vw, 10px);
+}
+.site-footer .footer-link-group h2,
+.site-footer .footer-agency-info strong {
+  font-size: clamp(10px, 1.2vw, 14px);
+  overflow-wrap: anywhere;
+}
+.site-footer .footer-link-group a,
+.site-footer .footer-agency-info,
+.site-footer .footer-agency-info p {
+  font-size: clamp(9px, 1.05vw, 13px);
+  overflow-wrap: anywhere;
+}
+.site-footer .footer-agency-socials a {
+  width: clamp(22px, 2.5vw, 34px);
+  height: clamp(22px, 2.5vw, 34px);
+}
+.site-footer .footer-partners,
+.site-footer .footer-partners::before,
+.site-footer .footer-partners::after {
+  border-top: 0 !important;
+  box-shadow: none !important;
+}
+.site-footer .footer-editorial + .footer-partners {
+  border-top: 0 !important;
+}
+@media (max-width: 760px) {
+  .site-footer .footer-editorial {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+  .site-footer .footer-brand-block .brand-logo-footer {
+    max-width: 100%;
+  }
+  .site-footer .footer-bottom {
+    grid-template-columns: 1fr !important;
+  }
+}
+@media (max-width: 420px) {
+  .site-footer .footer-editorial {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .site-footer .footer-link-group a,
+  .site-footer .footer-agency-info,
+  .site-footer .footer-agency-info p {
+    line-height: 1.35;
+    font-size: 9px;
+  }
+  .site-footer .footer-link-group h2,
+  .site-footer .footer-agency-info strong {
+    font-size: 10px;
+  }
+  .site-footer .footer-brand-block > p {
+    font-size: 9px;
+  }
+}
