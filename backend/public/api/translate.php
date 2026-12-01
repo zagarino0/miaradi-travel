@@ -68,6 +68,85 @@ function libretranslate_request(string $url, array $payload = [], bool $post = f
     return $decoded;
 }
 
+
+function libretranslate_translate_batch(string $baseUrl, string $apiKey, array $texts, string $source, string $target): array
+{
+    if (!function_exists('curl_multi_init')) {
+        $results = [];
+        foreach ($texts as $text) {
+            $payload = ['q' => $text, 'source' => $source, 'target' => $target, 'format' => 'text'];
+            if ($apiKey !== '') $payload['api_key'] = $apiKey;
+            $response = libretranslate_request($baseUrl . '/translate', $payload, true);
+            if (!isset($response['translatedText']) || !is_string($response['translatedText'])) {
+                throw new RuntimeException('Translation provider returned an invalid translation.');
+            }
+            $results[] = $response['translatedText'];
+        }
+        return $results;
+    }
+
+    $results = [];
+    foreach (array_chunk($texts, 8) as $chunk) {
+        $multi = curl_multi_init();
+        $handles = [];
+        foreach ($chunk as $index => $text) {
+            $payload = ['q' => $text, 'source' => $source, 'target' => $target, 'format' => 'text'];
+            if ($apiKey !== '') $payload['api_key'] = $apiKey;
+            $handle = curl_init($baseUrl . '/translate');
+            curl_setopt_array($handle, [
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                CURLOPT_HTTPHEADER => ['Accept: application/json', 'Content-Type: application/json'],
+                CURLOPT_CONNECTTIMEOUT => 4,
+                CURLOPT_TIMEOUT => 12,
+                CURLOPT_FOLLOWLOCATION => false,
+                CURLOPT_SSL_VERIFYPEER => true,
+                CURLOPT_SSL_VERIFYHOST => 2,
+            ]);
+            curl_multi_add_handle($multi, $handle);
+            $handles[$index] = $handle;
+        }
+
+        do {
+            $status = curl_multi_exec($multi, $running);
+            if ($running > 0 && $status === CURLM_OK) {
+                $selected = curl_multi_select($multi, 1.0);
+                if ($selected === -1) usleep(10000);
+            }
+        } while ($running > 0 && $status === CURLM_OK);
+
+        foreach ($handles as $index => $handle) {
+            $body = curl_multi_getcontent($handle);
+            $httpStatus = (int) curl_getinfo($handle, CURLINFO_HTTP_CODE);
+            $error = curl_error($handle);
+            if (!is_string($body) || $httpStatus < 200 || $httpStatus >= 300) {
+                error_log('[miaradi-translate] Batch upstream request failed; HTTP ' . $httpStatus . ($error !== '' ? ': ' . $error : ''));
+                foreach ($handles as $pending) {
+                    curl_multi_remove_handle($multi, $pending);
+                    curl_close($pending);
+                }
+                curl_multi_close($multi);
+                throw new RuntimeException('Translation provider is unavailable.');
+            }
+            $decoded = json_decode($body, true);
+            if (!is_array($decoded) || !isset($decoded['translatedText']) || !is_string($decoded['translatedText'])) {
+                foreach ($handles as $pending) {
+                    curl_multi_remove_handle($multi, $pending);
+                    curl_close($pending);
+                }
+                curl_multi_close($multi);
+                throw new RuntimeException('Translation provider returned an invalid translation.');
+            }
+            $results[] = $decoded['translatedText'];
+            curl_multi_remove_handle($multi, $handle);
+            curl_close($handle);
+        }
+        curl_multi_close($multi);
+    }
+    return $results;
+}
+
 try {
     [$baseUrl, $apiKey] = libretranslate_config();
 
@@ -138,7 +217,9 @@ try {
 
     $results = [];
     $totalLength = 0;
-    foreach ($texts as $text) {
+    $textsToTranslate = [];
+    $resultIndexes = [];
+    foreach ($texts as $index => $text) {
         if (!is_string($text)) {
             translation_json(['error' => 'Each text segment must be a string.'], 400);
         }
@@ -147,21 +228,21 @@ try {
         if ($textLength > 2000 || $totalLength > 12000) {
             translation_json(['error' => 'Text is too long for one translation request.'], 413);
         }
-        if (trim($text) === '' || $target === $source) {
-            $results[] = $text;
-            continue;
+        $results[$index] = $text;
+        if (trim($text) !== '' && $target !== $source) {
+            $textsToTranslate[] = $text;
+            $resultIndexes[] = $index;
         }
-
-        $payload = ['q' => $text, 'source' => $source, 'target' => $target, 'format' => 'text'];
-        if ($apiKey !== '') {
-            $payload['api_key'] = $apiKey;
-        }
-        $translated = libretranslate_request($baseUrl . '/translate', $payload, true);
-        if (!isset($translated['translatedText']) || !is_string($translated['translatedText'])) {
-            throw new RuntimeException('Translation provider returned an invalid translation.');
-        }
-        $results[] = $translated['translatedText'];
     }
+
+    if ($textsToTranslate) {
+        $translatedBatch = libretranslate_translate_batch($baseUrl, $apiKey, $textsToTranslate, $source, $target);
+        foreach ($translatedBatch as $index => $translatedText) {
+            $results[$resultIndexes[$index]] = $translatedText;
+        }
+    }
+    ksort($results);
+    $results = array_values($results);
 
     translation_json(['translations' => $results]);
 } catch (Throwable $exception) {
