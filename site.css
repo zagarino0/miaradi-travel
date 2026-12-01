@@ -9042,8 +9042,8 @@ body:has(.hero) .finder-submit {
   }
 }
 
-/* Quote request popup: the full form opens only when a visitor requests a quote. */
-#contact #quote-form { display: none; }
+/* Keep the quote form visible in the homepage contact section. */
+#contact #quote-form { display: grid; }
 dialog.quote-dialog {
   width: min(760px, calc(100vw - 28px));
   max-width: 760px;
