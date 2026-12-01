@@ -8479,3 +8479,44 @@ body:has(.hero) .finder-submit {
   .site-footer .footer-link-group { gap: 9px; }
   .site-footer .footer-partners-list { gap: 12px; }
 }
+
+
+/* Ajustement footer : les informations de l'agence sont intégrées à la première zone. */
+.site-footer .footer-editorial {
+  grid-template-columns: minmax(220px, 1.25fr) minmax(145px, .75fr) minmax(180px, .9fr) minmax(170px, .85fr);
+  align-items: start;
+}
+.site-footer .footer-agency-info {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 10px;
+  padding: 0 !important;
+  border: 0 !important;
+  color: #d4d5dc;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.site-footer .footer-agency-info strong { color: #fff; font-size: 14px; }
+.site-footer .footer-agency-info p { margin: 0; }
+.site-footer .footer-agency-info a { color: #d4d5dc; text-decoration: none; }
+.site-footer .footer-agency-info a:hover { color: #fff; }
+.site-footer .footer-agency-socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 3px; }
+.site-footer .footer-agency-socials a {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  color: #922d20; background: #fbf8f5;
+}
+.site-footer .footer-agency-socials a:hover { color: #fff; background: #922d20; }
+.site-footer .footer-bottom [data-site-footer-text] { display: none !important; }
+@media (max-width: 900px) {
+  .site-footer .footer-editorial { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-footer .footer-agency-info { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 760px) {
+  .site-footer .footer-editorial { grid-template-columns: 1fr 1fr; }
+  .site-footer .footer-agency-info { grid-column: 1 / -1; grid-row: auto; }
+}
+@media (max-width: 420px) {
+  .site-footer .footer-editorial { grid-template-columns: 1fr; }
+}
