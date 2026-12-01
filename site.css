@@ -8981,6 +8981,22 @@ body:has(.hero) .finder-submit {
 .site-footer .footer-agency-socials a:hover {
   background: #922d20 !important;
   color: #fff !important;
+  transform: translateY(-2px);
+}
+.site-footer .footer-agency-socials a[aria-label="Facebook"]:hover {
+  background: #1877f2 !important;
+  color: #fff !important;
+}
+.site-footer .footer-agency-socials a[aria-label="Instagram"]:hover {
+  background: radial-gradient(circle at 30% 110%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%) !important;
+  color: #fff !important;
+}
+.site-footer .footer-agency-socials a[aria-label="LinkedIn"]:hover {
+  background: #0a66c2 !important;
+  color: #fff !important;
+}
+.site-footer .footer-agency-socials a {
+  transition: background .2s ease, color .2s ease, transform .2s ease;
 }
 .site-footer .footer-link-group a:hover,
 .site-footer .footer-bottom a:hover,
