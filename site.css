@@ -9186,3 +9186,22 @@ dialog.quote-dialog #quote-form .form-submit { min-height: 38px; font-size: 11px
   dialog.quote-dialog #quote-form .form-row { grid-template-columns: minmax(0, 1fr); }
   dialog.quote-dialog #quote-form .combined-trip-form-heading h3 { font-size: 21px; }
 }
+
+
+/* Hide all visible browser scrollbars, including the root viewport scrollbar.
+   Scrolling remains available with the mouse wheel, touch, and keyboard. */
+html, body, * {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar,
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-thumb {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
