@@ -747,6 +747,30 @@ html body .miaradi-admin-navbar .miaradi-admin-nav-right a:hover {
   color: var(--miaradi-nav-accent) !important;
 }
 </style>
+<style id="miaradi-quote-inbox-neutral-cards">
+/* Neutraliser le fond terracotta des cartes de demandes dans la boîte de réception. */
+html body .app-shell #quotes-panel .quote-list .quote-list-item {
+  background: #ffffff !important;
+  color: #302c3a !important;
+  border: 1px solid #eeecf3 !important;
+  box-shadow: none !important;
+}
+html body .app-shell #quotes-panel .quote-list .quote-list-item:hover {
+  background: #faf9fe !important;
+  border-color: #e5e0f2 !important;
+}
+html body .app-shell #quotes-panel .quote-list .quote-list-item.active {
+  background: #f1eeff !important;
+  border-color: #dcd5fb !important;
+}
+html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-top strong {
+  color: #302c3a !important;
+}
+html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circuit {
+  color: #635d70 !important;
+}
+</style>
+
 </head>
 <body>
 <?php require_once __DIR__ . '/_navbar.php'; ?>
