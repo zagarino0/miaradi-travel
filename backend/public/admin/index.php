@@ -3245,5 +3245,31 @@ html body .workspace {
 }
 </style>
 
+
+<style id="miaradi-quote-filter-neutral-final">
+/* Palette neutre pour les filtres de la boîte de réception des devis. */
+html body #quotes-panel .crm-list-panel .quote-filter-tabs button,
+html body #quotes-panel .crm-list-panel .quote-filter-tabs button:focus,
+html body #quotes-panel .crm-list-panel .quote-filter-tabs button:hover {
+  background: #f4f3f8 !important;
+  color: #403b4d !important;
+  border: 1px solid #e7e4ef !important;
+  box-shadow: none !important;
+}
+html body #quotes-panel .crm-list-panel .quote-filter-tabs button span {
+  background: #e8e5f1 !important;
+  color: #5d566d !important;
+}
+html body #quotes-panel .crm-list-panel .quote-filter-tabs button.active {
+  background: #eae6fb !important;
+  color: #4e438e !important;
+  border-color: #d9d1f5 !important;
+}
+html body #quotes-panel .crm-list-panel .quote-filter-tabs button.active span {
+  background: #ffffff !important;
+  color: #4e438e !important;
+}
+</style>
+
 </body>
 </html>
