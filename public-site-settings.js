@@ -21,16 +21,7 @@
       if (brand && s.agency_name) brand.setAttribute("aria-label", s.agency_name + ", accueil");
       const footerBrand = document.querySelector(".brand-footer");
       if (footerBrand && s.agency_name) footerBrand.setAttribute("aria-label", s.agency_name);
-      const footerBottom = document.querySelector(".site-footer .footer-bottom");
-      if (footerBottom && s.footer_text) {
-        let label = footerBottom.querySelector("[data-site-footer-text]");
-        if (!label) {
-          label = document.createElement("span");
-          label.dataset.siteFooterText = "";
-          footerBottom.prepend(label);
-        }
-        label.textContent = s.footer_text;
-      }
+      // Le texte de pied de page n'est plus ajouté séparément : le copyright unique est conservé dans le HTML.
       const footer = document.querySelector(".site-footer");
       if (footer) {
         let details = footer.querySelector(".site-settings-footer");
