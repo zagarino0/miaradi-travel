@@ -607,4 +607,5 @@ document.querySelectorAll('[data-gallery]').forEach((gallery, galleryIndex) => {
   modal.addEventListener('transitionend', () => {});
 })();
 </script>
-<?php endif; ?></body></html>
+<?php endif; ?><script src="../../auto-translate.js?v=20261201" defer data-auto-translate data-endpoint="api/translate.php"></script>
+</body></html>
