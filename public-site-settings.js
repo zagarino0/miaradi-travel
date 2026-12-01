@@ -41,6 +41,24 @@
             p.textContent = location;
             details.append(p);
           }
+          if (s.public_email) {
+            const p = document.createElement("p");
+            const link = document.createElement("a");
+            link.href = "mailto:" + s.public_email;
+            link.textContent = s.public_email;
+            link.setAttribute("aria-label", "Envoyer un e-mail à MIARADI-TRAVEL");
+            p.append(link);
+            details.append(p);
+          }
+          if (s.phone) {
+            const p = document.createElement("p");
+            const link = document.createElement("a");
+            link.href = "tel:" + String(s.phone).replace(/[^\\d+]/g, "");
+            link.textContent = s.phone;
+            link.setAttribute("aria-label", "Appeler MIARADI-TRAVEL");
+            p.append(link);
+            details.append(p);
+          }
           const languages = Array.isArray(s.enabled_languages) ? s.enabled_languages : ["fr","en"];
           if (languages.length) {
             const p = document.createElement("p");
