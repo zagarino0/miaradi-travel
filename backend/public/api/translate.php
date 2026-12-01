@@ -7,7 +7,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-function translation_json(array $payload, int $status = 200): never
+function translation_json(array $payload, int $status = 200): void
 {
     http_response_code($status);
     echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -76,7 +76,7 @@ try {
             || time() - (int) $_SESSION['libretranslate_languages_cached_at'] > 600) {
             $query = $apiKey !== '' ? '?api_key=' . rawurlencode($apiKey) : '';
             $languages = libretranslate_request($baseUrl . '/languages' . $query);
-            if (!array_is_list($languages)) {
+            if (!is_array($languages) || isset($languages['error'])) {
                 throw new RuntimeException('Translation provider returned an invalid language list.');
             }
             $_SESSION['libretranslate_languages_cache'] = $languages;
@@ -142,8 +142,9 @@ try {
         if (!is_string($text)) {
             translation_json(['error' => 'Each text segment must be a string.'], 400);
         }
-        $totalLength += mb_strlen($text, 'UTF-8');
-        if (mb_strlen($text, 'UTF-8') > 2000 || $totalLength > 12000) {
+        $textLength = function_exists('mb_strlen') ? mb_strlen($text, 'UTF-8') : strlen($text);
+        $totalLength += $textLength;
+        if ($textLength > 2000 || $totalLength > 12000) {
             translation_json(['error' => 'Text is too long for one translation request.'], 413);
         }
         if (trim($text) === '' || $target === $source) {
