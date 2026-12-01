@@ -116,33 +116,37 @@ function libretranslate_translate_batch(string $baseUrl, string $apiKey, array $
             }
         } while ($running > 0 && $status === CURLM_OK);
 
+        $chunkResults = [];
+        $batchError = null;
         foreach ($handles as $index => $handle) {
             $body = curl_multi_getcontent($handle);
             $httpStatus = (int) curl_getinfo($handle, CURLINFO_HTTP_CODE);
             $error = curl_error($handle);
+            $decoded = is_string($body) ? json_decode($body, true) : null;
             if (!is_string($body) || $httpStatus < 200 || $httpStatus >= 300) {
                 error_log('[miaradi-translate] Batch upstream request failed; HTTP ' . $httpStatus . ($error !== '' ? ': ' . $error : ''));
-                foreach ($handles as $pending) {
-                    curl_multi_remove_handle($multi, $pending);
-                    curl_close($pending);
-                }
-                curl_multi_close($multi);
-                throw new RuntimeException('Translation provider is unavailable.');
+                $batchError = 'Translation provider is unavailable.';
+                break;
             }
-            $decoded = json_decode($body, true);
             if (!is_array($decoded) || !isset($decoded['translatedText']) || !is_string($decoded['translatedText'])) {
-                foreach ($handles as $pending) {
-                    curl_multi_remove_handle($multi, $pending);
-                    curl_close($pending);
-                }
-                curl_multi_close($multi);
-                throw new RuntimeException('Translation provider returned an invalid translation.');
+                $batchError = 'Translation provider returned an invalid translation.';
+                break;
             }
-            $results[] = $decoded['translatedText'];
+            $chunkResults[$index] = $decoded['translatedText'];
+        }
+
+        foreach ($handles as $handle) {
             curl_multi_remove_handle($multi, $handle);
             curl_close($handle);
         }
         curl_multi_close($multi);
+        if ($batchError !== null) {
+            throw new RuntimeException($batchError);
+        }
+        ksort($chunkResults);
+        foreach ($chunkResults as $translatedText) {
+            $results[] = $translatedText;
+        }
     }
     return $results;
 }
