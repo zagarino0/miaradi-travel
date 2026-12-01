@@ -1032,6 +1032,17 @@ document.addEventListener("DOMContentLoaded", () => {
     // Keep circuit selection and message current each time the popup opens.
     dialogQuoteForm.replaceChildren(...Array.from(quoteForm.cloneNode(true).childNodes).map((node) => node.cloneNode(true)));
     dialogQuoteForm.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
+    dialogQuoteForm.querySelectorAll("label[for]").forEach((element) => element.removeAttribute("for"));
+    Array.from(quoteForm.elements).forEach((original) => {
+      if (!original.name) return;
+      const matches = Array.from(dialogQuoteForm.elements).filter((control) => control.name === original.name);
+      if (original.type === "checkbox" || original.type === "radio") {
+        matches.forEach((control) => { control.checked = control.value === original.value ? original.checked : control.checked; });
+      } else {
+        const target = matches[0];
+        if (target) target.value = original.value;
+      }
+    });
     if (typeof quoteDialog.showModal === "function") quoteDialog.showModal();
     else quoteDialog.setAttribute("open", "");
     window.setTimeout(() => dialogQuoteForm.querySelector('input[name="name"]')?.focus(), 50);
