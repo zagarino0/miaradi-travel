@@ -8621,3 +8621,98 @@ body:has(.hero) .finder-submit {
     font-size: 9px;
   }
 }
+
+
+/* Footer mobile : hiérarchie lisible, sans colonnes écrasées. */
+@media (max-width: 600px) {
+  .site-footer .footer-editorial {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px 18px !important;
+    padding: 24px 18px !important;
+  }
+  .site-footer .footer-editorial > .footer-brand-block {
+    grid-column: 1 / -1 !important;
+  }
+  .site-footer .footer-brand-block .brand-logo-footer {
+    width: 112px;
+    max-width: 100%;
+    margin-bottom: 8px;
+  }
+  .site-footer .footer-brand-block > p {
+    max-width: 300px;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  .site-footer .footer-editorial > .footer-link-group,
+  .site-footer .footer-editorial > .footer-agency-info {
+    grid-column: auto !important;
+    min-width: 0;
+  }
+  .site-footer .footer-link-group h2,
+  .site-footer .footer-agency-info strong {
+    font-size: 12px;
+    line-height: 1.4;
+    margin-bottom: 3px;
+  }
+  .site-footer .footer-link-group a,
+  .site-footer .footer-agency-info,
+  .site-footer .footer-agency-info p {
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .site-footer .footer-link-group {
+    gap: 8px;
+  }
+  .site-footer .footer-agency-socials {
+    gap: 8px;
+  }
+  .site-footer .footer-agency-socials a {
+    width: 30px;
+    height: 30px;
+  }
+  .site-footer .footer-partners {
+    padding: 18px 16px 20px;
+  }
+  .site-footer .footer-partner img {
+    max-width: 96px;
+    max-height: 34px;
+  }
+  .site-footer .footer-bottom {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    padding: 18px !important;
+    font-size: 11px;
+  }
+  .site-footer .footer-bottom .footer-credit,
+  .site-footer .footer-bottom .footer-legal,
+  .site-footer .footer-bottom > a[href="#top"] {
+    justify-self: auto !important;
+    align-self: flex-start;
+    text-align: left !important;
+  }
+  .site-footer .footer-bottom .footer-credit {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .site-footer .footer-bottom .footer-developer img {
+    max-width: 112px;
+    max-height: 38px;
+  }
+}
+@media (max-width: 360px) {
+  .site-footer .footer-editorial {
+    gap: 20px 12px !important;
+    padding-inline: 14px !important;
+  }
+  .site-footer .footer-link-group a,
+  .site-footer .footer-agency-info,
+  .site-footer .footer-agency-info p {
+    font-size: 10px;
+  }
+  .site-footer .footer-bottom {
+    padding-inline: 14px !important;
+  }
+}
