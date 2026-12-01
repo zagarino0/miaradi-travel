@@ -5,7 +5,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: public, max-age=60, stale-while-revalidate=120');
 try {
     $pdo = database_connection();
-    $stmt = $pdo->query("SELECT setting_key, setting_value FROM miaradi_site_settings WHERE setting_key IN ('agency_name','address','city','country','public_email','phone','whatsapp','default_language','enabled_languages','facebook_url','instagram_url','linkedin_url','footer_text')");
+    $stmt = $pdo->query("SELECT setting_key, setting_value FROM miaradi_site_settings WHERE setting_key IN ('agency_name','address','city','country' ,'whatsapp','default_language','enabled_languages','facebook_url','instagram_url','linkedin_url','footer_text')");
     $settings = [];
     foreach ($stmt->fetchAll() as $row) {
         $key = (string)$row['setting_key'];
@@ -14,7 +14,7 @@ try {
     }
     $settings += [
         'agency_name'=>'MIARADI-TRAVEL','address'=>'','city'=>'Mahajanga','country'=>'Madagascar',
-        'public_email'=>'','phone'=>'','whatsapp'=>'','default_language'=>'fr',
+        'whatsapp'=>'','default_language'=>'fr',
         'enabled_languages'=>['fr','en'],'facebook_url'=>'','instagram_url'=>'','linkedin_url'=>'',
         'footer_text'=>'© MIARADI-TRAVEL'
     ];
