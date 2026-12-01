@@ -22,7 +22,19 @@ function settings_clean(array $input): array {
         $value = trim((string)$input[$key]);
         if (strlen($value) > $max) settings_json(['error'=>'validation','message'=>'Champ trop long : '.$key], 422);
         if (in_array($key, ['public_email','quote_email'], true) && $value !== '' && !filter_var($value, FILTER_VALIDATE_EMAIL)) settings_json(['error'=>'validation','message'=>'Adresse e-mail invalide.'], 422);
-        if (in_array($key, ['facebook_url','instagram_url','linkedin_url'], true) && $value !== '' && (!filter_var($value, FILTER_VALIDATE_URL) || !in_array(strtolower((string)parse_url($value, PHP_URL_SCHEME)), ['http','https'], true))) settings_json(['error'=>'validation','message'=>'URL invalide : '.$key], 422);
+        if (in_array($key, ['facebook_url','instagram_url','linkedin_url'], true) && $value !== '') {
+            $host = strtolower((string) parse_url($value, PHP_URL_HOST));
+            $scheme = strtolower((string) parse_url($value, PHP_URL_SCHEME));
+            $domains = ['facebook_url'=>['facebook.com','www.facebook.com','m.facebook.com','fb.com','www.fb.com'],'instagram_url'=>['instagram.com','www.instagram.com'],'linkedin_url'=>['linkedin.com','www.linkedin.com']];
+            $validDomain = false;
+            foreach ($domains[$key] as $domain) {
+                if ($host === $domain || str_ends_with($host, '.'.$domain)) { $validDomain = true; break; }
+            }
+            if (!filter_var($value, FILTER_VALIDATE_URL) || !in_array($scheme, ['http','https'], true) || !$validDomain) {
+                $labels = ['facebook_url'=>'Facebook','instagram_url'=>'Instagram','linkedin_url'=>'LinkedIn'];
+                settings_json(['error'=>'validation','message'=>'Le lien '.$labels[$key].' doit être une URL valide du réseau correspondant. Laissez le champ vide si le compte n’existe pas encore.'], 422);
+            }
+        }
         $result[$key] = $value;
     }
     if (isset($result['default_language']) && !in_array($result['default_language'], ['fr','en'], true)) settings_json(['error'=>'validation','message'=>'Langue par défaut invalide.'], 422);
