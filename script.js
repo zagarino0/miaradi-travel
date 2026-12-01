@@ -978,13 +978,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const quoteStatus = document.getElementById("form-status");
   const circuitSelect = document.getElementById("circuit-select");
   let quoteDialog = null;
-  let quoteFormPlaceholder = null;
+  let dialogQuoteForm = null;
   const openQuoteModal = () => {
     if (!quoteForm) return;
     if (!quoteDialog) {
-      // Keep the form's original position so it returns to the homepage contact section when the popup closes.
-      quoteFormPlaceholder = document.createComment("Homepage quote form position");
-      quoteForm.parentNode?.insertBefore(quoteFormPlaceholder, quoteForm);
+      // Keep the original form in the homepage Contact section; the popup uses a synchronized copy.
       quoteDialog = document.createElement("dialog");
       quoteDialog.className = "quote-dialog";
       quoteDialog.setAttribute("aria-labelledby", "quote-dialog-title");
@@ -1002,19 +1000,41 @@ document.addEventListener("DOMContentLoaded", () => {
       close.textContent = "×";
       close.addEventListener("click", () => quoteDialog.close());
       header.append(title, close);
-      panel.append(header, quoteForm);
+
+      dialogQuoteForm = quoteForm.cloneNode(true);
+      dialogQuoteForm.id = "quote-form-dialog";
+      dialogQuoteForm.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
+      dialogQuoteForm.querySelectorAll("label[for]").forEach((element) => element.removeAttribute("for"));
+      const dialogStatus = dialogQuoteForm.querySelector(".form-status");
+      if (dialogStatus) dialogStatus.id = "form-status-dialog";
+      dialogQuoteForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const originalControls = Array.from(quoteForm.elements);
+        const popupControls = Array.from(dialogQuoteForm.elements);
+        originalControls.forEach((original) => {
+          if (!original.name) return;
+          const matching = popupControls.filter((control) => control.name === original.name);
+          if (original.type === "checkbox" || original.type === "radio") {
+            original.checked = matching.some((control) => control.value === original.value && control.checked);
+          } else {
+            const source = matching[0];
+            if (source) original.value = source.value;
+          }
+        });
+        quoteDialog.close();
+        quoteForm.requestSubmit();
+      });
+      panel.append(header, dialogQuoteForm);
       quoteDialog.append(panel);
       quoteDialog.addEventListener("click", (event) => { if (event.target === quoteDialog) quoteDialog.close(); });
-      quoteDialog.addEventListener("close", () => {
-        if (quoteFormPlaceholder?.parentNode) {
-          quoteFormPlaceholder.parentNode.insertBefore(quoteForm, quoteFormPlaceholder.nextSibling);
-        }
-      });
       document.body.append(quoteDialog);
     }
+    // Keep circuit selection and message current each time the popup opens.
+    dialogQuoteForm.replaceChildren(...Array.from(quoteForm.cloneNode(true).childNodes).map((node) => node.cloneNode(true)));
+    dialogQuoteForm.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
     if (typeof quoteDialog.showModal === "function") quoteDialog.showModal();
     else quoteDialog.setAttribute("open", "");
-    window.setTimeout(() => quoteForm.querySelector('input[name="name"]')?.focus(), 50);
+    window.setTimeout(() => dialogQuoteForm.querySelector('input[name="name"]')?.focus(), 50);
   };
   // On the homepage, quote links should scroll to the visible contact form.
   // Circuit detail pages keep their own quote-request flow.
