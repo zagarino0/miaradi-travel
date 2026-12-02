@@ -180,10 +180,10 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     // Longer aliases first avoids a short name masking a more precise destination.
     uksort($aliases, static fn($a, $b) => strlen($b) <=> strlen($a));
     $found = [];
+    // Une destination n'apparaît qu'une fois sur la carte, à sa première journée.
+    // Le programme journalier reste inchangé ; seul l'affichage cartographique déduplique.
+    $seen = [];
     foreach ($days as $dayIndex => $day) {
-      // La déduplication est limitée à une même journée : un lieu revisité
-      // un autre jour doit conserver son propre marqueur numéroté.
-      $seen = [];
       $dayNumber = (int)($day['day'] ?? $day['dayNumber'] ?? ($dayIndex + 1));
       $location = trim((string)($day['location'] ?? ''));
       $lat = $day['lat'] ?? null; $lng = $day['lng'] ?? null;
