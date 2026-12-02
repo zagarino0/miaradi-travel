@@ -8900,6 +8900,37 @@ body:has(.hero) .finder-submit {
     object-fit: contain;
   }
 }
+/* Touch equivalent of desktop hover: reveal WhatsApp label on first tap. */
+@media (max-width: 1024px) {
+  .miaradi-floating-contact.miaradi-contact-expanded {
+    width: 190px !important;
+    min-width: 190px !important;
+    max-width: calc(100vw - 28px) !important;
+    height: 56px !important;
+    min-height: 56px !important;
+    padding: 0 18px !important;
+    border-radius: 999px !important;
+    gap: 10px !important;
+    overflow: hidden !important;
+    transform: scale(1.02) !important;
+    box-sizing: border-box !important;
+  }
+  .miaradi-floating-contact.miaradi-contact-expanded span {
+    display: inline-block !important;
+    max-width: 140px !important;
+    margin-inline-start: 2px !important;
+    opacity: 1 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+  }
+}
+@media (max-width: 360px) {
+  .miaradi-floating-contact.miaradi-contact-expanded {
+    width: 174px !important;
+    min-width: 174px !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .miaradi-floating-contact,
   .miaradi-floating-contact span {
