@@ -19,7 +19,7 @@
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
 <nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
 <a href="circuits.html">Nos circuits</a>
-<div class="nav-dropdown"><a href="a-propos.html#about-story" aria-current="page" class="nav-dropdown-trigger" aria-haspopup="true">Esprit MIARADI <span class="nav-chevron" aria-hidden="true">⌄</span></a><div class="nav-dropdown-menu"><a href="a-propos.html#faq">FAQ — Foire aux questions</a></div></div>
+<div class="nav-dropdown"><a href="a-propos.html#about-story" aria-current="page" class="nav-dropdown-trigger" aria-haspopup="true">Esprit MIARADI <span class="nav-chevron" aria-hidden="true">⌄</span></a><div class="nav-dropdown-menu"><a href="a-propos.html#faq">FAQ</a></div></div>
 <a href="galerie.html">Galerie</a>
 <a href="index.html#contact">Contactez-nous</a>
 <a class="nav-cta" href="index.html#contact">Préparer mon voyage <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
@@ -235,7 +235,6 @@
 <script>
 (async()=>{try{const response=await fetch('backend/public/api/about-settings.php',{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)return;const payload=await response.json();const data=payload.data||{};document.querySelectorAll('[data-about-key]').forEach(node=>{const key=node.dataset.aboutKey;if(typeof data[key]==='string')node.textContent=data[key];});document.querySelectorAll('[data-about-image]').forEach(img=>{const key=img.dataset.aboutImage;const altKey=img.dataset.aboutAlt;if(typeof data[key]==='string'&&data[key])img.src=data[key];if(typeof data[altKey]==='string')img.alt=data[altKey];});document.querySelectorAll('[data-about-href]').forEach(node=>{const key=node.dataset.aboutHref;if(typeof data[key]==='string'&&data[key])node.href=data[key];});document.querySelectorAll('[data-about-meta]').forEach(node=>{const key=node.dataset.aboutMeta;if(typeof data[key]==='string'){if(node.tagName==='META')node.content=data[key];else node.textContent=data[key];}});}catch(error){console.warn('Le contenu À propos n’a pas pu être actualisé.',error);}})();
 </script>
-<script src="auto-translate.js?v=20261201" defer data-auto-translate data-endpoint="backend/public/api/translate.php"></script>
 <script>const footerYear = document.getElementById("year"); if (footerYear) footerYear.textContent = new Date().getFullYear();</script>
 <script data-global-nav-toggle>
 document.addEventListener("DOMContentLoaded",function(){
