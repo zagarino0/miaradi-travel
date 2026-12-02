@@ -207,14 +207,24 @@
       featuredTrack.innerHTML = '<p class="catalogue-empty">Aucun circuit publié pour le moment.</p>';
       return;
     }
-    // Priorité au nombre de demandes enregistrées. Si aucune demande n'existe encore,
-    // conserver quatre circuits publiés par défaut pour éviter une section vide.
-    const ranked = [...circuits].sort((a,b) =>
+    // Les filtres s'appliquent aussi aux circuits phares.
+    const selectedRegion = regionFilter?.value || 'all';
+    const selectedTheme = themeFilter?.value || 'all';
+    const selectedDuration = durationFilter?.value || 'all';
+    const matching = circuits.filter(c => {
+      if (selectedRegion !== 'all' && zoneForRegion(normal(c.region) || 'Madagascar') !== selectedRegion) return false;
+      if (selectedTheme !== 'all' && normal(c.theme) !== selectedTheme) return false;
+      const days = Number(c.duration?.max || c.duration?.min || 0);
+      if (selectedDuration === 'short' && (!days || days > 5)) return false;
+      if (selectedDuration === 'medium' && (days < 6 || days > 10)) return false;
+      if (selectedDuration === 'long' && days < 11) return false;
+      return true;
+    });
+    const ranked = [...matching].sort((a,b) =>
       (Number(b.requestCount)||0) - (Number(a.requestCount)||0) ||
       Number(a.id||0) - Number(b.id||0)
     );
-    // Tous les circuits participent au carrousel, classés par nombre de demandes.
-    // Trois cartes sont visibles à la fois sur grand écran ; les autres défilent avec les flèches ou automatiquement.
+    // Le carrousel présente tous les circuits correspondants, classés par demandes réelles.
     const featured = ranked;
     featuredTrack.innerHTML = featured.map(c => {
       const title = normal(c.title) || 'Circuit à découvrir';
@@ -271,6 +281,7 @@
     restartFeaturedTimer();
   }
   function render() {
+    if (!regionFilter || !themeFilter || !durationFilter) return;
     const region = regionFilter.value, theme = themeFilter.value, duration = durationFilter.value;
     const filtered = circuits.filter(c => {
       if(region!=='all' && zoneForRegion(normal(c.region) || 'Madagascar')!==region) return false;
@@ -281,8 +292,10 @@
       if(duration==='long' && days<11) return false;
       return true;
     });
-    count.textContent = filtered.length + (filtered.length>1 ? ' circuits disponibles' : ' circuit disponible');
+    if (count) count.textContent = filtered.length + (filtered.length>1 ? ' circuits disponibles' : ' circuit disponible');
+    renderFeatured();
     renderMap(filtered);
+    if (!grid) return;
     if(!filtered.length){grid.innerHTML='<p class="catalogue-empty">Aucun circuit ne correspond à ces filtres. Essayez une autre sélection.</p>';renderMap(filtered);return;}
     grid.innerHTML = filtered.map(c => {
       const slug = normal(c.slug), title = normal(c.title) || 'Circuit à découvrir';
@@ -295,7 +308,7 @@
     }).join('');
     if(window.lucide) window.lucide.createIcons();
   }
-  [regionFilter,themeFilter,durationFilter].forEach(select=>select.addEventListener('change',render));
+  [regionFilter,themeFilter,durationFilter].filter(Boolean).forEach(select=>select.addEventListener('change',render));
   fetch('backend/public/api/circuits.php?lang=fr',{headers:{Accept:'application/json'},cache:'no-store'})
     .then(response=>{if(!response.ok)throw new Error('Le catalogue est momentanément indisponible.');return response.json();})
     .then(payload=>{
@@ -307,5 +320,10 @@
       render();
       renderMap(circuits);
     })
-    .catch(error=>{count.textContent='Catalogue indisponible';grid.innerHTML='<p class="catalogue-error">'+escapeHtml(error.message)+' Réessayez dans quelques instants.</p>';renderMap([]);});
+    .catch(error=>{
+      if (count) count.textContent='Catalogue indisponible';
+      if (grid) grid.innerHTML='<p class="catalogue-error">'+escapeHtml(error.message)+' Réessayez dans quelques instants.</p>';
+      if (featuredTrack) featuredTrack.innerHTML='<p class="catalogue-error">'+escapeHtml(error.message)+' Réessayez dans quelques instants.</p>';
+      renderMap([]);
+    });
 })();
