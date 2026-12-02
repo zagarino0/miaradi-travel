@@ -5,14 +5,14 @@
 <meta name="description" content="Découvrez Madagascar avec MIARADI-TRAVEL : voyages sur mesure, rencontres locales et circuits authentiques. Demandez votre devis personnalisé.">
 <meta name="theme-color" content="#FBF8F5"><title>MIARADI-TRAVEL — Madagascar, autrement</title>
 <link rel="preconnect" href="https://commons.wikimedia.org"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261114-gallery-spacing">
-  <script src="https://unpkg.com/lucide@latest" defer></script><script src="icons.js" defer></script><script src="script.js?v=20261201-contact-form-fix2" defer></script><script src="circuit-pages.js" defer></script><script src="floating-contact.js" defer></script><script src="footer-partners.js" defer></script><script src="public-site-settings.js?v=20261201-language-fix" defer></script>
+<link rel="stylesheet" href="site.css?v=20261202-home-reviews">
+  <script src="https://unpkg.com/lucide@latest" defer></script><script src="icons.js" defer></script><script src="script.js?v=20261202-home-reviews" defer></script><script src="circuit-pages.js" defer></script><script src="floating-contact.js" defer></script><script src="footer-partners.js" defer></script><script src="public-site-settings.js?v=20261201-language-fix" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" href="assets/miaradi-logo.png"></head><body>
 <a class="skip-link" href="#main">Aller au contenu</a>
 <header class="site-header" id="top"><div class="container header-inner">
 <a class="brand" href="#top" aria-label="MIARADI-TRAVEL, accueil"><img class="brand-logo" src="assets/miaradi-logo.png" alt="MIARADI — Tour Operator Madagascar"><span class="brand-travel">-TRAVEL</span></a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
-<nav class="primary-nav" id="primary-nav" aria-label="Navigation principale"><a href="#circuits" data-i18n="navCircuits"> Circuits</a><a href="a-propos.html#about-story" data-i18n="navAbout">Esprit MIARADI</a><a href="galerie.html"> Galerie</a><button class="language-toggle" type="button" aria-label="Changer de langue">FR⌄</button><a class="nav-cta" href="#contact" data-i18n="navQuote">Demander un devis <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></nav>
+<nav class="primary-nav" id="primary-nav" aria-label="Navigation principale"><a href="#circuits" data-i18n="navCircuits">Nos circuits</a><a href="a-propos.html#about-story" data-i18n="navAbout">Esprit MIARADI</a><a href="galerie.html">Galerie</a><a href="#contact" data-i18n="navContact">Contactez-nous</a><a class="nav-cta" href="#contact" data-i18n="navQuote">Préparer mon voyage <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></nav>
 </div></header><main id="main">
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-slideshow" aria-label="Panoramas de Madagascar">
@@ -41,111 +41,26 @@
     </div>
   </div>
 </section>
-<section class="finder-panel" aria-label="Recherche de circuits">
-  <form class="finder-inner container" id="homepage-finder">
-    <label class="finder-field"><span class="finder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><strong>Région</strong><select id="finder-region"><option value="all">Toutes les régions</option><option value="west">Ouest</option><option value="north">Nord & îles</option><option value="east">Est</option><option value="south">Sud</option><option value="highlands">Hautes Terres</option></select></span></label>
-    <label class="finder-field"><span class="finder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-2 14H2L4 5Z"/><path d="M7 9h10M6 13h10"/></svg></span><span><strong>Thématique</strong><select id="finder-theme"><option value="all">Toutes les thématiques</option><option value="nature">Nature</option><option value="coast">Côte & îles</option><option value="culture">Culture</option></select></span></label>
-    <label class="finder-field"><span class="finder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></span><span><strong>Durée</strong><select id="finder-duration"><option value="all">Indifférente</option><option value="2-4">2–4 jours</option><option value="3-5">3–5 jours</option><option value="3-6">3–6 jours</option><option value="5-8">5–8 jours</option><option value="7-12">7–12 jours</option><option value="custom">Sur mesure</option></select></span></label>
-    <button class="button button-primary finder-submit" type="submit"><svg class="finder-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg> Rechercher un circuit</button>
-  </form>
+
+<section class="testimonials section-pad" id="avis-clients" aria-labelledby="testimonials-title">
+ <div class="container testimonials-heading">
+  <p class="eyebrow"><span class="eyebrow-line"></span>ILS ONT VOYAGÉ AVEC NOUS</p>
+  <h2 id="testimonials-title">Leurs souvenirs,<br><em>leurs mots.</em></h2>
+  <p class="testimonials-intro">Les expériences de nos voyageurs racontent le mieux l’esprit MIARADI.</p>
+ </div>
+ <div class="testimonials-window" aria-label="Avis clients défilant horizontalement">
+  <div class="testimonials-track">
+   <article class="testimonial-card"><div class="testimonial-stars" aria-label="Emplacement pour la note client">★★★★★</div><blockquote>Les témoignages de voyageurs seront affichés ici dès validation des avis clients.</blockquote><div class="testimonial-author"><span class="testimonial-avatar" aria-hidden="true">AV</span><div><strong>Avis voyageur</strong><span>Témoignage à intégrer</span></div></div></article>
+   <article class="testimonial-card"><div class="testimonial-stars" aria-label="Emplacement pour la note client">★★★★★</div><blockquote>Emplacement prévu pour un avis authentique et autorisé par son auteur.</blockquote><div class="testimonial-author"><span class="testimonial-avatar" aria-hidden="true">AV</span><div><strong>Avis voyageur</strong><span>Témoignage à intégrer</span></div></div></article>
+   <article class="testimonial-card"><div class="testimonial-stars" aria-label="Emplacement pour la note client">★★★★★</div><blockquote>Le commentaire, le nom et la photo du client seront ajoutés à cet emplacement.</blockquote><div class="testimonial-author"><span class="testimonial-avatar" aria-hidden="true">AV</span><div><strong>Avis voyageur</strong><span>Témoignage à intégrer</span></div></div></article>
+   <article class="testimonial-card" aria-hidden="true"><div class="testimonial-stars">★★★★★</div><blockquote>Les témoignages de voyageurs seront affichés ici dès validation des avis clients.</blockquote><div class="testimonial-author"><span class="testimonial-avatar">AV</span><div><strong>Avis voyageur</strong><span>Témoignage à intégrer</span></div></div></article>
+   <article class="testimonial-card" aria-hidden="true"><div class="testimonial-stars">★★★★★</div><blockquote>Emplacement prévu pour un avis authentique et autorisé par son auteur.</blockquote><div class="testimonial-author"><span class="testimonial-avatar">AV</span><div><strong>Avis voyageur</strong><span>Témoignage à intégrer</span></div></div></article>
+   <article class="testimonial-card" aria-hidden="true"><div class="testimonial-stars">★★★★★</div><blockquote>Le commentaire, le nom et la photo du client seront ajoutés à cet emplacement.</blockquote><div class="testimonial-author"><span class="testimonial-avatar">AV</span><div><strong>Avis voyageur</strong><span>Témoignage à intégrer</span></div></div></article>
+  </div>
+ </div>
 </section>
-<section class="trust-strip container" aria-label="Les engagements MIARADI">
-  <a class="trust-card trust-card-link" href="circuits.html" aria-label="Voir tous les circuits MIARADI"><span class="trust-icon" aria-hidden="true"><i data-lucide="map-pinned"></i></span><div><strong>100% Madagascar</strong><p>Des expériences locales et authentiques</p></div></a>
-  <a class="trust-card trust-card-link" href="tourisme-responsable.html"><span class="trust-icon" aria-hidden="true"><i data-lucide="hand-heart"></i></span><div><strong data-engagement-key="trust2Title">Tourisme responsable</strong><p data-engagement-key="trust2Text">En collaboration avec les communautés</p></div></a>
-  <a class="trust-card trust-card-link" href="accompagnement-dedie.html"><span class="trust-icon" aria-hidden="true"><i data-lucide="compass"></i></span><div><strong data-engagement-key="trust3Title">Accompagnement dédié</strong><p data-engagement-key="trust3Text">De la préparation à votre retour</p></div></a>
-  <a class="trust-card trust-card-link" href="voyage-sur-mesure.html"><span class="trust-icon" aria-hidden="true"><i data-lucide="route"></i></span><div><strong data-engagement-key="trust4Title">Voyage sur mesure</strong><p data-engagement-key="trust4Text">Des circuits adaptés à vos envies</p></div></a>
-</section>
 
-<section class="circuits section-pad" id="circuits">
-      <div class="container section-heading"><div><p class="section-kicker">NOS CIRCUITS</p><h2 data-i18n="circuitsTitle">Nos circuits phares</h2></div><a class="all-circuits-link" href="circuits.html">Voir tous les circuits <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div>
-      <div class="container circuit-filters" aria-label="Filtres des circuits">
-        <div class="filter-theme">
-          <div class="filter-label" data-i18n="filterThemeLabel">THÉMATIQUE</div>
-          <div class="filter-buttons" role="group" aria-label="Filtrer par thématique">
-            <button class="filter-button is-active" type="button" data-filter="all" data-i18n="filterAll" aria-pressed="true">Tout voir</button>
-            <button class="filter-button" type="button" data-filter="nature" data-i18n="filterNature" aria-pressed="false">Nature</button>
-            <button class="filter-button" type="button" data-filter="coast" data-i18n="filterCoast" aria-pressed="false">Côte & îles</button>
-            <button class="filter-button" type="button" data-filter="culture" data-i18n="filterCulture" aria-pressed="false">Culture</button>
-          </div>
-        </div>
-        <label class="filter-select-wrap"><span class="filter-label" data-i18n="filterRegionLabel">RÉGION</span>
-          <select id="region-filter" class="circuit-filter-select" aria-label="Filtrer par région">
-            <option value="all" data-i18n="regionAll">Toutes les régions</option>
-            <option value="west" data-i18n="regionWest">Ouest</option>
-            <option value="north" data-i18n="regionNorth">Nord & îles</option>
-            <option value="east" data-i18n="regionEast">Est</option>
-            <option value="south" data-i18n="regionSouth">Sud</option>
-            <option value="highlands" data-i18n="regionHighlands">Hautes Terres</option>
-          </select>
-        </label>
-        <label class="filter-select-wrap"><span class="filter-label" data-i18n="filterDurationLabel">DURÉE</span>
-          <select id="duration-filter" class="circuit-filter-select" aria-label="Filtrer par durée">
-            <option value="all" data-i18n="durationAll">Toutes les durées</option>
-            <option value="2-4">2–4 jours</option><option value="3-5">3–5 jours</option>
-            <option value="3-6">3–6 jours</option><option value="5-8">5–8 jours</option>
-            <option value="7-12">7–12 jours</option><option value="custom" data-i18n="durationCustom">Sur mesure</option>
-          </select>
-        </label>
-      </div>
-      <div class="container circuit-carousel" aria-label="Circuits phares"><div class="circuit-grid" aria-live="polite"><p class="circuit-load-status">Chargement des circuits publiés…</p></div></div>
-    </section>
-<section class="intro section-pad about-mi" id="about" aria-labelledby="about-title">
-
-
-      <div class="container about-opening">
-        <div class="about-heading">
-          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="introEyebrow">L’ESPRIT MIARADI</span></p>
-          <h2 id="about-title" data-i18n="introTitle">Voyager<br><em>autrement.</em></h2>
-        </div>
-        <div class="about-lead">
-          <div class="circuit-feature-slider" aria-label="Circuits à découvrir">
-            <div class="circuit-feature-track" aria-live="polite"></div>
-            <div class="circuit-feature-controls">
-              <button type="button" class="circuit-feature-arrow" data-circuit-prev aria-label="Circuit précédent"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
-              <div class="circuit-feature-dots" aria-label="Choisir un circuit"></div>
-              <span class="circuit-feature-counter" aria-live="polite">00 / 00</span>
-              <button type="button" class="circuit-feature-arrow" data-circuit-next aria-label="Circuit suivant">→</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-<section class="local-partners section-pad" id="partners" aria-labelledby="partners-title">
-      <div class="container partners-layout">
-        <div class="partners-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span>UNE AVENTURE HUMAINE</p>
-          <h2 id="partners-title">Derrière chaque voyage,<br><em>des rencontres.</em></h2>
-          <p>Notre connaissance de Madagascar s’enrichit des liens tissés avec les acteurs locaux : guides, hébergeurs, artisans, transporteurs et initiatives de terrain.</p>
-          <p>Ces collaborations contribuent à créer des expériences plus humaines, adaptées aux réalités locales et attentives aux personnes qui accueillent les voyageurs.</p>
-          <a class="underlined-link" href="a-propos.html">Découvrir notre réseau local <span aria-hidden="true">↗</span></a>
-        </div>
-        <figure class="partners-feature">
-          <img data-partner-image="feature" src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1400&q=85" alt="Paysage naturel de Madagascar" loading="lazy" decoding="async">
-          <figcaption data-partner-description="feature">Découvrir Madagascar avec celles et ceux qui le connaissent.</figcaption>
-        </figure>
-      </div>
-      <div class="container partner-stories">
-        <article class="partner-story"><img data-partner-image="guide" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85" alt="Guide local à Madagascar" loading="lazy" decoding="async"><h3 data-partner-title="guide">Guides locaux</h3><p data-partner-description="guide">Partager les richesses du territoire.</p></article>
-        <article class="partner-story"><img data-partner-image="lodging" src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=900&q=85" alt="Hébergement au cœur de la nature malgache" loading="lazy" decoding="async"><h3 data-partner-title="lodging">Hébergements</h3><p data-partner-description="lodging">Des étapes choisies avec soin.</p></article>
-        <article class="partner-story"><img data-partner-image="crafts" src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=900&q=85" alt="Artisanat malgache traditionnel" loading="lazy" decoding="async"><h3 data-partner-title="crafts">Artisans & savoir-faire</h3><p data-partner-description="crafts">Découvrir les traditions vivantes.</p></article>
-      </div>
-    </section>
-
-
-<section class="container circuit-photo-gallery" aria-labelledby="circuit-gallery-title">
-        <div class="circuit-gallery-heading">
-          <div>
-            <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> MADAGASCAR EN IMAGES</p>
-            <h2 id="circuit-gallery-title">Laissez-vous <em>inspirer.</em></h2>
-          </div>
-          <p>Partez à la rencontre de Madagascar, de ses paysages grandioses et de ses trésors cachés. Explorez chaque région à travers une sélection de photographies qui racontent l’âme de la Grande Île.</p>
-        </div>
-        <div class="circuit-gallery-grid regional-gallery-grid" id="regional-gallery-grid" aria-live="polite">
-          <div class="regional-gallery-loading">Chargement des photos de Madagascar…</div>
-        </div>
-      </section>
-<section class="contact section-pad combined-trip-contact" id="contact" aria-labelledby="journey-together-title">
+<section class="contact section-pad combined-trip-contact" id="contact" hidden aria-hidden="true" aria-labelledby="journey-together-title">
       <div class="container contact-grid combined-trip-layout">
         <div class="contact-intro combined-trip-intro">
           <p class="eyebrow"><span class="eyebrow-line"></span>VOTRE PROJET, NOTRE EXPERTISE</p>
@@ -196,8 +111,6 @@
         </form>
       </div>
     </section>
-</main>
-
 <footer class="site-footer">
     <div class="container footer-editorial">
       <div class="footer-brand-block"><a class="brand brand-footer" href="#top"><img class="brand-logo brand-logo-footer" src="assets/miaradi-logo.png" alt="MIARADI-TRAVEL — Tour Operator Madagascar"></a><p>Madagascar se découvre mieux quand le voyage a du sens.</p></div>
