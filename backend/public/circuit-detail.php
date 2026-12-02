@@ -191,7 +191,6 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
           $found[] = ['name'=>$location,'lat'=>(float)$lat,'lng'=>(float)$lng,'day'=>$dayNumber];
           $seen[$key] = true;
         }
-        continue;
       }
       // Chercher les lieux dans tous les champs textuels du jour, pas seulement location/title.
       $parts = [];
