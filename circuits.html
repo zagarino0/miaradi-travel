@@ -99,23 +99,31 @@ body.page-circuits-phares .catalogue-main{padding-top:36px;background-image:line
 @media(max-width:600px){.circuits-phares-hero{height:300px;min-height:0;background-position:58% center}.circuits-phares-hero-content{padding:58px 0}.circuits-phares-hero h1{font-size:clamp(2.5rem,11vw,3.8rem)}body.page-circuits-phares .catalogue-main{padding-top:26px}}
 \n
 
-/* Fond photo continu : une seule image derrière la bannière et les circuits, pied de page exclu. */
+/* Fond photo continu : un seul calque partagé par la bannière et le catalogue. */
 body.page-circuits-phares main#main{
-  background-color:#fbf8f5;
-  background-image:linear-gradient(rgba(250,247,243,.16),rgba(250,247,243,.16)),url("assets/images/circuits/majunga.jpg");
-  background-position:center center;
+  position:relative;
+  isolation:isolate;
+  background:transparent!important;
+}
+body.page-circuits-phares main#main::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-color:#b8c0c9;
+  background-image:linear-gradient(rgba(250,247,243,.12),rgba(250,247,243,.12)),url("assets/images/circuits/majunga.jpg");
+  background-position:center top;
   background-size:cover;
   background-repeat:no-repeat;
   background-attachment:fixed;
 }
-body.page-circuits-phares .circuits-phares-hero{
-  background:transparent;
-}
+body.page-circuits-phares .circuits-phares-hero,
 body.page-circuits-phares .catalogue-main{
-  background:transparent;
+  background:transparent!important;
 }
 @media(max-width:760px){
-  body.page-circuits-phares main#main{background-attachment:scroll}
+  body.page-circuits-phares main#main::before{background-attachment:scroll}
 }
 
 </style>
