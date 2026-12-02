@@ -276,27 +276,10 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   const oy=(390-(maxY-minY)*overviewScale)/2-minY*overviewScale;
   const overviewPts=globalCoast.map(p=>({x:p.x*overviewScale+ox,y:p.y*overviewScale+oy}));
   overview.append(make('path',{d:pathFrom(overviewPts),fill:'#fffdfb',stroke:'#e8d8c6','stroke-width':1.1,filter:'url(#island-shadow)'}));
-  overview.append(make('text',{x:95,y:18,'text-anchor':'middle',class:'map-region-label'},'MADAGASCAR'));
+  // La mini-carte de gauche reste volontairement neutre : silhouette seule,
+  // sans nom, marqueur, tracé, zone surlignée ni commande interactive.
 
   const route = Array.isArray(routeStops) ? routeStops : [];
-  // Repérer également la zone du circuit sur la carte générale de Madagascar.
-  const overviewRoute = route.map(stop => {
-    const p = geo(stop.lat, stop.lng);
-    return {x:p.x*overviewScale+ox, y:p.y*overviewScale+oy};
-  });
-  if (overviewRoute.length) {
-    const xs = overviewRoute.map(p=>p.x), ys = overviewRoute.map(p=>p.y);
-    const cx = (Math.min(...xs)+Math.max(...xs))/2;
-    const cy = (Math.min(...ys)+Math.max(...ys))/2;
-    const rx = Math.max(10,(Math.max(...xs)-Math.min(...xs))/2+9);
-    const ry = Math.max(13,(Math.max(...ys)-Math.min(...ys))/2+9);
-    overview.append(make('ellipse',{cx,cy,rx,ry,class:'map-route-halo'}));
-    if (overviewRoute.length > 1) {
-      const overviewPath = overviewRoute.map((p,i)=>(i?'L ':'M ')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
-      overview.append(make('path',{d:overviewPath,class:'map-route-line','stroke-width':2}));
-    }
-    overviewRoute.forEach((p,i)=>overview.append(make('circle',{cx:p.x,cy:p.y,r:i===0?3.6:2.6,class:'map-route-point'+(i===0?' start':'')})));
-  }
   // La vue générale reste nationale. La carte principale sera ensuite cadrée
   // automatiquement sur les étapes réellement présentes dans l’itinéraire.
   const coastBounds={
@@ -481,18 +464,26 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   zoomWrap.append(zoom,fixedLabel,zoomControls);
   overview.setAttribute('aria-label','Vue générale de Madagascar avec la zone du circuit mise en évidence');
   mapLayout.append(overview,zoomWrap);
-  // Cadrage fixe calculé sur l’enveloppe des étapes du circuit.
-  // Une marge est conservée pour que les libellés et les points restent lisibles.
+  // Cadrage fixe sur l’ensemble des étapes uniques et de leurs libellés.
+  // Le calcul inclut les noms pour éviter qu’ils soient coupés après le zoom.
   if (pts.length) {
-    const minRouteX=Math.min(...pts.map(p=>p.x)), maxRouteX=Math.max(...pts.map(p=>p.x));
-    const minRouteY=Math.min(...pts.map(p=>p.y)), maxRouteY=Math.max(...pts.map(p=>p.y));
+    const boundsX = pts.map(p=>({min:p.x,max:p.x}));
+    const boundsY = pts.map(p=>({min:p.y,max:p.y}));
+    placedLabelBoxes.forEach(box=>{
+      boundsX.push({min:box.x,max:box.x+box.width});
+      boundsY.push({min:box.y,max:box.y+box.height});
+    });
+    const minRouteX=Math.min(...boundsX.map(b=>b.min)), maxRouteX=Math.max(...boundsX.map(b=>b.max));
+    const minRouteY=Math.min(...boundsY.map(b=>b.min)), maxRouteY=Math.max(...boundsY.map(b=>b.max));
     const routeWidth=Math.max(1,maxRouteX-minRouteX), routeHeight=Math.max(1,maxRouteY-minRouteY);
-    const availableWidth=242, availableHeight=320;
-    mapZoom=Math.max(1,Math.min(5,Math.min(availableWidth/routeWidth,availableHeight/routeHeight)));
+    const availableWidth=258, availableHeight=346;
+    mapZoom=Math.max(1,Math.min(10,Math.min(availableWidth/routeWidth,availableHeight/routeHeight)));
     const centerX=(minRouteX+maxRouteX)/2, centerY=(minRouteY+maxRouteY)/2;
     panX=(150-centerX)*mapZoom;
     panY=(195-centerY)*mapZoom;
   }
+  renderZoom();
+  overview.setAttribute('aria-label','Silhouette neutre de Madagascar');
   node.replaceChildren(mapLayout);
 })();
 </script>
