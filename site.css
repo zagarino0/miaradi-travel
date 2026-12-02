@@ -9241,3 +9241,23 @@ body::-webkit-scrollbar,
  .testimonials-track{animation-duration:42s}
 }
 @media(prefers-reduced-motion:reduce){.testimonials-track{animation:none;transform:none}.testimonials-window{overflow-x:auto}}
+
+
+/* Reviews header aligned with the supplied client reference. */
+.testimonials{background:#fff;padding-block:clamp(42px,6vw,72px)}
+.testimonials-heading{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;margin-bottom:42px}
+.testimonials-heading .eyebrow{margin:0;letter-spacing:.12em}
+.testimonials-heading h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3.2rem);font-weight:400;line-height:1.2;letter-spacing:0;margin:0}
+.testimonials-intro{display:none}
+.testimonials-rating{display:inline-flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:12px 24px;border:1px solid rgba(33,29,26,.09);border-radius:999px;box-shadow:0 2px 5px rgba(33,29,26,.05);background:white}
+.testimonials-rating-score{font-size:20px}
+.testimonials-rating-stars{color:#f5c518;font-size:18px;letter-spacing:.06em;white-space:nowrap}
+.testimonials-rating-count{font-size:12px;color:var(--muted)}
+.testimonials-window{padding:8px max(32px,calc((100vw - var(--container))/2)) 18px}
+.testimonials-track{gap:32px;animation-duration:65s}
+.testimonial-card{flex-basis:clamp(300px,29vw,405px);min-height:330px;padding:32px 36px;border-radius:22px;border-color:rgba(33,29,26,.08);box-shadow:0 1px 3px rgba(33,29,26,.08)}
+.testimonial-card blockquote{font-family:var(--sans);font-size:14px;line-height:1.85;font-weight:400;margin:22px 0 32px}
+.testimonial-stars{color:#f5c518;font-size:18px;letter-spacing:.05em}
+.testimonial-author{margin-top:auto;padding-top:18px;border-top:1px solid rgba(33,29,26,.08)}
+.testimonial-avatar{width:40px;height:40px;flex-basis:40px}
+@media(max-width:760px){.testimonials-heading{gap:14px}.testimonials-rating{padding:10px 15px;gap:8px}.testimonials-window{padding-inline:20px}.testimonial-card{flex-basis:min(84vw,360px);min-height:300px;padding:25px;border-radius:18px}}
