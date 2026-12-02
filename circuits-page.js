@@ -296,15 +296,18 @@
     featuredTrack.scrollTo({left:cardScrollLeft(initialIndex),behavior:'auto'});
     const move = direction => {
       if (!cards.length) return;
-      const target = Math.max(0, Math.min(cards.length - 1, nearestCardIndex() + direction));
+      // Navigation circulaire : après le dernier circuit, retour au premier, et inversement.
+      const limit = mobileCarousel ? cards.length : pages;
+      const current = Math.max(0, Math.min(limit - 1, nearestCardIndex()));
+      const target = (current + direction + limit) % limit;
       featuredTrack.scrollTo({left:cardScrollLeft(target),behavior:'smooth'});
     };
     if (featuredPrev) featuredPrev.onclick = () => { move(-1); restartFeaturedTimer(); };
     if (featuredNext) featuredNext.onclick = () => { move(1); restartFeaturedTimer(); };
     const stopFeaturedTimer=()=>{if(featuredTimer)window.clearInterval(featuredTimer);featuredTimer=null;};
     window.stopFeaturedTimer=stopFeaturedTimer;
-    // Pas de défilement automatique sur mobile : la carte ne doit jamais rester à moitié décalée.
-    const restartFeaturedTimer=()=>{stopFeaturedTimer();if(window.matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)').matches)featuredTimer=window.setInterval(()=>{if(document.hidden)return;const max=featuredTrack.scrollWidth-featuredTrack.clientWidth;if(featuredTrack.scrollLeft>=max-5)featuredTrack.scrollTo({left:0,behavior:'smooth'});else move(1);},5000);};
+    // Défilement automatique vers la gauche sur grand écran, avec retour en boucle au début.
+    const restartFeaturedTimer=()=>{stopFeaturedTimer();if(window.matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)').matches)featuredTimer=window.setInterval(()=>{if(document.hidden)return;const current=nearestCardIndex();const limit=mobileCarousel ? cards.length : pages;if(current>=limit-1)featuredTrack.scrollTo({left:cardScrollLeft(0),behavior:'smooth'});else move(1);},5000);};
     featuredTrack.onmouseenter = stopFeaturedTimer;
     featuredTrack.onmouseleave = restartFeaturedTimer;
     featuredTrack.onfocusin = stopFeaturedTimer;
