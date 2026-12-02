@@ -262,22 +262,21 @@
       const index = Math.max(0, Math.min(pages-1, Math.round(featuredTrack.scrollLeft / currentStep)));
       [...featuredDots.children].forEach((dot,i)=>dot.classList.toggle('active',i===index));
     };
-    featuredTrack.addEventListener('scroll',updateDots,{passive:true});
     const move = direction => {
       const card = featuredTrack.querySelector('.featured-card');
       if (!card) return;
       featuredTrack.scrollBy({left:direction*(card.getBoundingClientRect().width+18),behavior:'smooth'});
     };
-    featuredPrev?.addEventListener('click',()=>{move(-1);restartFeaturedTimer();});
-    featuredNext?.addEventListener('click',()=>{move(1);restartFeaturedTimer();});
+    if (featuredPrev) featuredPrev.onclick = () => { move(-1); restartFeaturedTimer(); };
+    if (featuredNext) featuredNext.onclick = () => { move(1); restartFeaturedTimer(); };
     const stopFeaturedTimer=()=>{if(featuredTimer)window.clearInterval(featuredTimer);featuredTimer=null;};
     window.stopFeaturedTimer=stopFeaturedTimer;
     const restartFeaturedTimer=()=>{stopFeaturedTimer();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)featuredTimer=window.setInterval(()=>{if(document.hidden)return;const max=featuredTrack.scrollWidth-featuredTrack.clientWidth;if(featuredTrack.scrollLeft>=max-5)featuredTrack.scrollTo({left:0,behavior:'smooth'});else move(1);},4000);};
-    featuredTrack.addEventListener('mouseenter',stopFeaturedTimer);
-    featuredTrack.addEventListener('mouseleave',restartFeaturedTimer);
-    featuredTrack.addEventListener('focusin',stopFeaturedTimer);
-    featuredTrack.addEventListener('focusout',restartFeaturedTimer);
-    featuredTrack.addEventListener('scroll',updateDots,{passive:true});
+    featuredTrack.onmouseenter = stopFeaturedTimer;
+    featuredTrack.onmouseleave = restartFeaturedTimer;
+    featuredTrack.onfocusin = stopFeaturedTimer;
+    featuredTrack.onfocusout = restartFeaturedTimer;
+    featuredTrack.onscroll = updateDots;
     restartFeaturedTimer();
   }
   function render() {
