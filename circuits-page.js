@@ -254,13 +254,29 @@
         '</div></article>';
     }).join('');
     initCardMiniMaps(featuredTrack);
-    const cards = [...featuredTrack.querySelectorAll('.featured-card')];
+    const originalCards = [...featuredTrack.querySelectorAll('.featured-card')];
     const mobileCarousel = window.matchMedia('(max-width: 600px)').matches;
-    const card = cards[0];
+    if (!originalCards.length) return;
+
+    // Cartes sentinelles aux deux extrémités : le passage dernier/premier reste visuellement continu.
+    const leadingClone = originalCards[originalCards.length - 1].cloneNode(true);
+    const trailingClone = originalCards[0].cloneNode(true);
+    leadingClone.setAttribute('data-carousel-clone', 'leading');
+    trailingClone.setAttribute('data-carousel-clone', 'trailing');
+    leadingClone.setAttribute('aria-hidden', 'true');
+    trailingClone.setAttribute('aria-hidden', 'true');
+    featuredTrack.insertBefore(leadingClone, originalCards[0]);
+    featuredTrack.appendChild(trailingClone);
+
+    const cards = [...featuredTrack.querySelectorAll('.featured-card')];
+    const firstReal = 1;
+    const realCount = originalCards.length;
+    const card = originalCards[0];
     const step = card ? card.getBoundingClientRect().width + 18 : 1;
     const visibleCards = Math.max(1, Math.floor((featuredTrack.clientWidth + 18) / step));
-    const pages = mobileCarousel ? Math.max(1, cards.length) : Math.max(1, featured.length - visibleCards + 1);
+    const pages = Math.max(1, realCount);
     if (featuredDots) featuredDots.innerHTML = Array.from({length:pages},(_,i)=>'<span class="'+(i===0?'active':'')+'"></span>').join('');
+
     const cardScrollLeft = target => {
       const item = cards[target];
       if (!item) return 0;
@@ -272,10 +288,10 @@
       return item.offsetLeft - cards[0].offsetLeft;
     };
     const nearestCardIndex = () => {
-      if (!cards.length) return 0;
+      if (!cards.length) return firstReal;
       if (mobileCarousel) {
         const trackCenter = featuredTrack.getBoundingClientRect().left + featuredTrack.clientWidth / 2;
-        let nearest = 0, distance = Infinity;
+        let nearest = firstReal, distance = Infinity;
         cards.forEach((item,i) => {
           const rect = item.getBoundingClientRect();
           const d = Math.abs(rect.left + rect.width / 2 - trackCenter);
@@ -283,48 +299,58 @@
         });
         return nearest;
       }
-      return Math.max(0, Math.min(pages-1, Math.round(featuredTrack.scrollLeft / step)));
+      return Math.max(0, Math.min(cards.length-1, Math.round(featuredTrack.scrollLeft / step)));
     };
+    const realIndex = index => Math.max(0, Math.min(realCount-1, index-firstReal));
     const updateDots = () => {
       if (!featuredDots) return;
-      const index = Math.max(0, Math.min(pages-1, nearestCardIndex()));
+      const current = nearestCardIndex();
+      const index = current === 0 ? realCount-1 : current === cards.length-1 ? 0 : realIndex(current);
       [...featuredDots.children].forEach((dot,i)=>dot.classList.toggle('active',i===index));
     };
-    // Sur mobile, commencer sur la 2e carte si possible afin de montrer une carte active
-    // centrée avec un aperçu du circuit précédent à gauche et du suivant à droite.
-    const initialIndex = mobileCarousel && cards.length > 2 ? 1 : 0;
+    const resetFromClone = () => {
+      const current = nearestCardIndex();
+      if (current === 0) featuredTrack.scrollTo({left:cardScrollLeft(realCount),behavior:'auto'});
+      else if (current === cards.length-1) featuredTrack.scrollTo({left:cardScrollLeft(firstReal),behavior:'auto'});
+      updateDots();
+    };
+    // Mobile : deuxième circuit au départ pour conserver les aperçus gauche/droite.
+    const initialIndex = mobileCarousel && realCount > 2 ? firstReal + 1 : firstReal;
     featuredTrack.scrollTo({left:cardScrollLeft(initialIndex),behavior:'auto'});
+    let scrollResetFrame = null;
     const move = direction => {
       if (!cards.length) return;
-      // Navigation circulaire : après le dernier circuit, retour au premier, et inversement.
-      const limit = mobileCarousel ? cards.length : pages;
-      const current = Math.max(0, Math.min(limit - 1, nearestCardIndex()));
-      const target = (current + direction + limit) % limit;
+      const current = nearestCardIndex();
+      const target = current + direction;
       featuredTrack.scrollTo({left:cardScrollLeft(target),behavior:'smooth'});
     };
     if (featuredPrev) featuredPrev.onclick = () => { move(-1); restartFeaturedTimer(); };
     if (featuredNext) featuredNext.onclick = () => { move(1); restartFeaturedTimer(); };
     const stopFeaturedTimer=()=>{if(featuredTimer)window.clearInterval(featuredTimer);featuredTimer=null;};
     window.stopFeaturedTimer=stopFeaturedTimer;
-    // Défilement automatique vers la gauche toutes les 4 secondes sur ordinateur, tablette et mobile.
-    // La navigation repart au premier circuit une fois le dernier atteint.
+    // Autoplay en boucle continue toutes les 4 secondes sur ordinateur, tablette et mobile.
     const restartFeaturedTimer=()=>{
       stopFeaturedTimer();
       if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       featuredTimer=window.setInterval(()=>{
         if(document.hidden) return;
-        const current=nearestCardIndex();
-        const limit=mobileCarousel ? cards.length : pages;
-        if(current>=limit-1) featuredTrack.scrollTo({left:cardScrollLeft(0),behavior:'smooth'});
-        else move(1);
+        move(1);
       },4000);
     };
-    // Garder l'autoplay actif au survol et après interaction clavier/souris.
     featuredTrack.onmouseenter = null;
     featuredTrack.onmouseleave = null;
     featuredTrack.onfocusin = null;
     featuredTrack.onfocusout = null;
-    featuredTrack.onscroll = updateDots;
+    featuredTrack.onscroll = () => {
+      updateDots();
+      if (scrollResetFrame !== null) window.cancelAnimationFrame(scrollResetFrame);
+      scrollResetFrame = window.requestAnimationFrame(() => {
+        scrollResetFrame = window.requestAnimationFrame(() => {
+          resetFromClone();
+          scrollResetFrame = null;
+        });
+      });
+    };
     restartFeaturedTimer();
   }
   const routeStops = [
