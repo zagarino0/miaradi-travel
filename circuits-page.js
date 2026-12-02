@@ -366,7 +366,7 @@
           locations.forEach((location,index) => {
             L.marker([location.lat,location.lng], {
               icon:L.divIcon({className:'catalogue-mini-map-marker',html:'<span></span>',iconSize:[20,24],iconAnchor:[10,20]})
-            }).addTo(miniMap).bindTooltip((index+1)+'. '+escapeHtml(location.name));
+            }).addTo(miniMap).bindTooltip('Jour '+(location.day || index+1)+' · '+escapeHtml(location.name));
           });
           if (locations.length > 1) {
             L.polyline(routePoints, {color:'#922d20',weight:3,opacity:.85,dashArray:'6 6'}).addTo(miniMap);
