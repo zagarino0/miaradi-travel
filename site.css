@@ -9276,3 +9276,23 @@ body::-webkit-scrollbar,
 @media(max-width:900px){.testimonials-carousel{padding:0 48px}.testimonial-card{flex-basis:calc((100% - 32px)/2)}}
 @media(max-width:600px){.testimonials-carousel{padding:0 36px}.testimonial-card{flex-basis:100%}.testimonials-arrow{width:36px;height:36px}.testimonials-arrow-prev{left:2px}.testimonials-arrow-next{right:2px}}
 @media(prefers-reduced-motion:reduce){.testimonials-track{transition:none}}
+
+
+/* Shared sticky navigation and Esprit MIARADI FAQ dropdown. */
+.site-header,.gallery-page-header{position:sticky;top:0;z-index:1100;background:rgba(251,248,245,.97);backdrop-filter:blur(14px);box-shadow:0 4px 18px rgba(33,29,26,.06)}
+.nav-dropdown{position:relative;display:flex;align-items:center}
+.nav-dropdown-trigger{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.nav-chevron{font-size:16px;line-height:1;transition:transform .2s ease}
+.nav-dropdown:hover .nav-chevron,.nav-dropdown:focus-within .nav-chevron{transform:rotate(180deg)}
+.nav-dropdown-menu{position:absolute;top:100%;left:0;min-width:230px;padding:9px;background:#fff;border:1px solid rgba(33,29,26,.1);border-radius:12px;box-shadow:0 12px 32px rgba(33,29,26,.14);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:1200}
+.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}
+.nav-dropdown-menu a{display:block;padding:12px 14px;border-radius:7px;white-space:nowrap;font-size:13px}
+.nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible{background:#f7f1ed}
+.primary-nav{gap:clamp(12px,2vw,28px)}
+@media(max-width:900px){
+ .nav-dropdown{display:block;width:100%}
+ .nav-dropdown-trigger{display:flex;width:100%;justify-content:space-between;padding:12px 0}
+ .nav-dropdown-menu{position:static;display:none;min-width:0;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;border-radius:0;background:transparent;padding:0 0 8px 12px}
+ .nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{display:block}
+ .nav-dropdown-menu a{white-space:normal}
+}
