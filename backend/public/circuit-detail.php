@@ -491,8 +491,8 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     const routeWidth=Math.max(1,maxRouteX-minRouteX), routeHeight=Math.max(1,maxRouteY-minRouteY);
     mapZoom=Math.max(1,Math.min(3.6,Math.min(260/routeWidth,330/routeHeight)));
     const centerX=(minRouteX+maxRouteX)/2, centerY=(minRouteY+maxRouteY)/2;
-    panX=(150-centerX)*(mapZoom-1);
-    panY=(195-centerY)*(mapZoom-1);
+    panX=(150-centerX)*mapZoom;
+    panY=(195-centerY)*mapZoom;
   }
   node.replaceChildren(mapLayout);
 })();
