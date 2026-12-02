@@ -51,6 +51,7 @@ try {
             c.duration_max,
             c.duration_nights,
             COALESCE(NULLIF(cp.hero_image, ''), c.image_path) AS image_path,
+            cp.itinerary_json,
             c.updated_at,
             COALESCE(request_stats.request_count, 0) AS request_count
          FROM miaradi_circuits AS c
@@ -69,6 +70,19 @@ try {
 
     $circuits = array_map(
         static function (array $row) use ($language): array {
+            $rawItinerary = json_decode((string) ($row['itinerary_json'] ?? ''), true);
+            $itinerary = [];
+            foreach (is_array($rawItinerary) ? $rawItinerary : [] as $index => $day) {
+                if (!is_array($day)) continue;
+                $itinerary[] = [
+                    'day' => (int) ($day['day'] ?? $day['dayNumber'] ?? $day['order'] ?? ($index + 1)),
+                    'title' => trim((string) ($day['title'] ?? $day['title_fr'] ?? $day['name'] ?? '')),
+                    'subtitle' => trim((string) ($day['subtitle'] ?? $day['subtitle_fr'] ?? '')),
+                    'description' => trim((string) ($day['description'] ?? $day['description_fr'] ?? $day['summary'] ?? '')),
+                    'overnight' => trim((string) ($day['overnight'] ?? $day['accommodation'] ?? '')),
+                ];
+            }
+            usort($itinerary, static fn (array $a, array $b): int => $a['day'] <=> $b['day']);
             $title = $language === 'en' && !empty($row['title_en'])
                 ? $row['title_en']
                 : $row['title_fr'];
@@ -89,6 +103,7 @@ try {
                     'nights' => $row['duration_nights'] === null ? null : (int) $row['duration_nights'],
                 ],
                 'image' => $row['image_path'],
+                'itinerary' => $itinerary,
                 'updatedAt' => $row['updated_at'],
                 'requestCount' => (int) ($row['request_count'] ?? 0),
             ];
