@@ -17,13 +17,16 @@
   <link rel="icon" type="image/png" href="assets/miaradi-logo.png">
 </head>
 <body class="gallery-page">
-  <header class="gallery-page-header">
-    <a class="gallery-page-brand" href="index.html#top" aria-label="Accueil MIARADI-TRAVEL">
-      <img src="assets/miaradi-logo.png" alt="Logo MIARADI-TRAVEL">
-      <span class="brand-travel">-TRAVEL</span>
-    </a>
-    <a class="gallery-back-link" href="index.html#top" aria-label="Retour à l’accueil"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg> Retour accueil</a>
-  </header>
+  <header class="site-header" id="top"><div class="container header-inner">
+<a class="brand" href="index.html#top" aria-label="MIARADI-TRAVEL, accueil"><img class="brand-logo" src="assets/miaradi-logo.png" alt="MIARADI — Tour Operator Madagascar"><span class="brand-travel">-TRAVEL</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
+<nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
+<a href="circuits.html">Nos circuits</a>
+<div class="nav-dropdown"><a href="a-propos.html#about-story" class="nav-dropdown-trigger" aria-haspopup="true">Esprit MIARADI <span class="nav-chevron" aria-hidden="true">⌄</span></a><div class="nav-dropdown-menu"><a href="a-propos.html#faq">FAQ — Foire aux questions</a></div></div>
+<a href="galerie.html" aria-current="page">Galerie</a>
+<a href="index.html#contact">Contactez-nous</a>
+<a class="nav-cta" href="index.html#contact">Préparer mon voyage <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+</nav></div></header>
 
   <main>
     <section class="gallery-page-main" aria-labelledby="gallery-page-title">
@@ -91,5 +94,18 @@
   </footer>
 <script src="auto-translate.js?v=20261201" defer data-auto-translate data-endpoint="backend/public/api/translate.php"></script>
 <script>const footerYear = document.getElementById("year"); if (footerYear) footerYear.textContent = new Date().getFullYear();</script>
+<script data-global-nav-toggle>
+document.addEventListener("DOMContentLoaded",function(){
+ const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector("#primary-nav");
+ if(!toggle||!nav)return;
+ toggle.addEventListener("click",function(){
+  const open=toggle.getAttribute("aria-expanded")!=="true";
+  toggle.setAttribute("aria-expanded",String(open));
+  nav.classList.toggle("is-open",open);
+  toggle.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");
+ });
+ nav.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){toggle.setAttribute("aria-expanded","false");nav.classList.remove("is-open");});});
+});
+</script>
 </body>
 </html>
