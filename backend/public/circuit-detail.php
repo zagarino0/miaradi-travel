@@ -244,7 +244,7 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   const dayCards = [...document.querySelectorAll('.day[data-day]')];
   stops.forEach(stop => {
     const marker = L.circleMarker([stop.lat,stop.lng], {
-      radius:8,color:'#fff',weight:2.5,fillColor:'#527d3f',fillOpacity:1,
+      radius:11,color:'#fff',weight:4,fillColor:'#355f2b',fillOpacity:1,
       opacity:1,className:'circuit-stop-marker'
     }).addTo(map);
     marker.bindTooltip(String(stop.name || ''), {direction:'top',offset:[0,-7],opacity:.96});
@@ -260,7 +260,7 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   const fitDefault = () => {
     if (defaultBounds.isValid()) map.fitBounds(defaultBounds.pad(.22),{animate:false,maxZoom:7});
     else map.setView([zone.lat || -19,zone.lng || 46.7],5);
-    markers.forEach(({marker}) => marker.setStyle({radius:8,color:'#fff',weight:2.5,fillColor:'#527d3f',fillOpacity:1}));
+    markers.forEach(({marker}) => marker.setStyle({radius:11,color:'#fff',weight:4,fillColor:'#355f2b',fillOpacity:1}));
   };
   let activeDay = null, scrollFrame = 0;
   const resetOverview = () => {
@@ -282,8 +282,8 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     const selected = available.filter(({stop}) => stop.day === nearestDay);
     const active = new Set(selected.map(({stop}) => stop.index));
     markers.forEach(({stop,marker}) => marker.setStyle({
-      radius:active.has(stop.index)?12:7,color:'#fff',weight:active.has(stop.index)?3.5:2,
-      fillColor:active.has(stop.index)?'#a63827':'#527d3f',fillOpacity:active.has(stop.index)?1:.72
+      radius:active.has(stop.index)?15:10,color:'#fff',weight:active.has(stop.index)?4.5:3.5,
+      fillColor:active.has(stop.index)?'#a63827':'#355f2b',fillOpacity:active.has(stop.index)?1:.95
     }));
     const target = selected[0].stop;
     map.flyTo([target.lat,target.lng],Math.max(map.getZoom(),8),{duration:.55});
