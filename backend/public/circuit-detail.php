@@ -33,7 +33,7 @@ $intro = $page ? ((string)($page['intro_fr'] ?: $page['summary_fr'])) : 'Cette p
 .circuit-map-card{display:block;min-width:0;width:100%;height:100%;overflow:hidden;border:0;border-radius:0;background:transparent;box-shadow:none}
 .circuit-map{height:620px;min-width:0;width:100%;background:transparent;position:relative;overflow:hidden}
 .circuit-map .map-layout{display:grid;grid-template-columns:minmax(88px,.23fr) minmax(0,1fr);align-items:stretch;gap:10px;width:100%;height:100%}
-.circuit-map .map-zoom-wrap{position:relative;min-width:0;min-height:0;overflow:hidden;isolation:isolate}.map-fixed-label{display:none!important}.map-fixed-label{position:absolute;z-index:3;top:8px;left:50%;transform:translateX(-50%);max-width:calc(100% - 92px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;font:800 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7f2b1e;text-align:center}
+.circuit-map .map-zoom-wrap{position:relative;min-width:0;min-height:0;overflow:hidden;isolation:isolate;background:#dcecf0;border:1px solid #d6e2e3}.circuit-map .map-zoom{background:#dcecf0}.circuit-map .map-zoom .map-land{fill:#f8f3e9}.map-fixed-label{display:none!important}.map-fixed-label{position:absolute;z-index:3;top:8px;left:50%;transform:translateX(-50%);max-width:calc(100% - 92px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;font:800 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7f2b1e;text-align:center}
 .circuit-map .map-zoom{width:100%;height:100%}
 .map-zoom-controls{display:none!important}
 .map-zoom-controls button{width:34px;height:34px;border:1px solid #d8c8b7;border-radius:50%;background:#FBF8F5;color:#922D20;font-size:23px;line-height:1;cursor:pointer;box-shadow:0 2px 8px #5b392018}
@@ -286,18 +286,29 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     minX:Math.min(...globalCoast.map(p=>p.x)),maxX:Math.max(...globalCoast.map(p=>p.x)),
     minY:Math.min(...globalCoast.map(p=>p.y)),maxY:Math.max(...globalCoast.map(p=>p.y))
   };
-  const coastWidth=coastBounds.maxX-coastBounds.minX;
-  const coastHeight=coastBounds.maxY-coastBounds.minY;
-  const zoomScale=Math.min(216/coastWidth,304/coastHeight);
-  const tx=150-(coastBounds.minX+coastBounds.maxX)/2*zoomScale;
-  const ty=195-(coastBounds.minY+coastBounds.maxY)/2*zoomScale;
+  const routeGeo=route.map(s=>geo(s.lat,s.lng));
+  // Cadrer la carte principale sur les étapes réelles du circuit, pas sur toute l'île.
+  // Le contour national est conservé en arrière-plan et naturellement recadré dans cette fenêtre.
+  const focusPoints=routeGeo.length ? routeGeo : globalCoast;
+  const focusBounds={
+    minX:Math.min(...focusPoints.map(p=>p.x)),maxX:Math.max(...focusPoints.map(p=>p.x)),
+    minY:Math.min(...focusPoints.map(p=>p.y)),maxY:Math.max(...focusPoints.map(p=>p.y))
+  };
+  const focusWidth=Math.max(1,focusBounds.maxX-focusBounds.minX);
+  const focusHeight=Math.max(1,focusBounds.maxY-focusBounds.minY);
+  const focusPadX=Math.max(10,focusWidth*.22);
+  const focusPadY=Math.max(10,focusHeight*.22);
+  const zoomScale=Math.min(270/(focusWidth+focusPadX*2),350/(focusHeight+focusPadY*2));
+  const focusCenterX=(focusBounds.minX+focusBounds.maxX)/2;
+  const focusCenterY=(focusBounds.minY+focusBounds.maxY)/2;
+  const tx=150-focusCenterX*zoomScale;
+  const ty=195-focusCenterY*zoomScale;
   const zoomPoint=p=>({x:p.x*zoomScale+tx,y:p.y*zoomScale+ty});
   const zoomCoast=globalCoast.map(zoomPoint);
-  const routeGeo=route.map(s=>geo(s.lat,s.lng));
   // Les marqueurs restent sur leurs coordonnées réelles : aucun décalage artificiel.
   const visualRouteGeo = routeGeo;
     const landGroup=make('g');
-  landGroup.append(make('path',{d:pathFrom(zoomCoast),fill:'#fffdfb',stroke:'#e8d8c6','stroke-width':1.3,filter:'url(#island-shadow)'}));
+  landGroup.append(make('path',{d:pathFrom(zoomCoast),fill:'#f8f3e9',stroke:'#d5cbbb','stroke-width':1.3,class:'map-land',filter:'url(#island-shadow)'}));
   zoomContent.append(landGroup);
   const pts=visualRouteGeo.map(zoomPoint);
   const placedLabelBoxes=[];
