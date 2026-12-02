@@ -179,6 +179,108 @@ body.page-circuits-phares .featured-circuits-heading p{
   body.page-circuits-phares .catalogue-main{padding-top:10px!important}
 }
 
+
+/* MOBILE FIX — cartes circuits phares en carrousel horizontal lisible.
+   Remplace les colonnes CSS Grid trop étroites sur petits écrans. */
+@media (max-width: 600px) {
+  body.page-circuits-phares .featured-circuits{
+    width:100%;
+    min-width:0;
+    overflow:hidden;
+    padding:12px 0 20px!important;
+  }
+  body.page-circuits-phares .featured-circuits-heading{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    gap:12px!important;
+    margin:0 0 16px!important;
+  }
+  body.page-circuits-phares .featured-circuits-heading h2{
+    font-size:27px!important;
+    line-height:1.15!important;
+  }
+  body.page-circuits-phares .featured-circuits-heading p{
+    font-size:13px!important;
+    line-height:1.5!important;
+  }
+  body.page-circuits-phares .featured-see-all{
+    min-height:40px!important;
+    padding:10px 15px!important;
+    font-size:12px!important;
+  }
+  body.page-circuits-phares .featured-circuits-track{
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:stretch!important;
+    gap:14px!important;
+    width:100%!important;
+    min-width:0!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    padding:2px 4px 14px!important;
+    scroll-snap-type:x mandatory!important;
+    scroll-padding-left:4px!important;
+    -webkit-overflow-scrolling:touch;
+  }
+  body.page-circuits-phares .featured-circuits-track > .featured-card{
+    display:flex!important;
+    flex:0 0 86%!important;
+    width:86%!important;
+    min-width:86%!important;
+    max-width:360px!important;
+    box-sizing:border-box!important;
+    white-space:normal!important;
+    writing-mode:horizontal-tb!important;
+    overflow:hidden!important;
+    border-radius:17px!important;
+    scroll-snap-align:start!important;
+  }
+  body.page-circuits-phares .featured-circuits-track > .featured-card *{
+    writing-mode:horizontal-tb;
+    word-break:normal!important;
+    overflow-wrap:anywhere;
+  }
+  body.page-circuits-phares .featured-circuits-track .featured-card-image{
+    flex:0 0 auto!important;
+    width:100%!important;
+    aspect-ratio:1.6/1!important;
+  }
+  body.page-circuits-phares .featured-circuits-track .featured-card-body{
+    width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+    padding:14px!important;
+  }
+  body.page-circuits-phares .featured-circuits-track .featured-card h3{
+    min-height:0!important;
+    font-size:16px!important;
+    line-height:1.35!important;
+  }
+  body.page-circuits-phares .featured-circuits-track .circuit-card-actions{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:8px!important;
+  }
+  body.page-circuits-phares .featured-circuits-track .circuit-link{
+    width:100%!important;
+    min-height:42px!important;
+    box-sizing:border-box!important;
+    font-size:12px!important;
+  }
+  body.page-circuits-phares .featured-circuits-controls{
+    margin-top:8px!important;
+    padding-bottom:4px;
+  }
+}
+@media (max-width: 360px) {
+  body.page-circuits-phares .featured-circuits-track > .featured-card{
+    flex-basis:90%!important;
+    width:90%!important;
+    min-width:90%!important;
+  }
+}
+
 </style>
 </head>
 <body class="page-circuits-phares">
