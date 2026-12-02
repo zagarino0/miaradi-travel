@@ -316,16 +316,39 @@
       const indexes = stop.aliases.map(alias => text.indexOf(normalizeRegion(alias))).filter(index => index >= 0);
       if (indexes.length) matches.push({...stop, position:Math.min(...indexes)});
     });
-    // Garder l'ordre de l'itinéraire tel qu'il apparaît dans le texte du circuit.
-    matches.sort((a,b)=>a.position-b.position);
-    const unique = [];
-    matches.forEach(stop => { if (!unique.some(item=>item.name===stop.name)) unique.push({name:stop.name,lat:stop.lat,lng:stop.lng}); });
-    if (unique.length) return unique.slice(0,6);
 
-    // Si aucun lieu précis n'est mentionné, cadrer sur la région au lieu de zoomer sur tout Madagascar.
+    // Antananarivo est le point de départ par défaut des circuits MIARADI,
+    // sauf si elle est déjà identifiée dans le texte du circuit.
+    const capital = routeStops.find(stop => stop.name === 'Antananarivo');
+    const unique = [];
+    const hasCapital = matches.some(stop => stop.name === 'Antananarivo');
+    if (matches.length && !hasCapital && capital) {
+      unique.push({name:capital.name,lat:capital.lat,lng:capital.lng});
+    }
+
+    // Garder les destinations reconnues dans l'ordre du texte, après le départ.
+    matches.sort((a,b)=>a.position-b.position);
+    matches.forEach(stop => {
+      if (!unique.some(item=>item.name===stop.name)) unique.push({name:stop.name,lat:stop.lat,lng:stop.lng});
+    });
+
+    // Si le circuit ne mentionne qu'une destination, ajouter un repère régional
+    // pour conserver un cadrage géographique utile, plutôt que la carte entière.
     const region = zoneForRegion(normal(circuit.region));
     const zone = zones.find(item=>item.name===region);
-    if (zone) return [{name:zone.name,lat:zone.lat,lng:zone.lng}];
+    if (unique.length === 1 && zone && zone.name !== 'MADAGASCAR') {
+      unique.push({name:zone.name,lat:zone.lat,lng:zone.lng});
+    }
+    if (unique.length) return unique.slice(0,6);
+
+    // Sans destination explicite, cadrer sur la région annoncée, si elle est connue.
+    if (zone && zone.name !== 'MADAGASCAR') {
+      if (capital) return [
+        {name:capital.name,lat:capital.lat,lng:capital.lng},
+        {name:zone.name,lat:zone.lat,lng:zone.lng}
+      ];
+      return [{name:zone.name,lat:zone.lat,lng:zone.lng}];
+    }
     return [{name:'Madagascar',lat:nationalLocation.lat,lng:nationalLocation.lng}];
   }
   function initCardMiniMaps(container) {
@@ -354,7 +377,7 @@
           if (locations.length > 1) {
             L.polyline(routePoints, {color:'#922d20',weight:3,opacity:.85,dashArray:'6 6'}).addTo(miniMap);
             const bounds = L.latLngBounds(routePoints);
-            miniMap.fitBounds(bounds.pad(.32), {animate:false,maxZoom:8});
+            miniMap.fitBounds(bounds.pad(.22), {animate:false,maxZoom:8, padding:[8,8]});
           } else {
             miniMap.setView(routePoints[0], locations[0].name === 'Madagascar' ? 5 : 7, {animate:false});
           }
