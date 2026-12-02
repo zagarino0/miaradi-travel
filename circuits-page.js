@@ -317,11 +317,12 @@
     // Mobile : deuxième circuit au départ pour conserver les aperçus gauche/droite.
     const initialIndex = mobileCarousel && realCount > 2 ? firstReal + 1 : firstReal;
     featuredTrack.scrollTo({left:cardScrollLeft(initialIndex),behavior:'auto'});
-    let scrollResetFrame = null;
+    let scrollResetTimer = null;
+    let isResettingClone = false;
     const move = direction => {
       if (!cards.length) return;
       const current = nearestCardIndex();
-      const target = current + direction;
+      const target = Math.max(0, Math.min(cards.length - 1, current + direction));
       featuredTrack.scrollTo({left:cardScrollLeft(target),behavior:'smooth'});
     };
     if (featuredPrev) featuredPrev.onclick = () => { move(-1); restartFeaturedTimer(); };
@@ -341,16 +342,34 @@
     featuredTrack.onmouseleave = null;
     featuredTrack.onfocusin = null;
     featuredTrack.onfocusout = null;
+    const finishCarouselScroll = () => {
+      if (isResettingClone) return;
+      const current = nearestCardIndex();
+      // Ne repositionner qu'une fois le défilement terminé : jamais pendant l'animation.
+      if (current === 0 || current === cards.length - 1) {
+        isResettingClone = true;
+        featuredTrack.scrollTo({left:cardScrollLeft(current === 0 ? realCount : firstReal),behavior:'instant'});
+        updateDots();
+        requestAnimationFrame(() => { isResettingClone = false; });
+      } else {
+        updateDots();
+      }
+    };
     featuredTrack.onscroll = () => {
       updateDots();
-      if (scrollResetFrame !== null) window.cancelAnimationFrame(scrollResetFrame);
-      scrollResetFrame = window.requestAnimationFrame(() => {
-        scrollResetFrame = window.requestAnimationFrame(() => {
-          resetFromClone();
-          scrollResetFrame = null;
-        });
-      });
+      // Fallback pour les navigateurs sans événement scrollend.
+      if (scrollResetTimer !== null) window.clearTimeout(scrollResetTimer);
+      scrollResetTimer = window.setTimeout(() => {
+        scrollResetTimer = null;
+        finishCarouselScroll();
+      }, 180);
     };
+    // Les navigateurs modernes signalent précisément la fin de l'animation.
+    featuredTrack.addEventListener('scrollend', () => {
+      if (scrollResetTimer !== null) window.clearTimeout(scrollResetTimer);
+      scrollResetTimer = null;
+      finishCarouselScroll();
+    });
     restartFeaturedTimer();
   }
   const routeStops = [
