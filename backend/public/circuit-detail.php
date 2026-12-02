@@ -46,7 +46,7 @@ $intro = $page ? ((string)($page['intro_fr'] ?: $page['summary_fr'])) : 'Cette p
 .map-city-label-outside{font-size:10px!important;font-style:normal!important;font-weight:650;letter-spacing:0}
 .map-city-label.major{font-size:12px;font-style:normal;font-weight:700;letter-spacing:0}
 .map-route-line{fill:none;stroke:#e99a1d;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:7 7}
-.map-route-point{fill:#8f2c1d;stroke:#fff3d4;stroke-width:2}
+.map-day-number{font:800 8px/1 Inter,system-ui,sans-serif;fill:#fff;pointer-events:none}\n.map-route-point{fill:#8f2c1d;stroke:#fff3d4;stroke-width:2}
 .map-route-point.start{fill:#922d20;stroke:#fff;stroke-width:3}
 .map-route-halo{fill:#922d20;fill-opacity:.12;stroke:#922d20;stroke-opacity:.55;stroke-width:1.5}
 .map-zoom-ring{fill:none;stroke:#a87930;stroke-width:1.2;opacity:.45}
@@ -153,7 +153,7 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
       }
     }
     $previousKey = null;
-    foreach ($days as $day) {
+    foreach ($days as $dayIndex => $day) {
       $location = trim((string)($day['location'] ?? ''));
       $lat = $day['lat'] ?? null;
       $lng = $day['lng'] ?? null;
@@ -197,7 +197,7 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
       // Évite seulement les doublons consécutifs : un retour dans une ville reste visible.
       if ($key === $previousKey) continue;
       $previousKey = $key;
-      $found[] = ['name'=>$place['name'],'lat'=>(float)$place['lat'],'lng'=>(float)$place['lng']];
+      $found[] = ['name'=>$place['name'],'lat'=>(float)$place['lat'],'lng'=>(float)$place['lng'],'day'=>(int)($day['day'] ?? $day['dayNumber'] ?? ($dayIndex + 1))];
     }
     // Ne pas inventer un point GPS à partir de la région : afficher uniquement les lieux réels du programme.
     // Sans lieu reconnu, la carte reste centrée sur Madagascar sans faux marqueur d’itinéraire.
@@ -261,17 +261,6 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   const overviewPts=globalCoast.map(p=>({x:p.x*overviewScale+ox,y:p.y*overviewScale+oy}));
   overview.append(make('path',{d:pathFrom(overviewPts),fill:'#fffdfb',stroke:'#e8d8c6','stroke-width':1.1,filter:'url(#island-shadow)'}));
   overview.append(make('text',{x:95,y:18,'text-anchor':'middle',class:'map-region-label'},'MADAGASCAR'));
-  const overviewCities=[
-    {name:'Antsiranana',lat:-12.2765,lng:49.2917},
-    {name:'Mahajanga',lat:-15.7167,lng:46.3167},
-    {name:'Antananarivo',lat:-18.8792,lng:47.5079},
-    {name:'Toamasina',lat:-18.1492,lng:49.4023},
-    {name:'Toliara',lat:-23.35,lng:43.6667}
-  ];
-  overviewCities.forEach(city=>{
-    const p=geo(city.lat,city.lng),x=p.x*overviewScale+ox,y=p.y*overviewScale+oy;
-    overview.append(make('circle',{cx:x,cy:y,r:2.4,fill:'#922d20'}));
-  });
 
   const route = Array.isArray(routeStops) ? routeStops : [];
   // Repérer également la zone du circuit sur la carte générale de Madagascar.
@@ -311,10 +300,6 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   landGroup.append(make('path',{d:pathFrom(zoomCoast),fill:'#fffdfb',stroke:'#e8d8c6','stroke-width':1.3,filter:'url(#island-shadow)'}));
   zoomContent.append(landGroup);
   const pts=routeGeo.map(zoomPoint);
-  if(pts.length>1){
-    const d=pts.map((p,i)=>(i?'L ':'M ')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
-    zoomContent.append(make('path',{d,class:'map-route-line'}));
-  }
   const placedLabelBoxes=[];
   // Un libellé par ville sur la carte, même si l’itinéraire repasse par cette ville plusieurs jours.
   // Les points et le tracé restent inchangés : seule la répétition visuelle du nom est supprimée.
@@ -323,7 +308,8 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   route.forEach((stop,index)=>{
     const p=pts[index];
     if(!p) return;
-    zoomContent.append(make('circle',{cx:p.x,cy:p.y,r:index===0||index===route.length-1?5.5:4,class:'map-route-point'+(index===0?' start':'')}));
+    zoomContent.append(make('circle',{cx:p.x,cy:p.y,r:6.5,class:'map-route-point'+(index===0?' start':'')}));
+    zoomContent.append(make('text',{x:p.x,y:p.y+3,'text-anchor':'middle',class:'map-day-number'},String(stop.day || index + 1)));
     const name=String(stop.name||'').trim();
     const labelKey=name.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('fr');
     if(labeledStops.has(labelKey)) return;
