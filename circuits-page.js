@@ -254,26 +254,50 @@
         '</div></article>';
     }).join('');
     initCardMiniMaps(featuredTrack);
-    // Toujours démarrer sur la première carte après un nouveau rendu/filtrage.
-    featuredTrack.scrollTo({left:0,behavior:'auto'});
-    const card = featuredTrack.querySelector('.featured-card');
+    const cards = [...featuredTrack.querySelectorAll('.featured-card')];
+    const mobileCarousel = window.matchMedia('(max-width: 600px)').matches;
+    const card = cards[0];
     const step = card ? card.getBoundingClientRect().width + 18 : 1;
     const visibleCards = Math.max(1, Math.floor((featuredTrack.clientWidth + 18) / step));
-    const pages = Math.max(1, featured.length - visibleCards + 1);
+    const pages = mobileCarousel ? Math.max(1, cards.length) : Math.max(1, featured.length - visibleCards + 1);
     if (featuredDots) featuredDots.innerHTML = Array.from({length:pages},(_,i)=>'<span class="'+(i===0?'active':'')+'"></span>').join('');
+    const cardScrollLeft = target => {
+      const item = cards[target];
+      if (!item) return 0;
+      if (mobileCarousel) {
+        const trackRect = featuredTrack.getBoundingClientRect();
+        const itemRect = item.getBoundingClientRect();
+        return featuredTrack.scrollLeft + itemRect.left - trackRect.left - (featuredTrack.clientWidth - itemRect.width) / 2;
+      }
+      return item.offsetLeft - cards[0].offsetLeft;
+    };
+    const nearestCardIndex = () => {
+      if (!cards.length) return 0;
+      if (mobileCarousel) {
+        const trackCenter = featuredTrack.getBoundingClientRect().left + featuredTrack.clientWidth / 2;
+        let nearest = 0, distance = Infinity;
+        cards.forEach((item,i) => {
+          const rect = item.getBoundingClientRect();
+          const d = Math.abs(rect.left + rect.width / 2 - trackCenter);
+          if (d < distance) { distance = d; nearest = i; }
+        });
+        return nearest;
+      }
+      return Math.max(0, Math.min(pages-1, Math.round(featuredTrack.scrollLeft / step)));
+    };
     const updateDots = () => {
       if (!featuredDots) return;
-      const currentCard = featuredTrack.querySelector('.featured-card');
-      const currentStep = currentCard ? currentCard.getBoundingClientRect().width + 18 : 1;
-      const index = Math.max(0, Math.min(pages-1, Math.round(featuredTrack.scrollLeft / currentStep)));
+      const index = Math.max(0, Math.min(pages-1, nearestCardIndex()));
       [...featuredDots.children].forEach((dot,i)=>dot.classList.toggle('active',i===index));
     };
+    // Sur mobile, commencer sur la 2e carte si possible afin de montrer une carte active
+    // centrée avec un aperçu du circuit précédent à gauche et du suivant à droite.
+    const initialIndex = mobileCarousel && cards.length > 2 ? 1 : 0;
+    featuredTrack.scrollTo({left:cardScrollLeft(initialIndex),behavior:'auto'});
     const move = direction => {
-      const cards = [...featuredTrack.querySelectorAll('.featured-card')];
       if (!cards.length) return;
-      const current = Math.round(featuredTrack.scrollLeft / (cards[0].getBoundingClientRect().width + 18));
-      const target = Math.max(0, Math.min(cards.length - 1, current + direction));
-      featuredTrack.scrollTo({left:cards[target].offsetLeft - cards[0].offsetLeft,behavior:'smooth'});
+      const target = Math.max(0, Math.min(cards.length - 1, nearestCardIndex() + direction));
+      featuredTrack.scrollTo({left:cardScrollLeft(target),behavior:'smooth'});
     };
     if (featuredPrev) featuredPrev.onclick = () => { move(-1); restartFeaturedTimer(); };
     if (featuredNext) featuredNext.onclick = () => { move(1); restartFeaturedTimer(); };
