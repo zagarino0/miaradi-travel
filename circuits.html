@@ -78,7 +78,26 @@ body.page-circuits-phares .featured-circuits-heading{margin-bottom:22px}
 .featured-circuits .featured-card-mini-map .leaflet-control-attribution{font-size:8px}
 @media(hover:none){.featured-circuits .featured-card:focus-within .featured-card-mini-map{pointer-events:auto}}
 
-</style>
+
+/* Bannière éditoriale de la page Nos circuits phares */
+.circuits-phares-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(350px,43vw,520px);overflow:hidden;background:#172238 url("https://commons.wikimedia.org/wiki/Special:FilePath/Walking_the_Avenue_of_the_Baobabs.jpg?width=2200") center 52%/cover no-repeat;color:#fff}
+.circuits-phares-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,25,42,.82) 0%,rgba(16,25,42,.58) 48%,rgba(16,25,42,.16) 100%),linear-gradient(0deg,rgba(16,25,42,.24),transparent 70%)}
+.circuits-phares-hero-content{padding:76px 0 72px}
+.circuits-phares-hero-kicker{margin:0 0 20px;color:#f3c4b8;font-size:11px;font-weight:800;letter-spacing:.19em}
+.circuits-phares-hero h1{max-width:900px;margin:0 0 18px;font-size:clamp(2.7rem,6vw,5.6rem);font-weight:500;line-height:1.02;letter-spacing:-.055em}
+.circuits-phares-hero h1 em{font-family:var(--serif);font-weight:400;color:#f4b7a7}
+.circuits-phares-hero-content>p:not(.circuits-phares-hero-kicker){max-width:620px;margin:0;color:rgba(255,255,255,.91);font-size:clamp(15px,1.4vw,18px);line-height:1.8}
+.circuits-phares-hero-cta{display:inline-flex;align-items:center;gap:15px;margin-top:28px;padding:13px 20px;border:1px solid rgba(255,255,255,.75);border-radius:999px;color:#fff;text-decoration:none;font-size:13px;font-weight:800;transition:background .2s,color .2s,transform .2s}
+.circuits-phares-hero-cta:hover,.circuits-phares-hero-cta:focus-visible{background:#fff;color:#922d20;transform:translateY(-2px)}
+.circuits-phares-hero-cta:focus-visible{outline:3px solid #f4b7a7;outline-offset:3px}
+/* Les filtres sont retirés visuellement, sans casser le chargement des circuits existant. */
+body.page-circuits-phares .catalogue-filters{display:none!important}
+body.page-circuits-phares .catalogue-tools{display:flex!important;justify-content:flex-end!important;min-height:0;margin-bottom:16px;padding:0;background:transparent;border:0;box-shadow:none}
+body.page-circuits-phares .catalogue-tools:before{display:none}
+body.page-circuits-phares .catalogue-count{max-width:none;color:#647087;font-size:13px}
+body.page-circuits-phares .catalogue-main{padding-top:36px}
+@media(max-width:600px){.circuits-phares-hero{min-height:390px;background-position:58% center}.circuits-phares-hero-content{padding:58px 0}.circuits-phares-hero h1{font-size:clamp(2.5rem,11vw,3.8rem)}body.page-circuits-phares .catalogue-main{padding-top:26px}}
+\n</style>
 </head>
 <body class="page-circuits-phares">
 <a class="skip-link" href="#main">Aller au contenu</a>
