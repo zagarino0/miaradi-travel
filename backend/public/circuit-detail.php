@@ -312,23 +312,8 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   const zoomPoint=p=>({x:p.x*zoomScale+tx,y:p.y*zoomScale+ty});
   const zoomCoast=globalCoast.map(zoomPoint);
   const routeGeo=route.map(s=>geo(s.lat,s.lng));
-  // Si plusieurs journées reviennent au même lieu, décaler légèrement leurs
-  // pastilles autour du point réel pour que chaque numéro reste visible.
-  const coordinateGroups = new Map();
-  routeGeo.forEach((p,index) => {
-    const key = Number(route[index].lat).toFixed(4)+','+Number(route[index].lng).toFixed(4);
-    if (!coordinateGroups.has(key)) coordinateGroups.set(key, []);
-    coordinateGroups.get(key).push(index);
-  });
-  const visualRouteGeo = routeGeo.map((p,index) => {
-    const key = Number(route[index].lat).toFixed(4)+','+Number(route[index].lng).toFixed(4);
-    const group = coordinateGroups.get(key) || [];
-    if (group.length < 2) return p;
-    const position = group.indexOf(index);
-    const angle = (-Math.PI/2) + (2*Math.PI*position/group.length);
-    const radius = group.length > 4 ? 10 : 7;
-    return {x:p.x+Math.cos(angle)*radius,y:p.y+Math.sin(angle)*radius};
-  });
+  // Les marqueurs restent sur leurs coordonnées réelles : aucun décalage artificiel.
+  const visualRouteGeo = routeGeo;
     const landGroup=make('g');
   landGroup.append(make('path',{d:pathFrom(zoomCoast),fill:'#fffdfb',stroke:'#e8d8c6','stroke-width':1.3,filter:'url(#island-shadow)'}));
   zoomContent.append(landGroup);
@@ -341,8 +326,8 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   route.forEach((stop,index)=>{
     const p=pts[index];
     if(!p) return;
-    zoomContent.append(make('circle',{cx:p.x,cy:p.y,r:6.5,class:'map-route-point'+(index===0?' start':'')}));
-    zoomContent.append(make('text',{x:p.x,y:p.y+3,'text-anchor':'middle',class:'map-day-number'},String(stop.day || index + 1)));
+    // Un marqueur discret sans numéro : les journées restent numérotées dans la chronologie.
+    zoomContent.append(make('circle',{cx:p.x,cy:p.y,r:4.2,class:'map-route-point'+(index===0?' start':'')}));
     const name=String(stop.name||'').trim();
     const labelKey=name.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('fr');
     if(labeledStops.has(labelKey)) return;
@@ -393,6 +378,18 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
       try{chosenBox=text.getBBox();}catch(e){chosenBox={x:chosen.x-name.length*fontSize*.3,y:chosen.y-fontSize,width:name.length*fontSize*.6,height:fontSize*1.3};}
       placedLabelBoxes.push(chosenBox);
       return;
+    }
+    // Un fin trait relie le libellé à son point lorsque le nom doit être éloigné
+    // pour éviter qu'il ne chevauche un autre nom.
+    const labelDistance = Math.hypot(chosen.x-p.x, chosen.y-p.y);
+    if (labelDistance > 20) {
+      const endX = chosen.x + (chosen.anchor==='end' ? 3 : chosen.anchor==='start' ? -3 : 0);
+      const endY = chosen.y - 3;
+      zoomContent.append(make('line',{
+        x1:p.x,y1:p.y,x2:endX,y2:endY,
+        stroke:'#b9a18d','stroke-width':.8,'stroke-opacity':.85,
+        class:'map-label-connector'
+      }));
     }
     const text=make('text',{x:chosen.x,y:chosen.y,'text-anchor':chosen.anchor,class:'map-city-label'+(major?' major':'')+(province?' map-city-label-outside':'')},name);
     zoomContent.append(text);
