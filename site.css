@@ -9312,3 +9312,37 @@ body::-webkit-scrollbar,
  .nav-dropdown:hover>.nav-dropdown-menu,.nav-dropdown:focus-within>.nav-dropdown-menu,.nav-dropdown.is-open>.nav-dropdown-menu{display:block!important}
  .nav-dropdown-menu a{white-space:normal!important}
 }
+
+
+/* CIRCUITS PHARES — fond photographique unique, du hero au bas du catalogue.
+   Règles renforcées pour neutraliser les anciens fonds opaques. */
+html body.page-circuits-phares main#main{
+  position:relative!important;
+  background-color:#aeb7c1!important;
+  background-image:linear-gradient(rgba(250,247,243,.10),rgba(250,247,243,.10)),url("assets/images/circuits/majunga.jpg")!important;
+  background-position:center top!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+html body.page-circuits-phares main#main > .circuits-phares-hero,
+html body.page-circuits-phares main#main > .catalogue-main{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+}
+html body.page-circuits-phares main#main > .circuits-phares-hero{
+  background-color:transparent!important;
+}
+html body.page-circuits-phares main#main .catalogue-layout,
+html body.page-circuits-phares main#main .catalogue-results,
+html body.page-circuits-phares main#main .featured-circuits{
+  background:transparent!important;
+  background-color:transparent!important;
+}
+html body.page-circuits-phares main#main .circuits-phares-hero-shade{
+  background:linear-gradient(90deg,rgba(16,25,42,.76) 0%,rgba(16,25,42,.43) 48%,rgba(16,25,42,.10) 100%),linear-gradient(0deg,rgba(16,25,42,.16),transparent 70%)!important;
+}
+@media(max-width:760px){
+  html body.page-circuits-phares main#main{background-attachment:scroll!important}
+}
