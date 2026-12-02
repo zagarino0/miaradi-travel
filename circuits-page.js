@@ -5,6 +5,10 @@
   const themeFilter = document.getElementById('catalogue-theme');
   const durationFilter = document.getElementById('catalogue-duration');
   const mapCount = document.getElementById('catalogue-map-count');
+  const featuredTrack = document.getElementById('featured-circuits-track');
+  const featuredDots = document.getElementById('featured-dots');
+  const featuredPrev = document.getElementById('featured-prev');
+  const featuredNext = document.getElementById('featured-next');
   const mapElement = document.getElementById('catalogue-map');
   let circuits = [];
   let map = null;
@@ -195,6 +199,62 @@
     // Vue stable sur l'île entière, indépendamment des filtres actifs.
     map.setView([-18.8,46.9], 5.3, {animate:false});
   }
+  let featuredTimer = null;
+  const featuredEscape = escapeHtml;
+  function renderFeatured() {
+    if (!featuredTrack) return;
+    if (!circuits.length) {
+      featuredTrack.innerHTML = '<p class="catalogue-empty">Aucun circuit publié pour le moment.</p>';
+      return;
+    }
+    // Priorité au nombre de demandes enregistrées. Si aucune demande n'existe encore,
+    // conserver quatre circuits publiés par défaut pour éviter une section vide.
+    const ranked = [...circuits].sort((a,b) =>
+      (Number(b.requestCount)||0) - (Number(a.requestCount)||0) ||
+      Number(a.id||0) - Number(b.id||0)
+    );
+    const hasRequests = ranked.some(c => Number(c.requestCount) > 0);
+    const featured = (hasRequests ? ranked.filter(c => Number(c.requestCount) > 0) : ranked).slice(0, Math.min(8, hasRequests ? ranked.filter(c => Number(c.requestCount)>0).length : 4));
+    featuredTrack.innerHTML = featured.map(c => {
+      const title = normal(c.title) || 'Circuit à découvrir';
+      const image = normal(c.image);
+      const region = normal(c.region) || 'Madagascar';
+      const theme = normal(c.theme) || 'Découverte';
+      const slug = normal(c.slug);
+      const detailUrl = 'backend/public/circuit-detail.php?' + (slug ? 'slug='+encodeURIComponent(slug) : 'id='+encodeURIComponent(c.id));
+      const duration = durationLabel(c.duration);
+      const countText = Number(c.requestCount) > 0
+        ? '<p class="featured-card-count">'+icon('calendar')+Number(c.requestCount)+' demande'+(Number(c.requestCount)>1?'s':'')+'</p>'
+        : '';
+      return '<article class="featured-card"><a class="featured-card-image" href="'+detailUrl+'" aria-label="Découvrir '+featuredEscape(title)+'">'+(image?'<img src="'+featuredEscape(image)+'" alt="'+featuredEscape(title)+'" loading="lazy" decoding="async" onerror="this.classList.add(\'image-unavailable\')">':'')+'<span class="featured-card-tag">'+featuredEscape(theme)+'</span></a><div class="featured-card-body"><h3>'+featuredEscape(title)+'</h3>'+countText+'<div class="featured-card-meta"><span>'+icon('calendar')+featuredEscape(duration)+'</span><span>'+icon('pin')+featuredEscape(region)+'</span></div><a class="featured-card-link" href="'+detailUrl+'">Découvrir le circuit '+icon('arrow')+'</a></div></article>';
+    }).join('');
+    const pages = Math.max(1, featured.length - 3);
+    if (featuredDots) featuredDots.innerHTML = Array.from({length:pages},(_,i)=>'<span class="'+(i===0?'active':'')+'"></span>').join('');
+    const updateDots = () => {
+      if (!featuredDots) return;
+      const card = featuredTrack.querySelector('.featured-card');
+      const step = card ? card.getBoundingClientRect().width + 18 : 1;
+      const index = Math.max(0, Math.min(pages-1, Math.round(featuredTrack.scrollLeft / step)));
+      [...featuredDots.children].forEach((dot,i)=>dot.classList.toggle('active',i===index));
+    };
+    featuredTrack.addEventListener('scroll',updateDots,{passive:true});
+    const move = direction => {
+      const card = featuredTrack.querySelector('.featured-card');
+      if (!card) return;
+      featuredTrack.scrollBy({left:direction*(card.getBoundingClientRect().width+18),behavior:'smooth'});
+    };
+    featuredPrev?.addEventListener('click',()=>{move(-1);restartFeaturedTimer();});
+    featuredNext?.addEventListener('click',()=>{move(1);restartFeaturedTimer();});
+    const stopFeaturedTimer=()=>{if(featuredTimer)window.clearInterval(featuredTimer);featuredTimer=null;};
+    window.stopFeaturedTimer=stopFeaturedTimer;
+    const restartFeaturedTimer=()=>{stopFeaturedTimer();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)featuredTimer=window.setInterval(()=>{if(document.hidden)return;const max=featuredTrack.scrollWidth-featuredTrack.clientWidth;if(featuredTrack.scrollLeft>=max-5)featuredTrack.scrollTo({left:0,behavior:'smooth'});else move(1);},4000);};
+    featuredTrack.addEventListener('mouseenter',stopFeaturedTimer);
+    featuredTrack.addEventListener('mouseleave',restartFeaturedTimer);
+    featuredTrack.addEventListener('focusin',stopFeaturedTimer);
+    featuredTrack.addEventListener('focusout',restartFeaturedTimer);
+    featuredTrack.addEventListener('scroll',updateDots,{passive:true});
+    restartFeaturedTimer();
+  }
   function render() {
     const region = regionFilter.value, theme = themeFilter.value, duration = durationFilter.value;
     const filtered = circuits.filter(c => {
@@ -226,6 +286,7 @@
     .then(payload=>{
       if(!Array.isArray(payload.data))throw new Error(payload.error?.message || 'Impossible de charger les circuits.');
       circuits=payload.data;
+      renderFeatured();
       fillFilter(regionFilter,zones.map(zone=>zone.name),'Toutes les zones');
       fillFilter(themeFilter,[...new Set(circuits.map(c=>normal(c.theme)).filter(Boolean))],'Toutes les thématiques');
       render();
