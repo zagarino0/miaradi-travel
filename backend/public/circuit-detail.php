@@ -180,8 +180,10 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     // Longer aliases first avoids a short name masking a more precise destination.
     uksort($aliases, static fn($a, $b) => strlen($b) <=> strlen($a));
     $found = [];
-    $seen = [];
     foreach ($days as $dayIndex => $day) {
+      // La déduplication est limitée à une même journée : un lieu revisité
+      // un autre jour doit conserver son propre marqueur numéroté.
+      $seen = [];
       $dayNumber = (int)($day['day'] ?? $day['dayNumber'] ?? ($dayIndex + 1));
       $location = trim((string)($day['location'] ?? ''));
       $lat = $day['lat'] ?? null; $lng = $day['lng'] ?? null;
@@ -310,10 +312,27 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   const zoomPoint=p=>({x:p.x*zoomScale+tx,y:p.y*zoomScale+ty});
   const zoomCoast=globalCoast.map(zoomPoint);
   const routeGeo=route.map(s=>geo(s.lat,s.lng));
+  // Si plusieurs journées reviennent au même lieu, décaler légèrement leurs
+  // pastilles autour du point réel pour que chaque numéro reste visible.
+  const coordinateGroups = new Map();
+  routeGeo.forEach((p,index) => {
+    const key = Number(route[index].lat).toFixed(4)+','+Number(route[index].lng).toFixed(4);
+    if (!coordinateGroups.has(key)) coordinateGroups.set(key, []);
+    coordinateGroups.get(key).push(index);
+  });
+  const visualRouteGeo = routeGeo.map((p,index) => {
+    const key = Number(route[index].lat).toFixed(4)+','+Number(route[index].lng).toFixed(4);
+    const group = coordinateGroups.get(key) || [];
+    if (group.length < 2) return p;
+    const position = group.indexOf(index);
+    const angle = (-Math.PI/2) + (2*Math.PI*position/group.length);
+    const radius = group.length > 4 ? 10 : 7;
+    return {x:p.x+Math.cos(angle)*radius,y:p.y+Math.sin(angle)*radius};
+  });
     const landGroup=make('g');
   landGroup.append(make('path',{d:pathFrom(zoomCoast),fill:'#fffdfb',stroke:'#e8d8c6','stroke-width':1.3,filter:'url(#island-shadow)'}));
   zoomContent.append(landGroup);
-  const pts=routeGeo.map(zoomPoint);
+  const pts=visualRouteGeo.map(zoomPoint);
   const placedLabelBoxes=[];
   // Un libellé par ville sur la carte, même si l’itinéraire repasse par cette ville plusieurs jours.
   // Les points et le tracé restent inchangés : seule la répétition visuelle du nom est supprimée.
