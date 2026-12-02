@@ -37,10 +37,15 @@
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
 <header class="site-header" id="top"><div class="container header-inner">
-<a class="brand" href="index.html#top" aria-label="MIARADI-TRAVEL, accueil"><img class="brand-logo" src="assets/miaradi-logo.png" alt="MIARADI — Tour Operator Madagascar"></a>
+<a class="brand" href="index.html#top" aria-label="MIARADI-TRAVEL, accueil"><img class="brand-logo" src="assets/miaradi-logo.png" alt="MIARADI — Tour Operator Madagascar"><span class="brand-travel">-TRAVEL</span></a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
-<nav class="primary-nav" id="primary-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="a-propos.html#about-story">Esprit MIARADI</a><a href="galerie.html">Galerie</a><a class="nav-cta" href="index.html#contact">Demander un devis <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></nav>
-</div></header>
+<nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
+<a href="circuits.html" aria-current="page">Nos circuits</a>
+<div class="nav-dropdown"><a href="a-propos.html#about-story" class="nav-dropdown-trigger" aria-haspopup="true">Esprit MIARADI <span class="nav-chevron" aria-hidden="true">⌄</span></a><div class="nav-dropdown-menu"><a href="a-propos.html#faq">FAQ — Foire aux questions</a></div></div>
+<a href="galerie.html">Galerie</a>
+<a href="index.html#contact">Contactez-nous</a>
+<a class="nav-cta" href="index.html#contact">Préparer mon voyage <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+</nav></div></header>
 <main id="main">
 <section class="catalogue-hero"><div class="catalogue-hero-slider" aria-hidden="true"><div class="catalogue-hero-track"><div class="catalogue-hero-slide"><img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&amp;fit=crop&amp;w=2400&amp;q=85" alt="" fetchpriority="high"></div><div class="catalogue-hero-slide"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=2400&amp;q=85" alt="" loading="lazy"></div><div class="catalogue-hero-slide"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&amp;fit=crop&amp;w=2400&amp;q=85" alt="" loading="lazy"></div></div></div><div class="container"><p class="catalogue-kicker">Le catalogue MIARADI</p><h1>Tous nos circuits pour <em>découvrir Madagascar.</em></h1><p class="catalogue-intro">Explorez les voyages publiés par MIARADI, des paysages sauvages aux rencontres culturelles. Chaque itinéraire peut être adapté à vos envies : le tarif est établi sur demande.</p></div></section>
 <section class="catalogue-main"><div class="container">
@@ -59,4 +64,17 @@
   </footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script src="auto-translate.js?v=20261201" defer data-auto-translate data-endpoint="backend/public/api/translate.php"></script>
+<script data-global-nav-toggle>
+document.addEventListener("DOMContentLoaded",function(){
+ const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector("#primary-nav");
+ if(!toggle||!nav)return;
+ toggle.addEventListener("click",function(){
+  const open=toggle.getAttribute("aria-expanded")!=="true";
+  toggle.setAttribute("aria-expanded",String(open));
+  nav.classList.toggle("is-open",open);
+  toggle.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");
+ });
+ nav.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){toggle.setAttribute("aria-expanded","false");nav.classList.remove("is-open");});});
+});
+</script>
 </body></html>
