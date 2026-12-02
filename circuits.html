@@ -99,33 +99,31 @@ body.page-circuits-phares .catalogue-main{padding-top:36px;background-image:line
 @media(max-width:600px){.circuits-phares-hero{height:300px;min-height:0;background-position:58% center}.circuits-phares-hero-content{padding:58px 0}.circuits-phares-hero h1{font-size:clamp(2.5rem,11vw,3.8rem)}body.page-circuits-phares .catalogue-main{padding-top:26px}}
 \n
 
-/* Fond photo continu : un seul calque partagé par la bannière et le catalogue. */
+/* Fond photo continu sur toute la page Circuits, du hero jusqu'à la fin du contenu. */
 body.page-circuits-phares main#main{
   position:relative;
-  isolation:isolate;
+  background-color:#b8c0c9!important;
+  background-image:linear-gradient(rgba(250,247,243,.18),rgba(250,247,243,.18)),url("assets/images/circuits/majunga.jpg")!important;
+  background-position:center top!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+body.page-circuits-phares .circuits-phares-hero{
   background:transparent!important;
 }
-body.page-circuits-phares main#main::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  background-color:#b8c0c9;
-  background-image:linear-gradient(rgba(250,247,243,.12),rgba(250,247,243,.12)),url("assets/images/circuits/majunga.jpg");
-  background-position:center top;
-  background-size:cover;
-  background-repeat:no-repeat;
-  background-attachment:fixed;
+body.page-circuits-phares .circuits-phares-hero-shade{
+  background:linear-gradient(90deg,rgba(16,25,42,.78) 0%,rgba(16,25,42,.48) 48%,rgba(16,25,42,.12) 100%),linear-gradient(0deg,rgba(16,25,42,.18),transparent 70%);
 }
-body.page-circuits-phares .circuits-phares-hero,
-body.page-circuits-phares .catalogue-main{
+body.page-circuits-phares .catalogue-main,
+body.page-circuits-phares .catalogue-layout,
+body.page-circuits-phares .catalogue-results,
+body.page-circuits-phares .featured-circuits{
   background:transparent!important;
 }
 @media(max-width:760px){
-  body.page-circuits-phares main#main::before{background-attachment:scroll}
+  body.page-circuits-phares main#main{background-attachment:scroll!important}
 }
-
 </style>
 </head>
 <body class="page-circuits-phares">
