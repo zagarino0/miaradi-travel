@@ -213,10 +213,9 @@
       (Number(b.requestCount)||0) - (Number(a.requestCount)||0) ||
       Number(a.id||0) - Number(b.id||0)
     );
-    const hasRequests = ranked.some(c => Number(c.requestCount) > 0);
-    // Garder le format visuel existant : quatre circuits phares visibles dans le carrousel.
-    // Le classement se base sur les demandes ; les quatre circuits publiés servent de secours au démarrage.
-    const featured = ranked.slice(0, 4);
+    // Tous les circuits participent au carrousel, classés par nombre de demandes.
+    // Trois cartes sont visibles à la fois sur grand écran ; les autres défilent avec les flèches ou automatiquement.
+    const featured = ranked;
     featuredTrack.innerHTML = featured.map(c => {
       const title = normal(c.title) || 'Circuit à découvrir';
       const image = normal(c.image);
@@ -241,13 +240,16 @@
           '</div>'+
         '</div></article>';
     }).join('');
-    const pages = Math.max(1, featured.length);
+    const card = featuredTrack.querySelector('.featured-card');
+    const step = card ? card.getBoundingClientRect().width + 18 : 1;
+    const visibleCards = Math.max(1, Math.floor((featuredTrack.clientWidth + 18) / step));
+    const pages = Math.max(1, featured.length - visibleCards + 1);
     if (featuredDots) featuredDots.innerHTML = Array.from({length:pages},(_,i)=>'<span class="'+(i===0?'active':'')+'"></span>').join('');
     const updateDots = () => {
       if (!featuredDots) return;
-      const card = featuredTrack.querySelector('.featured-card');
-      const step = card ? card.getBoundingClientRect().width + 18 : 1;
-      const index = Math.max(0, Math.min(pages-1, Math.round(featuredTrack.scrollLeft / step)));
+      const currentCard = featuredTrack.querySelector('.featured-card');
+      const currentStep = currentCard ? currentCard.getBoundingClientRect().width + 18 : 1;
+      const index = Math.max(0, Math.min(pages-1, Math.round(featuredTrack.scrollLeft / currentStep)));
       [...featuredDots.children].forEach((dot,i)=>dot.classList.toggle('active',i===index));
     };
     featuredTrack.addEventListener('scroll',updateDots,{passive:true});
