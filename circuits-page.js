@@ -283,10 +283,11 @@
     const text = normalizeRegion([circuit.title, circuit.summary, circuit.region].filter(Boolean).join(' '));
     const found = [];
     // Les alias reconnus viennent des régions/destinations déjà utilisées par le catalogue.
+    const genericAliases = new Set(['nord','sud','est','ouest']);
     zones.forEach(zone => {
       const matched = zone.aliases.some(alias => {
         const key = normalizeRegion(alias);
-        return key.length > 3 && text.includes(key);
+        return key.length > 3 && !genericAliases.has(key) && (text === key || text.includes(key));
       });
       if (matched && !found.some(item => item.name === zone.name)) {
         found.push({name:zone.name,lat:zone.lat,lng:zone.lng});
@@ -315,7 +316,7 @@
         if (!miniMap) {
           let locations = [];
           try { locations = JSON.parse(mapNode.dataset.mapLocations || '[]'); } catch (_) {}
-          miniMap = L.map(mapNode, {zoomControl:false, attributionControl:false, scrollWheelZoom:false, dragging:false, doubleClickZoom:false, touchZoom:false, boxZoom:false, keyboard:false}).setView([-18.8,48.2], 4.2);
+          miniMap = L.map(mapNode, {zoomControl:false, attributionControl:true, scrollWheelZoom:false, dragging:false, doubleClickZoom:false, touchZoom:false, boxZoom:false, keyboard:false}).setView([-18.8,48.2], 4.2);
           L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:10, attribution:'© OpenStreetMap'}).addTo(miniMap);
           locations.forEach(location => L.marker([location.lat,location.lng], {
             icon:L.divIcon({className:'catalogue-mini-map-marker',html:'<span></span>',iconSize:[20,24],iconAnchor:[10,20]})
