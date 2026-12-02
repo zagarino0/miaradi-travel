@@ -20,6 +20,7 @@ $title = $page ? ((string)($page['hero_title_fr'] ?: $page['title_fr'])) : 'Circ
 $intro = $page ? ((string)($page['intro_fr'] ?: $page['summary_fr'])) : 'Cette page de circuit est introuvable ou n’est pas encore publiée.';
 ?><!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="<?=page_escape($intro)?>"><title><?=page_escape($title)?> — MIARADI-TRAVEL</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 :root{--red:#922D20;--paper:#FBF8F5;--ink:#24211f;--muted:#746d68;--line:#ded7d1;--peach:#eab5a3}*{box-sizing:border-box}html{scroll-behavior:smooth;scrollbar-width:none!important;-ms-overflow-style:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "DM Sans",Inter,system-ui,sans-serif}.nav{height:82px;background:#fffaf8;border-bottom:1px solid #eee5e0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,82px);gap:20px}.nav-brand{display:inline-flex;align-items:center;gap:3px;flex-shrink:0}.logo{width:125px;max-height:55px;object-fit:contain}.nav-brand-travel{color:var(--red);font-size:14px;font-weight:800;letter-spacing:.035em;white-space:nowrap}.nav-links{display:flex;align-items:center;gap:clamp(15px,3vw,38px)}.nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:650}.cta{background:var(--red)!important;color:#fff!important;padding:13px 21px;border-radius:30px}.hero{min-height:590px;display:flex;align-items:center;position:relative;background:#30251f;color:#fff;overflow:hidden}.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,16,15,.78),rgba(20,16,15,.2)),linear-gradient(0deg,rgba(20,16,15,.34),transparent 65%)}.hero-content{position:relative;z-index:1;max-width:1200px;width:100%;margin:auto;padding:80px 7vw}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#f1c6b8;font-weight:800}.hero h1{font-size:clamp(46px,7vw,94px);line-height:.99;letter-spacing:-.055em;max-width:1000px;margin:20px 0}.hero h1 em{font-family:Georgia,serif;font-weight:400;color:var(--peach)}.hero p{font-size:clamp(17px,1.7vw,22px);max-width:700px;color:#f4eeeb}.chips{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.chip{border:1px solid #ffffff80;border-radius:30px;padding:7px 14px;font-size:13px}.intro{max-width:1400px;margin:auto;padding:42px 4vw 8px;font-size:18px;color:#655d58}.intro p{max-width:900px;margin-bottom:0}
 .itinerary-top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,3.2vw,54px);align-items:start;margin-bottom:12px}
@@ -82,9 +83,9 @@ $intro = $page ? ((string)($page['intro_fr'] ?: $page['summary_fr'])) : 'Cette p
 .itinerary-shell{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(320px,.82fr);gap:clamp(28px,4vw,64px);align-items:start}
 .itinerary-main{min-width:0}.itinerary-top{display:block;margin:0 0 26px}.itinerary-top .section-head{display:block;margin:0 0 24px;align-items:initial}
 .itinerary-intro,.itinerary-heading,.itinerary-top .section-head .itinerary-description{position:static;top:auto}.itinerary-intro{margin:0 0 28px}.itinerary-heading{margin:0}.itinerary-top .section-head .itinerary-description{margin:16px 0 0;max-width:620px}
-.circuit-map-sidebar{position:sticky;top:18px;align-self:start;min-width:0}.circuit-map-card{height:auto;overflow:visible}.circuit-map{height:min(76vh,760px);min-height:490px;width:100%;overflow:hidden}.circuit-map .map-layout{grid-template-columns:minmax(64px,.25fr) minmax(0,1fr);gap:8px}.circuit-map .map-zoom-wrap{border-radius:12px}.itinerary-main .day{scroll-margin-top:28px}
+.circuit-map-sidebar{position:sticky;top:18px;align-self:start;min-width:0}.circuit-map-card{height:auto;overflow:visible}.circuit-map{height:min(76vh,620px);min-height:460px;width:100%;overflow:hidden;border:1px solid #dce3e1;border-radius:14px;background:#dcecf0}.circuit-map.leaflet-circuit-map{isolation:isolate}.circuit-map .leaflet-container{height:100%;width:100%;font:12px/1.5 Inter,system-ui,sans-serif;background:#dcecf0}.circuit-map .leaflet-control-attribution{font-size:10px}.map-error{padding:20px;color:#922D20;font-size:14px}.itinerary-main .day{scroll-margin-top:28px}
 @media(max-width:1000px){.itinerary-shell{grid-template-columns:minmax(0,1fr);gap:24px}.circuit-map-sidebar{position:relative;top:auto;grid-row:1}.itinerary-main{grid-row:2}.circuit-map{height:min(62vh,620px);min-height:420px}.itinerary{padding-top:22px}}
-@media(max-width:600px){.itinerary{padding:20px 18px 48px}.circuit-map{height:440px;min-height:0}.circuit-map .map-layout{grid-template-columns:minmax(58px,.22fr) minmax(0,1fr);gap:5px}}
+@media(max-width:600px){.itinerary{padding:20px 18px 48px}.circuit-map{height:440px;min-height:0}}
 </style></head><body>
 <header class="nav"><a class="nav-brand" href="../../index.html" aria-label="Accueil MIARADI-TRAVEL"><img class="logo" src="../../assets/miaradi-logo.png" alt="MIARADI — Tour Operator Madagascar"><span class="nav-brand-travel">-TRAVEL</span></a><nav class="nav-links"><a href="../../index.html">Accueil</a><a href="../../a-propos.html">L’esprit MIARADI</a><a href="../../index.html#circuits">Circuits</a><a class="cta" href="../../index.html#contact">Demander un devis ↗</a></nav></header>
 <?php if (!$page): ?><main class="not-found"><h1>Cette page de circuit n’est pas disponible.</h1><p>Elle n’existe pas ou n’a pas encore été publiée.</p><a href="../../index.html#circuits">Retour aux circuits</a></main>
@@ -140,6 +141,7 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     </form>
   </section>
 </div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 (() => {
   const node = document.getElementById('circuit-madagascar-map');
@@ -223,353 +225,92 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     // Aucun point n'est ajouté sans coordonnées vérifiées dans le registre ou dans le jour structuré.
     return $found;
   })(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)?>;
-  const NS = 'http://www.w3.org/2000/svg';
-  const make = (tag, attrs = {}, value = '') => {
-    const el = document.createElementNS(NS, tag);
-    Object.entries(attrs).forEach(([key, val]) => el.setAttribute(key, String(val)));
-    if (value !== '') el.textContent = value;
-    return el;
-  };
-  const mapLayout = document.createElement('div');
-  mapLayout.className = 'map-layout';
-  const overview = make('svg',{viewBox:'0 0 190 390',role:'img','aria-label':'Carte complète de Madagascar situant le circuit',preserveAspectRatio:'xMidYMid meet'});
-  overview.classList.add('map-overview');
-  const zoomWrap = document.createElement('div');
-  zoomWrap.className = 'map-zoom-wrap';
-  const zoom = make('svg',{viewBox:'0 0 300 390',role:'img','aria-label':'Carte agrandie de la zone du circuit avec les villes et le tracé',preserveAspectRatio:'xMidYMid meet'});
-  zoom.classList.add('map-zoom');
-  const zoomContent = make('g');
-  const fixedLabel = document.createElement('div');
-  fixedLabel.className = 'map-fixed-label';
-  fixedLabel.textContent = ''; // Titre de carte masqué selon la demande éditoriale.
-  const zoomControls = document.createElement('div');
-  zoomControls.className = 'map-zoom-controls';
-  zoomControls.setAttribute('aria-label','Commandes de zoom de la carte');
-  zoomControls.innerHTML = '<button type="button" data-map-zoom="in" aria-label="Zoomer sur l’itinéraire" title="Zoomer sur l’itinéraire">+</button><button type="button" data-map-zoom="out" aria-label="Dézoomer" title="Dézoomer">−</button><button type="button" data-map-zoom="pan" aria-label="Activer le déplacement à la main" aria-pressed="false" title="Déplacer la carte à la main">✋</button><button type="button" data-map-zoom="reset" aria-label="Réinitialiser la carte" title="Réinitialiser">↺</button>';
-  const defs = make('defs');
-  const shadow = make('filter',{id:'island-shadow',x:'-30%',y:'-20%',width:'160%',height:'150%'});
-  shadow.append(make('feDropShadow',{dx:'2',dy:'3',stdDeviation:'3','flood-color':'#8b6a3d','flood-opacity':'.17'}));
-  defs.append(shadow);
-    zoom.append(defs,zoomContent);
-
-  // Contour côtier géographique Natural Earth de Madagascar.
-  const coast = [
-    [49.543519,-12.469833],[49.808981,-12.895285],[50.056511,-13.555761],[50.217431,-14.758789],
-    [50.476537,-15.226512],[50.377111,-15.706069],[50.200275,-16.000263],[49.860606,-15.414253],
-    [49.672607,-15.710204],[49.863344,-16.451037],[49.774564,-16.875042],[49.498612,-17.106036],
-    [49.435619,-17.953064],[49.041792,-19.118781],[48.548541,-20.496888],[47.930749,-22.391501],
-    [47.547723,-23.781959],[47.095761,-24.94163],[46.282478,-25.178463],[45.409508,-25.601434],
-    [44.833574,-25.346101],[44.03972,-24.988345],[43.763768,-24.460677],[43.697778,-23.574116],
-    [43.345654,-22.776904],[43.254187,-22.057413],[43.433298,-21.336475],[43.893683,-21.163307],
-    [43.89637,-20.830459],[44.374325,-20.072366],[44.464397,-19.435454],[44.232422,-18.961995],
-    [44.042976,-18.331387],[43.963084,-17.409945],[44.312469,-16.850496],[44.446517,-16.216219],
-    [44.944937,-16.179374],[45.502732,-15.974373],[45.872994,-15.793454],[46.312243,-15.780018],
-    [46.882183,-15.210182],[47.70513,-14.594303],[48.005215,-14.091233],[47.869047,-13.663869],
-    [48.293828,-13.784068],[48.84506,-13.089175],[48.863509,-12.487868],[49.194651,-12.040557],
-    [49.543519,-12.469833]
-  ];
-  const geo = (lat,lng)=>({x:(Number(lng)-43.2)*43.5,y:35+((-12-Number(lat))*40.5)});
-  const globalCoast = coast.map(([lng,lat])=>geo(lat,lng));
-  const pathFrom = points=>points.map((p,i)=>(i?'L ':'M ')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ')+' Z';
-  // Carte entière à gauche : l’île reste identifiable à l’échelle du pays.
-  const minX=Math.min(...globalCoast.map(p=>p.x)),maxX=Math.max(...globalCoast.map(p=>p.x));
-  const minY=Math.min(...globalCoast.map(p=>p.y)),maxY=Math.max(...globalCoast.map(p=>p.y));
-  const overviewScale=Math.min(150/(maxX-minX),350/(maxY-minY));
-  const ox=(190-(maxX-minX)*overviewScale)/2-minX*overviewScale;
-  const oy=(390-(maxY-minY)*overviewScale)/2-minY*overviewScale;
-  const overviewPts=globalCoast.map(p=>({x:p.x*overviewScale+ox,y:p.y*overviewScale+oy}));
-  overview.append(make('path',{d:pathFrom(overviewPts),fill:'#fffdfb',stroke:'#e8d8c6','stroke-width':1.1,filter:'url(#island-shadow)'}));
-  // La mini-carte de gauche reste volontairement neutre : silhouette seule,
-  // sans nom, marqueur, tracé, zone surlignée ni commande interactive.
-
-  const route = Array.isArray(routeStops) ? routeStops : [];
-  // La vue générale reste nationale. La carte principale sera ensuite cadrée
-  // automatiquement sur les étapes réellement présentes dans l’itinéraire.
-  const coastBounds={
-    minX:Math.min(...globalCoast.map(p=>p.x)),maxX:Math.max(...globalCoast.map(p=>p.x)),
-    minY:Math.min(...globalCoast.map(p=>p.y)),maxY:Math.max(...globalCoast.map(p=>p.y))
-  };
-  const routeGeo=route.map(s=>geo(s.lat,s.lng));
-  // Cadrer la carte principale sur les étapes réelles du circuit, pas sur toute l'île.
-  // Le contour national est conservé en arrière-plan et naturellement recadré dans cette fenêtre.
-  const focusPoints=routeGeo.length ? routeGeo : globalCoast;
-  const focusBounds={
-    minX:Math.min(...focusPoints.map(p=>p.x)),maxX:Math.max(...focusPoints.map(p=>p.x)),
-    minY:Math.min(...focusPoints.map(p=>p.y)),maxY:Math.max(...focusPoints.map(p=>p.y))
-  };
-  const focusWidth=Math.max(1,focusBounds.maxX-focusBounds.minX);
-  const focusHeight=Math.max(1,focusBounds.maxY-focusBounds.minY);
-  const focusPadX=Math.max(10,focusWidth*.22);
-  const focusPadY=Math.max(10,focusHeight*.22);
-  const zoomScale=Math.min(270/(focusWidth+focusPadX*2),350/(focusHeight+focusPadY*2));
-  const focusCenterX=(focusBounds.minX+focusBounds.maxX)/2;
-  const focusCenterY=(focusBounds.minY+focusBounds.maxY)/2;
-  const tx=150-focusCenterX*zoomScale;
-  const ty=195-focusCenterY*zoomScale;
-  const zoomPoint=p=>({x:p.x*zoomScale+tx,y:p.y*zoomScale+ty});
-  const zoomCoast=globalCoast.map(zoomPoint);
-  // Les marqueurs restent sur leurs coordonnées réelles : aucun décalage artificiel.
-  const visualRouteGeo = routeGeo;
-    const landGroup=make('g');
-  landGroup.append(make('path',{d:pathFrom(zoomCoast),fill:'#f8f3e9',stroke:'#d5cbbb','stroke-width':1.3,class:'map-land',filter:'url(#island-shadow)'}));
-  zoomContent.append(landGroup);
-  const pts=visualRouteGeo.map(zoomPoint);
-  const placedLabelBoxes=[];
-  // Un libellé par ville sur la carte, même si l’itinéraire repasse par cette ville plusieurs jours.
-  // Les points et le tracé restent inchangés : seule la répétition visuelle du nom est supprimée.
-  const labeledStops=new Set();
-  const overlaps=(a,b,pad=3)=>!(a.x+a.width+pad<b.x||b.x+b.width+pad<a.x||a.y+a.height+pad<b.y||b.y+b.height+pad<a.y);
-  route.forEach((stop,index)=>{
-    const p=pts[index];
-    if(!p) return;
-    // Un marqueur discret sans numéro : les journées restent numérotées dans la chronologie.
-    zoomContent.append(make('circle',{cx:p.x,cy:p.y,r:4.2,class:'map-route-point'+(index===0?' start':''),'data-day':stop.day,'data-stop-index':index}));
-    const name=String(stop.name||'').trim();
-    const labelKey=name.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('fr');
-    if(labeledStops.has(labelKey)) return;
-    labeledStops.add(labelKey);
-    const keepInside=['Antananarivo','Fianarantsoa'].includes(name);
-    const outsideNames=['Mahajanga','Antsiranana','Toliara','Toamasina','Nosy Be'];
-    const province=outsideNames.includes(name);
-    const major=keepInside||province;
-    const fontSize=major?15:12;
-    // Mahajanga et Katsepy sont proches : on impose des côtés opposés pour éviter leur collision.
-    const preferredSide=name==='Mahajanga'?'left':name==='Katsepy'?'right':
-      province?(p.x<150?'left':'right'):(index%2===0?'left':'right');
-    const sides=preferredSide==='left'?['left','right','top','bottom']:['right','left','top','bottom'];
-    const candidates=[];
-    sides.forEach(side=>{
-      // Varier à la fois la distance horizontale et l’écart vertical autour du point.
-      for(const distance of [9,15,23,32]){
-        for(const shift of [0,-12,12,-24,24,-36,36,-48,48,-60,60,-72,72,-84,84,-96,96,-108,108,-120,120,-132,132]){
-          let x=p.x,y=p.y,anchor='start';
-          if(side==='left'){x=p.x-distance;y=p.y+4+shift;anchor='end';}
-          if(side==='right'){x=p.x+distance;y=p.y+4+shift;anchor='start';}
-          if(side==='top'){x=p.x;y=p.y-12-distance+shift;anchor='middle';}
-          if(side==='bottom'){x=p.x;y=p.y+16+distance+shift;anchor='middle';}
-          candidates.push({x,y,anchor,side,shift,distance});
-        }
-      }
-    });
-    let chosen=null, chosenBox=null, bestScore=Infinity;
-    for(const candidate of candidates){
-      const text=make('text',{x:candidate.x,y:candidate.y,'text-anchor':candidate.anchor,class:'map-city-label'+(major?' major':'')+(province?' map-city-label-outside':'')},name);
-      zoomContent.append(text);
-      let box;
-      try{box=text.getBBox();}catch(e){box={x:candidate.x-name.length*fontSize*.3,y:candidate.y-fontSize,width:name.length*fontSize*.6,height:fontSize*1.3};}
-      text.remove();
-      if(box.x<3||box.y<3||box.x+box.width>297||box.y+box.height>387) continue;
-      const collisions=placedLabelBoxes.filter(other=>overlaps(box,other,5)).length;
-      // Ne jamais préférer un chevauchement à un léger décalage supplémentaire.
-      const sidePenalty=(candidate.side===preferredSide?0:30)+(candidate.distance-9)*1.5+Math.abs(candidate.shift)*.2;
-      const score=collisions*1000000+sidePenalty;
-      if(score<bestScore){bestScore=score;chosen=candidate;chosenBox=box;}
-      if(collisions===0&&candidate.side===preferredSide&&candidate.shift===0&&candidate.distance===9) break;
-    }
-    if(!chosen){
-      const x=Math.max(5,Math.min(295,p.x+(preferredSide==='left'?-9:9)));
-      chosen={x,y:Math.max(18,Math.min(372,p.y+12)),anchor:preferredSide==='left'?'end':'start'};
-      const text=make('text',{x:chosen.x,y:chosen.y,'text-anchor':chosen.anchor,class:'map-city-label'+(major?' major':'')+(province?' map-city-label-outside':'')},name);
-      zoomContent.append(text);
-      try{chosenBox=text.getBBox();}catch(e){chosenBox={x:chosen.x-name.length*fontSize*.3,y:chosen.y-fontSize,width:name.length*fontSize*.6,height:fontSize*1.3};}
-      placedLabelBoxes.push(chosenBox);
-      return;
-    }
-    // Un fin trait relie le libellé à son point lorsque le nom doit être éloigné
-    // pour éviter qu'il ne chevauche un autre nom.
-    const labelDistance = Math.hypot(chosen.x-p.x, chosen.y-p.y);
-    if (labelDistance > 20) {
-      const endX = chosen.x + (chosen.anchor==='end' ? 3 : chosen.anchor==='start' ? -3 : 0);
-      const endY = chosen.y - 3;
-      zoomContent.append(make('line',{
-        x1:p.x,y1:p.y,x2:endX,y2:endY,
-        stroke:'#b9a18d','stroke-width':.8,'stroke-opacity':.85,
-        class:'map-label-connector'
-      }));
-    }
-    const text=make('text',{x:chosen.x,y:chosen.y,'text-anchor':chosen.anchor,class:'map-city-label'+(major?' major':'')+(province?' map-city-label-outside':'')},name);
-    zoomContent.append(text);
-    placedLabelBoxes.push(chosenBox);
-  });
-
-  let mapZoom = 1;
-  let panX = 0;
-  let panY = 0;
-  let handMode = false;
-  let dragging = false;
-  let dragStart = null;
-  const MIN_ZOOM = 1;
-  const MAX_ZOOM = 5;
-  const routeFocus = pts.length
-    ? {x:pts.reduce((sum,p)=>sum+p.x,0)/pts.length,y:pts.reduce((sum,p)=>sum+p.y,0)/pts.length}
-    : {x:150,y:195};
-  const svgPoint = event => {
-    const point = zoom.createSVGPoint();
-    point.x = event.clientX;
-    point.y = event.clientY;
-    const matrix = zoom.getScreenCTM();
-    return matrix ? point.matrixTransform(matrix.inverse()) : {x:150,y:195};
-  };
-  const renderZoom = () => {
-    zoomContent.setAttribute('transform', 'translate('+panX+' '+panY+') translate(150 195) scale('+mapZoom+') translate(-150 -195)');
-    zoom.style.cursor = 'default';
-    zoom.setAttribute('aria-label', handMode
-      ? 'Carte de Madagascar. Faites glisser pour déplacer la carte et utilisez la molette pour zoomer.'
-      : 'Carte de Madagascar. Utilisez la molette ou les commandes pour zoomer.');
-  };
-  const zoomAt = (nextZoom, focus) => {
-    const bounded = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, nextZoom));
-    const previousZoom = mapZoom;
-    panX += (previousZoom - bounded) * (focus.x - 150);
-    panY += (previousZoom - bounded) * (focus.y - 195);
-    mapZoom = bounded;
-    if (mapZoom === 1) { panX = 0; panY = 0; }
-    renderZoom();
-  };
-  zoomControls.addEventListener('click', event => {
-    const button = event.target.closest('button[data-map-zoom]');
-    if (!button) return;
-    if (button.dataset.mapZoom === 'pan') {
-      handMode = !handMode;
-      button.setAttribute('aria-pressed', String(handMode));
-      button.style.background = handMode ? '#922D20' : '#FBF8F5';
-      button.style.color = handMode ? '#fff' : '#922D20';
-      renderZoom();
-      return;
-    }
-    if (button.dataset.mapZoom === 'in') zoomAt(mapZoom + 0.35, routeFocus);
-    else if (button.dataset.mapZoom === 'out') zoomAt(mapZoom - 0.35, routeFocus);
-    else {
-      mapZoom = 1;
-      panX = 0;
-      panY = 0;
-      renderZoom();
-    }
-  });
-  // Le cadrage est calculé automatiquement à partir des étapes du circuit et reste fixe.
-  // La molette ne doit ni déplacer ni modifier le niveau de zoom de la carte.
-  zoom.addEventListener('wheel', event => event.preventDefault(), {passive:false});
-  zoom.addEventListener('pointerdown', event => {
-    if (!handMode || event.button !== 0) return;
-    dragging = true;
-    dragStart = {x:event.clientX,y:event.clientY,panX,panY};
-    zoom.setPointerCapture(event.pointerId);
-    renderZoom();
-    event.preventDefault();
-  });
-  zoom.addEventListener('pointermove', event => {
-    if (!dragging || !dragStart) return;
-    const matrix = zoom.getScreenCTM();
-    const scaleX = matrix ? Math.hypot(matrix.a,matrix.b) : 1;
-    const scaleY = matrix ? Math.hypot(matrix.c,matrix.d) : 1;
-    panX = dragStart.panX + (event.clientX-dragStart.x) / Math.max(scaleX,0.001);
-    panY = dragStart.panY + (event.clientY-dragStart.y) / Math.max(scaleY,0.001);
-    renderZoom();
-  });
-  const stopDragging = event => {
-    dragging = false;
-    dragStart = null;
-    if (event && zoom.hasPointerCapture?.(event.pointerId)) zoom.releasePointerCapture(event.pointerId);
-    renderZoom();
-  };
-  zoom.addEventListener('pointerup', stopDragging);
-  zoom.addEventListener('pointercancel', stopDragging);
-  zoom.addEventListener('lostpointercapture', () => { dragging = false; dragStart = null; renderZoom(); });
-  zoomWrap.append(zoom,fixedLabel,zoomControls);
-  overview.setAttribute('aria-label','Vue générale de Madagascar avec la zone du circuit mise en évidence');
-  mapLayout.append(overview,zoomWrap);
-  // Cadrage fixe sur l’ensemble des étapes uniques et de leurs libellés.
-  // Le calcul inclut les noms pour éviter qu’ils soient coupés après le zoom.
-  if (pts.length) {
-    const boundsX = pts.map(p=>({min:p.x,max:p.x}));
-    const boundsY = pts.map(p=>({min:p.y,max:p.y}));
-    placedLabelBoxes.forEach(box=>{
-      boundsX.push({min:box.x,max:box.x+box.width});
-      boundsY.push({min:box.y,max:box.y+box.height});
-    });
-    const minRouteX=Math.min(...boundsX.map(b=>b.min)), maxRouteX=Math.max(...boundsX.map(b=>b.max));
-    const minRouteY=Math.min(...boundsY.map(b=>b.min)), maxRouteY=Math.max(...boundsY.map(b=>b.max));
-    const routeWidth=Math.max(1,maxRouteX-minRouteX), routeHeight=Math.max(1,maxRouteY-minRouteY);
-    const availableWidth=258, availableHeight=346;
-    mapZoom=Math.max(1,Math.min(10,Math.min(availableWidth/routeWidth,availableHeight/routeHeight)));
-    const centerX=(minRouteX+maxRouteX)/2, centerY=(minRouteY+maxRouteY)/2;
-    panX=(150-centerX)*mapZoom;
-    panY=(195-centerY)*mapZoom;
+  // OpenStreetMap via Leaflet. Les coordonnées restent celles du registre existant.
+  if (!window.L) {
+    node.innerHTML = '<p class="map-error">La carte n’a pas pu être chargée. Actualisez la page après avoir vérifié votre connexion.</p>';
+    return;
   }
-  renderZoom();
-
-  // Synchroniser la chronologie et la carte pendant le défilement.
-  // Au repos, tous les points sont visibles ; pendant une journée, la vue se rapproche
-  // du point associé à cette journée sans modifier les coordonnées ni le registre.
-  const overviewView = {zoom:mapZoom, x:panX, y:panY};
+  node.classList.add('leaflet-circuit-map');
+  const map = L.map(node, {zoomControl:true,scrollWheelZoom:false,dragging:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false,attributionControl:true});
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom:18,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+  }).addTo(map);
+  const stops = (Array.isArray(routeStops) ? routeStops : [])
+    .filter(stop => Number.isFinite(Number(stop.lat)) && Number.isFinite(Number(stop.lng)))
+    .map((stop,index) => ({...stop,index,lat:Number(stop.lat),lng:Number(stop.lng),day:Number(stop.day)}));
+  const markers = [];
+  const bounds = [];
   const dayCards = [...document.querySelectorAll('.day[data-day]')];
-  const mapPoints = [...zoomContent.querySelectorAll('.map-route-point')];
-  let activeDay = null;
-  let scrollFrame = 0;
+  stops.forEach(stop => {
+    const marker = L.circleMarker([stop.lat,stop.lng], {
+      radius:6,color:'#fff',weight:2,fillColor:'#6d9256',fillOpacity:1
+    }).addTo(map);
+    marker.bindTooltip(String(stop.name || ''), {direction:'top',offset:[0,-7],opacity:.96});
+    marker.on('click', () => {
+      const card = dayCards.find(item => Number(item.dataset.day) === stop.day);
+      if (card) card.scrollIntoView({behavior:'smooth',block:'center'});
+    });
+    markers.push({stop,marker});
+    bounds.push([stop.lat,stop.lng]);
+  });
+  if (bounds.length > 1) L.polyline(bounds,{color:'#9c3b2b',weight:2.5,opacity:.8,dashArray:'5 7'}).addTo(map);
+  const defaultBounds = bounds.length ? L.latLngBounds(bounds) : L.latLngBounds([[-25.7,43.2],[-12,50.6]]);
+  const fitDefault = () => {
+    if (defaultBounds.isValid()) map.fitBounds(defaultBounds.pad(.22),{animate:false,maxZoom:7});
+    else map.setView([zone.lat || -19,zone.lng || 46.7],5);
+    markers.forEach(({marker}) => marker.setStyle({radius:6,fillColor:'#6d9256',fillOpacity:1}));
+  };
+  let activeDay = null, scrollFrame = 0;
   const resetOverview = () => {
     activeDay = null;
     dayCards.forEach(card => card.classList.remove('is-map-active'));
-    mapPoints.forEach(point => point.classList.remove('is-active','is-muted'));
-    mapZoom = overviewView.zoom; panX = overviewView.x; panY = overviewView.y;
-    renderZoom();
+    fitDefault();
   };
   const activateDay = card => {
     if (!card) return resetOverview();
     const day = Number(card.dataset.day);
     if (activeDay === day) return;
     activeDay = day;
-    dayCards.forEach(item => item.classList.toggle('is-map-active', item === card));
-    const numericPoints = mapPoints.map(point => ({point, day:Number(point.dataset.day)}));
-    const exact = numericPoints.filter(item => item.day === day);
-    const candidates = exact.length ? exact : numericPoints.filter(item => Number.isFinite(item.day));
-    if (!candidates.length) {
-      mapPoints.forEach(point => point.classList.remove('is-active','is-muted'));
-      mapZoom = overviewView.zoom; panX = overviewView.x; panY = overviewView.y; renderZoom();
-      return;
-    }
-    const selectedDay = candidates.reduce((best,item) =>
-      Math.abs(item.day-day) < Math.abs(best.day-day) ? item : best, candidates[0]).day;
-    const selected = candidates.filter(item => item.day === selectedDay);
-    const activeIndices = new Set(selected.map(item => item.point.dataset.stopIndex));
-    mapPoints.forEach(point => {
-      const isActive = activeIndices.has(point.dataset.stopIndex);
-      point.classList.toggle('is-active', isActive);
-      point.classList.toggle('is-muted', !isActive);
-    });
-    const selectedIndex = Number(selected[0].point.dataset.stopIndex);
-    const focus = pts[selectedIndex] || routeFocus;
-    mapZoom = Math.min(10, overviewView.zoom * 1.55);
-    panX = (1-mapZoom)*(focus.x-150);
-    panY = (1-mapZoom)*(focus.y-195);
-    renderZoom();
+    dayCards.forEach(item => item.classList.toggle('is-map-active',item === card));
+    if (!markers.length) return fitDefault();
+    const exact = markers.filter(({stop}) => stop.day === day);
+    const available = exact.length ? exact : markers.filter(({stop}) => Number.isFinite(stop.day));
+    if (!available.length) return fitDefault();
+    const nearestDay = available.reduce((best,item) => Math.abs(item.stop.day-day) < Math.abs(best-day) ? item.stop.day : best,available[0].stop.day);
+    const selected = available.filter(({stop}) => stop.day === nearestDay);
+    const active = new Set(selected.map(({stop}) => stop.index));
+    markers.forEach(({stop,marker}) => marker.setStyle({
+      radius:active.has(stop.index)?9:5,color:'#fff',weight:active.has(stop.index)?3:1.5,
+      fillColor:active.has(stop.index)?'#b76d36':'#6d9256',fillOpacity:active.has(stop.index)?1:.72
+    }));
+    const target = selected[0].stop;
+    map.flyTo([target.lat,target.lng],Math.max(map.getZoom(),8),{duration:.55});
+    selected.forEach(({marker}) => marker.openTooltip());
   };
   const updateFromScroll = () => {
     cancelAnimationFrame(scrollFrame);
     scrollFrame = requestAnimationFrame(() => {
       if (!dayCards.length) return;
-      const targetY = window.innerHeight * .46;
+      const targetY = window.innerHeight*.46;
       let nearest = null, distance = Infinity;
       dayCards.forEach(card => {
         const rect = card.getBoundingClientRect();
-        const center = Math.max(rect.top, Math.min(targetY, rect.bottom));
+        const center = Math.max(rect.top,Math.min(targetY,rect.bottom));
         const d = Math.abs(center-targetY);
-        if (rect.bottom > 0 && rect.top < window.innerHeight && d < distance) {
-          nearest = card; distance = d;
-        }
+        if (rect.bottom>0 && rect.top<window.innerHeight && d<distance) {nearest=card;distance=d;}
       });
-      const itinerary = document.querySelector('.itinerary');
-      const last = dayCards[dayCards.length-1];
-      const first = dayCards[0];
-      if (!itinerary || window.scrollY + window.innerHeight < first.getBoundingClientRect().top + window.scrollY - 100 ||
-          last.getBoundingClientRect().bottom < window.innerHeight * .35) {
-        resetOverview();
-      } else if (nearest) activateDay(nearest);
+      const first=dayCards[0], last=dayCards[dayCards.length-1];
+      if (window.scrollY+window.innerHeight < first.getBoundingClientRect().top+window.scrollY-100 ||
+          last.getBoundingClientRect().bottom < window.innerHeight*.35) resetOverview();
+      else if (nearest) activateDay(nearest);
     });
   };
-  window.addEventListener('scroll', updateFromScroll, {passive:true});
-  window.addEventListener('resize', updateFromScroll);
-  overview.setAttribute('aria-label','Silhouette neutre de Madagascar');
-  node.replaceChildren(mapLayout);
+  fitDefault();
+  window.addEventListener('scroll',updateFromScroll,{passive:true});
+  window.addEventListener('resize',() => {map.invalidateSize({pan:false});fitDefault();updateFromScroll();});
+  setTimeout(() => map.invalidateSize({pan:false}),120);
+
 })();
 </script>
 <script>
