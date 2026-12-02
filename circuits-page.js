@@ -214,7 +214,9 @@
       Number(a.id||0) - Number(b.id||0)
     );
     const hasRequests = ranked.some(c => Number(c.requestCount) > 0);
-    const featured = (hasRequests ? ranked.filter(c => Number(c.requestCount) > 0) : ranked).slice(0, Math.min(8, hasRequests ? ranked.filter(c => Number(c.requestCount)>0).length : 4));
+    // Sans historique, afficher quatre cartes de secours. Dès qu'il y a des demandes,
+    // afficher le classement complet des huit premiers, y compris les circuits à zéro demande en fin de liste.
+    const featured = ranked.slice(0, hasRequests ? 8 : 4);
     featuredTrack.innerHTML = featured.map(c => {
       const title = normal(c.title) || 'Circuit à découvrir';
       const image = normal(c.image);
