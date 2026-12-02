@@ -247,7 +247,13 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
       radius:11,color:'#fff',weight:4,fillColor:'#355f2b',fillOpacity:1,
       opacity:1,className:'circuit-stop-marker'
     }).addTo(map);
-    marker.bindTooltip(String(stop.name || ''), {direction:'top',offset:[0,-7],opacity:.96});
+    marker.bindTooltip(String(stop.name || ''), {
+      permanent:true,
+      direction:'right',
+      offset:[12,0],
+      opacity:1,
+      className:'circuit-stop-label'
+    });
     marker.on('click', () => {
       const card = dayCards.find(item => Number(item.dataset.day) === stop.day);
       if (card) card.scrollIntoView({behavior:'smooth',block:'center'});
