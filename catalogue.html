@@ -67,7 +67,7 @@
 .catalogue-card-mini-map{z-index:0;opacity:0;pointer-events:none;transition:opacity .18s ease;background:#d8e9e9}
 .catalogue-card.is-map-visible .catalogue-card-image{opacity:0;pointer-events:none}
 .catalogue-card.is-map-visible .catalogue-card-mini-map{z-index:2;opacity:1;pointer-events:auto}
-.catalogue-map-toggle{position:absolute;right:12px;bottom:12px;z-index:4;border:1px solid #ffffffbd;border-radius:22px;padding:8px 12px;background:#fffdf9;color:#922d20;font:700 11px/1.2 inherit;box-shadow:0 3px 12px #17223826;cursor:pointer}
+.catalogue-map-toggle{position:absolute;right:12px;bottom:12px;z-index:4;border:1px solid #ffffffbd;border-radius:22px;padding:8px 12px;background:#fffdf9;color:#922d20;font:700 11px/1.2 inherit;box-shadow:0 3px 12px #17223826;cursor:pointer;font-family:inherit}
 .catalogue-map-toggle span{margin-left:5px}
 .catalogue-map-toggle:focus-visible{outline:2px solid #922d20;outline-offset:3px}
 .catalogue-mini-map-marker{background:transparent;border:0}
@@ -78,6 +78,8 @@
 @media(hover:none),(pointer:coarse){.catalogue-map-toggle{opacity:1!important;transform:none!important}}
 @media(prefers-reduced-motion:reduce){.catalogue-card-visual .catalogue-card-image,.catalogue-card-mini-map,.catalogue-map-toggle{transition:none}}
 
+
+.catalogue-card-mini-map .leaflet-control-attribution{font-size:8px;line-height:1.2}
 </style>
 </head>
 <body>
