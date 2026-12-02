@@ -214,9 +214,9 @@
       Number(a.id||0) - Number(b.id||0)
     );
     const hasRequests = ranked.some(c => Number(c.requestCount) > 0);
-    // Sans historique, afficher quatre cartes de secours. Dès qu'il y a des demandes,
-    // afficher le classement complet des huit premiers, y compris les circuits à zéro demande en fin de liste.
-    const featured = ranked.slice(0, hasRequests ? 8 : 4);
+    // Garder le format visuel existant : quatre circuits phares visibles dans le carrousel.
+    // Le classement se base sur les demandes ; les quatre circuits publiés servent de secours au démarrage.
+    const featured = ranked.slice(0, 4);
     featuredTrack.innerHTML = featured.map(c => {
       const title = normal(c.title) || 'Circuit à découvrir';
       const image = normal(c.image);
@@ -225,12 +225,10 @@
       const slug = normal(c.slug);
       const detailUrl = 'backend/public/circuit-detail.php?' + (slug ? 'slug='+encodeURIComponent(slug) : 'id='+encodeURIComponent(c.id));
       const duration = durationLabel(c.duration);
-      const countText = Number(c.requestCount) > 0
-        ? '<p class="featured-card-count">'+icon('calendar')+Number(c.requestCount)+' demande'+(Number(c.requestCount)>1?'s':'')+'</p>'
-        : '';
+      const countText = ''; // Le nombre de demandes pilote le classement, sans modifier le design des cartes.
       return '<article class="featured-card"><a class="featured-card-image" href="'+detailUrl+'" aria-label="Découvrir '+featuredEscape(title)+'">'+(image?'<img src="'+featuredEscape(image)+'" alt="'+featuredEscape(title)+'" loading="lazy" decoding="async" onerror="this.classList.add(\'image-unavailable\')">':'')+'<span class="featured-card-tag">'+featuredEscape(theme)+'</span></a><div class="featured-card-body"><h3>'+featuredEscape(title)+'</h3>'+countText+'<div class="featured-card-meta"><span>'+icon('calendar')+featuredEscape(duration)+'</span><span>'+icon('pin')+featuredEscape(region)+'</span></div><a class="featured-card-link" href="'+detailUrl+'">Découvrir le circuit '+icon('arrow')+'</a></div></article>';
     }).join('');
-    const pages = Math.max(1, featured.length - 3);
+    const pages = Math.max(1, featured.length);
     if (featuredDots) featuredDots.innerHTML = Array.from({length:pages},(_,i)=>'<span class="'+(i===0?'active':'')+'"></span>').join('');
     const updateDots = () => {
       if (!featuredDots) return;
