@@ -317,7 +317,7 @@
     const seen = new Set();
 
     itinerary.forEach((day, index) => {
-      const source = [day.title, day.subtitle, day.description, day.overnight]
+      const source = [day.location, day.title, day.subtitle, day.description, day.overnight]
         .filter(Boolean).join(' ');
       const normalized = normalizeRegion(source);
       const matches = [];
@@ -342,7 +342,7 @@
 
     // Aucun marqueur générique ou point de remplacement : sans lieu reconnu,
     // la vignette conserve sa photo.
-    return locations.slice(0, 12);
+    return locations;
   }
   function initCardMiniMaps(container) {
     if (!container || !window.L) return;
