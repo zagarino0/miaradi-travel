@@ -254,6 +254,8 @@
         '</div></article>';
     }).join('');
     initCardMiniMaps(featuredTrack);
+    // Toujours démarrer sur la première carte après un nouveau rendu/filtrage.
+    featuredTrack.scrollTo({left:0,behavior:'auto'});
     const card = featuredTrack.querySelector('.featured-card');
     const step = card ? card.getBoundingClientRect().width + 18 : 1;
     const visibleCards = Math.max(1, Math.floor((featuredTrack.clientWidth + 18) / step));
@@ -267,15 +269,18 @@
       [...featuredDots.children].forEach((dot,i)=>dot.classList.toggle('active',i===index));
     };
     const move = direction => {
-      const card = featuredTrack.querySelector('.featured-card');
-      if (!card) return;
-      featuredTrack.scrollBy({left:direction*(card.getBoundingClientRect().width+18),behavior:'smooth'});
+      const cards = [...featuredTrack.querySelectorAll('.featured-card')];
+      if (!cards.length) return;
+      const current = Math.round(featuredTrack.scrollLeft / (cards[0].getBoundingClientRect().width + 18));
+      const target = Math.max(0, Math.min(cards.length - 1, current + direction));
+      featuredTrack.scrollTo({left:cards[target].offsetLeft - featuredTrack.offsetLeft,behavior:'smooth'});
     };
     if (featuredPrev) featuredPrev.onclick = () => { move(-1); restartFeaturedTimer(); };
     if (featuredNext) featuredNext.onclick = () => { move(1); restartFeaturedTimer(); };
     const stopFeaturedTimer=()=>{if(featuredTimer)window.clearInterval(featuredTimer);featuredTimer=null;};
     window.stopFeaturedTimer=stopFeaturedTimer;
-    const restartFeaturedTimer=()=>{stopFeaturedTimer();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)featuredTimer=window.setInterval(()=>{if(document.hidden)return;const max=featuredTrack.scrollWidth-featuredTrack.clientWidth;if(featuredTrack.scrollLeft>=max-5)featuredTrack.scrollTo({left:0,behavior:'smooth'});else move(1);},4000);};
+    // Pas de défilement automatique sur mobile : la carte ne doit jamais rester à moitié décalée.
+    const restartFeaturedTimer=()=>{stopFeaturedTimer();if(window.matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)').matches)featuredTimer=window.setInterval(()=>{if(document.hidden)return;const max=featuredTrack.scrollWidth-featuredTrack.clientWidth;if(featuredTrack.scrollLeft>=max-5)featuredTrack.scrollTo({left:0,behavior:'smooth'});else move(1);},5000);};
     featuredTrack.onmouseenter = stopFeaturedTimer;
     featuredTrack.onmouseleave = restartFeaturedTimer;
     featuredTrack.onfocusin = stopFeaturedTimer;
