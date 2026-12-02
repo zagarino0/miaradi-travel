@@ -145,63 +145,78 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   const routeStops = <?=json_encode((function () use ($days, $mapZone) {
     $geoRegistry = require dirname(__DIR__) . '/src/geo-registry.php';
     $places = $geoRegistry['destinations'] ?? [];
-    $found = [];
-    $placesByKey = [];
+    $regions = $geoRegistry['regions'] ?? [];
+    $normalize = static function ($value): string {
+      $value = mb_strtolower(trim((string)$value), 'UTF-8');
+      $ascii = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $value);
+      return preg_replace('/[^a-z0-9]+/', ' ', $ascii === false ? $value : $ascii) ?? $value;
+    };
+    $aliases = [];
     foreach ($places as $place) {
-      foreach (array_merge([$place['name']], $place['keys']) as $alias) {
-        $placesByKey[mb_strtolower(trim($alias), 'UTF-8')] = $place;
+      foreach (array_merge([$place['name']], $place['keys'] ?? []) as $alias) {
+        $key = trim($normalize($alias));
+        if ($key !== '') $aliases[$key] = $place;
       }
     }
-    $previousKey = null;
+    // Les régions sont aussi reconnues, mais leur repère est le chef-lieu officiel du registre.
+    foreach ($regions as $region) {
+      $capital = trim((string)($region['capital'] ?? ''));
+      $lat = null; $lng = null;
+      foreach ($places as $place) {
+        if ($capital !== '' && $normalize($place['name']) === $normalize($capital)) {
+          $lat = (float)$place['lat']; $lng = (float)$place['lng']; break;
+        }
+      }
+      if ($lat === null && isset($region['lat'], $region['lng'])) {
+        $lat = (float)$region['lat']; $lng = (float)$region['lng'];
+      }
+      if ($lat !== null && $lng !== null) {
+        $aliases[trim($normalize($region['name']))] = [
+          'name' => $capital !== '' ? $capital : $region['name'],
+          'lat' => $lat, 'lng' => $lng, 'keys' => []
+        ];
+      }
+    }
+    // Longer aliases first avoids a short name masking a more precise destination.
+    uksort($aliases, static fn($a, $b) => strlen($b) <=> strlen($a));
+    $found = [];
+    $seen = [];
     foreach ($days as $dayIndex => $day) {
+      $dayNumber = (int)($day['day'] ?? $day['dayNumber'] ?? ($dayIndex + 1));
       $location = trim((string)($day['location'] ?? ''));
-      $lat = $day['lat'] ?? null;
-      $lng = $day['lng'] ?? null;
-      $place = null;
+      $lat = $day['lat'] ?? null; $lng = $day['lng'] ?? null;
       if ($location !== '' && $lat !== null && $lng !== null && is_numeric($lat) && is_numeric($lng)) {
-        $place = ['name'=>$location,'lat'=>(float)$lat,'lng'=>(float)$lng];
-      } elseif ($location !== '') {
-        $key = mb_strtolower($location, 'UTF-8');
-        $place = $placesByKey[$key] ?? null;
-        // Si le lieu renseigné est une région, utiliser son chef-lieu comme repère GPS.
-        if (!$place) {
-          foreach (($geoRegistry['regions'] ?? []) as $region) {
-            if (mb_strtolower(trim((string)$region['name']), 'UTF-8') === $key) {
-              $place = ['name'=>$region['name'],'lat'=>(float)$region['lat'],'lng'=>(float)$region['lng'],'keys'=>[]];
-              break;
-            }
-          }
+        $key = $normalize($location);
+        if ($key !== '' && !isset($seen[$key])) {
+          $found[] = ['name'=>$location,'lat'=>(float)$lat,'lng'=>(float)$lng,'day'=>$dayNumber];
+          $seen[$key] = true;
         }
-        // Les noms composés sont aussi reconnus lorsqu’ils contiennent un alias connu.
-        if (!$place) {
-          foreach ($places as $candidate) {
-            foreach (array_merge([$candidate['name']], $candidate['keys']) as $alias) {
-              $pattern = '/(?<![\\p{L}\\p{N}])' . preg_quote(mb_strtolower($alias, 'UTF-8'), '/') . '(?![\\p{L}\\p{N}])/u';
-              if (preg_match($pattern, $key) === 1) { $place = $candidate; break 2; }
-            }
-          }
-        }
-      } else {
-        // Compatibilité avec les anciennes pages : avant le champ structuré,
-        // le titre servait de source. Ce mode est conservé uniquement si location est vide.
-        $title = mb_strtolower(is_scalar($day['title'] ?? null) ? (string)$day['title'] : '', 'UTF-8');
-        foreach ($places as $candidate) {
-          foreach (array_merge([$candidate['name']], $candidate['keys']) as $alias) {
-            $pattern = '/(?<![\\p{L}\\p{N}])' . preg_quote(mb_strtolower($alias, 'UTF-8'), '/') . '(?![\\p{L}\\p{N}])/u';
-            if (preg_match($pattern, $title) === 1) { $place = $candidate; break 2; }
-          }
+        continue;
+      }
+      // Chercher les lieux dans tous les champs textuels du jour, pas seulement location/title.
+      $parts = [];
+      foreach (['location','title','subtitle','description','overnight'] as $field) {
+        if (isset($day[$field]) && is_scalar($day[$field])) $parts[] = (string)$day[$field];
+      }
+      $text = $normalize(implode(' ', $parts));
+      if ($text === '') continue;
+      $matches = [];
+      foreach ($aliases as $alias => $place) {
+        $pattern = '/(?<![a-z0-9])' . preg_quote($alias, '/') . '(?![a-z0-9])/';
+        if (preg_match($pattern, $text, $match, PREG_OFFSET_CAPTURE) === 1) {
+          $matches[] = ['position'=>$match[0][1], 'alias'=>$alias, 'place'=>$place];
         }
       }
-      if (!$place) continue;
-      $key = mb_strtolower($place['name'], 'UTF-8');
-      // Évite seulement les doublons consécutifs : un retour dans une ville reste visible.
-      if ($key === $previousKey) continue;
-      $previousKey = $key;
-      $found[] = ['name'=>$place['name'],'lat'=>(float)$place['lat'],'lng'=>(float)$place['lng'],'day'=>(int)($day['day'] ?? $day['dayNumber'] ?? ($dayIndex + 1))];
+      usort($matches, static fn($a, $b) => $a['position'] <=> $b['position'] ?: strlen($b['alias']) <=> strlen($a['alias']));
+      foreach ($matches as $match) {
+        $place = $match['place'];
+        $key = $normalize($place['name']);
+        if ($key === '' || isset($seen[$key])) continue;
+        $found[] = ['name'=>$place['name'],'lat'=>(float)$place['lat'],'lng'=>(float)$place['lng'],'day'=>$dayNumber];
+        $seen[$key] = true;
+      }
     }
-    // Ne pas inventer un point GPS à partir de la région : afficher uniquement les lieux réels du programme.
-    // Sans lieu reconnu, la carte reste centrée sur Madagascar sans faux marqueur d’itinéraire.
-    if (!$found) return [];
+    // Aucun point n'est ajouté sans coordonnées vérifiées dans le registre ou dans le jour structuré.
     return $found;
   })(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)?>;
   const NS = 'http://www.w3.org/2000/svg';
