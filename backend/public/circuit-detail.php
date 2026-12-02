@@ -54,7 +54,7 @@ $intro = $page ? ((string)($page['intro_fr'] ?: $page['summary_fr'])) : 'Cette p
 @media(max-width:1000px){.itinerary-top{grid-template-columns:minmax(0,1fr);gap:26px}.itinerary-top .section-head{display:block}.section-head h2{white-space:normal;font-size:clamp(30px,4vw,42px)}.circuit-map{height:660px}.circuit-map .map-layout{grid-template-columns:minmax(84px,.22fr) minmax(0,1fr);gap:8px}}
 @media(max-width:600px){.itinerary-top .section-head{display:block}.circuit-map{height:560px}.circuit-map .map-layout{grid-template-columns:minmax(72px,.22fr) minmax(0,1fr);gap:6px}.map-region-label{font-size:10px}.map-city-label{font-size:10px}.map-city-label.major{font-size:9px}}
 @media(max-width:390px){.circuit-map{height:520px}.circuit-map .map-layout{grid-template-columns:minmax(66px,.21fr) minmax(0,1fr);gap:5px}.map-city-label{font-size:9px}.map-city-label.major{font-size:10px}}
-.itinerary{max-width:1400px;margin:0 auto;padding:8px 4vw 70px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}.section-head h2{font-size:clamp(27px,2.5vw,36px);line-height:1.08;letter-spacing:-.045em;margin:0;white-space:nowrap}.section-head p{color:var(--muted);max-width:620px;margin:14px 0 0}.day{position:relative;border-top:1px solid var(--line);padding:22px 0 34px 78px}.day:last-child{border-bottom:1px solid var(--line)}.day::before{content:"";position:absolute;left:27px;top:0;bottom:0;width:2px;background:#dfc5bb;z-index:0}.day-heading{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:0 0 18px;min-height:76px;align-content:center}.day-num{position:absolute;left:-78px;top:0;display:grid;place-items:center;width:48px;height:48px;border:1px solid #d8b2a6;border-radius:50%;color:#fff;font-size:14px;font-weight:800;background:var(--red);z-index:2;box-shadow:0 0 0 5px var(--paper)}.day-title{font-size:clamp(20px,2vw,27px);font-weight:750;line-height:1.3;color:#18253a}.day-subtitle{font-size:15px;color:var(--muted)}.day-content{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,4vw,64px);align-items:center;padding:0 0 8px;animation:day-reveal .25s ease-out}.day .gallery{grid-column:1;grid-row:1}.day .day-copy{grid-column:2;grid-row:1}.day.image-right .gallery{grid-column:2}.day.image-right .day-copy{grid-column:1}.day-copy{color:#625b56;font-size:clamp(16px,1.3vw,19px);line-height:1.85}.day-copy p:first-child{margin-top:0}.day-copy p{max-width:58ch}.day-copy .overnight{padding:12px 15px;border-left:3px solid var(--red);background:#f4ece6;font-size:14px}.gallery{min-width:0;width:100%}@keyframes day-reveal{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.overnight{font-size:14px}.gallery{min-width:0}.gallery-main{position:relative;width:100%;aspect-ratio:1.42/1;min-height:320px;max-height:520px;overflow:hidden;background:#eee3dc;border-radius:5px}.gallery-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}.gallery-main img.active{opacity:1}.gallery-arrow{position:absolute;z-index:1;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid #ffffffa8;border-radius:50%;background:#201c1bd9;color:#fff;font-size:25px;cursor:pointer}.gallery-arrow.prev{left:14px}.gallery-arrow.next{right:14px}.gallery-arrow:disabled{opacity:.45;cursor:default}.gallery-count{position:absolute;right:14px;top:14px;border-radius:20px;background:#201c1bd9;color:#fff;padding:5px 11px;font-size:12px}.gallery-caption{background:#f3e7e1;padding:10px 13px;color:#786c67;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.no-image{display:grid;place-items:center;height:100%;color:#9b8e85}.bottom-cta{background:#eee4dd;padding:55px 6vw;text-align:center}.bottom-cta h2{font-size:clamp(30px,4vw,48px);margin:0 0 12px}.bottom-cta p{color:var(--muted)}.bottom-cta a{display:inline-block;margin-top:15px;background:var(--red);color:white;padding:13px 24px;border-radius:30px;text-decoration:none;font-weight:700}.footer{padding:28px 6vw;background:#292320;color:#f7eee9;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px}.not-found{min-height:70vh;display:grid;place-content:center;text-align:center;padding:30px}.not-found a{color:var(--red)}@media(max-width:900px){.itinerary-top{grid-template-columns:minmax(0,1fr);gap:20px}.itinerary-intro{margin-bottom:26px}.circuit-map{height:660px}}
+.itinerary{max-width:1400px;margin:0 auto;padding:8px 4vw 70px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}.section-head h2{font-size:clamp(27px,2.5vw,36px);line-height:1.08;letter-spacing:-.045em;margin:0;white-space:nowrap}.section-head p{color:var(--muted);max-width:620px;margin:14px 0 0}.day{position:relative;border-top:1px solid var(--line);padding:22px 0 34px 78px}.day:last-child{border-bottom:1px solid var(--line)}.day::before{content:"";position:absolute;left:27px;top:0;bottom:0;width:2px;background:#dfc5bb;z-index:0}.day-heading{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:0 0 18px;min-height:76px;align-content:center}.day-num{position:absolute;left:-78px;top:0;display:grid;place-items:center;width:48px;height:48px;border:1px solid #d8b2a6;border-radius:50%;color:#fff;font-size:14px;font-weight:800;background:var(--red);z-index:2;box-shadow:0 0 0 5px var(--paper);transition:transform .25s,box-shadow .25s,background .25s}.day.is-map-active .day-num{background:#172f25;transform:scale(1.08);box-shadow:0 0 0 5px var(--paper),0 0 0 8px #6c9657}.map-route-point{transition:r .25s,fill .25s,stroke-width .25s}.map-route-point.is-active{fill:#6c9657;stroke:#fff;stroke-width:3.5}.map-route-point.is-muted{fill:#9ca99a;opacity:.72}.map-route-point.is-active-halo{fill:#6c9657;fill-opacity:.18;stroke:#6c9657;stroke-opacity:.85;stroke-width:1.5}.day-title{font-size:clamp(20px,2vw,27px);font-weight:750;line-height:1.3;color:#18253a}.day-subtitle{font-size:15px;color:var(--muted)}.day-content{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,4vw,64px);align-items:center;padding:0 0 8px;animation:day-reveal .25s ease-out}.day .gallery{grid-column:1;grid-row:1}.day .day-copy{grid-column:2;grid-row:1}.day.image-right .gallery{grid-column:2}.day.image-right .day-copy{grid-column:1}.day-copy{color:#625b56;font-size:clamp(16px,1.3vw,19px);line-height:1.85}.day-copy p:first-child{margin-top:0}.day-copy p{max-width:58ch}.day-copy .overnight{padding:12px 15px;border-left:3px solid var(--red);background:#f4ece6;font-size:14px}.gallery{min-width:0;width:100%}@keyframes day-reveal{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.overnight{font-size:14px}.gallery{min-width:0}.gallery-main{position:relative;width:100%;aspect-ratio:1.42/1;min-height:320px;max-height:520px;overflow:hidden;background:#eee3dc;border-radius:5px}.gallery-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}.gallery-main img.active{opacity:1}.gallery-arrow{position:absolute;z-index:1;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid #ffffffa8;border-radius:50%;background:#201c1bd9;color:#fff;font-size:25px;cursor:pointer}.gallery-arrow.prev{left:14px}.gallery-arrow.next{right:14px}.gallery-arrow:disabled{opacity:.45;cursor:default}.gallery-count{position:absolute;right:14px;top:14px;border-radius:20px;background:#201c1bd9;color:#fff;padding:5px 11px;font-size:12px}.gallery-caption{background:#f3e7e1;padding:10px 13px;color:#786c67;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.no-image{display:grid;place-items:center;height:100%;color:#9b8e85}.bottom-cta{background:#eee4dd;padding:55px 6vw;text-align:center}.bottom-cta h2{font-size:clamp(30px,4vw,48px);margin:0 0 12px}.bottom-cta p{color:var(--muted)}.bottom-cta a{display:inline-block;margin-top:15px;background:var(--red);color:white;padding:13px 24px;border-radius:30px;text-decoration:none;font-weight:700}.footer{padding:28px 6vw;background:#292320;color:#f7eee9;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px}.not-found{min-height:70vh;display:grid;place-content:center;text-align:center;padding:30px}.not-found a{color:var(--red)}@media(max-width:900px){.itinerary-top{grid-template-columns:minmax(0,1fr);gap:20px}.itinerary-intro{margin-bottom:26px}.circuit-map{height:660px}}
 @media(max-width:760px){.nav{height:68px}.logo{width:100px}.nav-links a:not(.cta){display:none}.hero{min-height:560px}.hero-content{padding:65px 24px}.day::before{left:17px}.day{padding:20px 0 28px 50px}.day-heading{padding-bottom:16px}.day-num{left:-50px;width:36px;height:36px;font-size:12px}.day-title{font-size:19px}.day-subtitle{font-size:13px}.day-content{grid-template-columns:1fr;gap:18px}.day .gallery,.day.image-right .gallery{grid-column:1;grid-row:1}.day .day-copy,.day.image-right .day-copy{grid-column:1;grid-row:2}.gallery-main{aspect-ratio:1.3/1;min-height:240px;max-height:420px}.section-head{display:block}.section-head p{margin-top:12px}.intro{padding:42px 24px 20px}.itinerary{padding-left:22px;padding-right:22px}.circuit-map .map-layout{grid-template-columns:minmax(66px,.21fr) minmax(0,1fr);gap:5px}}@media(max-width:420px){.day::before{left:13px}.day{padding-left:38px}.day-num{left:-38px;width:28px;height:28px;font-size:10px}.day-title{font-size:17px}.gallery-main{min-height:210px}.hero h1{font-size:clamp(40px,12vw,58px)}.gallery-arrow{width:40px;height:40px}.itinerary{padding-left:17px;padding-right:17px}.circuit-map .map-layout{grid-template-columns:minmax(58px,.2fr) minmax(0,1fr);gap:4px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 /* Footer fluide sur ordinateur, tablette et mobile */
@@ -104,7 +104,7 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     <div class="circuit-map-info"><span class="circuit-map-kicker">Région du circuit</span><h3><?=page_escape($mapZone['label'])?></h3><div class="map-legend"><span class="map-legend-dot" aria-hidden="true"></span>Itinéraire en pointillés</div><p><?=page_escape($mapZone['note'])?></p></div>
   </div>
 </div>
-<?php foreach($days as $i=>$day): $images=is_array($day['images']??null)?$day['images']:[]; ?><article class="day <?=($i%2===0?'image-left':'image-right')?>"><div class="day-heading"><span class="day-num"><?=str_pad((string)($i+1),2,'0',STR_PAD_LEFT)?></span><span class="day-title"><?=page_escape($day['title']??'Étape du voyage')?></span><span class="day-subtitle"><?=page_escape($day['subtitle']??'')?></span></div><div class="day-content"><div class="day-copy"><p><?=nl2br(page_escape($day['description']??''))?></p><?php if(!empty($day['overnight'])): ?><p class="overnight"><strong>Nuitée :</strong> <?=page_escape($day['overnight'])?></p><?php endif; ?></div><div class="gallery"><div class="gallery-main" data-gallery><?php if($images): foreach($images as $j=>$img): ?><img class="<?= $j===0?'active':'' ?>" src="<?=page_escape(page_image_src($img['url']??''))?>" alt="<?=page_escape($img['alt']??$day['title']??'Photo du circuit')?>" loading="lazy" decoding="async"><?php endforeach; ?><button type="button" class="gallery-arrow prev" aria-label="Photo précédente">‹</button><button type="button" class="gallery-arrow next" aria-label="Photo suivante">›</button><span class="gallery-count">1 / <?=count($images)?></span><?php else: ?><div class="no-image">Ajoutez des photos depuis l’administration</div><?php endif; ?></div><div class="gallery-caption">Jour <?=str_pad((string)($i+1),2,'0',STR_PAD_LEFT)?> · <?=page_escape($day['title']??'Étape du voyage')?></div></div></div></article><?php endforeach; ?></section><section class="bottom-cta"><h2>Prêts à imaginer votre voyage ?</h2><p>Parlons de vos envies et construisons ensemble un itinéraire qui vous ressemble.</p><button class="quote-bottom-button" type="button" data-open-quote>Imaginons votre voyage ↗</button></section></main><footer class="site-footer">
+<?php foreach($days as $i=>$day): $images=is_array($day['images']??null)?$day['images']:[]; ?><?php $dayNumber=(int)($day['day']??$day['dayNumber']??($i+1)); ?><article class="day <?=($i%2===0?'image-left':'image-right')?>" data-day="<?=$dayNumber?>"><div class="day-heading"><span class="day-num"><?=str_pad((string)($i+1),2,'0',STR_PAD_LEFT)?></span><span class="day-title"><?=page_escape($day['title']??'Étape du voyage')?></span><span class="day-subtitle"><?=page_escape($day['subtitle']??'')?></span></div><div class="day-content"><div class="day-copy"><p><?=nl2br(page_escape($day['description']??''))?></p><?php if(!empty($day['overnight'])): ?><p class="overnight"><strong>Nuitée :</strong> <?=page_escape($day['overnight'])?></p><?php endif; ?></div><div class="gallery"><div class="gallery-main" data-gallery><?php if($images): foreach($images as $j=>$img): ?><img class="<?= $j===0?'active':'' ?>" src="<?=page_escape(page_image_src($img['url']??''))?>" alt="<?=page_escape($img['alt']??$day['title']??'Photo du circuit')?>" loading="lazy" decoding="async"><?php endforeach; ?><button type="button" class="gallery-arrow prev" aria-label="Photo précédente">‹</button><button type="button" class="gallery-arrow next" aria-label="Photo suivante">›</button><span class="gallery-count">1 / <?=count($images)?></span><?php else: ?><div class="no-image">Ajoutez des photos depuis l’administration</div><?php endif; ?></div><div class="gallery-caption">Jour <?=str_pad((string)($i+1),2,'0',STR_PAD_LEFT)?> · <?=page_escape($day['title']??'Étape du voyage')?></div></div></div></article><?php endforeach; ?></section><section class="bottom-cta"><h2>Prêts à imaginer votre voyage ?</h2><p>Parlons de vos envies et construisons ensemble un itinéraire qui vous ressemble.</p><button class="quote-bottom-button" type="button" data-open-quote>Imaginons votre voyage ↗</button></section></main><footer class="site-footer">
   <div class="container footer-editorial">
     <div class="footer-brand-block"><a class="brand brand-footer" href="../../index.html#top"><img class="brand-logo brand-logo-footer" src="../../assets/miaradi-logo.png" alt="MIARADI-TRAVEL — Tour Operator Madagascar"></a><p>Madagascar se découvre mieux quand le voyage a du sens.</p></div>
     <div class="footer-link-group"><h2>Explorer</h2><a href="../../a-propos.html">Esprit MIARADI</a><a href="../../circuits.html">Nos circuits</a><a href="../../galerie.html">Galerie de voyage</a><a href="../../index.html#contact">Contact</a></div>
@@ -320,7 +320,7 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     const p=pts[index];
     if(!p) return;
     // Un marqueur discret sans numéro : les journées restent numérotées dans la chronologie.
-    zoomContent.append(make('circle',{cx:p.x,cy:p.y,r:4.2,class:'map-route-point'+(index===0?' start':'')}));
+    zoomContent.append(make('circle',{cx:p.x,cy:p.y,r:4.2,class:'map-route-point'+(index===0?' start':''),'data-day':stop.day,'data-stop-index':index}));
     const name=String(stop.name||'').trim();
     const labelKey=name.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('fr');
     if(labeledStops.has(labelKey)) return;
@@ -494,6 +494,77 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     panY=(195-centerY)*mapZoom;
   }
   renderZoom();
+
+  // Synchroniser la chronologie et la carte pendant le défilement.
+  // Au repos, tous les points sont visibles ; pendant une journée, la vue se rapproche
+  // du point associé à cette journée sans modifier les coordonnées ni le registre.
+  const overviewView = {zoom:mapZoom, x:panX, y:panY};
+  const dayCards = [...document.querySelectorAll('.day[data-day]')];
+  const mapPoints = [...zoomContent.querySelectorAll('.map-route-point')];
+  let activeDay = null;
+  let scrollFrame = 0;
+  const resetOverview = () => {
+    activeDay = null;
+    dayCards.forEach(card => card.classList.remove('is-map-active'));
+    mapPoints.forEach(point => point.classList.remove('is-active','is-muted'));
+    mapZoom = overviewView.zoom; panX = overviewView.x; panY = overviewView.y;
+    renderZoom();
+  };
+  const activateDay = card => {
+    if (!card) return resetOverview();
+    const day = Number(card.dataset.day);
+    if (activeDay === day) return;
+    activeDay = day;
+    dayCards.forEach(item => item.classList.toggle('is-map-active', item === card));
+    const numericPoints = mapPoints.map(point => ({point, day:Number(point.dataset.day)}));
+    const exact = numericPoints.filter(item => item.day === day);
+    const candidates = exact.length ? exact : numericPoints.filter(item => Number.isFinite(item.day));
+    if (!candidates.length) {
+      mapPoints.forEach(point => point.classList.remove('is-active','is-muted'));
+      mapZoom = overviewView.zoom; panX = overviewView.x; panY = overviewView.y; renderZoom();
+      return;
+    }
+    const selectedDay = candidates.reduce((best,item) =>
+      Math.abs(item.day-day) < Math.abs(best.day-day) ? item : best, candidates[0]).day;
+    const selected = candidates.filter(item => item.day === selectedDay);
+    const activeIndices = new Set(selected.map(item => item.point.dataset.stopIndex));
+    mapPoints.forEach(point => {
+      const isActive = activeIndices.has(point.dataset.stopIndex);
+      point.classList.toggle('is-active', isActive);
+      point.classList.toggle('is-muted', !isActive);
+    });
+    const selectedIndex = Number(selected[0].point.dataset.stopIndex);
+    const focus = pts[selectedIndex] || routeFocus;
+    mapZoom = Math.min(10, overviewView.zoom * 1.55);
+    panX = (1-mapZoom)*(focus.x-150);
+    panY = (1-mapZoom)*(focus.y-195);
+    renderZoom();
+  };
+  const updateFromScroll = () => {
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = requestAnimationFrame(() => {
+      if (!dayCards.length) return;
+      const targetY = window.innerHeight * .46;
+      let nearest = null, distance = Infinity;
+      dayCards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const center = Math.max(rect.top, Math.min(targetY, rect.bottom));
+        const d = Math.abs(center-targetY);
+        if (rect.bottom > 0 && rect.top < window.innerHeight && d < distance) {
+          nearest = card; distance = d;
+        }
+      });
+      const itinerary = document.querySelector('.itinerary');
+      const last = dayCards[dayCards.length-1];
+      const first = dayCards[0];
+      if (!itinerary || window.scrollY + window.innerHeight < first.getBoundingClientRect().top + window.scrollY - 100 ||
+          last.getBoundingClientRect().bottom < window.innerHeight * .35) {
+        resetOverview();
+      } else if (nearest) activateDay(nearest);
+    });
+  };
+  window.addEventListener('scroll', updateFromScroll, {passive:true});
+  window.addEventListener('resize', updateFromScroll);
   overview.setAttribute('aria-label','Silhouette neutre de Madagascar');
   node.replaceChildren(mapLayout);
 })();
