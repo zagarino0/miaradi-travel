@@ -87,6 +87,23 @@
     `;
     document.body.append(button);
 
+    // Sur mobile et tablette, un premier toucher révèle le même libellé que le survol web.
+    // Le toucher suivant ouvre WhatsApp ; un toucher à l'extérieur replie le bouton.
+    const touchExpandQuery = window.matchMedia('(max-width: 1024px)');
+    if (touchExpandQuery.matches) {
+      button.addEventListener("click", (event) => {
+        if (!button.classList.contains("miaradi-contact-expanded")) {
+          event.preventDefault();
+          button.classList.add("miaradi-contact-expanded");
+        }
+      });
+      document.addEventListener("click", (event) => {
+        if (!button.contains(event.target)) {
+          button.classList.remove("miaradi-contact-expanded");
+        }
+      });
+    }
+
     // Sur l'accueil, masquer WhatsApp tant que le hero est visible, sur desktop et mobile.
     if (onHomePage) {
       const hero = document.querySelector(".hero");
