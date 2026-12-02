@@ -97,7 +97,28 @@ body.page-circuits-phares .catalogue-tools:before{display:none}
 body.page-circuits-phares .catalogue-count{display:none!important}
 body.page-circuits-phares .catalogue-main{padding-top:36px;background-image:linear-gradient(rgba(250,247,243,.78),rgba(250,247,243,.84)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Walking_the_Avenue_of_the_Baobabs.jpg?width=2200");background-position:center center;background-size:cover;background-attachment:fixed;background-repeat:no-repeat}
 @media(max-width:600px){.circuits-phares-hero{height:300px;min-height:0;background-position:58% center}.circuits-phares-hero-content{padding:58px 0}.circuits-phares-hero h1{font-size:clamp(2.5rem,11vw,3.8rem)}body.page-circuits-phares .catalogue-main{padding-top:26px}}
-\n</style>
+\n
+
+/* Fond photo continu : une seule image derrière la bannière et les circuits, pied de page exclu. */
+body.page-circuits-phares main#main{
+  background-color:#fbf8f5;
+  background-image:linear-gradient(rgba(250,247,243,.16),rgba(250,247,243,.16)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Walking_the_Avenue_of_the_Baobabs.jpg?width=2200");
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+body.page-circuits-phares .circuits-phares-hero{
+  background:transparent;
+}
+body.page-circuits-phares .catalogue-main{
+  background:transparent;
+}
+@media(max-width:760px){
+  body.page-circuits-phares main#main{background-attachment:scroll}
+}
+
+</style>
 </head>
 <body class="page-circuits-phares">
 <a class="skip-link" href="#main">Aller au contenu</a>
