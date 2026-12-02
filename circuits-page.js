@@ -273,7 +273,7 @@
       if (!cards.length) return;
       const current = Math.round(featuredTrack.scrollLeft / (cards[0].getBoundingClientRect().width + 18));
       const target = Math.max(0, Math.min(cards.length - 1, current + direction));
-      featuredTrack.scrollTo({left:cards[target].offsetLeft - featuredTrack.offsetLeft,behavior:'smooth'});
+      featuredTrack.scrollTo({left:cards[target].offsetLeft - cards[0].offsetLeft,behavior:'smooth'});
     };
     if (featuredPrev) featuredPrev.onclick = () => { move(-1); restartFeaturedTimer(); };
     if (featuredNext) featuredNext.onclick = () => { move(1); restartFeaturedTimer(); };
