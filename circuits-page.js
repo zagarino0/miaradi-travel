@@ -224,9 +224,22 @@
       const theme = normal(c.theme) || 'Découverte';
       const slug = normal(c.slug);
       const detailUrl = 'backend/public/circuit-detail.php?' + (slug ? 'slug='+encodeURIComponent(slug) : 'id='+encodeURIComponent(c.id));
+      const galleryUrl = 'galerie.html?circuit=' + encodeURIComponent(slug || c.id);
       const duration = durationLabel(c.duration);
-      const countText = ''; // Le nombre de demandes pilote le classement, sans modifier le design des cartes.
-      return '<article class="featured-card"><a class="featured-card-image" href="'+detailUrl+'" aria-label="Découvrir '+featuredEscape(title)+'">'+(image?'<img src="'+featuredEscape(image)+'" alt="'+featuredEscape(title)+'" loading="lazy" decoding="async" onerror="this.classList.add(\'image-unavailable\')">':'')+'<span class="featured-card-tag">'+featuredEscape(theme)+'</span></a><div class="featured-card-body"><h3>'+featuredEscape(title)+'</h3>'+countText+'<div class="featured-card-meta"><span>'+icon('calendar')+featuredEscape(duration)+'</span><span>'+icon('pin')+featuredEscape(region)+'</span></div><a class="featured-card-link" href="'+detailUrl+'">Découvrir le circuit '+icon('arrow')+'</a></div></article>';
+      const quoteLabel = 'Demander un devis';
+      return '<article class="featured-card circuit-card">'+
+        '<a class="circuit-image-link featured-card-image" href="'+galleryUrl+'" aria-label="Voir la galerie : '+featuredEscape(title)+'">'+
+          (image?'<img src="'+featuredEscape(image)+'" alt="'+featuredEscape(title)+'" loading="lazy" decoding="async" onerror="this.classList.add(\'image-unavailable\')">':'')+
+          '<span class="featured-card-tag image-index">'+featuredEscape(theme)+'</span><span class="image-arrow" aria-hidden="true">↗</span></a>'+
+        '<div class="featured-card-body circuit-overlay">'+
+          '<span class="circuit-status">'+icon('clock')+'Sur demande</span>'+
+          '<h3>'+featuredEscape(title)+'</h3>'+
+          '<div class="featured-card-meta circuit-meta"><span>'+icon('calendar')+featuredEscape(duration)+'</span><span>'+icon('pin')+featuredEscape(region)+'</span><span>'+icon('theme')+featuredEscape(theme)+'</span></div>'+
+          '<div class="circuit-card-actions">'+
+            '<a class="circuit-link circuit-discover-link" href="'+detailUrl+'">Découvrir le circuit <span class="discover-arrow">'+icon('arrow')+'</span></a>'+
+            '<a class="button button-quote circuit-link" href="#contact" data-circuit="'+featuredEscape(c.id)+'"><span class="quote-plane">➤</span>'+quoteLabel+'</a>'+
+          '</div>'+
+        '</div></article>';
     }).join('');
     const pages = Math.max(1, featured.length);
     if (featuredDots) featuredDots.innerHTML = Array.from({length:pages},(_,i)=>'<span class="'+(i===0?'active':'')+'"></span>').join('');
