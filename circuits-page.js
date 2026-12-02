@@ -234,6 +234,8 @@
       const slug = normal(c.slug);
       const detailUrl = 'backend/public/circuit-detail.php?' + (slug ? 'slug='+encodeURIComponent(slug) : 'id='+encodeURIComponent(c.id));
       const galleryUrl = 'galerie.html?circuit=' + encodeURIComponent(slug || c.id);
+      const mapLocations = locationsForCircuit(c);
+      const mapLabel = mapLocations.map(location => location.name).join(', ') || region;
       const duration = durationLabel(c.duration);
       const quoteLabel = 'Demander un devis';
       return '<article class="featured-card circuit-card">'+
@@ -250,6 +252,7 @@
           '</div>'+
         '</div></article>';
     }).join('');
+    initCardMiniMaps(featuredTrack);
     const card = featuredTrack.querySelector('.featured-card');
     const step = card ? card.getBoundingClientRect().width + 18 : 1;
     const visibleCards = Math.max(1, Math.floor((featuredTrack.clientWidth + 18) / step));
@@ -348,7 +351,7 @@
     if (!container || !window.L) return;
     container.querySelectorAll('[data-mini-map]').forEach(mapNode => {
       const card = mapNode.closest('[data-circuit-map-card]');
-      const imageLink = card?.querySelector('.catalogue-card-image');
+      const imageLink = card?.querySelector('.catalogue-card-image, .featured-card-image');
       if (!card || !imageLink || mapNode.dataset.ready === '1') return;
       let miniMap = null;
       const showMap = () => {
