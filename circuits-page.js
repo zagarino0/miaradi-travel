@@ -203,6 +203,17 @@
   const featuredEscape = escapeHtml;
   function renderFeatured() {
     if (!featuredTrack) return;
+    // Éviter les timers/listeners empilés lorsque renderFeatured est rappelé au chargement ou après un filtre.
+    if (featuredTimer) window.clearInterval(featuredTimer);
+    featuredTimer = null;
+    if (featuredTrack._featuredScrollEndHandler) {
+      featuredTrack.removeEventListener('scrollend', featuredTrack._featuredScrollEndHandler);
+      featuredTrack._featuredScrollEndHandler = null;
+    }
+    if (featuredTrack._featuredScrollResetTimer) {
+      window.clearTimeout(featuredTrack._featuredScrollResetTimer);
+      featuredTrack._featuredScrollResetTimer = null;
+    }
     if (!circuits.length) {
       featuredTrack.innerHTML = '<p class="catalogue-empty">Aucun circuit publié pour le moment.</p>';
       return;
@@ -357,19 +368,22 @@
     };
     featuredTrack.onscroll = () => {
       updateDots();
-      // Fallback pour les navigateurs sans événement scrollend.
+      // Fallback uniquement après une vraie pause de défilement, jamais au milieu de l'animation.
       if (scrollResetTimer !== null) window.clearTimeout(scrollResetTimer);
       scrollResetTimer = window.setTimeout(() => {
         scrollResetTimer = null;
         finishCarouselScroll();
-      }, 180);
+      }, 700);
+      featuredTrack._featuredScrollResetTimer = scrollResetTimer;
     };
-    // Les navigateurs modernes signalent précisément la fin de l'animation.
-    featuredTrack.addEventListener('scrollend', () => {
+    // Garder une seule écoute scrollend, même si le rendu des circuits est relancé.
+    featuredTrack._featuredScrollEndHandler = () => {
       if (scrollResetTimer !== null) window.clearTimeout(scrollResetTimer);
       scrollResetTimer = null;
+      featuredTrack._featuredScrollResetTimer = null;
       finishCarouselScroll();
-    });
+    };
+    featuredTrack.addEventListener('scrollend', featuredTrack._featuredScrollEndHandler);
     restartFeaturedTimer();
   }
   const routeStops = [
