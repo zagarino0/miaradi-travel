@@ -306,12 +306,24 @@
     if (featuredNext) featuredNext.onclick = () => { move(1); restartFeaturedTimer(); };
     const stopFeaturedTimer=()=>{if(featuredTimer)window.clearInterval(featuredTimer);featuredTimer=null;};
     window.stopFeaturedTimer=stopFeaturedTimer;
-    // Défilement automatique vers la gauche sur grand écran, avec retour en boucle au début.
-    const restartFeaturedTimer=()=>{stopFeaturedTimer();if(window.matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)').matches)featuredTimer=window.setInterval(()=>{if(document.hidden)return;const current=nearestCardIndex();const limit=mobileCarousel ? cards.length : pages;if(current>=limit-1)featuredTrack.scrollTo({left:cardScrollLeft(0),behavior:'smooth'});else move(1);},5000);};
-    featuredTrack.onmouseenter = stopFeaturedTimer;
-    featuredTrack.onmouseleave = restartFeaturedTimer;
-    featuredTrack.onfocusin = stopFeaturedTimer;
-    featuredTrack.onfocusout = restartFeaturedTimer;
+    // Défilement automatique vers la gauche toutes les 4 secondes sur ordinateur, tablette et mobile.
+    // La navigation repart au premier circuit une fois le dernier atteint.
+    const restartFeaturedTimer=()=>{
+      stopFeaturedTimer();
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      featuredTimer=window.setInterval(()=>{
+        if(document.hidden) return;
+        const current=nearestCardIndex();
+        const limit=mobileCarousel ? cards.length : pages;
+        if(current>=limit-1) featuredTrack.scrollTo({left:cardScrollLeft(0),behavior:'smooth'});
+        else move(1);
+      },4000);
+    };
+    // Garder l'autoplay actif au survol et après interaction clavier/souris.
+    featuredTrack.onmouseenter = null;
+    featuredTrack.onmouseleave = null;
+    featuredTrack.onfocusin = null;
+    featuredTrack.onfocusout = null;
     featuredTrack.onscroll = updateDots;
     restartFeaturedTimer();
   }
