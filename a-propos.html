@@ -14,17 +14,16 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Aller au contenu</a>
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="MIARADI-TRAVEL, accueil"><img class="brand-logo" src="assets/miaradi-logo.png" alt="Miaradi — Tour Operator Madagascar"><span class="brand-travel">-TRAVEL</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
-      <nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
-        <a href="index.html#top" data-about-key="navHome">Accueil</a><a href="index.html#circuits" data-about-key="navCircuits">Nos circuits</a><a href="a-propos.html#about-story" aria-current="page" data-about-key="navAbout">Esprit MIARADI</a><a href="#faq" data-about-key="navFaq">FAQ</a>
-        <button class="language-toggle" type="button" aria-label="Switch language">EN</button>
-        <a class="nav-cta" href="index.html#contact"><span data-about-key="navQuote">Préparer mon voyage</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" id="top"><div class="container header-inner">
+<a class="brand" href="index.html#top" aria-label="MIARADI-TRAVEL, accueil"><img class="brand-logo" src="assets/miaradi-logo.png" alt="MIARADI — Tour Operator Madagascar"><span class="brand-travel">-TRAVEL</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
+<nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
+<a href="circuits.html">Nos circuits</a>
+<div class="nav-dropdown"><a href="a-propos.html#about-story" aria-current="page" class="nav-dropdown-trigger" aria-haspopup="true">Esprit MIARADI <span class="nav-chevron" aria-hidden="true">⌄</span></a><div class="nav-dropdown-menu"><a href="a-propos.html#faq">FAQ — Foire aux questions</a></div></div>
+<a href="galerie.html">Galerie</a>
+<a href="index.html#contact">Contactez-nous</a>
+<a class="nav-cta" href="index.html#contact">Préparer mon voyage <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+</nav></div></header>
   <main id="main">
     <section class="hero about-page-hero" aria-labelledby="about-page-title">
       <img class="hero-image" data-about-image="heroImage" data-about-alt="heroImageAlt" src="https://commons.wikimedia.org/wiki/Special:FilePath/Walking_the_Avenue_of_the_Baobabs.jpg?width=1800" alt="Allée des baobabs à Madagascar">
@@ -238,4 +237,17 @@
 </script>
 <script src="auto-translate.js?v=20261201" defer data-auto-translate data-endpoint="backend/public/api/translate.php"></script>
 <script>const footerYear = document.getElementById("year"); if (footerYear) footerYear.textContent = new Date().getFullYear();</script>
+<script data-global-nav-toggle>
+document.addEventListener("DOMContentLoaded",function(){
+ const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector("#primary-nav");
+ if(!toggle||!nav)return;
+ toggle.addEventListener("click",function(){
+  const open=toggle.getAttribute("aria-expanded")!=="true";
+  toggle.setAttribute("aria-expanded",String(open));
+  nav.classList.toggle("is-open",open);
+  toggle.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");
+ });
+ nav.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){toggle.setAttribute("aria-expanded","false");nav.classList.remove("is-open");});});
+});
+</script>
 </body></html>
