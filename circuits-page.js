@@ -279,27 +279,54 @@
     featuredTrack.onscroll = updateDots;
     restartFeaturedTimer();
   }
+  const routeStops = [
+    {name:'Antananarivo',lat:-18.8792,lng:47.5079,aliases:['antananarivo','tananarive','tana']},
+    {name:'Moramanga',lat:-18.947,lng:48.230,aliases:['moramanga']},
+    {name:'Andasibe',lat:-18.934,lng:48.413,aliases:['andasibe','perinet','périnet']},
+    {name:'Toamasina',lat:-18.149,lng:49.402,aliases:['toamasina','tamatave']},
+    {name:'Foulpointe',lat:-17.667,lng:49.508,aliases:['foulpointe','mahambo']},
+    {name:'Sainte-Marie',lat:-16.850,lng:49.917,aliases:['sainte marie','nosy boraha','ile sainte marie','île sainte-marie']},
+    {name:'Manambato',lat:-18.783,lng:49.133,aliases:['manambato']},
+    {name:'Ankanin’ny Nofy',lat:-18.583,lng:49.283,aliases:['ankanin ny nofy','ankanin’ny nofy']},
+    {name:'Antsirabe',lat:-19.865,lng:47.034,aliases:['antsirabe']},
+    {name:'Ambositra',lat:-20.530,lng:47.243,aliases:['ambositra']},
+    {name:'Fianarantsoa',lat:-21.453,lng:47.085,aliases:['fianarantsoa']},
+    {name:'Ranomafana',lat:-21.253,lng:47.453,aliases:['ranomafana']},
+    {name:'Manakara',lat:-22.145,lng:48.006,aliases:['manakara']},
+    {name:'Morondava',lat:-20.284,lng:44.317,aliases:['morondava']},
+    {name:'Bekopaka',lat:-19.000,lng:44.533,aliases:['bekopaka']},
+    {name:'Toliara',lat:-23.350,lng:43.667,aliases:['toliara','tulear','tuléar']},
+    {name:'Isalo / Ranohira',lat:-22.550,lng:45.400,aliases:['isalo','ranohira']},
+    {name:'Taolagnaro',lat:-25.032,lng:46.983,aliases:['taolagnaro','tolagnaro','fort dauphin','fort-dauphin']},
+    {name:'Mahajanga',lat:-15.716,lng:46.317,aliases:['mahajanga','majunga']},
+    {name:'Antsohihy',lat:-14.879,lng:47.987,aliases:['antsohihy']},
+    {name:'Antsiranana',lat:-12.276,lng:49.291,aliases:['antsiranana','diego suarez','diego-suarez']},
+    {name:'Ankarana',lat:-12.950,lng:49.100,aliases:['ankarana']},
+    {name:'Nosy Be',lat:-13.333,lng:48.267,aliases:['nosy be']},
+    {name:'Maroantsetra',lat:-15.433,lng:49.733,aliases:['maroantsetra']},
+    {name:'Sambava',lat:-14.267,lng:50.167,aliases:['sambava']},
+    {name:'Andringitra',lat:-22.150,lng:46.900,aliases:['andringitra']},
+    {name:'Anakao',lat:-23.667,lng:43.633,aliases:['anakao']}
+  ];
   function locationsForCircuit(circuit) {
-    const text = normalizeRegion([circuit.title, circuit.summary, circuit.region].filter(Boolean).join(' '));
-    const found = [];
-    // Les alias reconnus viennent des régions/destinations déjà utilisées par le catalogue.
-    const genericAliases = new Set(['nord','sud','est','ouest']);
-    zones.forEach(zone => {
-      const matched = zone.aliases.some(alias => {
-        const key = normalizeRegion(alias);
-        return key.length > 3 && !genericAliases.has(key) && (text === key || text.includes(key));
-      });
-      if (matched && !found.some(item => item.name === zone.name)) {
-        found.push({name:zone.name,lat:zone.lat,lng:zone.lng});
-      }
+    const source = [circuit.title, circuit.summary, circuit.region].filter(Boolean).join(' ');
+    const text = normalizeRegion(source);
+    const matches = [];
+    routeStops.forEach(stop => {
+      const indexes = stop.aliases.map(alias => text.indexOf(normalizeRegion(alias))).filter(index => index >= 0);
+      if (indexes.length) matches.push({...stop, position:Math.min(...indexes)});
     });
+    // Garder l'ordre de l'itinéraire tel qu'il apparaît dans le texte du circuit.
+    matches.sort((a,b)=>a.position-b.position);
+    const unique = [];
+    matches.forEach(stop => { if (!unique.some(item=>item.name===stop.name)) unique.push({name:stop.name,lat:stop.lat,lng:stop.lng}); });
+    if (unique.length) return unique.slice(0,6);
+
+    // Si aucun lieu précis n'est mentionné, cadrer sur la région au lieu de zoomer sur tout Madagascar.
     const region = zoneForRegion(normal(circuit.region));
-    if (region && region !== 'MADAGASCAR') {
-      const zone = zones.find(item => item.name === region);
-      if (zone && !found.some(item => item.name === zone.name)) found.unshift({name:zone.name,lat:zone.lat,lng:zone.lng});
-    }
-    if (!found.length) found.push({name:'MADAGASCAR',lat:nationalLocation.lat,lng:nationalLocation.lng});
-    return found.slice(0,5);
+    const zone = zones.find(item=>item.name===region);
+    if (zone) return [{name:zone.name,lat:zone.lat,lng:zone.lng}];
+    return [{name:'Madagascar',lat:nationalLocation.lat,lng:nationalLocation.lng}];
   }
   function initCardMiniMaps(container) {
     if (!container || !window.L) return;
@@ -316,14 +343,20 @@
         if (!miniMap) {
           let locations = [];
           try { locations = JSON.parse(mapNode.dataset.mapLocations || '[]'); } catch (_) {}
-          miniMap = L.map(mapNode, {zoomControl:false, attributionControl:true, scrollWheelZoom:false, dragging:false, doubleClickZoom:false, touchZoom:false, boxZoom:false, keyboard:false}).setView([-18.8,48.2], 4.2);
-          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:10, attribution:'© OpenStreetMap'}).addTo(miniMap);
-          locations.forEach(location => L.marker([location.lat,location.lng], {
-            icon:L.divIcon({className:'catalogue-mini-map-marker',html:'<span></span>',iconSize:[20,24],iconAnchor:[10,20]})
-          }).addTo(miniMap).bindTooltip(escapeHtml(location.name)));
+          miniMap = L.map(mapNode, {zoomControl:false, attributionControl:true, scrollWheelZoom:false, dragging:false, doubleClickZoom:false, touchZoom:false, boxZoom:false, keyboard:false}).setView([-18.8,48.2], 5);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:12, attribution:'© OpenStreetMap'}).addTo(miniMap);
+          const routePoints = locations.map(location => [location.lat,location.lng]);
+          locations.forEach((location,index) => {
+            L.marker([location.lat,location.lng], {
+              icon:L.divIcon({className:'catalogue-mini-map-marker',html:'<span></span>',iconSize:[20,24],iconAnchor:[10,20]})
+            }).addTo(miniMap).bindTooltip((index+1)+'. '+escapeHtml(location.name));
+          });
           if (locations.length > 1) {
-            const bounds = L.latLngBounds(locations.map(location => [location.lat,location.lng]));
-            miniMap.fitBounds(bounds.pad(.28), {animate:false,maxZoom:5});
+            L.polyline(routePoints, {color:'#922d20',weight:3,opacity:.85,dashArray:'6 6'}).addTo(miniMap);
+            const bounds = L.latLngBounds(routePoints);
+            miniMap.fitBounds(bounds.pad(.32), {animate:false,maxZoom:8});
+          } else {
+            miniMap.setView(routePoints[0], locations[0].name === 'Madagascar' ? 5 : 7, {animate:false});
           }
           mapNode.dataset.ready = '1';
           window.setTimeout(() => miniMap && miniMap.invalidateSize(), 100);
