@@ -1,6 +1,6 @@
 const translations = {
   fr: {
-    navHome: "Accueil", navAbout: "Esprit MIARADI", navCircuits: "Circuits", navContact: "Contact", navQuote: "Demander un devis",
+    navHome: "Accueil", navAbout: "Esprit MIARADI", navCircuits: "Nos circuits", navContact: "Contactez-nous", navQuote: "Préparer mon voyage",
     finderEyebrow: "VOTRE PROCHAINE AVENTURE", finderTitle: "Trouvez votre <em>voyage.</em>", finderRegion: "Région", finderDuration: "Durée du séjour", finderTheme: "Type de voyage", finderSubmit: "Trouver un circuit",
     heroEyebrow: "VOYAGES AUTHENTIQUES · MADAGASCAR",
     heroTitle: "Imaginons votre voyage<br>à Madagascar",
