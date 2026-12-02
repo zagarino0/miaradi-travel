@@ -9374,6 +9374,26 @@ html body.page-circuits-phares main#main .featured-circuits{
 html body.page-circuits-phares main#main .circuits-phares-hero-shade{
   background:linear-gradient(90deg,rgba(16,25,42,.76) 0%,rgba(16,25,42,.43) 48%,rgba(16,25,42,.10) 100%),linear-gradient(0deg,rgba(16,25,42,.16),transparent 70%)!important;
 }
-@media(max-width:760px){
-  html body.page-circuits-phares main#main{background-attachment:scroll!important}
+/* Mobile et tablette : simuler un fond fixe avec un calque viewport.
+   background-attachment:fixed est ignoré ou rendu comme scroll par certains navigateurs mobiles. */
+html body.page-circuits-phares main#main{
+  isolation:isolate!important;
+  background-image:none!important;
+  background-color:transparent!important;
+}
+html body.page-circuits-phares main#main::before{
+  content:""!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:-1!important;
+  pointer-events:none!important;
+  background-color:#aeb7c1!important;
+  background-image:linear-gradient(rgba(250,247,243,.10),rgba(250,247,243,.10)),url("assets/images/circuits/majunga.jpg")!important;
+  background-position:center top!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+}
+html body.page-circuits-phares footer{
+  position:relative!important;
+  z-index:1!important;
 }
