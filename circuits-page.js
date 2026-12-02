@@ -279,6 +279,73 @@
     featuredTrack.onscroll = updateDots;
     restartFeaturedTimer();
   }
+  function locationsForCircuit(circuit) {
+    const text = normalizeRegion([circuit.title, circuit.summary, circuit.region].filter(Boolean).join(' '));
+    const found = [];
+    // Les alias reconnus viennent des régions/destinations déjà utilisées par le catalogue.
+    zones.forEach(zone => {
+      const matched = zone.aliases.some(alias => {
+        const key = normalizeRegion(alias);
+        return key.length > 3 && text.includes(key);
+      });
+      if (matched && !found.some(item => item.name === zone.name)) {
+        found.push({name:zone.name,lat:zone.lat,lng:zone.lng});
+      }
+    });
+    const region = zoneForRegion(normal(circuit.region));
+    if (region && region !== 'MADAGASCAR') {
+      const zone = zones.find(item => item.name === region);
+      if (zone && !found.some(item => item.name === zone.name)) found.unshift({name:zone.name,lat:zone.lat,lng:zone.lng});
+    }
+    if (!found.length) found.push({name:'MADAGASCAR',lat:nationalLocation.lat,lng:nationalLocation.lng});
+    return found.slice(0,5);
+  }
+  function initCardMiniMaps(container) {
+    if (!container || !window.L) return;
+    container.querySelectorAll('[data-mini-map]').forEach(mapNode => {
+      const card = mapNode.closest('[data-circuit-map-card]');
+      const toggle = card?.querySelector('.catalogue-map-toggle');
+      const imageLink = card?.querySelector('.catalogue-card-image');
+      if (!card || !toggle || !imageLink || mapNode.dataset.ready === '1') return;
+      let miniMap = null;
+      const showMap = () => {
+        card.classList.add('is-map-visible');
+        toggle.setAttribute('aria-pressed','true');
+        toggle.innerHTML = 'Voir la photo <span aria-hidden="true">↗</span>';
+        if (!miniMap) {
+          let locations = [];
+          try { locations = JSON.parse(mapNode.dataset.mapLocations || '[]'); } catch (_) {}
+          miniMap = L.map(mapNode, {zoomControl:false, attributionControl:false, scrollWheelZoom:false, dragging:false, doubleClickZoom:false, touchZoom:false, boxZoom:false, keyboard:false}).setView([-18.8,48.2], 4.2);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:10, attribution:'© OpenStreetMap'}).addTo(miniMap);
+          locations.forEach(location => L.marker([location.lat,location.lng], {
+            icon:L.divIcon({className:'catalogue-mini-map-marker',html:'<span></span>',iconSize:[20,24],iconAnchor:[10,20]})
+          }).addTo(miniMap).bindTooltip(escapeHtml(location.name)));
+          if (locations.length > 1) {
+            const bounds = L.latLngBounds(locations.map(location => [location.lat,location.lng]));
+            miniMap.fitBounds(bounds.pad(.28), {animate:false,maxZoom:5});
+          }
+          mapNode.dataset.ready = '1';
+          window.setTimeout(() => miniMap && miniMap.invalidateSize(), 100);
+        } else {
+          window.setTimeout(() => miniMap && miniMap.invalidateSize(), 50);
+        }
+      };
+      const showPhoto = () => {
+        card.classList.remove('is-map-visible');
+        toggle.setAttribute('aria-pressed','false');
+        toggle.innerHTML = 'Voir la carte <span aria-hidden="true">↗</span>';
+      };
+      card.addEventListener('mouseenter',showMap);
+      card.addEventListener('mouseleave',showPhoto);
+      card.addEventListener('focusin',showMap);
+      card.addEventListener('focusout',event => { if (!card.contains(event.relatedTarget)) showPhoto(); });
+      toggle.addEventListener('click',event => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (card.classList.contains('is-map-visible')) showPhoto(); else showMap();
+      });
+    });
+  }
   function render() {
     if (!regionFilter || !themeFilter || !durationFilter) return;
     const region = regionFilter.value, theme = themeFilter.value, duration = durationFilter.value;
@@ -303,8 +370,18 @@
       const galleryUrl = 'galerie.html?circuit='+encodeURIComponent(slug || c.id);
       const region = normal(c.region) || 'Madagascar';
       const theme = normal(c.theme) || 'Découverte';
-      return '<article class="catalogue-card"><a class="catalogue-card-image" href="'+galleryUrl+'" aria-label="Voir les photos de '+escapeHtml(title)+'">'+(image?'<img src="'+escapeHtml(image)+'" alt="'+escapeHtml(title)+'" loading="lazy" decoding="async" onerror="this.classList.add(\'image-unavailable\')">':'')+'<span class="catalogue-card-region">'+escapeHtml(region)+'</span></a><div class="catalogue-card-body"><h2>'+escapeHtml(title)+'</h2><p>'+escapeHtml(normal(c.summary) || 'Un itinéraire pour découvrir les paysages, la culture et les rencontres de Madagascar.')+'</p><div class="catalogue-facts"><span>'+icon('pin')+escapeHtml(region)+'</span><span>'+icon('theme')+escapeHtml(theme)+'</span><span>'+icon('calendar')+escapeHtml(durationLabel(c.duration))+'</span></div><div class="catalogue-card-actions"><a href="'+galleryUrl+'">Voir les photos ↗</a><a class="catalogue-detail" href="'+detailUrl+'">Découvrir le circuit '+icon('arrow')+'</a></div></div></article>';
+      const mapLocations = locationsForCircuit(c);
+      const mapLabel = mapLocations.map(location => location.name).join(', ') || region;
+      return '<article class="catalogue-card" data-circuit-map-card>'+
+        '<div class="catalogue-card-visual">'+
+          '<a class="catalogue-card-image" href="'+galleryUrl+'" aria-label="Voir les photos de '+escapeHtml(title)+'">'+(image?'<img src="'+escapeHtml(image)+'" alt="'+escapeHtml(title)+'" loading="lazy" decoding="async" onerror="this.classList.add(\'image-unavailable\')">':'')+'<span class="catalogue-card-region">'+escapeHtml(region)+'</span></a>'+
+          '<div class="catalogue-card-mini-map" aria-label="Carte indicative du circuit : '+escapeHtml(mapLabel)+'" data-mini-map data-map-locations="'+escapeHtml(JSON.stringify(mapLocations))+'"></div>'+
+          '<button class="catalogue-map-toggle" type="button" aria-pressed="false" aria-label="Afficher la carte du circuit">Voir la carte <span aria-hidden="true">↗</span></button>'+
+        '</div>'+
+        '<div class="catalogue-card-body"><h2>'+escapeHtml(title)+'</h2><p>'+escapeHtml(normal(c.summary) || 'Un itinéraire pour découvrir les paysages, la culture et les rencontres de Madagascar.')+'</p><div class="catalogue-facts"><span>'+icon('pin')+escapeHtml(region)+'</span><span>'+icon('theme')+escapeHtml(theme)+'</span><span>'+icon('calendar')+escapeHtml(durationLabel(c.duration))+'</span></div><div class="catalogue-card-actions"><a href="'+galleryUrl+'">Voir les photos ↗</a><a class="catalogue-detail" href="'+detailUrl+'">Découvrir le circuit '+icon('arrow')+'</a></div></div></article>';
     }).join('');
+    initCardMiniMaps(grid);
+
     if(window.lucide) window.lucide.createIcons();
   }
   [regionFilter,themeFilter,durationFilter].filter(Boolean).forEach(select=>select.addEventListener('change',render));
