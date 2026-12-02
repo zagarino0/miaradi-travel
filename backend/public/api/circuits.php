@@ -51,10 +51,17 @@ try {
             c.duration_max,
             c.duration_nights,
             COALESCE(NULLIF(cp.hero_image, ''), c.image_path) AS image_path,
-            c.updated_at
+            c.updated_at,
+            COALESCE(request_stats.request_count, 0) AS request_count
          FROM miaradi_circuits AS c
          LEFT JOIN miaradi_circuit_pages AS cp
            ON cp.circuit_id = c.id AND cp.is_published = 1
+         LEFT JOIN (
+            SELECT circuit_id, COUNT(*) AS request_count
+            FROM miaradi_quote_requests
+            WHERE circuit_id IS NOT NULL
+            GROUP BY circuit_id
+         ) AS request_stats ON request_stats.circuit_id = c.id
          WHERE c.is_published = 1
          ORDER BY c.sort_order ASC, c.id ASC"
     );
@@ -83,6 +90,7 @@ try {
                 ],
                 'image' => $row['image_path'],
                 'updatedAt' => $row['updated_at'],
+                'requestCount' => (int) ($row['request_count'] ?? 0),
             ];
         },
         $statement->fetchAll()
