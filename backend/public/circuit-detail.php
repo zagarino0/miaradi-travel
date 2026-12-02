@@ -244,13 +244,13 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   const dayCards = [...document.querySelectorAll('.day[data-day]')];
   stops.forEach(stop => {
     const marker = L.circleMarker([stop.lat,stop.lng], {
-      radius:11,color:'#fff',weight:4,fillColor:'#355f2b',fillOpacity:1,
+      radius:6,color:'#fff',weight:2.5,fillColor:'#a63827',fillOpacity:1,
       opacity:1,className:'circuit-stop-marker'
     }).addTo(map);
     marker.bindTooltip(String(stop.name || ''), {
       permanent:true,
       direction:'right',
-      offset:[12,0],
+      offset:[10,0],
       opacity:1,
       className:'circuit-stop-label'
     });
@@ -266,7 +266,7 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   const fitDefault = () => {
     if (defaultBounds.isValid()) map.fitBounds(defaultBounds.pad(.22),{animate:false,maxZoom:7});
     else map.setView([zone.lat || -19,zone.lng || 46.7],5);
-    markers.forEach(({marker}) => marker.setStyle({radius:11,color:'#fff',weight:4,fillColor:'#355f2b',fillOpacity:1}));
+    markers.forEach(({marker}) => marker.setStyle({radius:6,color:'#fff',weight:2.5,fillColor:'#a63827',fillOpacity:1}));
   };
   let activeDay = null, scrollFrame = 0;
   const resetOverview = () => {
@@ -288,8 +288,8 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     const selected = available.filter(({stop}) => stop.day === nearestDay);
     const active = new Set(selected.map(({stop}) => stop.index));
     markers.forEach(({stop,marker}) => marker.setStyle({
-      radius:active.has(stop.index)?15:10,color:'#fff',weight:active.has(stop.index)?4.5:3.5,
-      fillColor:active.has(stop.index)?'#a63827':'#355f2b',fillOpacity:active.has(stop.index)?1:.95
+      radius:active.has(stop.index)?9:6,color:'#fff',weight:active.has(stop.index)?3:2.5,
+      fillColor:active.has(stop.index)?'#a63827':'#a63827',fillOpacity:1
     }));
     const target = selected[0].stop;
     map.flyTo([target.lat,target.lng],Math.max(map.getZoom(),8),{duration:.55});
