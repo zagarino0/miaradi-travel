@@ -35,7 +35,7 @@ $intro = $page ? ((string)($page['intro_fr'] ?: $page['summary_fr'])) : 'Cette p
 .circuit-map .map-layout{display:grid;grid-template-columns:minmax(105px,.34fr) minmax(0,1fr);align-items:stretch;gap:14px;width:100%;height:100%}
 .circuit-map .map-zoom-wrap{position:relative;min-width:0;min-height:0;overflow:hidden;isolation:isolate}.map-fixed-label{display:none!important}.map-fixed-label{position:absolute;z-index:3;top:8px;left:50%;transform:translateX(-50%);max-width:calc(100% - 92px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;font:800 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7f2b1e;text-align:center}
 .circuit-map .map-zoom{width:100%;height:100%}
-.map-zoom-controls{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:5px;z-index:2}
+.map-zoom-controls{display:none!important}
 .map-zoom-controls button{width:34px;height:34px;border:1px solid #d8c8b7;border-radius:50%;background:#FBF8F5;color:#922D20;font-size:23px;line-height:1;cursor:pointer;box-shadow:0 2px 8px #5b392018}
 .map-zoom-controls button:hover,.map-zoom-controls button:focus-visible{background:#922D20;color:#fff;outline:2px solid #922D20;outline-offset:2px}.map-zoom-wrap:has([data-map-zoom="pan"][aria-pressed="true"]) .map-zoom{cursor:grab;touch-action:none}.map-zoom-wrap:has([data-map-zoom="pan"][aria-pressed="true"]) .map-zoom:active{cursor:grabbing}.map-zoom-controls button[data-map-zoom="pan"]{font-size:17px}
 .circuit-map svg{display:block;width:100%;height:100%;overflow:hidden;font-family:Georgia,"Times New Roman",serif}
@@ -297,9 +297,8 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     }
     overviewRoute.forEach((p,i)=>overview.append(make('circle',{cx:p.x,cy:p.y,r:i===0?3.6:2.6,class:'map-route-point'+(i===0?' start':'')})));
   }
-  // Cadrage initial stable : afficher toute l’île, quel que soit le circuit.
-  // Les étapes restent dessinées sur cette vue nationale ; le zoom utilisateur
-  // permet ensuite d’examiner une région sans couper Madagascar au chargement.
+  // La vue générale reste nationale. La carte principale sera ensuite cadrée
+  // automatiquement sur les étapes réellement présentes dans l’itinéraire.
   const coastBounds={
     minX:Math.min(...globalCoast.map(p=>p.x)),maxX:Math.max(...globalCoast.map(p=>p.x)),
     minY:Math.min(...globalCoast.map(p=>p.y)),maxY:Math.max(...globalCoast.map(p=>p.y))
@@ -416,7 +415,7 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   };
   const renderZoom = () => {
     zoomContent.setAttribute('transform', 'translate('+panX+' '+panY+') translate(150 195) scale('+mapZoom+') translate(-150 -195)');
-    zoom.style.cursor = handMode ? (dragging ? 'grabbing' : 'grab') : 'default';
+    zoom.style.cursor = 'default';
     zoom.setAttribute('aria-label', handMode
       ? 'Carte de Madagascar. Faites glisser pour déplacer la carte et utilisez la molette pour zoomer.'
       : 'Carte de Madagascar. Utilisez la molette ou les commandes pour zoomer.');
@@ -450,10 +449,9 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
       renderZoom();
     }
   });
-  zoom.addEventListener('wheel', event => {
-    event.preventDefault();
-    zoomAt(mapZoom + (event.deltaY < 0 ? 0.18 : -0.18), svgPoint(event));
-  }, {passive:false});
+  // Le cadrage est calculé automatiquement à partir des étapes du circuit et reste fixe.
+  // La molette ne doit ni déplacer ni modifier le niveau de zoom de la carte.
+  zoom.addEventListener('wheel', event => event.preventDefault(), {passive:false});
   zoom.addEventListener('pointerdown', event => {
     if (!handMode || event.button !== 0) return;
     dragging = true;
@@ -483,13 +481,14 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   zoomWrap.append(zoom,fixedLabel,zoomControls);
   overview.setAttribute('aria-label','Vue générale de Madagascar avec la zone du circuit mise en évidence');
   mapLayout.append(overview,zoomWrap);
-  // Cadrage automatique sur les étapes réellement reconnues ; si le circuit traverse l’île,
-  // on conserve une vue large plutôt que de couper artificiellement son itinéraire.
+  // Cadrage fixe calculé sur l’enveloppe des étapes du circuit.
+  // Une marge est conservée pour que les libellés et les points restent lisibles.
   if (pts.length) {
     const minRouteX=Math.min(...pts.map(p=>p.x)), maxRouteX=Math.max(...pts.map(p=>p.x));
     const minRouteY=Math.min(...pts.map(p=>p.y)), maxRouteY=Math.max(...pts.map(p=>p.y));
     const routeWidth=Math.max(1,maxRouteX-minRouteX), routeHeight=Math.max(1,maxRouteY-minRouteY);
-    mapZoom=Math.max(1,Math.min(3.6,Math.min(260/routeWidth,330/routeHeight)));
+    const availableWidth=242, availableHeight=320;
+    mapZoom=Math.max(1,Math.min(5,Math.min(availableWidth/routeWidth,availableHeight/routeHeight)));
     const centerX=(minRouteX+maxRouteX)/2, centerY=(minRouteY+maxRouteY)/2;
     panX=(150-centerX)*mapZoom;
     panY=(195-centerY)*mapZoom;
