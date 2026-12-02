@@ -309,60 +309,54 @@
     {name:'Anakao',lat:-23.667,lng:43.633,aliases:['anakao']}
   ];
   function locationsForCircuit(circuit) {
-    const source = [circuit.title, circuit.summary, circuit.region].filter(Boolean).join(' ');
-    const text = normalizeRegion(source);
-    const matches = [];
-    routeStops.forEach(stop => {
-      const indexes = stop.aliases.map(alias => text.indexOf(normalizeRegion(alias))).filter(index => index >= 0);
-      if (indexes.length) matches.push({...stop, position:Math.min(...indexes)});
-    });
+    // Priorité à un itinéraire jour par jour s'il est fourni par l'API.
+    // Les champs sont vérifiés sans imposer un point de départ commun à tous les circuits.
+    const itinerary = Array.isArray(circuit.itinerary) ? circuit.itinerary
+      : Array.isArray(circuit.itineraryDays) ? circuit.itineraryDays
+      : Array.isArray(circuit.days) ? circuit.days : [];
+    const orderedSources = itinerary.length
+      ? [...itinerary].sort((a,b) => Number(a.day ?? a.dayNumber ?? a.order ?? 0) - Number(b.day ?? b.dayNumber ?? b.order ?? 0))
+          .map(day => [day.location, day.city, day.destination, day.title, day.name, day.description, day.summary]
+            .filter(Boolean).join(' '))
+      : [circuit.title, circuit.summary, circuit.region].filter(Boolean);
 
-    // Antananarivo est le point de départ par défaut des circuits MIARADI,
-    // sauf si elle est déjà identifiée dans le texte du circuit.
-    const capital = routeStops.find(stop => stop.name === 'Antananarivo');
     const unique = [];
-    const hasCapital = matches.some(stop => stop.name === 'Antananarivo');
-    if (matches.length && !hasCapital && capital) {
-      unique.push({name:capital.name,lat:capital.lat,lng:capital.lng});
-    }
-
-    // Garder les destinations reconnues dans l'ordre du texte, après le départ.
-    matches.sort((a,b)=>a.position-b.position);
-    matches.forEach(stop => {
-      if (!unique.some(item=>item.name===stop.name)) unique.push({name:stop.name,lat:stop.lat,lng:stop.lng});
+    orderedSources.forEach((source, sourceIndex) => {
+      const text = normalizeRegion(source);
+      const matches = [];
+      routeStops.forEach(stop => {
+        const indexes = stop.aliases.map(alias => text.indexOf(normalizeRegion(alias))).filter(index => index >= 0);
+        if (indexes.length) matches.push({...stop, position:Math.min(...indexes)});
+      });
+      matches.sort((a,b)=>a.position-b.position);
+      matches.forEach(stop => {
+        if (!unique.some(item => item.name === stop.name)) {
+          unique.push({name:stop.name,lat:stop.lat,lng:stop.lng,day:itinerary.length ? sourceIndex + 1 : undefined});
+        }
+      });
     });
 
-    // Si le circuit ne mentionne qu'une destination, ajouter un repère régional
-    // pour conserver un cadrage géographique utile, plutôt que la carte entière.
-    const region = zoneForRegion(normal(circuit.region));
-    const zone = zones.find(item=>item.name===region);
-    if (unique.length === 1 && zone && zone.name !== 'MADAGASCAR') {
-      unique.push({name:zone.name,lat:zone.lat,lng:zone.lng});
+    // Si aucune ville précise n'est renseignée, n'inventons pas un départ.
+    // Utiliser uniquement le centre de la région connue comme repère indicatif.
+    if (!unique.length) {
+      const region = zoneForRegion(normal(circuit.region));
+      const zone = zones.find(item => item.name === region);
+      if (zone && zone.name !== 'MADAGASCAR') {
+        return [{name:zone.name,lat:zone.lat,lng:zone.lng}];
+      }
+      return [{name:'Madagascar',lat:nationalLocation.lat,lng:nationalLocation.lng}];
     }
-    if (unique.length) return unique.slice(0,6);
-
-    // Sans destination explicite, cadrer sur la région annoncée, si elle est connue.
-    if (zone && zone.name !== 'MADAGASCAR') {
-      if (capital) return [
-        {name:capital.name,lat:capital.lat,lng:capital.lng},
-        {name:zone.name,lat:zone.lat,lng:zone.lng}
-      ];
-      return [{name:zone.name,lat:zone.lat,lng:zone.lng}];
-    }
-    return [{name:'Madagascar',lat:nationalLocation.lat,lng:nationalLocation.lng}];
+    return unique.slice(0,8);
   }
   function initCardMiniMaps(container) {
     if (!container || !window.L) return;
     container.querySelectorAll('[data-mini-map]').forEach(mapNode => {
       const card = mapNode.closest('[data-circuit-map-card]');
-      const toggle = card?.querySelector('.catalogue-map-toggle');
       const imageLink = card?.querySelector('.catalogue-card-image');
-      if (!card || !toggle || !imageLink || mapNode.dataset.ready === '1') return;
+      if (!card || !imageLink || mapNode.dataset.ready === '1') return;
       let miniMap = null;
       const showMap = () => {
         card.classList.add('is-map-visible');
-        toggle.setAttribute('aria-pressed','true');
-        toggle.innerHTML = 'Voir la photo <span aria-hidden="true">↗</span>';
         if (!miniMap) {
           let locations = [];
           try { locations = JSON.parse(mapNode.dataset.mapLocations || '[]'); } catch (_) {}
@@ -389,18 +383,11 @@
       };
       const showPhoto = () => {
         card.classList.remove('is-map-visible');
-        toggle.setAttribute('aria-pressed','false');
-        toggle.innerHTML = 'Voir la carte <span aria-hidden="true">↗</span>';
       };
       card.addEventListener('mouseenter',showMap);
       card.addEventListener('mouseleave',showPhoto);
       card.addEventListener('focusin',showMap);
       card.addEventListener('focusout',event => { if (!card.contains(event.relatedTarget)) showPhoto(); });
-      toggle.addEventListener('click',event => {
-        event.preventDefault();
-        event.stopPropagation();
-        if (card.classList.contains('is-map-visible')) showPhoto(); else showMap();
-      });
     });
   }
   function render() {
@@ -433,7 +420,6 @@
         '<div class="catalogue-card-visual">'+
           '<a class="catalogue-card-image" href="'+galleryUrl+'" aria-label="Voir les photos de '+escapeHtml(title)+'">'+(image?'<img src="'+escapeHtml(image)+'" alt="'+escapeHtml(title)+'" loading="lazy" decoding="async" onerror="this.classList.add(\'image-unavailable\')">':'')+'<span class="catalogue-card-region">'+escapeHtml(region)+'</span></a>'+
           '<div class="catalogue-card-mini-map" aria-label="Carte indicative du circuit : '+escapeHtml(mapLabel)+'" data-mini-map data-map-locations="'+escapeHtml(JSON.stringify(mapLocations))+'"></div>'+
-          '<button class="catalogue-map-toggle" type="button" aria-pressed="false" aria-label="Afficher la carte du circuit">Voir la carte <span aria-hidden="true">↗</span></button>'+
         '</div>'+
         '<div class="catalogue-card-body"><h2>'+escapeHtml(title)+'</h2><p>'+escapeHtml(normal(c.summary) || 'Un itinéraire pour découvrir les paysages, la culture et les rencontres de Madagascar.')+'</p><div class="catalogue-facts"><span>'+icon('pin')+escapeHtml(region)+'</span><span>'+icon('theme')+escapeHtml(theme)+'</span><span>'+icon('calendar')+escapeHtml(durationLabel(c.duration))+'</span></div><div class="catalogue-card-actions"><a href="'+galleryUrl+'">Voir les photos ↗</a><a class="catalogue-detail" href="'+detailUrl+'">Découvrir le circuit '+icon('arrow')+'</a></div></div></article>';
     }).join('');
