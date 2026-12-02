@@ -309,44 +309,40 @@
     {name:'Anakao',lat:-23.667,lng:43.633,aliases:['anakao']}
   ];
   function locationsForCircuit(circuit) {
-    // Priorité à un itinéraire jour par jour s'il est fourni par l'API.
-    // Les champs sont vérifiés sans imposer un point de départ commun à tous les circuits.
-    const itinerary = Array.isArray(circuit.itinerary) ? circuit.itinerary
-      : Array.isArray(circuit.itineraryDays) ? circuit.itineraryDays
-      : Array.isArray(circuit.days) ? circuit.days : [];
-    const orderedSources = itinerary.length
-      ? [...itinerary].sort((a,b) => Number(a.day ?? a.dayNumber ?? a.order ?? 0) - Number(b.day ?? b.dayNumber ?? b.order ?? 0))
-          .map(day => [day.location, day.city, day.destination, day.title, day.name, day.description, day.summary]
-            .filter(Boolean).join(' '))
-      : [circuit.title, circuit.summary, circuit.region].filter(Boolean);
+    // Marqueurs dérivés exclusivement du programme jour par jour fourni par l'API.
+    // Le titre, le résumé et la région ne servent pas à inventer un itinéraire.
+    const itinerary = Array.isArray(circuit.itinerary) ? [...circuit.itinerary] : [];
+    itinerary.sort((a, b) => Number(a.day || 0) - Number(b.day || 0));
+    const locations = [];
+    const seen = new Set();
 
-    const unique = [];
-    orderedSources.forEach((source, sourceIndex) => {
-      const text = normalizeRegion(source);
+    itinerary.forEach((day, index) => {
+      const source = [day.title, day.subtitle, day.description, day.overnight]
+        .filter(Boolean).join(' ');
+      const normalized = normalizeRegion(source);
       const matches = [];
       routeStops.forEach(stop => {
-        const indexes = stop.aliases.map(alias => text.indexOf(normalizeRegion(alias))).filter(index => index >= 0);
-        if (indexes.length) matches.push({...stop, position:Math.min(...indexes)});
+        const positions = stop.aliases
+          .map(alias => normalized.indexOf(normalizeRegion(alias)))
+          .filter(position => position >= 0);
+        if (positions.length) matches.push({...stop, position: Math.min(...positions)});
       });
-      matches.sort((a,b)=>a.position-b.position);
+      matches.sort((a, b) => a.position - b.position);
       matches.forEach(stop => {
-        if (!unique.some(item => item.name === stop.name)) {
-          unique.push({name:stop.name,lat:stop.lat,lng:stop.lng,day:itinerary.length ? sourceIndex + 1 : undefined});
-        }
+        if (seen.has(stop.name)) return;
+        seen.add(stop.name);
+        locations.push({
+          name: stop.name,
+          lat: stop.lat,
+          lng: stop.lng,
+          day: Number(day.day) || index + 1
+        });
       });
     });
 
-    // Si aucune ville précise n'est renseignée, n'inventons pas un départ.
-    // Utiliser uniquement le centre de la région connue comme repère indicatif.
-    if (!unique.length) {
-      const region = zoneForRegion(normal(circuit.region));
-      const zone = zones.find(item => item.name === region);
-      if (zone && zone.name !== 'MADAGASCAR') {
-        return [{name:zone.name,lat:zone.lat,lng:zone.lng}];
-      }
-      return [{name:'Madagascar',lat:nationalLocation.lat,lng:nationalLocation.lng}];
-    }
-    return unique.slice(0,8);
+    // Aucun marqueur générique ou point de remplacement : sans lieu reconnu,
+    // la vignette conserve sa photo.
+    return locations.slice(0, 12);
   }
   function initCardMiniMaps(container) {
     if (!container || !window.L) return;
@@ -363,17 +359,22 @@
           miniMap = L.map(mapNode, {zoomControl:false, attributionControl:true, scrollWheelZoom:false, dragging:false, doubleClickZoom:false, touchZoom:false, boxZoom:false, keyboard:false}).setView([-18.8,48.2], 5);
           L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:12, attribution:'© OpenStreetMap'}).addTo(miniMap);
           const routePoints = locations.map(location => [location.lat,location.lng]);
+          if (!locations.length) {
+            card.classList.add('is-map-unavailable');
+            card.classList.remove('is-map-visible');
+            return;
+          }
+          card.classList.remove('is-map-unavailable');
           locations.forEach((location,index) => {
             L.marker([location.lat,location.lng], {
               icon:L.divIcon({className:'catalogue-mini-map-marker',html:'<span></span>',iconSize:[20,24],iconAnchor:[10,20]})
             }).addTo(miniMap).bindTooltip('Jour '+(location.day || index+1)+' · '+escapeHtml(location.name));
           });
           if (locations.length > 1) {
-            L.polyline(routePoints, {color:'#922d20',weight:3,opacity:.85,dashArray:'6 6'}).addTo(miniMap);
             const bounds = L.latLngBounds(routePoints);
             miniMap.fitBounds(bounds.pad(.22), {animate:false,maxZoom:8, padding:[8,8]});
           } else {
-            miniMap.setView(routePoints[0], locations[0].name === 'Madagascar' ? 5 : 7, {animate:false});
+            miniMap.setView(routePoints[0], 7, {animate:false});
           }
           mapNode.dataset.ready = '1';
           window.setTimeout(() => miniMap && miniMap.invalidateSize(), 100);
