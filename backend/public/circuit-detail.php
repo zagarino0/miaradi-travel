@@ -243,9 +243,16 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   const bounds = [];
   const dayCards = [...document.querySelectorAll('.day[data-day]')];
   stops.forEach(stop => {
-    const marker = L.circleMarker([stop.lat,stop.lng], {
-      radius:6,color:'#fff',weight:2.5,fillColor:'#a63827',fillOpacity:1,
-      opacity:1,className:'circuit-stop-marker'
+    const makeStopIcon = active => L.divIcon({
+      className:'circuit-stop-dot-wrap',
+      html:'<span style="display:block;width:'+(active? '16px':'12px')+';height:'+(active? '16px':'12px')+';border-radius:50%;background:#a63827;border:'+(active?'3px':'2px')+' solid #fff;box-shadow:0 0 0 2px rgba(166,56,39,.35),0 2px 6px rgba(0,0,0,.4);"></span>',
+      iconSize:[active?22:18,active?22:18],
+      iconAnchor:[active?11:9,active?11:9]
+    });
+    const marker = L.marker([stop.lat,stop.lng], {
+      icon:makeStopIcon(false),
+      zIndexOffset:1000,
+      keyboard:false
     }).addTo(map);
     marker.bindTooltip(String(stop.name || ''), {
       permanent:true,
@@ -266,7 +273,7 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
   const fitDefault = () => {
     if (defaultBounds.isValid()) map.fitBounds(defaultBounds.pad(.22),{animate:false,maxZoom:7});
     else map.setView([zone.lat || -19,zone.lng || 46.7],5);
-    markers.forEach(({marker}) => marker.setStyle({radius:6,color:'#fff',weight:2.5,fillColor:'#a63827',fillOpacity:1}));
+    markers.forEach(({marker}) => marker.setIcon(L.divIcon({className:'circuit-stop-dot-wrap',html:'<span style="display:block;width:12px;height:12px;border-radius:50%;background:#a63827;border:2px solid #fff;box-shadow:0 0 0 2px rgba(166,56,39,.35),0 2px 6px rgba(0,0,0,.4);"></span>',iconSize:[18,18],iconAnchor:[9,9]})));
   };
   let activeDay = null, scrollFrame = 0;
   const resetOverview = () => {
@@ -287,10 +294,12 @@ foreach ($mapZones as $needle => $zone) { if (str_contains($regionKey, $needle))
     const nearestDay = available.reduce((best,item) => Math.abs(item.stop.day-day) < Math.abs(best-day) ? item.stop.day : best,available[0].stop.day);
     const selected = available.filter(({stop}) => stop.day === nearestDay);
     const active = new Set(selected.map(({stop}) => stop.index));
-    markers.forEach(({stop,marker}) => marker.setStyle({
-      radius:active.has(stop.index)?9:6,color:'#fff',weight:active.has(stop.index)?3:2.5,
-      fillColor:active.has(stop.index)?'#a63827':'#a63827',fillOpacity:1
-    }));
+    markers.forEach(({stop,marker}) => marker.setIcon(L.divIcon({
+      className:'circuit-stop-dot-wrap',
+      html:'<span style="display:block;width:'+(active.has(stop.index)?'16px':'12px')+';height:'+(active.has(stop.index)?'16px':'12px')+';border-radius:50%;background:'+(active.has(stop.index)?'#d92f20':'#a63827')+';border:'+(active.has(stop.index)?'3px':'2px')+' solid #fff;box-shadow:0 0 0 2px rgba(166,56,39,.35),0 2px 6px rgba(0,0,0,.4);"></span>',
+      iconSize:active.has(stop.index)?[22,22]:[18,18],
+      iconAnchor:active.has(stop.index)?[11,11]:[9,9]
+    })));
     const target = selected[0].stop;
     map.flyTo([target.lat,target.lng],Math.max(map.getZoom(),8),{duration:.55});
     selected.forEach(({marker}) => marker.openTooltip());
