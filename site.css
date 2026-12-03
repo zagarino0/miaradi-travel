@@ -9525,3 +9525,20 @@ html body .hero.about-page-hero > .hero-content {
     padding-block: 28px !important;
   }
 }
+
+
+/* Mobile fix: supprimer le jour visible entre la navbar et les héros Esprit/FAQ. */
+@media (max-width: 760px) {
+  html body .site-header,
+  html body header.site-header,
+  html body .navbar,
+  html body .main-header {
+    margin-bottom: 0 !important;
+    border-bottom: 0 !important;
+  }
+  html body .hero.about-page-hero,
+  html body .hero.about-page-hero.faq-page-hero {
+    margin-top: 0 !important;
+    top: 0 !important;
+  }
+}
