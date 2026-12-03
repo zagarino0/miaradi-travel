@@ -11,19 +11,13 @@
   <script src="script.js" defer></script>
   <script src="circuit-pages.js" defer></script>
   <script src="floating-contact.js" defer></script><script src="footer-partners.js" defer></script><script src="public-site-settings.js?v=20261201-language-fix" defer></script>
+
+<link rel="stylesheet" href="navbar.css?v=20261203-shared">
+<script src="navbar.js?v=20261203-shared" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Aller au contenu</a>
-  <header class="site-header" id="top"><div class="container header-inner">
-<a class="brand" href="index.html#top" aria-label="MIARADI-TRAVEL, accueil"><img class="brand-logo" src="assets/miaradi-logo.png" alt="MIARADI — Tour Operator Madagascar"><span class="brand-travel">-TRAVEL</span></a>
-<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
-<nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
-<a href="circuits.html">Nos circuits</a>
-<div class="nav-dropdown"><a href="a-propos.html#about-story" aria-current="page" class="nav-dropdown-trigger" aria-haspopup="true">Esprit MIARADI <span class="nav-chevron" aria-hidden="true">⌄</span></a><div class="nav-dropdown-menu"><a href="a-propos.html#faq">FAQ</a></div></div>
-<a href="galerie.html">Galerie</a>
-<a href="index.html#contact">Contactez-nous</a>
-<a class="nav-cta" href="index.html#contact">Préparer mon voyage <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-</nav></div></header>
+  <div data-miaradi-navbar></div>
   <main id="main">
     <section class="hero about-page-hero" aria-labelledby="about-page-title">
       <img class="hero-image" data-about-image="heroImage" data-about-alt="heroImageAlt" src="https://commons.wikimedia.org/wiki/Special:FilePath/Walking_the_Avenue_of_the_Baobabs.jpg?width=1800" alt="Allée des baobabs à Madagascar">
@@ -236,17 +230,4 @@
 (async()=>{try{const response=await fetch('backend/public/api/about-settings.php',{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)return;const payload=await response.json();const data=payload.data||{};document.querySelectorAll('[data-about-key]').forEach(node=>{const key=node.dataset.aboutKey;if(typeof data[key]==='string')node.textContent=data[key];});document.querySelectorAll('[data-about-image]').forEach(img=>{const key=img.dataset.aboutImage;const altKey=img.dataset.aboutAlt;if(typeof data[key]==='string'&&data[key])img.src=data[key];if(typeof data[altKey]==='string')img.alt=data[altKey];});document.querySelectorAll('[data-about-href]').forEach(node=>{const key=node.dataset.aboutHref;if(typeof data[key]==='string'&&data[key])node.href=data[key];});document.querySelectorAll('[data-about-meta]').forEach(node=>{const key=node.dataset.aboutMeta;if(typeof data[key]==='string'){if(node.tagName==='META')node.content=data[key];else node.textContent=data[key];}});}catch(error){console.warn('Le contenu À propos n’a pas pu être actualisé.',error);}})();
 </script>
 <script>const footerYear = document.getElementById("year"); if (footerYear) footerYear.textContent = new Date().getFullYear();</script>
-<script data-global-nav-toggle>
-document.addEventListener("DOMContentLoaded",function(){
- const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector("#primary-nav");
- if(!toggle||!nav)return;
- toggle.addEventListener("click",function(){
-  const open=toggle.getAttribute("aria-expanded")!=="true";
-  toggle.setAttribute("aria-expanded",String(open));
-  nav.classList.toggle("is-open",open);
-  toggle.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");
- });
- nav.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){toggle.setAttribute("aria-expanded","false");nav.classList.remove("is-open");});});
-});
-</script>
 </body></html>
