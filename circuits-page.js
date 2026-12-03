@@ -11,6 +11,25 @@
   const featuredPrev = document.getElementById('featured-prev');
   const featuredNext = document.getElementById('featured-next');
   const mapElement = document.getElementById('catalogue-map');
+  const periodButton = document.querySelector('.period-filter-button');
+  const periodMenu = document.getElementById('catalogue-period-menu');
+  const periodButtonLabel = document.querySelector('.period-filter-label');
+  const monthLabels = {all:'Période',janvier:'Janvier',fevrier:'Février',mars:'Mars',avril:'Avril',mai:'Mai',juin:'Juin',juillet:'Juillet',aout:'Août',septembre:'Septembre',octobre:'Octobre',novembre:'Novembre',decembre:'Décembre'};
+  const monthAliases = {janvier:['janvier','january','januar'],fevrier:['février','fevrier','february','february'],mars:['mars','march'],avril:['avril','april'],mai:['mai','may'],juin:['juin','june'],juillet:['juillet','july'],aout:['août','aout','august'],septembre:['septembre','september'],octobre:['octobre','october'],novembre:['novembre','november'],decembre:['décembre','decembre','december']};
+  function syncPeriodMenu(){
+    if(!periodFilter || !periodButton || !periodMenu) return;
+    const value=periodFilter.value || 'all';
+    if(periodButtonLabel) periodButtonLabel.textContent=monthLabels[value] || 'Période';
+    periodMenu.querySelectorAll('[data-period]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.period===value)));
+  }
+  function closePeriodMenu(){if(periodMenu && periodButton){periodMenu.hidden=true;periodButton.setAttribute('aria-expanded','false')}}
+  if(periodButton && periodMenu && periodFilter){
+    periodButton.addEventListener('click',()=>{const open=periodMenu.hidden;periodMenu.hidden=!open;periodButton.setAttribute('aria-expanded',String(open));});
+    periodMenu.querySelectorAll('[data-period]').forEach(button=>button.addEventListener('click',()=>{periodFilter.value=button.dataset.period;syncPeriodMenu();closePeriodMenu();render();}));
+    document.addEventListener('click',event=>{if(!event.target.closest('.period-filter-wrap'))closePeriodMenu()});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')closePeriodMenu()});
+    syncPeriodMenu();
+  }
   let circuits = [];
   let map = null;
   let markerLayer = null;
@@ -235,9 +254,7 @@
       if (selectedPeriod !== 'all') {
         const rawPeriod = c.period ?? c.travelPeriod ?? c.bestPeriod ?? c.recommendedPeriod ?? '';
         const periodText = (Array.isArray(rawPeriod) ? rawPeriod.join(' ') : String(rawPeriod)).toLocaleLowerCase('fr');
-        const periodAliases = selectedPeriod === 'dry'
-          ? ['dry','saison sèche','saison seche','mai-octobre','mai à octobre','mai a octobre']
-          : ['wet','saison humide','saison des pluies','novembre-avril','novembre à avril'];
+        const periodAliases = monthAliases[selectedPeriod] || (selectedPeriod === 'dry' ? ['dry','saison sèche','saison seche','mai-octobre','mai à octobre','mai a octobre'] : selectedPeriod === 'wet' ? ['wet','saison humide','saison des pluies','novembre-avril','novembre à avril'] : []);
         // Le catalogue public ne fournit pas encore de période conseillée par circuit.
         // Ne pas exclure arbitrairement un circuit tant que cette donnée n'est pas renseignée.
         if (periodText && !periodAliases.some(alias => periodText.includes(alias))) return false;
@@ -525,8 +542,8 @@
       if(period!=='all') {
         const rawPeriod = c.period ?? c.travelPeriod ?? c.bestPeriod ?? c.recommendedPeriod ?? '';
         const periodText = (Array.isArray(rawPeriod) ? rawPeriod.join(' ') : String(rawPeriod)).toLocaleLowerCase('fr');
-        const aliases = period==='dry' ? ['dry','saison sèche','saison seche','mai-octobre','mai à octobre','mai a octobre'] : ['wet','saison humide','saison des pluies','novembre-avril','novembre à avril'];
-        if(periodText && !aliases.some(alias=>periodText.includes(alias))) return false;
+        const aliases = monthAliases[period] || (period==='dry' ? ['dry','saison sèche','saison seche','mai-octobre','mai à octobre','mai a octobre'] : period==='wet' ? ['wet','saison humide','saison des pluies','novembre-avril','novembre à avril'] : []);
+        if(periodText && aliases.length && !aliases.some(alias=>periodText.includes(alias))) return false;
       }
       return true;
     });
@@ -555,7 +572,7 @@
 
     if(window.lucide) window.lucide.createIcons();
   }
-  [regionFilter,themeFilter,durationFilter,periodFilter].filter(Boolean).forEach(select=>select.addEventListener('change',render));
+  [regionFilter,themeFilter,durationFilter,periodFilter].filter(Boolean).forEach(select=>select.addEventListener('change',()=>{if(select===periodFilter)syncPeriodMenu();render()}));
   fetch('backend/public/api/circuits.php?lang=fr',{headers:{Accept:'application/json'},cache:'no-store'})
     .then(response=>{if(!response.ok)throw new Error('Le catalogue est momentanément indisponible.');return response.json();})
     .then(payload=>{
