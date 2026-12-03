@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#FBF8F5"><title>MIARADI-TRAVEL — Madagascar, autrement</title>
 <link rel="preconnect" href="https://commons.wikimedia.org"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="site.css?v=20261202-whatsapp-touch-expand">
-  <script src="https://unpkg.com/lucide@latest" defer></script><script src="icons.js" defer></script><script src="script.js?v=20261203-navbar-click-fix" defer></script><script src="circuit-pages.js" defer></script><script src="floating-contact.js?v=20261203-touch-expand-25s" defer></script><script src="footer-partners.js" defer></script><script src="public-site-settings.js?v=20261201-language-fix" defer></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script><script src="icons.js" defer></script><script src="script.js?v=20261203-navbar-click-fix" defer></script><script src="circuit-pages.js" defer></script><script src="floating-contact.js?v=20261203-touch-expand-25s" defer></script><script src="footer-partners.js" defer></script><script src="public-site-settings.js?v=20261203-hero-fallback" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" href="assets/miaradi-logo.png">
 <link rel="stylesheet" href="navbar.css?v=20261203-navbar-click-fix">
 
@@ -159,7 +159,7 @@
   const setLabel=(selector,value)=>{const el=$(selector);if(!el||typeof value!=='string')return;[...el.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).forEach(n=>n.remove());el.insertBefore(document.createTextNode(value+' '),el.firstChild);};
   const setLabelAfterChildren=(selector,value)=>{const el=$(selector);if(!el||typeof value!=='string')return;[...el.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).forEach(n=>n.remove());el.append(document.createTextNode(value));};
   const setSplit=(selector,main,accent)=>{const el=$(selector);if(!el)return;el.replaceChildren(document.createTextNode(main+' '));const em=document.createElement('em');em.textContent=accent;el.append(em);};
-  const setImage=(selector,url,alt)=>{const el=$(selector);if(!el)return;if(typeof url==='string'&&url)el.src=url;if(typeof alt==='string')el.alt=alt;};
+  const setImage=(selector,url,alt)=>{const el=$(selector);if(!el)return;if(typeof alt==='string')el.alt=alt;if(typeof url==='string'&&url){el.onerror=null;if(selector.startsWith('.hero-slide')){el.dataset.fallbackApplied='false';el.onerror=()=>{if(el.dataset.fallbackApplied==='true')return;el.dataset.fallbackApplied='true';el.onerror=null;el.src=new URL('assets/images/circuits/majunga.jpg',document.baseURI).href;};}el.src=url;}};
   const apply=d=>{
     const nav=[['.primary-nav a[href="#circuits"]','navCircuits'],['.primary-nav a[href^="a-propos.html#about-story"]','navAbout'],['.primary-nav a[href="galerie.html"]','navGallery'],['.primary-nav a[href="#contact"]','navContact'],['.primary-nav .nav-cta','navQuote']];
     nav.forEach(([s,k])=>setLabel(s,d[k]));
