@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<script src="navbar.js?v=20261203-shared" defer></script>
+<script src="navbar.js?v=20261203-single-navbar-contact-label" defer></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Découvrez Madagascar avec MIARADI-TRAVEL : voyages sur mesure, rencontres locales et circuits authentiques. Demandez votre devis personnalisé.">
 <meta name="theme-color" content="#FBF8F5"><title>MIARADI-TRAVEL — Madagascar, autrement</title>
@@ -161,8 +161,7 @@
   const setSplit=(selector,main,accent)=>{const el=$(selector);if(!el)return;el.replaceChildren(document.createTextNode(main+' '));const em=document.createElement('em');em.textContent=accent;el.append(em);};
   const setImage=(selector,url,alt)=>{const el=$(selector);if(!el)return;if(typeof alt==='string')el.alt=alt;if(typeof url==='string'&&url){el.onerror=null;if(selector.startsWith('.hero-slide')){el.dataset.fallbackApplied='false';el.onerror=()=>{if(el.dataset.fallbackApplied==='true')return;el.dataset.fallbackApplied='true';el.onerror=null;el.src=new URL('assets/images/circuits/majunga.jpg',document.baseURI).href;};}el.src=url;}};
   const apply=d=>{
-    const nav=[['.primary-nav a[href="#circuits"]','navCircuits'],['.primary-nav a[href^="a-propos.html#about-story"]','navAbout'],['.primary-nav a[href="galerie.html"]','navGallery'],['.primary-nav a[href="#contact"]','navContact'],['.primary-nav .nav-cta','navQuote']];
-    nav.forEach(([s,k])=>setLabel(s,d[k]));
+    // Navigation labels are owned by navbar.js and must stay identical across every page.
     setLabelAfterChildren('.hero-location',d.heroLocation);
     const heroTitle=$('#hero-title');if(heroTitle){heroTitle.replaceChildren(document.createTextNode(d.heroTitle||''),document.createElement('br'),document.createTextNode(d.heroTitleLine2||''));}
     setText('.hero-copy',d.heroCopy);
