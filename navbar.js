@@ -9,6 +9,7 @@
   const home = base + "index.html";
   const circuits = base + "circuits.html";
   const about = base + "a-propos.html";
+  const faq = base + "faq.html";
   const gallery = base + "galerie.html";
   const path = window.location.pathname.toLowerCase();
   const isHome = !backendPublic && (path.endsWith("/") || path.endsWith("/index.html"));
@@ -32,7 +33,7 @@
             <a href="${about}#about-story" class="nav-dropdown-trigger" ${isAbout ? 'aria-current="page"' : ""} aria-haspopup="true" aria-expanded="false">
               Esprit MIARADI <span class="nav-chevron" aria-hidden="true">⌄</span>
             </a>
-            <div class="nav-dropdown-menu"><a href="${about}#faq">FAQ</a></div>
+            <div class="nav-dropdown-menu"><a href="${faq}">FAQ</a></div>
           </div>
           <a href="${gallery}" ${isGallery ? 'aria-current="page"' : ""}>Galerie</a>
           <a href="${contact}">Contactez-nous</a>
