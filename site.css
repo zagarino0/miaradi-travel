@@ -9499,3 +9499,29 @@ html body.page-circuits-phares footer{
     font-size: clamp(1.9rem, 8.5vw, 2.45rem);
   }
 }
+
+
+/* Alignement strict des bannières Esprit MIARADI et FAQ sur le catalogue. */
+html body .hero.about-page-hero,
+html body .hero.about-page-hero.faq-page-hero {
+  height: 480px !important;
+  min-height: 480px !important;
+  max-height: 480px !important;
+  margin-top: 0 !important;
+  padding-block: 0 !important;
+}
+html body .hero.about-page-hero > .hero-content {
+  padding-block: clamp(30px, 5vw, 64px) !important;
+}
+@media (max-width: 760px) {
+  html body .hero.about-page-hero,
+  html body .hero.about-page-hero.faq-page-hero {
+    height: 460px !important;
+    min-height: 460px !important;
+    max-height: 460px !important;
+    margin-top: 8px !important;
+  }
+  html body .hero.about-page-hero > .hero-content {
+    padding-block: 28px !important;
+  }
+}
