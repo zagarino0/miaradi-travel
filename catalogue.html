@@ -569,6 +569,87 @@
   }
 }
 
+
+/* Finition catalogue : titres d'envies sur une ligne et compteur au-dessus des filtres mobile */
+.travel-moods-grid .travel-mood-name{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+@media(max-width:600px){
+  .catalogue-tools{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:7px!important;
+    flex-wrap:nowrap!important;
+  }
+  .catalogue-tools .catalogue-count{
+    order:0!important;
+    align-self:flex-end!important;
+    flex:none!important;
+    width:auto!important;
+    max-width:100%!important;
+    margin:0!important;
+    text-align:right!important;
+    white-space:nowrap!important;
+    font-size:10px!important;
+    line-height:1.2!important;
+  }
+  .catalogue-tools>.catalogue-filters{
+    order:1!important;
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:5px!important;
+    flex:none!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  .catalogue-filters>label,
+  .catalogue-filters .period-filter-wrap,
+  .catalogue-filters .catalogue-filter-custom{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  .catalogue-filters .catalogue-filter-trigger,
+  .catalogue-filters .period-filter-button{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:36px!important;
+    min-height:36px!important;
+    padding:0 5px!important;
+    gap:4px!important;
+    overflow:hidden!important;
+    font-size:10px!important;
+  }
+  .catalogue-filters .filter-trigger-label,
+  .catalogue-filters .period-filter-label{
+    display:block!important;
+    min-width:0!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+    white-space:nowrap!important;
+  }
+  .catalogue-filters .filter-trigger-icon,
+  .catalogue-filters .period-filter-button>svg:first-child{
+    width:12px!important;height:12px!important;flex:0 0 12px!important;
+  }
+  .catalogue-filters .filter-trigger-chevron,
+  .catalogue-filters .period-chevron{
+    width:9px!important;height:9px!important;flex:0 0 9px!important;margin-left:auto!important;
+  }
+  .catalogue-filters .catalogue-filter-menu,
+  .catalogue-filters .period-filter-menu{
+    min-width:180px!important;
+    max-width:calc(100vw - 24px)!important;
+  }
+}
+
 </style>
 
 </head>
