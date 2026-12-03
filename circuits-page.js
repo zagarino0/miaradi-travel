@@ -199,7 +199,15 @@
     menu.hidden = true;
     function refresh() {
       const selected = select.options[select.selectedIndex];
-      trigger.querySelector('.filter-trigger-label').textContent = selected ? selected.textContent : '';
+      const defaultLabels = {
+        'catalogue-region': 'Région',
+        'catalogue-theme': 'Thématique',
+        'catalogue-duration': 'Durée'
+      };
+      const labelText = select.value === 'all'
+        ? (defaultLabels[select.id] || (selected ? selected.textContent : ''))
+        : (selected ? selected.textContent : '');
+      trigger.querySelector('.filter-trigger-label').textContent = labelText;
       menu.querySelectorAll('button[data-value]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.value === select.value)));
     }
     function rebuild() {
