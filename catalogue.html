@@ -494,6 +494,81 @@
     padding-right: 7px !important;
   }
 }
+
+/* Alignement des intitulés d'envies sur une seule ligne + filtres adaptés au mobile */
+.travel-moods-grid .travel-mood-name{
+  display:block;
+  width:100%;
+  min-width:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+@media(max-width:600px){
+  .travel-moods-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .travel-moods-grid .travel-mood{min-width:0}
+  .catalogue-tools{display:flex!important;align-items:flex-start!important;gap:7px!important;flex-wrap:nowrap!important}
+  .catalogue-tools>.catalogue-filters{
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:5px!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    width:100%!important;
+  }
+  .catalogue-filters>label,
+  .catalogue-filters .period-filter-wrap{
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  .catalogue-filters .catalogue-filter-trigger,
+  .catalogue-filters .period-filter-button{
+    display:flex!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    min-height:36px!important;
+    height:36px!important;
+    padding:0 5px!important;
+    gap:4px!important;
+    overflow:hidden!important;
+    white-space:nowrap!important;
+    font-size:10px!important;
+  }
+  .catalogue-filters .catalogue-filter-trigger>span:not(.filter-trigger-icon):not(.filter-trigger-chevron),
+  .catalogue-filters .period-filter-label{
+    display:block!important;
+    min-width:0!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+    white-space:nowrap!important;
+  }
+  .catalogue-filters .catalogue-filter-trigger .filter-trigger-icon,
+  .catalogue-filters .period-filter-button>svg:first-child{
+    width:12px!important;
+    height:12px!important;
+    flex:0 0 12px!important;
+  }
+  .catalogue-filters .filter-trigger-chevron,
+  .catalogue-filters .period-chevron{width:10px!important;height:10px!important;flex:0 0 10px!important}
+  .catalogue-tools .catalogue-count{
+    flex:0 0 42px!important;
+    width:42px!important;
+    max-width:42px!important;
+    margin:0!important;
+    font-size:9px!important;
+    line-height:1.25!important;
+    text-align:right!important;
+  }
+  .catalogue-filters .catalogue-filter-menu,
+  .catalogue-filters .period-filter-menu{
+    min-width:190px!important;
+    max-width:calc(100vw - 24px)!important;
+  }
+}
+
 </style>
 
 </head>
