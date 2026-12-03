@@ -2,8 +2,8 @@
   const grid = document.getElementById('catalogue-grid');
   const count = document.getElementById('catalogue-count');
   const regionFilter = document.getElementById('catalogue-region');
-  const themeFilter = document.getElementById('catalogue-theme');
   const durationFilter = document.getElementById('catalogue-duration');
+  const periodFilter = document.getElementById('catalogue-period');
   const mapCount = document.getElementById('catalogue-map-count');
   const featuredTrack = document.getElementById('featured-circuits-track');
   const featuredDots = document.getElementById('featured-dots');
@@ -220,15 +220,25 @@
     }
     // Les filtres s'appliquent aussi aux circuits phares.
     const selectedRegion = regionFilter?.value || 'all';
-    const selectedTheme = themeFilter?.value || 'all';
     const selectedDuration = durationFilter?.value || 'all';
+    const selectedPeriod = periodFilter?.value || 'all';
     const matching = circuits.filter(c => {
       if (selectedRegion !== 'all' && zoneForRegion(normal(c.region) || 'Madagascar') !== selectedRegion) return false;
-      if (selectedTheme !== 'all' && normal(c.theme) !== selectedTheme) return false;
       const days = Number(c.duration?.max || c.duration?.min || 0);
-      if (selectedDuration === 'short' && (!days || days > 5)) return false;
-      if (selectedDuration === 'medium' && (days < 6 || days > 10)) return false;
-      if (selectedDuration === 'long' && days < 11) return false;
+      if (selectedDuration === 'short' && (!days || days > 7)) return false;
+      if (selectedDuration === 'medium' && (days < 8 || days > 14)) return false;
+      if (selectedDuration === 'long' && (days < 15 || days > 21)) return false;
+      if (selectedDuration === 'extended' && days < 22) return false;
+      if (selectedPeriod !== 'all') {
+        const rawPeriod = c.period ?? c.travelPeriod ?? c.bestPeriod ?? c.recommendedPeriod ?? '';
+        const periodText = (Array.isArray(rawPeriod) ? rawPeriod.join(' ') : String(rawPeriod)).toLocaleLowerCase('fr');
+        const periodAliases = selectedPeriod === 'dry'
+          ? ['dry','saison sèche','saison seche','mai-octobre','mai à octobre','mai a octobre']
+          : ['wet','saison humide','saison des pluies','novembre-avril','novembre à avril'];
+        // Le catalogue public ne fournit pas encore de période conseillée par circuit.
+        // Ne pas exclure arbitrairement un circuit tant que cette donnée n'est pas renseignée.
+        if (periodText && !periodAliases.some(alias => periodText.includes(alias))) return false;
+      }
       return true;
     });
     const ranked = [...matching].sort((a,b) =>
@@ -499,15 +509,21 @@
     });
   }
   function render() {
-    if (!regionFilter || !themeFilter || !durationFilter) return;
-    const region = regionFilter.value, theme = themeFilter.value, duration = durationFilter.value;
+    if (!regionFilter || !durationFilter || !periodFilter) return;
+    const region = regionFilter.value, duration = durationFilter.value, period = periodFilter.value;
     const filtered = circuits.filter(c => {
       if(region!=='all' && zoneForRegion(normal(c.region) || 'Madagascar')!==region) return false;
-      if(theme!=='all' && normal(c.theme)!==theme) return false;
       const days = Number(c.duration?.max || c.duration?.min || 0);
-      if(duration==='short' && (!days || days>5)) return false;
-      if(duration==='medium' && (days<6 || days>10)) return false;
-      if(duration==='long' && days<11) return false;
+      if(duration==='short' && (!days || days>7)) return false;
+      if(duration==='medium' && (days<8 || days>14)) return false;
+      if(duration==='long' && (days<15 || days>21)) return false;
+      if(duration==='extended' && days<22) return false;
+      if(period!=='all') {
+        const rawPeriod = c.period ?? c.travelPeriod ?? c.bestPeriod ?? c.recommendedPeriod ?? '';
+        const periodText = (Array.isArray(rawPeriod) ? rawPeriod.join(' ') : String(rawPeriod)).toLocaleLowerCase('fr');
+        const aliases = period==='dry' ? ['dry','saison sèche','saison seche','mai-octobre','mai à octobre','mai a octobre'] : ['wet','saison humide','saison des pluies','novembre-avril','novembre à avril'];
+        if(periodText && !aliases.some(alias=>periodText.includes(alias))) return false;
+      }
       return true;
     });
     if (count) count.textContent = filtered.length + (filtered.length>1 ? ' circuits disponibles' : ' circuit disponible');
@@ -535,7 +551,7 @@
 
     if(window.lucide) window.lucide.createIcons();
   }
-  [regionFilter,themeFilter,durationFilter].filter(Boolean).forEach(select=>select.addEventListener('change',render));
+  [regionFilter,durationFilter,periodFilter].filter(Boolean).forEach(select=>select.addEventListener('change',render));
   fetch('backend/public/api/circuits.php?lang=fr',{headers:{Accept:'application/json'},cache:'no-store'})
     .then(response=>{if(!response.ok)throw new Error('Le catalogue est momentanément indisponible.');return response.json();})
     .then(payload=>{
@@ -543,7 +559,6 @@
       circuits=payload.data;
       renderFeatured();
       fillFilter(regionFilter,zones.map(zone=>zone.name),'Toutes les zones');
-      fillFilter(themeFilter,[...new Set(circuits.map(c=>normal(c.theme)).filter(Boolean))],'Toutes les thématiques');
       render();
       renderMap(circuits);
     })
