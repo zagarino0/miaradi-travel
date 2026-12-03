@@ -69,6 +69,86 @@
     values.sort((a,b)=>a.localeCompare(b,'fr')).forEach(value => select.add(new Option(value, value)));
     if ([...select.options].some(option=>option.value===old)) select.value=old;
   }
+
+  function enhanceFilterDropdown(select, iconName, counts) {
+    if (!select || select.dataset.customized === '1') return;
+    const label = select.closest('label');
+    if (!label) return;
+    select.classList.add('filter-native-select');
+    select.dataset.customized = '1';
+    const wrap = document.createElement('div');
+    wrap.className = 'catalogue-filter-custom';
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'catalogue-filter-trigger';
+    trigger.setAttribute('aria-haspopup', 'true');
+    trigger.setAttribute('aria-expanded', 'false');
+    const paths = {
+      pin: '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+      theme: '<path d="M12 3 4 7v5c0 5 8 9 8 9s8-4 8-9V7l-8-4Z"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+    };
+    trigger.innerHTML = '<svg class="filter-trigger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[iconName] || paths.theme) + '</svg><span class="filter-trigger-label"></span><svg class="filter-trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>';
+    const menu = document.createElement('div');
+    menu.className = 'catalogue-filter-menu';
+    menu.hidden = true;
+    function refresh() {
+      const selected = select.options[select.selectedIndex];
+      trigger.querySelector('.filter-trigger-label').textContent = selected ? selected.textContent : '';
+      menu.querySelectorAll('button[data-value]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.value === select.value)));
+    }
+    function rebuild() {
+      menu.replaceChildren();
+      [...select.options].forEach(option => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.dataset.value = option.value;
+        item.setAttribute('aria-pressed', String(option.value === select.value));
+        const name = document.createElement('span');
+        name.textContent = option.textContent;
+        item.appendChild(name);
+        if (counts && option.value !== 'all') {
+          const number = document.createElement('span');
+          number.className = 'filter-option-count';
+          number.textContent = String(counts[option.value] || 0);
+          item.appendChild(number);
+        }
+        item.addEventListener('click', () => {
+          select.value = option.value;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          refresh();
+          menu.hidden = true;
+          trigger.setAttribute('aria-expanded', 'false');
+        });
+        menu.appendChild(item);
+      });
+      refresh();
+    }
+    trigger.addEventListener('click', () => {
+      const opening = menu.hidden;
+      document.querySelectorAll('.catalogue-filter-menu, .period-filter-menu').forEach(other => { if (other !== menu) other.hidden = true; });
+      document.querySelectorAll('.catalogue-filter-trigger, .period-filter-button').forEach(other => { if (other !== trigger) other.setAttribute('aria-expanded', 'false'); });
+      menu.hidden = !opening;
+      trigger.setAttribute('aria-expanded', String(opening));
+    });
+    label.insertBefore(wrap, select);
+    wrap.append(trigger, menu);
+    label.appendChild(select);
+    select.addEventListener('change', refresh);
+    rebuild();
+  }
+  document.addEventListener('click', event => {
+    if (event.target.closest('.catalogue-filter-custom, .period-filter-wrap')) return;
+    document.querySelectorAll('.catalogue-filter-menu, .period-filter-menu').forEach(menu => { menu.hidden = true; });
+    document.querySelectorAll('.catalogue-filter-trigger, .period-filter-button').forEach(button => button.setAttribute('aria-expanded', 'false'));
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      document.querySelectorAll('.catalogue-filter-menu, .period-filter-menu').forEach(menu => { menu.hidden = true; });
+      document.querySelectorAll('.catalogue-filter-trigger, .period-filter-button').forEach(button => button.setAttribute('aria-expanded', 'false'));
+    }
+  });
+
   function initMap() {
     if (!mapElement || !window.L || map) return;
     map = L.map(mapElement, {
@@ -581,6 +661,11 @@
       renderFeatured();
       fillFilter(regionFilter,zones.map(zone=>zone.name),'Toutes les régions');
       fillFilter(themeFilter,[...new Set(circuits.map(c=>normal(c.theme)).filter(Boolean))],'Toutes les thématiques');
+      const regionCounts = {};
+      circuits.forEach(c => { const zone = zoneForRegion(normal(c.region) || 'Madagascar'); if (zone) regionCounts[zone] = (regionCounts[zone] || 0) + 1; });
+      enhanceFilterDropdown(regionFilter, 'pin', regionCounts);
+      enhanceFilterDropdown(themeFilter, 'theme');
+      enhanceFilterDropdown(durationFilter, 'clock');
       render();
       renderMap(circuits);
     })
