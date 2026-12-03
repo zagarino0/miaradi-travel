@@ -112,7 +112,7 @@ html{scroll-behavior:smooth;scrollbar-width:none!important;-ms-overflow-style:no
 @media(max-width:1000px){.itinerary-shell{grid-template-columns:minmax(0,1fr);gap:24px}.circuit-map-sidebar{position:relative;top:auto;grid-row:1}.itinerary-main{grid-row:2}.circuit-map{height:min(62vh,620px);min-height:420px}.itinerary{padding-top:22px}}
 @media(max-width:600px){.itinerary{padding:20px 18px 48px}.circuit-map{height:440px;min-height:0}}
 </style>
-<link rel="stylesheet" href="../../navbar.css?v=20261203-shared">
+<link rel="stylesheet" href="../../navbar.css?v=20261203-navbar-click-fix">
 
 </head><body>
 <a class="skip-link" href="#main">Aller au contenu</a>
