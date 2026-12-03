@@ -29,7 +29,6 @@ $intro = $page ? ((string)($page['intro_fr'] ?: $page['summary_fr'])) : 'Cette p
 .header-inner{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:30px}
 .brand{display:inline-flex;align-items:center;flex-shrink:0;text-decoration:none}
 .brand-logo{width:min(250px,25vw);height:auto;max-height:68px;object-fit:contain;object-position:left center}
-.brand-travel{display:inline-block;margin-left:3px;color:var(--red);font-size:clamp(11px,1.05vw,15px);font-weight:800;letter-spacing:.035em;line-height:1;white-space:nowrap;align-self:center}
 .primary-nav{display:flex;align-items:center;gap:clamp(16px,2.7vw,34px);font-size:13px;font-weight:600}
 .primary-nav>a:not(.nav-cta),.nav-dropdown-trigger{color:var(--ink);text-decoration:none}
 .primary-nav>a:not(.nav-cta):hover,.nav-dropdown-trigger:hover{color:var(--red)}
@@ -46,7 +45,7 @@ $intro = $page ? ((string)($page['intro_fr'] ?: $page['summary_fr'])) : 'Cette p
 .nav-dropdown-menu a{display:block;padding:11px 13px;color:var(--ink);text-decoration:none;font-size:13px}
 .nav-dropdown-menu a:hover{color:var(--red);background:#fbf8f5}
 @media(max-width:900px){.container{width:calc(100% - 40px)}.header-inner{min-height:74px}.brand-logo{width:180px;max-height:58px}.menu-toggle{display:block}.primary-nav{position:fixed;inset:74px 0 auto;display:none;align-items:stretch;gap:0;padding:12px 20px 24px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 20px 25px #14100e14;z-index:550}.primary-nav.is-open{display:flex;flex-direction:column}.primary-nav>a,.primary-nav>.nav-dropdown{padding:14px 4px;border-bottom:1px solid var(--line)}.primary-nav .nav-cta{margin-top:12px;padding:14px}.nav-dropdown{display:block;width:100%}.nav-dropdown-trigger{display:flex;width:100%;justify-content:space-between}.nav-dropdown-menu{position:static;display:none;min-width:0;opacity:1;visibility:visible;pointer-events:auto;transform:none;box-shadow:none;border:0;border-radius:0;background:transparent;padding:0 0 8px 12px}.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu,.nav-dropdown.is-open .nav-dropdown-menu{display:block}.nav-dropdown-menu a{white-space:normal}}
-@media(max-width:380px){.container{width:calc(100% - 28px)}.brand-logo{width:145px}.brand-travel{font-size:10px}}
+@media(max-width:380px){.container{width:calc(100% - 28px)}.brand-logo{width:145px}}
 html{scroll-behavior:smooth;scrollbar-width:none!important;-ms-overflow-style:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "DM Sans",Inter,system-ui,sans-serif}.nav{height:82px;background:#fffaf8;border-bottom:1px solid #eee5e0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,82px);gap:20px}.nav-brand{display:inline-flex;align-items:center;gap:3px;flex-shrink:0}.logo{width:125px;max-height:55px;object-fit:contain}.nav-brand-travel{color:var(--red);font-size:14px;font-weight:800;letter-spacing:.035em;white-space:nowrap}.nav-links{display:flex;align-items:center;gap:clamp(15px,3vw,38px)}.nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:650}.cta{background:var(--red)!important;color:#fff!important;padding:13px 21px;border-radius:30px}.hero{min-height:590px;display:flex;align-items:center;position:relative;background:#30251f;color:#fff;overflow:hidden}.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,16,15,.78),rgba(20,16,15,.2)),linear-gradient(0deg,rgba(20,16,15,.34),transparent 65%)}.hero-content{position:relative;z-index:1;max-width:1200px;width:100%;margin:auto;padding:80px 7vw}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#f1c6b8;font-weight:800}.hero h1{font-size:clamp(46px,7vw,94px);line-height:.99;letter-spacing:-.055em;max-width:1000px;margin:20px 0}.hero h1 em{font-family:Georgia,serif;font-weight:400;color:var(--peach)}.hero p{font-size:clamp(17px,1.7vw,22px);max-width:700px;color:#f4eeeb}.chips{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.chip{border:1px solid #ffffff80;border-radius:30px;padding:7px 14px;font-size:13px}.intro{max-width:1400px;margin:auto;padding:42px 4vw 8px;font-size:18px;color:#655d58}.intro p{max-width:900px;margin-bottom:0}
 .itinerary-top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,3.2vw,54px);align-items:start;margin-bottom:12px}
 .itinerary-top .section-head{margin:0;align-self:start;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;width:100%;min-width:0;padding-top:0}
@@ -114,7 +113,7 @@ html{scroll-behavior:smooth;scrollbar-width:none!important;-ms-overflow-style:no
 </style></head><body>
 <a class="skip-link" href="#main">Aller au contenu</a>
 <header class="site-header" id="top"><div class="container header-inner">
-<a class="brand" href="../../index.html#top" aria-label="MIARADI-TRAVEL, accueil"><img class="brand-logo" src="../../assets/miaradi-logo.png" alt="MIARADI — Tour Operator Madagascar"><span class="brand-travel">-TRAVEL</span></a>
+<a class="brand" href="../../index.html#top" aria-label="MIARADI-TRAVEL, accueil"><img class="brand-logo" src="../../assets/miaradi-logo.png" alt="MIARADI — Tour Operator Madagascar"></a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
 <nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
 <a href="../../circuits.html">Nos circuits</a>
@@ -503,7 +502,7 @@ document.querySelectorAll('[data-gallery]').forEach((gallery, galleryIndex) => {
   modal.addEventListener('transitionend', () => {});
 })();
 </script>
-<?php endif; ?><script src="../../auto-translate.js?v=20261201" defer data-auto-translate data-endpoint="api/translate.php"></script>
+<?php endif; ?>
 <script data-global-nav-toggle>
 document.addEventListener("DOMContentLoaded",function(){
  const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector("#primary-nav");
