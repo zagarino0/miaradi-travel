@@ -558,7 +558,7 @@
       if(!Array.isArray(payload.data))throw new Error(payload.error?.message || 'Impossible de charger les circuits.');
       circuits=payload.data;
       renderFeatured();
-      fillFilter(regionFilter,zones.map(zone=>zone.name),'Toutes les zones');
+      fillFilter(regionFilter,zones.map(zone=>zone.name),'Toutes les régions');
       render();
       renderMap(circuits);
     })
