@@ -395,6 +395,34 @@
 @media(max-width:1100px){.travel-moods-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.travel-moods{margin-bottom:16px;padding-bottom:16px}.travel-moods-heading{align-items:flex-start}.travel-moods-title{font-size:18px}.travel-moods-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.travel-mood{min-height:76px;padding:9px 10px;border-radius:13px}.travel-mood-icon{font-size:19px}.travel-mood-name{font-size:12.5px}}
 
+/* Ajustements compacts des cartes d'envies selon la maquette */
+.travel-moods-hint{display:none!important}
+.travel-moods-grid .travel-mood{
+  position:relative;
+  min-height:68px!important;
+  height:68px;
+  padding:9px 34px 9px 12px!important;
+  gap:3px!important;
+  justify-content:center;
+  border-radius:14px;
+  box-sizing:border-box;
+}
+.travel-moods-grid .travel-mood-icon{font-size:19px;line-height:1}
+.travel-moods-grid .travel-mood-name{font-size:12px;line-height:1.15}
+.travel-moods-grid .travel-mood-count{
+  position:absolute;
+  top:9px;
+  right:10px;
+  min-width:12px;
+  text-align:right;
+  font-size:10px;
+  line-height:1.2;
+}
+@media(max-width:600px){
+  .travel-moods-grid .travel-mood{height:68px;min-height:68px!important;padding:8px 27px 8px 9px!important}
+  .travel-moods-grid .travel-mood-count{top:8px;right:8px}
+}
+
 </style>
 
 <link rel="stylesheet" href="navbar.css?v=20261203-navbar-click-fix">
