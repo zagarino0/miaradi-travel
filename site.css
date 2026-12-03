@@ -9399,9 +9399,9 @@ html body.page-circuits-phares footer{
 }
 
 
-/* MIARADI — hero compact de la page Esprit MIARADI */
+/* MIARADI — même hauteur de bannière que le catalogue, sur Esprit MIARADI et FAQ */
 .about-page-hero {
-  min-height: 390px;
+  min-height: 460px;
   height: auto;
 }
 .about-page-hero .hero-content {
@@ -9421,7 +9421,7 @@ html body.page-circuits-phares footer{
 }
 @media (max-width: 700px) {
   .about-page-hero {
-    min-height: 390px;
+    min-height: 420px;
   }
   .about-page-hero .hero-content {
     width: calc(100% - 40px);
