@@ -24,7 +24,29 @@
   }
   function closePeriodMenu(){if(periodMenu && periodButton){periodMenu.hidden=true;periodButton.setAttribute('aria-expanded','false')}}
   if(periodButton && periodMenu && periodFilter){
-    periodButton.addEventListener('click',()=>{const open=periodMenu.hidden;periodMenu.hidden=!open;periodButton.setAttribute('aria-expanded',String(open));});
+    periodButton.addEventListener('click',()=>{
+      const open=periodMenu.hidden;
+      periodMenu.hidden=!open;
+      periodButton.setAttribute('aria-expanded',String(open));
+      if(open && window.matchMedia('(max-width: 760px)').matches){
+        const rect=periodButton.getBoundingClientRect();
+        const width=Math.min(244,window.innerWidth-24);
+        const maxHeight=Math.min(Math.round(window.innerHeight*0.72),480);
+        const estimatedHeight=Math.min(390,maxHeight);
+        const left=Math.max(12,Math.min(rect.left,window.innerWidth-width-12));
+        const top=rect.bottom+6+estimatedHeight<=window.innerHeight-12
+          ? rect.bottom+6
+          : Math.max(12,Math.min(rect.top-estimatedHeight-6,window.innerHeight-maxHeight-12));
+        Object.assign(periodMenu.style,{position:'fixed',left:left+'px',top:top+'px',right:'auto',bottom:'auto',width:width+'px',maxHeight:maxHeight+'px',overflowY:'auto'});
+      } else {
+        periodMenu.style.position='';
+        periodMenu.style.left='';
+        periodMenu.style.top='';
+        periodMenu.style.width='';
+        periodMenu.style.maxHeight='';
+        periodMenu.style.overflowY='';
+      }
+    });
     periodMenu.querySelectorAll('[data-period]').forEach(button=>button.addEventListener('click',()=>{periodFilter.value=button.dataset.period;syncPeriodMenu();closePeriodMenu();render();}));
     document.addEventListener('click',event=>{if(!event.target.closest('.period-filter-wrap'))closePeriodMenu()});
     document.addEventListener('keydown',event=>{if(event.key==='Escape')closePeriodMenu()});
