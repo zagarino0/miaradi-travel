@@ -115,22 +115,8 @@ function setLanguage(language) {
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("year").textContent = String(new Date().getFullYear());
 
-  const menuToggle = document.querySelector(".menu-toggle");
-  const nav = document.querySelector(".primary-nav");
-  menuToggle?.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("is-open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.setAttribute("aria-label", isOpen ? "Fermer le menu" : "Ouvrir le menu");
-    document.body.classList.toggle("menu-open", isOpen);
-  });
-
-  nav?.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("is-open");
-      menuToggle?.setAttribute("aria-expanded", "false");
-      document.body.classList.remove("menu-open");
-    });
-  });
+  // The public navigation is controlled exclusively by navbar.js.
+  // Do not attach a second click handler here: two toggles cancel each other out.
 
   document.querySelector(".language-toggle")?.addEventListener("click", () => {
     setLanguage(currentLanguage === "fr" ? "en" : "fr");
