@@ -360,6 +360,24 @@
 .catalogue-filters .period-native-select{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;left:0;bottom:0}
 @media(max-width:760px){.catalogue-filters .catalogue-filter-trigger{min-height:42px;padding:0 7px;gap:5px;font-size:clamp(10px,2.7vw,12px)}.catalogue-filters .catalogue-filter-trigger .filter-trigger-icon{width:14px;height:14px;flex-basis:14px}}
 
+
+/* Les listes étaient coupées par l'ancien overflow horizontal des filtres. */
+.catalogue-tools{overflow:visible!important;isolation:isolate;z-index:500!important}
+.catalogue-tools>.catalogue-filters{position:relative!important;z-index:501!important;overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important}
+.catalogue-filters{overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important}
+.catalogue-filters>label{position:relative;z-index:1}
+.catalogue-filters>label:has(.catalogue-filter-trigger[aria-expanded="true"]),
+.catalogue-filters>label:has(.period-filter-button[aria-expanded="true"]){z-index:1000!important}
+.catalogue-filters .catalogue-filter-custom:has(.catalogue-filter-trigger[aria-expanded="true"]),
+.catalogue-filters .period-filter-wrap:has(.period-filter-button[aria-expanded="true"]){z-index:1001!important}
+.catalogue-filters .catalogue-filter-menu,
+.catalogue-filters .period-filter-menu{z-index:1002!important}
+@media(max-width:760px){
+ .catalogue-tools{overflow:visible!important}
+ .catalogue-tools>.catalogue-filters{overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important}
+ .catalogue-filters{overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important}
+}
+
 </style>
 
 <link rel="stylesheet" href="navbar.css?v=20261203-navbar-click-fix">
