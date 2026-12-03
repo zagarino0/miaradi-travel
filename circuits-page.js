@@ -56,7 +56,9 @@
       const key=button.dataset.mood;
       button.setAttribute('aria-pressed',String(selectedMoods.has(key)));
       const countNode=button.querySelector('[data-mood-count]');
-      if(countNode) countNode.textContent=String(circuits.filter(c=>matchesMood(c,key)).length);
+      const available=getFilteredCircuits({ignoreMoods:true}).filter(c=>matchesMood(c,key)).length;
+      if(countNode) countNode.textContent=String(available);
+      button.setAttribute('aria-label',moodLabel[key]+', '+available+' circuit'+(available>1?'s':''));
     });
   }
   if(moodGrid) moodGrid.querySelectorAll('[data-mood]').forEach(button=>button.addEventListener('click',()=>{
@@ -68,6 +70,73 @@
 
   let circuits = [];
   let map = null;
+  function getFilteredCircuits({ignoreMoods=false,ignoreFilter=null}={}) {
+    const region = regionFilter?.value || 'all';
+    const theme = themeFilter?.value || 'all';
+    const duration = durationFilter?.value || 'all';
+    const period = periodFilter?.value || 'all';
+    return circuits.filter(c => {
+      if(ignoreFilter!=='region' && region!=='all' && zoneForRegion(normal(c.region) || 'Madagascar')!==region) return false;
+      if(ignoreFilter!=='theme' && theme!=='all' && normal(c.theme)!==theme) return false;
+      if(!ignoreMoods && selectedMoods.size && ![...selectedMoods].some(key=>matchesMood(c,key))) return false;
+      if(ignoreFilter!=='duration' && duration!=='all') {
+        const min=Number(c.duration?.min || c.duration?.max || 0);
+        const max=Number(c.duration?.max || c.duration?.min || 0);
+        if(!min && !max) return false;
+        const low=Math.min(min||max,max||min), high=Math.max(min||max,max||min);
+        if(duration==='short' && !(low<=7 && high>=1)) return false;
+        if(duration==='medium' && !(low<=14 && high>=8)) return false;
+        if(duration==='long' && !(low<=21 && high>=15)) return false;
+        if(duration==='extended' && high<22) return false;
+      }
+      if(ignoreFilter!=='period' && period!=='all') {
+        const rawPeriod=c.period ?? c.travelPeriod ?? c.bestPeriod ?? c.recommendedPeriod ?? c.season ?? '';
+        const itineraryText=Array.isArray(c.itinerary)?c.itinerary.flatMap(day=>[day.location,day.title,day.subtitle,day.description,day.overnight]).filter(Boolean).join(' '):'';
+        const periodText=normalizeRegion([Array.isArray(rawPeriod)?rawPeriod.join(' '):String(rawPeriod),c.title,c.summary,itineraryText].filter(Boolean).join(' '));
+        const aliases=monthAliases[period] || [];
+        if(!aliases.some(alias=>periodText.includes(normalizeRegion(alias)))) return false;
+      }
+      return true;
+    });
+  }
+  function updateFilterOptionCounts() {
+    document.querySelectorAll('.catalogue-filter-custom').forEach(wrap=>{
+      const select=wrap.closest('label')?.querySelector('select');
+      if(!select) return;
+      wrap.querySelectorAll('.catalogue-filter-menu button[data-value]').forEach(item=>{
+        if(item.dataset.value==='all') return;
+        let badge=item.querySelector('.filter-option-count');
+        if(!badge){badge=document.createElement('span');badge.className='filter-option-count';item.appendChild(badge);}
+        const ignored=select===regionFilter?'region':select===themeFilter?'theme':select===durationFilter?'duration':null;
+        const matches=getFilteredCircuits({ignoreFilter:ignored});
+        let valueCount=0;
+        if(select===regionFilter) valueCount=matches.filter(c=>zoneForRegion(normal(c.region)||'Madagascar')===item.dataset.value).length;
+        else if(select===themeFilter) valueCount=matches.filter(c=>normal(c.theme)===item.dataset.value).length;
+        else if(select===durationFilter) valueCount=matches.filter(c=>{
+          const min=Number(c.duration?.min||c.duration?.max||0),max=Number(c.duration?.max||c.duration?.min||0);
+          if(!min&&!max)return false;
+          const low=Math.min(min||max,max||min),high=Math.max(min||max,max||min);
+          if(item.dataset.value==='short')return low<=7&&high>=1;
+          if(item.dataset.value==='medium')return low<=14&&high>=8;
+          if(item.dataset.value==='long')return low<=21&&high>=15;
+          if(item.dataset.value==='extended')return high>=22;
+          return true;
+        }).length;
+        badge.textContent=String(valueCount);
+      });
+    });
+    if(periodMenu) periodMenu.querySelectorAll('[data-period]').forEach(item=>{
+      if(item.dataset.period==='all') return;
+      let badge=item.querySelector('.filter-option-count');
+      if(!badge){badge=document.createElement('span');badge.className='filter-option-count';item.appendChild(badge);}
+      badge.textContent=String(getFilteredCircuits({ignoreFilter:'period'}).filter(c=>{
+        const raw=c.period ?? c.travelPeriod ?? c.bestPeriod ?? c.recommendedPeriod ?? c.season ?? '';
+        const itineraryText=Array.isArray(c.itinerary)?c.itinerary.flatMap(day=>[day.location,day.title,day.subtitle,day.description,day.overnight]).filter(Boolean).join(' '):'';
+        const searchable=normalizeRegion([Array.isArray(raw)?raw.join(' '):String(raw),c.title,c.summary,itineraryText].filter(Boolean).join(' '));
+        return (monthAliases[item.dataset.period]||[]).some(alias=>searchable.includes(normalizeRegion(alias)));
+      }).length);
+    });
+  }
   let markerLayer = null;
   // Les circuits sont regroupés dans neuf grandes zones de voyage MIARADI.
   // Les 23 régions administratives et les alias des destinations sont normalisés
@@ -650,25 +719,10 @@
   }
   function render() {
     if (!regionFilter || !themeFilter || !durationFilter || !periodFilter) return;
-    const region = regionFilter.value, theme = themeFilter.value, duration = durationFilter.value, period = periodFilter.value;
-    const filtered = circuits.filter(c => {
-      if(region!=='all' && zoneForRegion(normal(c.region) || 'Madagascar')!==region) return false;
-      if(theme!=='all' && normal(c.theme)!==theme) return false;
-      if(selectedMoods.size && ![...selectedMoods].some(key=>matchesMood(c,key))) return false;
-      const days = Number(c.duration?.max || c.duration?.min || 0);
-      if(duration==='short' && (!days || days>7)) return false;
-      if(duration==='medium' && (days<8 || days>14)) return false;
-      if(duration==='long' && (days<15 || days>21)) return false;
-      if(duration==='extended' && days<22) return false;
-      if(period!=='all') {
-        const rawPeriod = c.period ?? c.travelPeriod ?? c.bestPeriod ?? c.recommendedPeriod ?? '';
-        const periodText = (Array.isArray(rawPeriod) ? rawPeriod.join(' ') : String(rawPeriod)).toLocaleLowerCase('fr');
-        const aliases = monthAliases[period] || (period==='dry' ? ['dry','saison sèche','saison seche','mai-octobre','mai à octobre','mai a octobre'] : period==='wet' ? ['wet','saison humide','saison des pluies','novembre-avril','novembre à avril'] : []);
-        if(periodText && aliases.length && !aliases.some(alias=>periodText.includes(alias))) return false;
-      }
-      return true;
-    });
+    const filtered = getFilteredCircuits();
     if (count) count.textContent = filtered.length + (filtered.length>1 ? ' circuits disponibles' : ' circuit disponible');
+    updateMoodCards();
+    updateFilterOptionCounts();
     renderFeatured();
     renderMap(filtered);
     if (!grid) return;
@@ -708,6 +762,8 @@
       enhanceFilterDropdown(regionFilter, 'pin', regionCounts);
       enhanceFilterDropdown(themeFilter, 'theme');
       enhanceFilterDropdown(durationFilter, 'clock');
+      updateMoodCards();
+      updateFilterOptionCounts();
       render();
       renderMap(circuits);
     })
