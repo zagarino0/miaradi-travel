@@ -22,7 +22,32 @@ $intro = $page ? ((string)($page['intro_fr'] ?: $page['summary_fr'])) : 'Cette p
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="<?=page_escape($intro)?>"><title><?=page_escape($title)?> — MIARADI-TRAVEL</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
-:root{--red:#922D20;--paper:#FBF8F5;--ink:#24211f;--muted:#746d68;--line:#ded7d1;--peach:#eab5a3}*{box-sizing:border-box}html{scroll-behavior:smooth;scrollbar-width:none!important;-ms-overflow-style:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "DM Sans",Inter,system-ui,sans-serif}.nav{height:82px;background:#fffaf8;border-bottom:1px solid #eee5e0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,82px);gap:20px}.nav-brand{display:inline-flex;align-items:center;gap:3px;flex-shrink:0}.logo{width:125px;max-height:55px;object-fit:contain}.nav-brand-travel{color:var(--red);font-size:14px;font-weight:800;letter-spacing:.035em;white-space:nowrap}.nav-links{display:flex;align-items:center;gap:clamp(15px,3vw,38px)}.nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:650}.cta{background:var(--red)!important;color:#fff!important;padding:13px 21px;border-radius:30px}.hero{min-height:590px;display:flex;align-items:center;position:relative;background:#30251f;color:#fff;overflow:hidden}.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,16,15,.78),rgba(20,16,15,.2)),linear-gradient(0deg,rgba(20,16,15,.34),transparent 65%)}.hero-content{position:relative;z-index:1;max-width:1200px;width:100%;margin:auto;padding:80px 7vw}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#f1c6b8;font-weight:800}.hero h1{font-size:clamp(46px,7vw,94px);line-height:.99;letter-spacing:-.055em;max-width:1000px;margin:20px 0}.hero h1 em{font-family:Georgia,serif;font-weight:400;color:var(--peach)}.hero p{font-size:clamp(17px,1.7vw,22px);max-width:700px;color:#f4eeeb}.chips{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.chip{border:1px solid #ffffff80;border-radius:30px;padding:7px 14px;font-size:13px}.intro{max-width:1400px;margin:auto;padding:42px 4vw 8px;font-size:18px;color:#655d58}.intro p{max-width:900px;margin-bottom:0}
+:root{--red:#922D20;--paper:#FBF8F5;--ink:#24211f;--muted:#746d68;--line:#ded7d1;--peach:#eab5a3}*{box-sizing:border-box}
+.skip-link{position:absolute;left:-10000px;top:10px;z-index:2000;padding:10px 14px;background:#fff;color:var(--red)}.skip-link:focus{left:10px}
+.site-header{position:sticky;top:0;z-index:500;background:#FBF8F5;border-bottom:1px solid #ded7d1}
+.container{width:min(1440px,calc(100% - 64px));margin-inline:auto}
+.header-inner{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.brand{display:inline-flex;align-items:center;flex-shrink:0;text-decoration:none}
+.brand-logo{width:min(250px,25vw);height:auto;max-height:68px;object-fit:contain;object-position:left center}
+.brand-travel{display:inline-block;margin-left:3px;color:var(--red);font-size:clamp(11px,1.05vw,15px);font-weight:800;letter-spacing:.035em;line-height:1;white-space:nowrap;align-self:center}
+.primary-nav{display:flex;align-items:center;gap:clamp(16px,2.7vw,34px);font-size:13px;font-weight:600}
+.primary-nav>a:not(.nav-cta),.nav-dropdown-trigger{color:var(--ink);text-decoration:none}
+.primary-nav>a:not(.nav-cta):hover,.nav-dropdown-trigger:hover{color:var(--red)}
+.nav-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;padding:13px 18px;border:1px solid transparent;border-radius:30px;background:var(--red);color:#fff!important;text-decoration:none;font-size:12px;font-weight:700;transition:background .2s,color .2s,transform .2s;white-space:nowrap}
+.nav-cta:hover{background:#742319;transform:translateY(-1px)}
+.nav-cta .icon{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
+.menu-toggle{display:none;border:0;background:transparent;padding:10px;cursor:pointer}
+.menu-toggle span{display:block;width:25px;height:2px;margin:5px;background:var(--ink)}
+.nav-dropdown{position:relative}
+.nav-dropdown-trigger{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.nav-chevron{font-size:15px}
+.nav-dropdown-menu{position:absolute;top:calc(100% + 8px);left:0;display:block;min-width:180px;padding:8px;background:#fff;border:1px solid #eee4dc;border-radius:10px;box-shadow:0 12px 32px #211e1b24;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(5px);transition:opacity .18s,transform .18s,visibility .18s;z-index:600}
+.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu,.nav-dropdown.is-open .nav-dropdown-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.nav-dropdown-menu a{display:block;padding:11px 13px;color:var(--ink);text-decoration:none;font-size:13px}
+.nav-dropdown-menu a:hover{color:var(--red);background:#fbf8f5}
+@media(max-width:900px){.container{width:calc(100% - 40px)}.header-inner{min-height:74px}.brand-logo{width:180px;max-height:58px}.menu-toggle{display:block}.primary-nav{position:fixed;inset:74px 0 auto;display:none;align-items:stretch;gap:0;padding:12px 20px 24px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 20px 25px #14100e14;z-index:550}.primary-nav.is-open{display:flex;flex-direction:column}.primary-nav>a,.primary-nav>.nav-dropdown{padding:14px 4px;border-bottom:1px solid var(--line)}.primary-nav .nav-cta{margin-top:12px;padding:14px}.nav-dropdown{display:block;width:100%}.nav-dropdown-trigger{display:flex;width:100%;justify-content:space-between}.nav-dropdown-menu{position:static;display:none;min-width:0;opacity:1;visibility:visible;pointer-events:auto;transform:none;box-shadow:none;border:0;border-radius:0;background:transparent;padding:0 0 8px 12px}.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu,.nav-dropdown.is-open .nav-dropdown-menu{display:block}.nav-dropdown-menu a{white-space:normal}}
+@media(max-width:380px){.container{width:calc(100% - 28px)}.brand-logo{width:145px}.brand-travel{font-size:10px}}
+html{scroll-behavior:smooth;scrollbar-width:none!important;-ms-overflow-style:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "DM Sans",Inter,system-ui,sans-serif}.nav{height:82px;background:#fffaf8;border-bottom:1px solid #eee5e0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,82px);gap:20px}.nav-brand{display:inline-flex;align-items:center;gap:3px;flex-shrink:0}.logo{width:125px;max-height:55px;object-fit:contain}.nav-brand-travel{color:var(--red);font-size:14px;font-weight:800;letter-spacing:.035em;white-space:nowrap}.nav-links{display:flex;align-items:center;gap:clamp(15px,3vw,38px)}.nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:650}.cta{background:var(--red)!important;color:#fff!important;padding:13px 21px;border-radius:30px}.hero{min-height:590px;display:flex;align-items:center;position:relative;background:#30251f;color:#fff;overflow:hidden}.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,16,15,.78),rgba(20,16,15,.2)),linear-gradient(0deg,rgba(20,16,15,.34),transparent 65%)}.hero-content{position:relative;z-index:1;max-width:1200px;width:100%;margin:auto;padding:80px 7vw}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#f1c6b8;font-weight:800}.hero h1{font-size:clamp(46px,7vw,94px);line-height:.99;letter-spacing:-.055em;max-width:1000px;margin:20px 0}.hero h1 em{font-family:Georgia,serif;font-weight:400;color:var(--peach)}.hero p{font-size:clamp(17px,1.7vw,22px);max-width:700px;color:#f4eeeb}.chips{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.chip{border:1px solid #ffffff80;border-radius:30px;padding:7px 14px;font-size:13px}.intro{max-width:1400px;margin:auto;padding:42px 4vw 8px;font-size:18px;color:#655d58}.intro p{max-width:900px;margin-bottom:0}
 .itinerary-top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,3.2vw,54px);align-items:start;margin-bottom:12px}
 .itinerary-top .section-head{margin:0;align-self:start;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;width:100%;min-width:0;padding-top:0}
 .itinerary-intro{width:100%;margin:0 0 34px;position:relative;top:24px}
@@ -87,7 +112,17 @@ $intro = $page ? ((string)($page['intro_fr'] ?: $page['summary_fr'])) : 'Cette p
 @media(max-width:1000px){.itinerary-shell{grid-template-columns:minmax(0,1fr);gap:24px}.circuit-map-sidebar{position:relative;top:auto;grid-row:1}.itinerary-main{grid-row:2}.circuit-map{height:min(62vh,620px);min-height:420px}.itinerary{padding-top:22px}}
 @media(max-width:600px){.itinerary{padding:20px 18px 48px}.circuit-map{height:440px;min-height:0}}
 </style></head><body>
-<header class="nav"><a class="nav-brand" href="../../index.html" aria-label="Accueil MIARADI-TRAVEL"><img class="logo" src="../../assets/miaradi-logo.png" alt="MIARADI — Tour Operator Madagascar"><span class="nav-brand-travel">-TRAVEL</span></a><nav class="nav-links"><a href="../../index.html">Accueil</a><a href="../../a-propos.html">L’esprit MIARADI</a><a href="../../index.html#circuits">Circuits</a><a class="cta" href="../../index.html#contact">Demander un devis ↗</a></nav></header>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="site-header" id="top"><div class="container header-inner">
+<a class="brand" href="../../index.html#top" aria-label="MIARADI-TRAVEL, accueil"><img class="brand-logo" src="../../assets/miaradi-logo.png" alt="MIARADI — Tour Operator Madagascar"><span class="brand-travel">-TRAVEL</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
+<nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
+<a href="../../circuits.html">Nos circuits</a>
+<div class="nav-dropdown"><a href="../../a-propos.html#about-story" class="nav-dropdown-trigger" aria-haspopup="true">Esprit MIARADI <span class="nav-chevron" aria-hidden="true">⌄</span></a><div class="nav-dropdown-menu"><a href="../../a-propos.html#faq">FAQ</a></div></div>
+<a href="../../galerie.html">Galerie</a>
+<a href="../../index.html#contact">Contactez-nous</a>
+<a class="nav-cta" href="../../index.html#contact">Préparer mon voyage <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+</nav></div></header>
 <?php if (!$page): ?><main class="not-found"><h1>Cette page de circuit n’est pas disponible.</h1><p>Elle n’existe pas ou n’a pas encore été publiée.</p><a href="../../index.html#circuits">Retour aux circuits</a></main>
 <?php else: ?><main><section class="hero"><?php if(!empty($page['hero_image'])): ?><img class="hero-bg" src="<?=page_escape(page_image_src($page['hero_image']))?>" alt=""><?php endif; ?><div class="hero-content"><div class="eyebrow">Voyage signature · Madagascar</div><h1><?=page_escape($title)?></h1><p><?=nl2br(page_escape($intro))?></p><div class="chips"><?php if($page['duration_min']): ?><span class="chip"><?=page_escape($page['duration_min'])?><?=($page['duration_max'] && (int)$page['duration_max']!==(int)$page['duration_min'])?'–'.page_escape($page['duration_max']):''?> jours</span><?php endif; ?><span class="chip">Tarif sur devis</span><span class="chip"><?=count($days)?> étapes</span></div><button class="cta quote-open" type="button" data-open-quote>Imaginons votre voyage ↗</button></div></section>
 <?php
@@ -469,4 +504,17 @@ document.querySelectorAll('[data-gallery]').forEach((gallery, galleryIndex) => {
 })();
 </script>
 <?php endif; ?><script src="../../auto-translate.js?v=20261201" defer data-auto-translate data-endpoint="api/translate.php"></script>
+<script data-global-nav-toggle>
+document.addEventListener("DOMContentLoaded",function(){
+ const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector("#primary-nav");
+ if(!toggle||!nav)return;
+ toggle.addEventListener("click",function(){
+  const open=toggle.getAttribute("aria-expanded")!=="true";
+  toggle.setAttribute("aria-expanded",String(open));
+  nav.classList.toggle("is-open",open);
+  toggle.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");
+ });
+ nav.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){toggle.setAttribute("aria-expanded","false");nav.classList.remove("is-open");});});
+});
+</script>
 </body></html>
