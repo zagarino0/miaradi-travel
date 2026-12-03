@@ -2,6 +2,7 @@
   const grid = document.getElementById('catalogue-grid');
   const count = document.getElementById('catalogue-count');
   const regionFilter = document.getElementById('catalogue-region');
+  const themeFilter = document.getElementById('catalogue-theme');
   const durationFilter = document.getElementById('catalogue-duration');
   const periodFilter = document.getElementById('catalogue-period');
   const mapCount = document.getElementById('catalogue-map-count');
@@ -220,10 +221,12 @@
     }
     // Les filtres s'appliquent aussi aux circuits phares.
     const selectedRegion = regionFilter?.value || 'all';
+    const selectedTheme = themeFilter?.value || 'all';
     const selectedDuration = durationFilter?.value || 'all';
     const selectedPeriod = periodFilter?.value || 'all';
     const matching = circuits.filter(c => {
       if (selectedRegion !== 'all' && zoneForRegion(normal(c.region) || 'Madagascar') !== selectedRegion) return false;
+      if (selectedTheme !== 'all' && normal(c.theme) !== selectedTheme) return false;
       const days = Number(c.duration?.max || c.duration?.min || 0);
       if (selectedDuration === 'short' && (!days || days > 7)) return false;
       if (selectedDuration === 'medium' && (days < 8 || days > 14)) return false;
@@ -509,10 +512,11 @@
     });
   }
   function render() {
-    if (!regionFilter || !durationFilter || !periodFilter) return;
-    const region = regionFilter.value, duration = durationFilter.value, period = periodFilter.value;
+    if (!regionFilter || !themeFilter || !durationFilter || !periodFilter) return;
+    const region = regionFilter.value, theme = themeFilter.value, duration = durationFilter.value, period = periodFilter.value;
     const filtered = circuits.filter(c => {
       if(region!=='all' && zoneForRegion(normal(c.region) || 'Madagascar')!==region) return false;
+      if(theme!=='all' && normal(c.theme)!==theme) return false;
       const days = Number(c.duration?.max || c.duration?.min || 0);
       if(duration==='short' && (!days || days>7)) return false;
       if(duration==='medium' && (days<8 || days>14)) return false;
@@ -551,7 +555,7 @@
 
     if(window.lucide) window.lucide.createIcons();
   }
-  [regionFilter,durationFilter,periodFilter].filter(Boolean).forEach(select=>select.addEventListener('change',render));
+  [regionFilter,themeFilter,durationFilter,periodFilter].filter(Boolean).forEach(select=>select.addEventListener('change',render));
   fetch('backend/public/api/circuits.php?lang=fr',{headers:{Accept:'application/json'},cache:'no-store'})
     .then(response=>{if(!response.ok)throw new Error('Le catalogue est momentanément indisponible.');return response.json();})
     .then(payload=>{
@@ -559,6 +563,7 @@
       circuits=payload.data;
       renderFeatured();
       fillFilter(regionFilter,zones.map(zone=>zone.name),'Toutes les régions');
+      fillFilter(themeFilter,[...new Set(circuits.map(c=>normal(c.theme)).filter(Boolean))],'Toutes les thématiques');
       render();
       renderMap(circuits);
     })
