@@ -1,0 +1,271 @@
+/* MIARADI public navigation — shared by every public page */
+.site-header#top,
+header.site-header#top {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1200 !important;
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: rgba(251, 248, 245, .98) !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(146, 45, 32, .10) !important;
+  box-shadow: 0 4px 18px rgba(33, 29, 26, .05) !important;
+  backdrop-filter: blur(14px);
+}
+.site-header#top .header-inner {
+  width: min(1440px, calc(100% - 64px)) !important;
+  min-height: 82px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 28px !important;
+}
+.site-header#top .brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-decoration: none !important;
+}
+.site-header#top .brand-logo {
+  display: block !important;
+  width: 210px !important;
+  max-width: 28vw !important;
+  max-height: 66px !important;
+  height: auto !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+}
+.site-header#top .menu-toggle {
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  padding: 8px !important;
+  border: 1px solid #e7d9d2 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  cursor: pointer !important;
+}
+.site-header#top .menu-toggle span {
+  display: block !important;
+  width: 19px !important;
+  height: 2px !important;
+  margin: 4px auto !important;
+  background: #922d20 !important;
+}
+.site-header#top .primary-nav {
+  position: static !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: clamp(14px, 2.2vw, 32px) !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #172238 !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+}
+.site-header#top .primary-nav > a:not(.nav-cta),
+.site-header#top .nav-dropdown-trigger {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 10px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #172238 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+.site-header#top .primary-nav > a:not(.nav-cta):hover,
+.site-header#top .primary-nav > a[aria-current="page"]:not(.nav-cta),
+.site-header#top .nav-dropdown-trigger:hover {
+  color: #922d20 !important;
+}
+.site-header#top .nav-dropdown {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.site-header#top .nav-chevron {
+  display: inline-block;
+  font-size: 15px;
+  transition: transform .18s ease;
+}
+.site-header#top .nav-dropdown:hover .nav-chevron,
+.site-header#top .nav-dropdown:focus-within .nav-chevron {
+  transform: rotate(180deg);
+}
+.site-header#top .nav-dropdown-menu {
+  position: absolute !important;
+  top: calc(100% + 2px) !important;
+  left: 0 !important;
+  display: block !important;
+  min-width: 180px !important;
+  padding: 8px !important;
+  background: #fff !important;
+  border: 1px solid #eee4dc !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 32px rgba(33, 29, 26, .14) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(5px) !important;
+  transition: opacity .18s ease, transform .18s ease, visibility .18s !important;
+  z-index: 1300 !important;
+}
+.site-header#top .nav-dropdown:hover > .nav-dropdown-menu,
+.site-header#top .nav-dropdown:focus-within > .nav-dropdown-menu,
+.site-header#top .nav-dropdown.is-open > .nav-dropdown-menu {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+.site-header#top .nav-dropdown-menu a {
+  display: block !important;
+  padding: 11px 13px !important;
+  border-radius: 7px !important;
+  color: #172238 !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  text-decoration: none !important;
+}
+.site-header#top .nav-dropdown-menu a:hover {
+  background: #f7f1ed !important;
+  color: #922d20 !important;
+}
+.site-header#top .nav-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  min-height: 48px !important;
+  margin: 0 !important;
+  padding: 13px 22px !important;
+  border: 0 !important;
+  border-radius: 28px !important;
+  background: #922d20 !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 750 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+.site-header#top .nav-cta:hover,
+.site-header#top .nav-cta:focus-visible {
+  background: #792319 !important;
+  color: #fff !important;
+}
+.site-header#top .nav-cta .icon {
+  width: 14px !important;
+  height: 14px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+}
+@media (max-width: 900px) {
+  .site-header#top .header-inner {
+    width: calc(100% - 40px) !important;
+    min-height: 74px !important;
+    gap: 16px !important;
+  }
+  .site-header#top .brand-logo {
+    width: 175px !important;
+    max-width: 55vw !important;
+    max-height: 58px !important;
+  }
+  .site-header#top .menu-toggle {
+    display: block !important;
+    flex: 0 0 auto !important;
+  }
+  .site-header#top .primary-nav {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    display: none !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    width: 100% !important;
+    max-height: calc(100vh - 74px) !important;
+    overflow-y: auto !important;
+    padding: 12px 20px 22px !important;
+    background: #fbf8f5 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #e7d9d2 !important;
+    box-shadow: 0 16px 24px rgba(23, 34, 56, .12) !important;
+  }
+  .site-header#top .primary-nav.is-open {
+    display: flex !important;
+  }
+  .site-header#top .primary-nav > a:not(.nav-cta),
+  .site-header#top .nav-dropdown-trigger {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: space-between !important;
+    padding: 14px 4px !important;
+    border-bottom: 1px solid #e8ddd5 !important;
+    white-space: normal !important;
+  }
+  .site-header#top .nav-dropdown {
+    display: block !important;
+    width: 100% !important;
+  }
+  .site-header#top .nav-dropdown-menu {
+    position: static !important;
+    display: none !important;
+    min-width: 0 !important;
+    padding: 0 0 8px 12px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+  .site-header#top .nav-dropdown:hover > .nav-dropdown-menu,
+  .site-header#top .nav-dropdown:focus-within > .nav-dropdown-menu,
+  .site-header#top .nav-dropdown.is-open > .nav-dropdown-menu {
+    display: block !important;
+  }
+  .site-header#top .nav-dropdown-menu a {
+    white-space: normal !important;
+  }
+  .site-header#top .nav-cta {
+    align-self: stretch !important;
+    justify-content: space-between !important;
+    margin-top: 14px !important;
+    padding: 15px 18px !important;
+  }
+  body.menu-open {
+    overflow: hidden;
+  }
+}
+@media (max-width: 380px) {
+  .site-header#top .header-inner {
+    width: calc(100% - 28px) !important;
+  }
+  .site-header#top .brand-logo {
+    width: 145px !important;
+  }
+}
