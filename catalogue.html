@@ -579,6 +579,23 @@
   overflow:hidden!important;
   text-overflow:ellipsis!important;
 }
+@media(max-width:760px){
+  /* La liste des mois doit rester entièrement accessible, sans être coupée par les cartes ou le conteneur. */
+  .period-filter-wrap{overflow:visible!important}
+  .period-filter-menu{
+    position:fixed!important;
+    z-index:9999!important;
+    width:244px!important;
+    max-width:calc(100vw - 24px)!important;
+    max-height:72vh!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+    box-sizing:border-box!important;
+    padding:10px!important;
+  }
+  .period-filter-menu .period-month-option{min-height:36px!important}
+  .period-filter-menu .period-month-grid button{min-height:34px!important;padding:7px 8px!important}
+}
 @media(max-width:600px){
   .catalogue-tools{
     display:flex!important;
