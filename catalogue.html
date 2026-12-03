@@ -380,20 +380,20 @@
 
 
 /* Sélecteur d'envies placé au-dessus des filtres du catalogue. */
-.travel-moods{margin:0 0 24px;padding:0 0 24px;border-bottom:1px solid #e8e4df}
-.travel-moods-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 16px}
-.travel-moods-title{display:flex;align-items:center;gap:12px;margin:0;color:#242a2f;font-family:var(--serif);font-size:clamp(18px,1.5vw,22px);font-weight:600}
-.travel-moods-compass{display:grid;place-items:center;width:24px;height:24px;color:#6c8b56}
+.travel-moods{margin:0 0 18px;padding:0 0 18px;border-bottom:1px solid #e8e4df}
+.travel-moods-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 12px}
+.travel-moods-title{display:flex;align-items:center;gap:10px;margin:0;color:#242a2f;font-family:var(--serif);font-size:clamp(18px,1.5vw,22px);font-weight:600}
+.travel-moods-compass{display:grid;place-items:center;width:22px;height:22px;color:#6c8b56}
 .travel-moods-hint{margin:0;color:#9297a0;font-size:12px}
-.travel-moods-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.travel-mood{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-width:0;min-height:100px;padding:13px 14px;border:1px solid #e1e5e1;border-radius:17px;background:#fff;color:#292c2e;text-align:left;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s}
+.travel-moods-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.travel-mood{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;min-height:82px;padding:10px 12px;border:1px solid #e1e5e1;border-radius:15px;background:#fff;color:#292c2e;text-align:left;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s}
 .travel-mood:hover{border-color:#a9b99d;box-shadow:0 5px 16px #1722380b}
 .travel-mood[aria-pressed=true]{border-color:#718d5c;background:#f3f7ef;box-shadow:inset 0 0 0 1px #718d5c}
-.travel-mood-icon{display:block;font-size:23px;line-height:1.1}
-.travel-mood-name{font-family:var(--serif);font-size:13px;line-height:1.25}
-.travel-mood-count{color:#8e959b;font-size:11px}
+.travel-mood-icon{display:block;font-size:20px;line-height:1}
+.travel-mood-name{font-family:var(--serif);font-size:12.5px;line-height:1.2}
+.travel-mood-count{color:#8e959b;font-size:10px}
 @media(max-width:1100px){.travel-moods-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.travel-moods{margin-bottom:18px;padding-bottom:18px}.travel-moods-heading{align-items:flex-start}.travel-moods-title{font-size:18px}.travel-moods-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.travel-mood{min-height:90px;padding:11px;border-radius:14px}.travel-mood-name{font-size:13px}}
+@media(max-width:600px){.travel-moods{margin-bottom:16px;padding-bottom:16px}.travel-moods-heading{align-items:flex-start}.travel-moods-title{font-size:18px}.travel-moods-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.travel-mood{min-height:76px;padding:9px 10px;border-radius:13px}.travel-mood-icon{font-size:19px}.travel-mood-name{font-size:12.5px}}
 
 </style>
 
