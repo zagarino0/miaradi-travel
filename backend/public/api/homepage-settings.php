@@ -12,6 +12,20 @@ if ($method === 'GET') {
         $saved = $row ? json_decode((string)$row['content_json'], true) : [];
         if (!is_array($saved)) $saved = [];
         $data = array_merge($defaults, $saved);
+
+        // Old homepage uploads may have been removed from the server while their
+        // paths remain saved in the database. Do not return dead image URLs.
+        foreach (['hero1', 'hero2', 'hero3', 'hero4'] as $heroKey) {
+            $heroPath = trim((string)($data[$heroKey] ?? ''));
+            if (preg_match('~(?:^|/)backend/public/uploads/homepage-media/([^/?#]+)~i', $heroPath, $match)) {
+                $filename = basename(rawurldecode($match[1]));
+                $localUpload = dirname(__DIR__, 2) . '/public/uploads/homepage-media/' . $filename;
+                if (!is_file($localUpload)) {
+                    $data[$heroKey] = (string)$defaults[$heroKey];
+                }
+            }
+        }
+
         // Keep any content already managed by the previous homepage editor.
         if (!$row) {
             try {
