@@ -7,18 +7,12 @@
 <link rel="preconnect" href="https://commons.wikimedia.org"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="site.css?v=20261202-whatsapp-touch-expand">
   <script src="https://unpkg.com/lucide@latest" defer></script><script src="icons.js" defer></script><script src="script.js?v=20261202-home-reviews" defer></script><script src="circuit-pages.js" defer></script><script src="floating-contact.js?v=20261203-touch-expand-25s" defer></script><script src="footer-partners.js" defer></script><script src="public-site-settings.js?v=20261201-language-fix" defer></script>
-<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" href="assets/miaradi-logo.png"></head><body>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" href="assets/miaradi-logo.png">
+<link rel="stylesheet" href="navbar.css?v=20261203-shared">
+<script src="navbar.js?v=20261203-shared" defer></script>
+</head><body>
 <a class="skip-link" href="#main">Aller au contenu</a>
-<header class="site-header" id="top"><div class="container header-inner">
-<a class="brand" href="index.html#top" aria-label="MIARADI-TRAVEL, accueil"><img class="brand-logo" src="assets/miaradi-logo.png" alt="MIARADI — Tour Operator Madagascar"><span class="brand-travel">-TRAVEL</span></a>
-<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
-<nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
-<a href="circuits.html">Nos circuits</a>
-<div class="nav-dropdown"><a href="a-propos.html#about-story" class="nav-dropdown-trigger" aria-haspopup="true">Esprit MIARADI <span class="nav-chevron" aria-hidden="true">⌄</span></a><div class="nav-dropdown-menu"><a href="a-propos.html#faq">FAQ</a></div></div>
-<a href="galerie.html">Galerie</a>
-<a href="#contact">Contactez-nous</a>
-<a class="nav-cta" href="#contact">Préparer mon voyage <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-</nav></div></header><main id="main">
+<div data-miaradi-navbar></div><main id="main">
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-slideshow" aria-label="Panoramas de Madagascar">
     <img class="hero-image hero-slide is-active" src="https://commons.wikimedia.org/wiki/Special:FilePath/Walking_the_Avenue_of_the_Baobabs.jpg?width=2200" alt="Panorama de l’Allée des Baobabs à Madagascar" fetchpriority="high" decoding="async">
@@ -261,18 +255,5 @@
 })();
 </script>
 
-<script data-global-nav-toggle>
-document.addEventListener("DOMContentLoaded",function(){
- const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector("#primary-nav");
- if(!toggle||!nav)return;
- toggle.addEventListener("click",function(){
-  const open=toggle.getAttribute("aria-expanded")!=="true";
-  toggle.setAttribute("aria-expanded",String(open));
-  nav.classList.toggle("is-open",open);
-  toggle.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");
- });
- nav.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){toggle.setAttribute("aria-expanded","false");nav.classList.remove("is-open");});});
-});
-</script>
 </body>
 </html>
