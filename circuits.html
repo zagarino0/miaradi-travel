@@ -325,19 +325,13 @@ body.page-circuits-phares .featured-circuits-heading p{
 }
 
 </style>
+
+<link rel="stylesheet" href="navbar.css?v=20261203-shared">
+<script src="navbar.js?v=20261203-shared" defer></script>
 </head>
 <body class="page-circuits-phares">
 <a class="skip-link" href="#main">Aller au contenu</a>
-<header class="site-header" id="top"><div class="container header-inner">
-<a class="brand" href="index.html#top" aria-label="MIARADI-TRAVEL, accueil"><img class="brand-logo" src="assets/miaradi-logo.png" alt="MIARADI — Tour Operator Madagascar"><span class="brand-travel">-TRAVEL</span></a>
-<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
-<nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
-<a href="circuits.html" aria-current="page">Nos circuits</a>
-<div class="nav-dropdown"><a href="a-propos.html#about-story" class="nav-dropdown-trigger" aria-haspopup="true">Esprit MIARADI <span class="nav-chevron" aria-hidden="true">⌄</span></a><div class="nav-dropdown-menu"><a href="a-propos.html#faq">FAQ</a></div></div>
-<a href="galerie.html">Galerie</a>
-<a href="index.html#contact">Contactez-nous</a>
-<a class="nav-cta" href="index.html#contact">Préparer mon voyage <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-</nav></div></header>
+<div data-miaradi-navbar></div>
 <main id="main">
 <section class="circuits-phares-hero" aria-labelledby="circuits-phares-hero-title"><div class="circuits-phares-hero-shade" aria-hidden="true"></div><div class="container circuits-phares-hero-content"><p class="circuits-phares-hero-kicker">MIARADI-TRAVEL · MADAGASCAR</p><h1 id="circuits-phares-hero-title">Nos circuits <em>phares</em></h1><p>Découvrez nos circuits les plus appréciés : des itinéraires incontournables pour explorer les paysages, les cultures et les trésors de Madagascar.</p></div></section>
 <section class="catalogue-main"><div class="container">
@@ -355,17 +349,4 @@ body.page-circuits-phares .featured-circuits-heading p{
     <div class="container footer-bottom"><span>© <span id="year"></span> MIARADI-TRAVEL<a class="copyright-admin-access" href="backend/public/admin/login.php" aria-label="Accès administrateur" title="Accès administrateur"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></a></span><span class="footer-credit"><span class="footer-developer-label">Développé par :</span><a class="footer-developer" href="https://zagarino0.github.io/site-digital-work/" target="_blank" rel="noopener noreferrer" aria-label="Site développé par Digital Work"><img src="assets/digital-work-logo-horizontal-dark.svg" alt="Digital Work — Des solutions digitales pour un avenir plus grand"></a></span><span class="footer-legal">Mentions légales · Politique de confidentialité</span><a href="index.html#top">Retour en haut ↑</a></div>
   </footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-<script data-global-nav-toggle>
-document.addEventListener("DOMContentLoaded",function(){
- const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector("#primary-nav");
- if(!toggle||!nav)return;
- toggle.addEventListener("click",function(){
-  const open=toggle.getAttribute("aria-expanded")!=="true";
-  toggle.setAttribute("aria-expanded",String(open));
-  nav.classList.toggle("is-open",open);
-  toggle.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");
- });
- nav.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){toggle.setAttribute("aria-expanded","false");nav.classList.remove("is-open");});});
-});
-</script>
 </body></html>
