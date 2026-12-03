@@ -55,6 +55,13 @@
 .period-month-grid button[aria-pressed=true],.period-month-option[aria-pressed=true]{background:#f5f7f2;color:#526b43;font-weight:700}
 @media(max-width:760px){.catalogue-filter-trigger{min-height:42px;padding:0 7px;gap:5px;font-size:clamp(10px,2.7vw,12px)}.catalogue-filter-trigger svg{width:14px;height:14px}}
 
+
+/* Le menu ouvert passe au-dessus des cartes et des filtres voisins. */
+.catalogue-filter-custom:has(.catalogue-filter-trigger[aria-expanded="true"]),
+.period-filter-wrap:has(.period-filter-button[aria-expanded="true"]){z-index:100}
+.catalogue-filter-custom:has(.catalogue-filter-trigger[aria-expanded="true"]) .catalogue-filter-menu,
+.period-filter-wrap:has(.period-filter-button[aria-expanded="true"]) .period-filter-menu{display:block}
+
 /* Cartes phares : réutilisation du langage visuel des cartes originales de l'accueil. */
 .featured-circuits .featured-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #eee8e2;border-radius:20px;box-shadow:0 5px 18px #20160d0b;scroll-snap-align:start;color:#172238}
 .featured-circuits .featured-card-image{position:relative;display:block;aspect-ratio:1.45/1;overflow:hidden;background:#e9e0d8;border-radius:0}
