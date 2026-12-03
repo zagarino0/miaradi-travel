@@ -110,18 +110,12 @@ html{scroll-behavior:smooth;scrollbar-width:none!important;-ms-overflow-style:no
 .circuit-map-sidebar{position:sticky;top:18px;align-self:start;min-width:0}.circuit-map-card{height:auto;overflow:visible}.circuit-map{height:min(76vh,620px);min-height:460px;width:100%;overflow:hidden;border:1px solid #dce3e1;border-radius:14px;background:#dcecf0}.circuit-map.leaflet-circuit-map{isolation:isolate}.circuit-map .leaflet-container{height:100%;width:100%;font:12px/1.5 Inter,system-ui,sans-serif;background:#dcecf0}.circuit-map .leaflet-control-attribution{font-size:10px}.map-error{padding:20px;color:#922D20;font-size:14px}.itinerary-main .day{scroll-margin-top:28px}
 @media(max-width:1000px){.itinerary-shell{grid-template-columns:minmax(0,1fr);gap:24px}.circuit-map-sidebar{position:relative;top:auto;grid-row:1}.itinerary-main{grid-row:2}.circuit-map{height:min(62vh,620px);min-height:420px}.itinerary{padding-top:22px}}
 @media(max-width:600px){.itinerary{padding:20px 18px 48px}.circuit-map{height:440px;min-height:0}}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="../../navbar.css?v=20261203-shared">
+<script src="../../navbar.js?v=20261203-shared" defer></script>
+</head><body>
 <a class="skip-link" href="#main">Aller au contenu</a>
-<header class="site-header" id="top"><div class="container header-inner">
-<a class="brand" href="../../index.html#top" aria-label="MIARADI-TRAVEL, accueil"><img class="brand-logo" src="../../assets/miaradi-logo.png" alt="MIARADI — Tour Operator Madagascar"></a>
-<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
-<nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
-<a href="../../circuits.html">Nos circuits</a>
-<div class="nav-dropdown"><a href="../../a-propos.html#about-story" class="nav-dropdown-trigger" aria-haspopup="true">Esprit MIARADI <span class="nav-chevron" aria-hidden="true">⌄</span></a><div class="nav-dropdown-menu"><a href="../../a-propos.html#faq">FAQ</a></div></div>
-<a href="../../galerie.html">Galerie</a>
-<a href="../../index.html#contact">Contactez-nous</a>
-<a class="nav-cta" href="../../index.html#contact">Préparer mon voyage <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-</nav></div></header>
+<div data-miaradi-navbar></div>
 <?php if (!$page): ?><main class="not-found"><h1>Cette page de circuit n’est pas disponible.</h1><p>Elle n’existe pas ou n’a pas encore été publiée.</p><a href="../../index.html#circuits">Retour aux circuits</a></main>
 <?php else: ?><main><section class="hero"><?php if(!empty($page['hero_image'])): ?><img class="hero-bg" src="<?=page_escape(page_image_src($page['hero_image']))?>" alt=""><?php endif; ?><div class="hero-content"><div class="eyebrow">Voyage signature · Madagascar</div><h1><?=page_escape($title)?></h1><p><?=nl2br(page_escape($intro))?></p><div class="chips"><?php if($page['duration_min']): ?><span class="chip"><?=page_escape($page['duration_min'])?><?=($page['duration_max'] && (int)$page['duration_max']!==(int)$page['duration_min'])?'–'.page_escape($page['duration_max']):''?> jours</span><?php endif; ?><span class="chip">Tarif sur devis</span><span class="chip"><?=count($days)?> étapes</span></div><button class="cta quote-open" type="button" data-open-quote>Imaginons votre voyage ↗</button></div></section>
 <?php
@@ -503,17 +497,4 @@ document.querySelectorAll('[data-gallery]').forEach((gallery, galleryIndex) => {
 })();
 </script>
 <?php endif; ?>
-<script data-global-nav-toggle>
-document.addEventListener("DOMContentLoaded",function(){
- const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector("#primary-nav");
- if(!toggle||!nav)return;
- toggle.addEventListener("click",function(){
-  const open=toggle.getAttribute("aria-expanded")!=="true";
-  toggle.setAttribute("aria-expanded",String(open));
-  nav.classList.toggle("is-open",open);
-  toggle.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");
- });
- nav.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){toggle.setAttribute("aria-expanded","false");nav.classList.remove("is-open");});});
-});
-</script>
 </body></html>
