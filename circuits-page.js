@@ -113,7 +113,9 @@
           number.textContent = String(counts[option.value] || 0);
           item.appendChild(number);
         }
-        item.addEventListener('click', () => {
+        item.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
           select.value = option.value;
           select.dispatchEvent(new Event('change', { bubbles: true }));
           refresh();
@@ -124,7 +126,9 @@
       });
       refresh();
     }
-    trigger.addEventListener('click', () => {
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
       const opening = menu.hidden;
       document.querySelectorAll('.catalogue-filter-menu, .period-filter-menu').forEach(other => { if (other !== menu) other.hidden = true; });
       document.querySelectorAll('.catalogue-filter-trigger, .period-filter-button').forEach(other => { if (other !== trigger) other.setAttribute('aria-expanded', 'false'); });
