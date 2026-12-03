@@ -521,21 +521,25 @@ document.addEventListener("DOMContentLoaded", () => {
   circuitCarousel?.addEventListener("focusin", stopCircuitSliding);
   circuitCarousel?.addEventListener("focusout", startCircuitSliding);
   window.addEventListener("resize", () => {
+    if (!circuitGrid) return;
     circuitGrid.style.transition = "none";
     circuitGrid.style.transform = "translateX(0)";
     circuitSlideBusy = false;
   });
   filters.forEach((button) => button.addEventListener("click", () => {
+    if (!circuitGrid) return;
     circuitGrid.style.transition = "none";
     circuitGrid.style.transform = "translateX(0)";
     circuitSlideBusy = false;
   }));
   regionFilter?.addEventListener("change", () => {
+    if (!circuitGrid) return;
     circuitGrid.style.transition = "none";
     circuitGrid.style.transform = "translateX(0)";
     circuitSlideBusy = false;
   });
   durationFilter?.addEventListener("change", () => {
+    if (!circuitGrid) return;
     circuitGrid.style.transition = "none";
     circuitGrid.style.transform = "translateX(0)";
     circuitSlideBusy = false;
