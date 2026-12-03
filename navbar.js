@@ -29,13 +29,9 @@
         </button>
         <nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
           <a href="${circuits}" ${isCircuits ? 'aria-current="page"' : ""}>Nos circuits</a>
-          <div class="nav-dropdown">
-            <a href="${about}#about-story" class="nav-dropdown-trigger" ${isAbout ? 'aria-current="page"' : ""} aria-haspopup="true" aria-expanded="false">
-              Esprit MIARADI <span class="nav-chevron" aria-hidden="true">⌄</span>
-            </a>
-            <div class="nav-dropdown-menu"><a href="${faq}">FAQ</a></div>
-          </div>
           <a href="${gallery}" ${isGallery ? 'aria-current="page"' : ""}>Galerie</a>
+          <a href="${about}#about-story" ${isAbout ? 'aria-current="page"' : ""}>Esprit MIARADI</a>
+          <a href="${faq}" ${path.endsWith("/faq.html") ? 'aria-current="page"' : ""}>FAQ</a>
           <a href="${contact}">Contactez-nous</a>
           <a class="nav-cta" href="${contact}">Préparer mon voyage
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
