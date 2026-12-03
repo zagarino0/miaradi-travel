@@ -19,7 +19,8 @@ if (!is_array($days)) $days=[];
 $title = $page ? ((string)($page['hero_title_fr'] ?: $page['title_fr'])) : 'Circuit introuvable';
 $intro = $page ? ((string)($page['intro_fr'] ?: $page['summary_fr'])) : 'Cette page de circuit est introuvable ou n’est pas encore publiée.';
 ?><!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="<?=page_escape($intro)?>"><title><?=page_escape($title)?> — MIARADI-TRAVEL</title>
+<html lang="fr"><head>
+<script src="../../navbar.js?v=20261203-shared" defer></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="<?=page_escape($intro)?>"><title><?=page_escape($title)?> — MIARADI-TRAVEL</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 :root{--red:#922D20;--paper:#FBF8F5;--ink:#24211f;--muted:#746d68;--line:#ded7d1;--peach:#eab5a3}*{box-sizing:border-box}
@@ -112,7 +113,7 @@ html{scroll-behavior:smooth;scrollbar-width:none!important;-ms-overflow-style:no
 @media(max-width:600px){.itinerary{padding:20px 18px 48px}.circuit-map{height:440px;min-height:0}}
 </style>
 <link rel="stylesheet" href="../../navbar.css?v=20261203-shared">
-<script src="../../navbar.js?v=20261203-shared" defer></script>
+
 </head><body>
 <a class="skip-link" href="#main">Aller au contenu</a>
 <div data-miaradi-navbar></div>
