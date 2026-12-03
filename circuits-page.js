@@ -30,6 +30,42 @@
     document.addEventListener('keydown',event=>{if(event.key==='Escape')closePeriodMenu()});
     syncPeriodMenu();
   }
+
+  const moodGrid = document.getElementById('travel-moods-grid');
+  const selectedMoods = new Set();
+  const moodKeywords = {
+    royaumes: ['royaume','fady','culture','histoire','royal','palais','haute terre','antananarivo','antsirabe'],
+    tsingy: ['tsingy','baobab','bemaraha','morondava','ouest','horizon','brousse'],
+    lemuriens: ['lémurien','lemurien','endémique','endemique','biodiversité','biodiversite','nature','faune','andasibe','ranomafana'],
+    lagon: ['nosy be','nosy-be','lagon','plage','île','ile','mer','baie','anakao','sainte-marie'],
+    plateaux: ['plateau','haute terre','hautes terres','antananarivo','antsirabe','fianarantsoa','centre','haute-terre'],
+    sud: ['sud','aride','bushland','isalo','toliara','tuléar','tulear','anosy','androy','ranohira']
+  };
+  const moodLabel = {royaumes:'Royaumes & Fady',tsingy:'Tsingy, baobabs, horizons',lemuriens:'Lémuriens & Endémiques',lagon:'Nosy Be & Lagon',plateaux:'Hauts Plateaux malgaches',sud:'Sud aride & Bushlands'};
+  const moodText = circuit => normalizeRegion([
+    circuit.title,circuit.summary,circuit.region,circuit.theme,
+    ...(Array.isArray(circuit.itinerary)?circuit.itinerary.flatMap(day=>[day.location,day.title,day.subtitle,day.description]):[])
+  ].filter(Boolean).join(' '));
+  const matchesMood = (circuit,key) => {
+    const text=moodText(circuit);
+    return (moodKeywords[key]||[]).some(word=>text.includes(normalizeRegion(word)));
+  };
+  function updateMoodCards(){
+    if(!moodGrid)return;
+    moodGrid.querySelectorAll('[data-mood]').forEach(button=>{
+      const key=button.dataset.mood;
+      button.setAttribute('aria-pressed',String(selectedMoods.has(key)));
+      const countNode=button.querySelector('[data-mood-count]');
+      if(countNode) countNode.textContent=String(circuits.filter(c=>matchesMood(c,key)).length);
+    });
+  }
+  if(moodGrid) moodGrid.querySelectorAll('[data-mood]').forEach(button=>button.addEventListener('click',()=>{
+    const key=button.dataset.mood;
+    if(selectedMoods.has(key)) selectedMoods.delete(key); else selectedMoods.add(key);
+    updateMoodCards();
+    render();
+  }));
+
   let circuits = [];
   let map = null;
   let markerLayer = null;
@@ -618,6 +654,7 @@
     const filtered = circuits.filter(c => {
       if(region!=='all' && zoneForRegion(normal(c.region) || 'Madagascar')!==region) return false;
       if(theme!=='all' && normal(c.theme)!==theme) return false;
+      if(selectedMoods.size && ![...selectedMoods].some(key=>matchesMood(c,key))) return false;
       const days = Number(c.duration?.max || c.duration?.min || 0);
       if(duration==='short' && (!days || days>7)) return false;
       if(duration==='medium' && (days<8 || days>14)) return false;
@@ -662,6 +699,7 @@
     .then(payload=>{
       if(!Array.isArray(payload.data))throw new Error(payload.error?.message || 'Impossible de charger les circuits.');
       circuits=payload.data;
+      updateMoodCards();
       renderFeatured();
       fillFilter(regionFilter,zones.map(zone=>zone.name),'Toutes les régions');
       fillFilter(themeFilter,[...new Set(circuits.map(c=>normal(c.theme)).filter(Boolean))],'Toutes les thématiques');
