@@ -56,6 +56,10 @@
 @media(max-width:760px){.catalogue-filter-trigger{min-height:42px;padding:0 7px;gap:5px;font-size:clamp(10px,2.7vw,12px)}.catalogue-filter-trigger svg{width:14px;height:14px}}
 
 
+/* Harmoniser l’icône calendrier avec la couleur terre cuite des autres filtres MIARADI. */
+.catalogue-filters .period-filter-button>svg:first-child{
+  stroke:#8f3022!important;
+}
 /* Le menu ouvert passe au-dessus des cartes et des filtres voisins. */
 .catalogue-filter-custom:has(.catalogue-filter-trigger[aria-expanded="true"]),
 .period-filter-wrap:has(.period-filter-button[aria-expanded="true"]){z-index:100}
