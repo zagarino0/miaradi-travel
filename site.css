@@ -9542,3 +9542,30 @@ html body .hero.about-page-hero > .hero-content {
     top: 0 !important;
   }
 }
+
+
+/* Definitive mobile spacing fix for the standalone Esprit MIARADI and FAQ pages. */
+body:has(main#main > section.about-page-hero) {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+body:has(main#main > section.about-page-hero) main#main {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+body:has(main#main > section.about-page-hero) main#main > section.about-page-hero {
+  display: flex !important;
+  margin: 0 !important;
+  inset-block-start: auto !important;
+  transform: none !important;
+}
+@media (max-width: 900px) {
+  body:has(main#main > section.about-page-hero) main#main > section.about-page-hero {
+    margin-block-start: 0 !important;
+    border-top: 0 !important;
+  }
+  body:has(main#main > section.about-page-hero) .site-header#top {
+    margin-block-end: 0 !important;
+    padding-block-end: 0 !important;
+  }
+}
