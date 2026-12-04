@@ -1660,3 +1660,47 @@ body.gallery-page main > .gallery-page-main > .gallery-page-cta-row > .gallery-p
     white-space: normal !important;
   }
 }
+
+
+/* Galerie : titre et filtres remontés sur la même ligne que le bouton de devis. */
+@media (min-width: 701px) {
+  body.gallery-page main > .gallery-page-main {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    column-gap: 24px !important;
+    row-gap: 14px !important;
+    align-items: center !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-heading-row,
+  body.gallery-page main > .gallery-page-main > .gallery-page-viewer {
+    grid-column: 1 / -1 !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-cta-row {
+    grid-column: 2 !important;
+    grid-row: 3 !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    align-self: center !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-editorial {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+    width: 100% !important;
+    align-self: center !important;
+    margin: 0 !important;
+  }
+}
+@media (max-width: 700px) {
+  body.gallery-page main > .gallery-page-main {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 14px !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-editorial {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-cta-row {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+}
