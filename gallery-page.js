@@ -503,7 +503,7 @@
       circuits = Array.isArray(circuitPayload.data) ? circuitPayload.data : [];
       if (!circuits.length) throw new Error("Aucun circuit publié n’est disponible pour le moment.");
 
-      $("gallery-page-title").innerHTML = "Des paysages qui racontent <em>une histoire.</em>";
+      // Le titre éditorial a été retiré du HTML : ne pas le cibler ici.
       $("gallery-page-description").textContent = "Explorez les régions, les rencontres et les merveilles de Madagascar à travers notre galerie.";
       $("gallery-region").textContent = "MADAGASCAR EN IMAGES";
       $("gallery-region-short").textContent = "Toutes les régions";
