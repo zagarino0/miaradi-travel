@@ -82,7 +82,7 @@
       data = (Array.isArray(payload.data) ? payload.data : [])
         .filter(item => String(item.type || item.media_type || "image").toLowerCase() === "image")
         .map((item, index) => {
-          const source = item.thumbnail || item.url || item.file_path || "";
+          const source = item.url || item.thumbnail || item.file_path || "";
           return {
             id: item.id,
             title: item.title || item.alt || "Madagascar en images",
