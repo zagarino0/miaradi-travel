@@ -1438,3 +1438,65 @@ body.gallery-page .gallery-page-thumb-label { display:none!important; }
 @media (prefers-reduced-motion: reduce) {
   body.gallery-page * { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; }
 }
+
+
+/* Ajustement desktop : titre du circuit, informations et CTA sur une ligne compacte */
+body.gallery-page .gallery-page-editorial {
+  grid-template-areas:
+    "kicker kicker"
+    "title title"
+    "intro intro"
+    "circuit-title circuit-title"
+    "meta cta" !important;
+}
+body.gallery-page .gallery-active-circuit-title {
+  grid-area: circuit-title !important;
+  margin: 4px 0 0 !important;
+  color: var(--ink) !important;
+  font-family: var(--serif) !important;
+  font-size: clamp(1.05rem, 1.5vw, 1.45rem) !important;
+  line-height: 1.2 !important;
+  font-weight: 600 !important;
+}
+body.gallery-page .gallery-active-circuit-title:empty { display:none !important; }
+body.gallery-page .gallery-page-meta {
+  grid-area: meta !important;
+  align-self: center !important;
+  margin: 0 !important;
+}
+body.gallery-page .gallery-page-bottom {
+  grid-area: cta !important;
+  align-self: center !important;
+  justify-self: end !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+@media (min-width: 901px) {
+  body.gallery-page .gallery-page-editorial {
+    grid-template-columns: minmax(0,1fr) auto !important;
+    grid-template-areas:
+      "kicker kicker"
+      "title title"
+      "intro intro"
+      "circuit-title circuit-title"
+      "meta cta" !important;
+    gap: 7px 22px !important;
+  }
+  body.gallery-page .gallery-page-meta .gallery-meta-item {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+  }
+  body.gallery-page .gallery-page-quote {
+    min-width: 180px !important;
+  }
+}
+@media (max-width: 900px) {
+  body.gallery-page .gallery-active-circuit-title {
+    font-size: clamp(1rem, 4vw, 1.25rem) !important;
+    margin-top: 3px !important;
+  }
+  body.gallery-page .gallery-page-bottom {
+    justify-self: stretch !important;
+  }
+}
