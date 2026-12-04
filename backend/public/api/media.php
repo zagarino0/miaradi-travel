@@ -50,7 +50,10 @@ try {
         if (!$url) return;
         $type = strtolower(trim((string)($item['type'] ?? $item['media_type'] ?? 'image')));
         if (!in_array($type, ['image', 'video'], true)) {
-            $type = preg_match('~\.(mp4|webm|ogg)(?:[?#].*)?$~i', $url) ? 'video' : 'image';
+            $type = (preg_match('~\.(mp4|webm|ogg)(?:[?#].*)?$~i', $url)
+                || preg_match('~(?:youtu\.be/|youtube(?:-nocookie)?\.com/|vimeo\.com/)~i', $url))
+                ? 'video'
+                : 'image';
         }
         $circuit = $item['circuit'] ?? null;
         $circuitKey = is_array($circuit) ? (string)($circuit['id'] ?? '') : '';
