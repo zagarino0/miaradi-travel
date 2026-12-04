@@ -1232,3 +1232,98 @@ body.gallery-page .gallery-lightbox-figure figcaption {
     max-width: calc(100vw - 32px) !important;
   }
 }
+
+
+/* Disposition demandée : descriptif sur la ligne du surtitre, CTA dans la zone droite sous les métadonnées. */
+body.gallery-page main > .gallery-page-main > .gallery-page-kicker {
+  display: inline-flex !important;
+  vertical-align: middle !important;
+  margin: 0 22px 0 0 !important;
+  width: auto !important;
+}
+body.gallery-page main > .gallery-page-main > .gallery-page-kicker #gallery-region {
+  white-space: nowrap;
+}
+body.gallery-page main > .gallery-page-main > .gallery-page-editorial {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 30%) !important;
+  grid-template-areas:
+    "intro intro"
+    "circuit circuit"
+    "meta cta" !important;
+  align-items: end !important;
+  gap: 8px 24px !important;
+}
+body.gallery-page main > .gallery-page-main > .gallery-page-editorial > .gallery-page-intro {
+  grid-area: intro !important;
+  margin: 0 !important;
+}
+body.gallery-page main > .gallery-page-main > .gallery-page-editorial > .gallery-active-circuit-title {
+  grid-area: circuit !important;
+  margin: 0 !important;
+}
+body.gallery-page main > .gallery-page-main > .gallery-page-editorial > .gallery-page-meta {
+  grid-area: meta !important;
+  align-self: end !important;
+}
+body.gallery-page main > .gallery-page-main > .gallery-page-editorial > .gallery-page-bottom {
+  grid-area: cta !important;
+  justify-self: stretch !important;
+  align-self: end !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 44px !important;
+}
+body.gallery-page main > .gallery-page-main .gallery-page-bottom .gallery-page-note,
+body.gallery-page main > .gallery-page-main .gallery-page-bottom .gallery-page-note-copy {
+  display: none !important;
+}
+body.gallery-page main > .gallery-page-main .gallery-page-quote {
+  margin-left: auto !important;
+}
+@media (min-width: 901px) {
+  body.gallery-page main > .gallery-page-main {
+    display: grid !important;
+    grid-template-columns: max-content minmax(0, 1fr) !important;
+    grid-template-areas: "kicker intro" "viewer viewer" "editorial editorial" !important;
+    column-gap: 22px !important;
+    row-gap: 12px !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-kicker {
+    grid-area: kicker !important;
+    align-self: center !important;
+    margin: 0 !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-viewer {
+    grid-area: viewer !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-editorial {
+    grid-area: editorial !important;
+    margin-top: 0 !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-editorial > .gallery-page-intro {
+    display: none !important;
+  }
+}
+@media (max-width: 900px) {
+  body.gallery-page main > .gallery-page-main {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-kicker {
+    align-self: flex-start !important;
+    margin: 0 !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-editorial {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas: "intro" "circuit" "meta" "cta" !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-editorial > .gallery-page-intro {
+    display: block !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-editorial > .gallery-page-bottom {
+    justify-content: flex-start !important;
+  }
+}
