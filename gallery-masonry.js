@@ -59,7 +59,7 @@
   };
 
   function categoryFor(item) {
-    const text = [item.title, item.region, item.description, item.alt].filter(Boolean).join(" ").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+    const text = [item.title, item.region, item.description, item.alt].filter(Boolean).join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     if (/lemur|indri|cam[eé]leon|faune|oiseau|foret|for[eê]t|flore|parc national|animal/.test(text)) return "wildlife";
     if (/rencontre|culture|artisan|village|tradition|peuple|marche|march[eé]/.test(text)) return "culture";
     if (/plage|lagon|mer|cote|côte|nosy|ankao|baie|littoral|pirogu/.test(text)) return "coast";
