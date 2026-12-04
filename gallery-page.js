@@ -446,9 +446,42 @@
     lightboxCaption.textContent = text(item.title, "Photo de Madagascar") + " · " + (activeIndex + 1) + " / " + allMedia.length;
   }
 
+  // Conserver exactement la position de la page : elle ne doit pas bouger
+  // pendant l'ouverture de la visionneuse, y compris sur mobile.
+  let lightboxScrollY = 0;
+  let lightboxBodyPosition = "";
+
+  function lockPageScroll() {
+    if (document.body.dataset.galleryScrollLocked === "true") return;
+    lightboxScrollY = window.scrollY || window.pageYOffset || 0;
+    lightboxBodyPosition = document.body.style.position;
+    document.body.dataset.galleryScrollLocked = "true";
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.position = "fixed";
+    document.body.style.top = "-" + lightboxScrollY + "px";
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
+    document.body.style.overflow = "hidden";
+  }
+
+  function unlockPageScroll() {
+    if (document.body.dataset.galleryScrollLocked !== "true") return;
+    document.documentElement.style.overflow = "";
+    document.body.style.position = lightboxBodyPosition;
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    document.body.style.width = "";
+    document.body.style.overflow = "";
+    delete document.body.dataset.galleryScrollLocked;
+    window.scrollTo(0, lightboxScrollY);
+  }
+
   function openLightbox() {
     const item = allMedia[activeIndex];
     if (!item || isVideo(item)) return;
+    lockPageScroll();
     if (typeof lightbox.showModal === "function") lightbox.showModal();
     syncLightbox();
     stopAutoAdvance();
@@ -456,6 +489,7 @@
 
   function closeLightbox() {
     if (lightbox && lightbox.open) lightbox.close();
+    unlockPageScroll();
     scheduleAutoAdvance();
   }
 
@@ -465,7 +499,7 @@
   if (lightboxNext) lightboxNext.addEventListener("click", () => { showMedia(activeIndex + 1); syncLightbox(); });
   if (lightbox) {
     lightbox.addEventListener("click", (event) => { if (event.target === lightbox) closeLightbox(); });
-    lightbox.addEventListener("close", scheduleAutoAdvance);
+    lightbox.addEventListener("close", () => { unlockPageScroll(); scheduleAutoAdvance(); });
   }
   document.addEventListener("keydown", (event) => {
     if (lightbox && lightbox.open) {
