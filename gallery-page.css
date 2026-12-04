@@ -1952,7 +1952,7 @@ body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure {
 
 /* Visionneuse : marges visuelles égales autour de la zone photo. */
 body.gallery-page dialog.gallery-lightbox {
-  padding: 38px !important;
+  padding: 20px !important;
   box-sizing: border-box !important;
 }
 body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure {
@@ -1983,6 +1983,6 @@ body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure figcapt
 }
 @media (max-width: 700px) {
   body.gallery-page dialog.gallery-lightbox {
-    padding: 44px 12px 12px !important;
+    padding: 44px 20px 20px !important;
   }
 }
