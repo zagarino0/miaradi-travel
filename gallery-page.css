@@ -1080,3 +1080,17 @@ body.gallery-page main > .gallery-page-main > .gallery-page-editorial {
     max-height: clamp(180px, 24vh, 220px) !important;
   }
 }
+
+
+/* Galerie : augmenter la hauteur de la photo principale jusqu'au repère visuel demandé.
+   Les miniatures restent compactes avec leur propre défilement vertical. */
+@media (min-width: 1101px) {
+  body.gallery-page main > .gallery-page-main .gallery-page-stage {
+    max-height: min(80vh, 920px) !important;
+  }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  body.gallery-page main > .gallery-page-main .gallery-page-stage {
+    max-height: 74vh !important;
+  }
+}
