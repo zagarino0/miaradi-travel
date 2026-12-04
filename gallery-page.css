@@ -1094,3 +1094,82 @@ body.gallery-page main > .gallery-page-main > .gallery-page-editorial {
     max-height: 74vh !important;
   }
 }
+
+
+/* Lightbox plein cadre selon la référence : panneau large, fond blanc translucide
+   et flou doux derrière la fenêtre. La photo conserve ses proportions sans recadrage. */
+body.gallery-page dialog.gallery-lightbox {
+  position: fixed !important;
+  inset: 4.5vh 4.5vw !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: clamp(54px, 6vh, 72px) clamp(56px, 8vw, 140px) 28px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(146, 45, 32, .42) !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, .88) !important;
+  color: #171a21 !important;
+  box-shadow: 0 24px 90px rgba(20, 18, 16, .22) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(115%) !important;
+  backdrop-filter: blur(22px) saturate(115%) !important;
+}
+body.gallery-page dialog.gallery-lightbox::backdrop {
+  background: rgba(255, 255, 255, .34) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+}
+body.gallery-page .gallery-lightbox-figure {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  gap: 10px !important;
+}
+body.gallery-page .gallery-lightbox-figure img {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: calc(100% - 30px) !important;
+  object-fit: contain !important;
+  border: 1px solid rgba(30, 28, 25, .12) !important;
+  box-shadow: 0 8px 30px rgba(20, 18, 16, .12) !important;
+}
+body.gallery-page .gallery-lightbox-figure figcaption {
+  color: #45454a !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
+body.gallery-page .gallery-lightbox-close,
+body.gallery-page .gallery-lightbox-nav {
+  border-color: rgba(31, 34, 40, .2) !important;
+  background: rgba(255, 255, 255, .78) !important;
+  color: #20232a !important;
+  box-shadow: 0 3px 14px rgba(20, 18, 16, .1) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+}
+body.gallery-page .gallery-lightbox-close {
+  top: 12px !important;
+  right: 14px !important;
+  font-size: 28px !important;
+}
+body.gallery-page .gallery-lightbox-prev { left: 14px !important; }
+body.gallery-page .gallery-lightbox-next { right: 14px !important; }
+@media (max-width: 700px) {
+  body.gallery-page dialog.gallery-lightbox {
+    inset: 2vh 2.5vw !important;
+    padding: 58px 12px 18px !important;
+    border-radius: 12px !important;
+  }
+  body.gallery-page .gallery-lightbox-figure img {
+    max-width: 100% !important;
+    max-height: calc(100% - 28px) !important;
+  }
+  body.gallery-page .gallery-lightbox-close { top: 8px !important; right: 8px !important; }
+  body.gallery-page .gallery-lightbox-prev { left: 5px !important; }
+  body.gallery-page .gallery-lightbox-next { right: 5px !important; }
+}
