@@ -1500,3 +1500,56 @@ body.gallery-page .gallery-page-bottom {
     justify-self: stretch !important;
   }
 }
+
+
+/* Restauration explicite du rail de miniatures : garder une hauteur réelle dans la grille. */
+@media (min-width: 901px) {
+  body.gallery-page main > .gallery-page-main {
+    grid-template-rows: auto minmax(178px, 178px) auto auto !important;
+  }
+  body.gallery-page .gallery-page-thumbnails {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-height: 178px !important;
+    height: 178px !important;
+    max-height: 178px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    align-self: start !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+  body.gallery-page .gallery-page-thumb {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    flex: 0 0 34px !important;
+    min-height: 34px !important;
+    height: 34px !important;
+    width: 100% !important;
+  }
+  body.gallery-page .gallery-page-thumb img {
+    display: block !important;
+    visibility: visible !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  body.gallery-page .gallery-page-thumbnails {
+    display: flex !important;
+    visibility: visible !important;
+    min-height: 42px !important;
+    height: auto !important;
+  }
+}
+@media (max-width: 640px) {
+  body.gallery-page .gallery-page-thumbnails {
+    display: flex !important;
+    visibility: visible !important;
+    min-height: 36px !important;
+    height: auto !important;
+  }
+}
