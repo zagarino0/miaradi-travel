@@ -1689,3 +1689,34 @@ body.gallery-page .gallery-lightbox-next { right: 10px !important; }
   body.gallery-page .gallery-lightbox-prev { left: 4px !important; }
   body.gallery-page .gallery-lightbox-next { right: 4px !important; }
 }
+
+
+/* Galerie : fond blanc translucide avec flou derrière le popup. */
+body.gallery-page dialog.gallery-lightbox {
+  background: rgba(255, 255, 255, 0.82) !important;
+  color: #182033 !important;
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  box-shadow: 0 24px 80px rgba(20, 28, 45, 0.22) !important;
+  backdrop-filter: blur(22px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
+}
+body.gallery-page dialog.gallery-lightbox::backdrop {
+  background: rgba(245, 247, 250, 0.42) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+body.gallery-page .gallery-lightbox-figure figcaption {
+  color: rgba(24, 32, 51, 0.78) !important;
+}
+body.gallery-page .gallery-lightbox-close,
+body.gallery-page .gallery-lightbox-nav {
+  color: #182033 !important;
+  background: rgba(255, 255, 255, 0.76) !important;
+  border-color: rgba(24, 32, 51, 0.16) !important;
+  box-shadow: 0 4px 18px rgba(20, 28, 45, 0.1) !important;
+}
+body.gallery-page .gallery-lightbox-close:hover,
+body.gallery-page .gallery-lightbox-nav:hover {
+  background: #8f2e20 !important;
+  color: #fff !important;
+}
