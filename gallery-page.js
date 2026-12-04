@@ -510,68 +510,49 @@
       $("gallery-theme").textContent = "Toutes les thématiques";
       document.title = "Madagascar en images — MIARADI-TRAVEL";
 
-      let pages = [];
-      try {
-        const pagesPayload = await getJson(API_BASE + "circuit-pages.php?lang=" + encodeURIComponent(LANGUAGE));
-        pages = Array.isArray(pagesPayload.data) ? pagesPayload.data : [];
-      } catch (_) {
-        // Les photos de la galerie restent disponibles même si les pages d'itinéraire ne répondent pas.
-      }
-
-      const mediaByCircuit = new Map();
+      // Les médias proviennent d'un endpoint unique qui agrège galerie, couvertures et itinéraires.
+      const mediaPayload = await getJson(API_BASE + "media.php?lang=" + encodeURIComponent(LANGUAGE));
+      const unifiedMedia = Array.isArray(mediaPayload.data) ? mediaPayload.data : [];
+      const mediaByCircuit = new Map(circuits.map((circuit) => [String(circuit.id), []]));
       const globalSeen = new Set();
       allMedia = [];
 
-      for (const circuit of circuits) {
-        const circuitPage = pages.find((page) =>
-          String(page.id) === String(circuit.id) ||
-          normalize(page.slug) === normalize(circuit.slug) ||
-          normalize(page.title_fr) === normalize(circuit.title)
-        );
-        const circuitMedia = [];
-        const localSeen = new Set();
+      unifiedMedia.forEach((mediaItem) => {
+        const circuitId = mediaItem.circuit && mediaItem.circuit.id != null
+          ? String(mediaItem.circuit.id)
+          : "";
+        const circuit = circuits.find((entry) => String(entry.id) === circuitId);
+        const url = text(mediaItem.url || mediaItem.external_url || mediaItem.src || mediaItem.video_url || mediaItem.file_path || mediaItem.path).trim();
+        const key = rootUrl(url) || url;
+        if (!url) return;
 
-        const addMedia = (mediaItem, source, fallbackTitle) => {
-          if (!mediaItem) return;
-          const url = text(mediaItem.url || mediaItem.external_url || mediaItem.src || mediaItem.video_url || mediaItem.file_path || mediaItem.path).trim();
-          const key = rootUrl(url) || url;
-          if (!url || localSeen.has(key) || globalSeen.has(key)) return;
-          const videoItem = isVideo({ ...mediaItem, url });
-          localSeen.add(key);
-          globalSeen.add(key);
-          circuitMedia.push({
-            id: text(mediaItem.id, "circuit-" + circuit.id + "-media-" + circuitMedia.length),
-            circuit: { id: circuit.id, slug: circuit.slug, title: circuit.title },
-            type: videoItem ? "video" : "image",
-            source,
-            title: text(mediaItem.title, text(mediaItem.alt, videoItem ? "Vidéo — " + circuit.title : fallbackTitle || circuit.title)),
-            description: text(mediaItem.description, text(mediaItem.alt, text(circuit.summary, circuit.title))),
-            alt: text(mediaItem.alt, text(mediaItem.title, circuit.title)),
-            url,
-            thumbnail: text(mediaItem.thumbnail, text(mediaItem.thumbnail_url, videoItem ? "" : url)),
-            isHero: source === "circuit-cover"
-          });
+        const normalizedItem = {
+          id: text(mediaItem.id, "media-" + key),
+          circuit: circuit ? { id: circuit.id, slug: circuit.slug, title: circuit.title } : (mediaItem.circuit || null),
+          type: isVideo({ ...mediaItem, url }) ? "video" : "image",
+          source: mediaItem.source || "media-api",
+          title: text(mediaItem.title, text(mediaItem.alt, circuit ? circuit.title : "Madagascar en images")),
+          description: text(mediaItem.description, text(mediaItem.alt, circuit ? circuit.summary : "Découvrez Madagascar en images.")),
+          alt: text(mediaItem.alt, text(mediaItem.title, circuit ? circuit.title : "Madagascar en images")),
+          url,
+          thumbnail: text(mediaItem.thumbnail, text(mediaItem.thumbnail_url, isVideo({ ...mediaItem, url }) ? "" : url)),
+          isHero: Boolean(mediaItem.isHero)
         };
 
-        // La couverture ouvre chaque série, suivie des photos de l'itinéraire.
-        if (circuit.image) addMedia({ url: circuit.image, title: circuit.title, alt: circuit.title, description: circuit.summary, type: "image" }, "circuit-cover", circuit.title);
-        if (circuitPage && Array.isArray(circuitPage.gallery)) {
-          circuitPage.gallery.forEach((mediaItem, index) => {
-            addMedia(mediaItem, index === 0 && !circuit.image ? "circuit-cover" : "itinerary", circuit.title);
-          });
+        // Les médias liés à un circuit restent disponibles dans sa galerie dédiée.
+        if (circuit) {
+          const circuitMedia = mediaByCircuit.get(String(circuit.id));
+          if (circuitMedia && !circuitMedia.some((item) => (rootUrl(item.url) || item.url) === key)) {
+            circuitMedia.push(normalizedItem);
+          }
         }
 
-        try {
-          const mediaPayload = await getJson(API_BASE + "gallery.php?circuit_id=" + encodeURIComponent(circuit.id) + "&lang=" + encodeURIComponent(LANGUAGE));
-          const galleryMedia = Array.isArray(mediaPayload.data) ? mediaPayload.data : [];
-          galleryMedia.forEach((mediaItem) => addMedia(mediaItem, "gallery", circuit.title));
-        } catch (_) {
-          // On conserve les photos déjà chargées pour ce circuit.
+        // La galerie générale ne montre chaque URL qu'une seule fois.
+        if (!globalSeen.has(key)) {
+          globalSeen.add(key);
+          allMedia.push(normalizedItem);
         }
-
-        mediaByCircuit.set(String(circuit.id), circuitMedia);
-        allMedia.push(...circuitMedia);
-      }
+      });
 
       // Une URL ?circuit=... doit ouvrir la galerie du circuit demandé.
       // Sans paramètre, on conserve la galerie globale de tous les circuits.
