@@ -1557,3 +1557,67 @@ body.gallery-page .gallery-page-bottom {
 
 /* Les miniatures restent visuelles uniquement, sans légende superposée. */
 body.gallery-page .gallery-page-thumb-label { display: none !important; }
+
+
+/* Lightbox photo : agrandissement maximal dans la fenêtre, sans rognage de l'image. */
+body.gallery-page dialog.gallery-lightbox {
+  box-sizing: border-box !important;
+  width: min(96vw, 1800px) !important;
+  max-width: 96vw !important;
+  height: min(92vh, 1000px) !important;
+  max-height: 92dvh !important;
+  margin: auto !important;
+  padding: 54px 34px 24px !important;
+  overflow: hidden !important;
+}
+body.gallery-page dialog.gallery-lightbox[open] {
+  display: grid !important;
+  grid-template-columns: 48px minmax(0, 1fr) 48px !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 18px !important;
+}
+body.gallery-page .gallery-lightbox-figure {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+body.gallery-page .gallery-lightbox-figure img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  object-fit: contain !important;
+  flex: 1 1 auto !important;
+}
+body.gallery-page .gallery-lightbox-figure figcaption {
+  flex: 0 0 auto !important;
+  margin-top: 10px !important;
+  text-align: center !important;
+}
+@media (max-width: 640px) {
+  body.gallery-page dialog.gallery-lightbox {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    padding: 52px 8px 16px !important;
+  }
+  body.gallery-page dialog.gallery-lightbox[open] {
+    grid-template-columns: 30px minmax(0, 1fr) 30px !important;
+    gap: 4px !important;
+  }
+  body.gallery-page .gallery-lightbox-figure img {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+  }
+}
