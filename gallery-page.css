@@ -1244,3 +1244,67 @@ body.gallery-page .gallery-page-fullscreen:hover { background: var(--red); }
   body.gallery-page .gallery-page-thumb img, body.gallery-page .gallery-page-quote { transition: none !important; }
   body.gallery-page .gallery-page-thumbnails { scroll-behavior: auto !important; }
 }
+
+
+/* Ajustement galerie : rail de miniatures compact, aligné en haut à droite de la photo */
+@media (min-width: 641px) {
+  body.gallery-page main > .gallery-page-main {
+    grid-template-columns: minmax(0, 1fr) 84px !important;
+    grid-template-areas:
+      "stage thumbs-head"
+      "stage thumbs"
+      "editorial editorial"
+      "keyboard keyboard" !important;
+    align-items: start !important;
+    column-gap: 14px !important;
+    row-gap: 16px !important;
+  }
+  body.gallery-page .gallery-page-stage {
+    grid-area: auto !important;
+    grid-column: 1 !important;
+    grid-row: 1 / span 2 !important;
+    align-self: start !important;
+  }
+  body.gallery-page .gallery-page-thumbs-head {
+    grid-area: thumbs-head !important;
+    align-self: start !important;
+    padding-top: 2px;
+    font-size: 7px !important;
+    line-height: 1.35 !important;
+    letter-spacing: .06em !important;
+  }
+  body.gallery-page .gallery-page-thumbnails {
+    grid-area: thumbs !important;
+    align-self: start !important;
+    max-height: min(72vh, 660px) !important;
+    gap: 6px !important;
+    padding-right: 3px !important;
+  }
+  body.gallery-page .gallery-page-thumb {
+    flex: 0 0 48px !important;
+    width: 100% !important;
+    height: 48px !important;
+    border-radius: 5px !important;
+  }
+  body.gallery-page .gallery-page-thumb-label {
+    padding: 12px 4px 4px !important;
+    font-size: 8px !important;
+    line-height: 1.2 !important;
+  }
+  body.gallery-page .gallery-page-editorial {
+    grid-area: editorial !important;
+  }
+  body.gallery-page .gallery-page-keyboard-note {
+    grid-area: keyboard !important;
+  }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  body.gallery-page main > .gallery-page-main {
+    grid-template-columns: minmax(0, 1fr) 76px !important;
+    column-gap: 10px !important;
+  }
+  body.gallery-page .gallery-page-thumb {
+    flex-basis: 44px !important;
+    height: 44px !important;
+  }
+}
