@@ -33,7 +33,19 @@ try {
     $sql.=' ORDER BY g.sort_order ASC,g.id DESC';
     $stmt=database_connection()->prepare($sql);
     $stmt->execute($params);
-    $items=array_map(static function(array $r) use ($lang): array {
+    $publicRoot = rtrim(dirname(dirname((string)($_SERVER['SCRIPT_NAME'] ?? '/api/gallery.php'))), '/');
+    $publicMediaUrl = static function (?string $value) use ($publicRoot): ?string {
+        $path = trim((string)$value);
+        if ($path === '') return null;
+        if (preg_match('~^(https?:)?//~i', $path) || str_starts_with($path, '/')) return $path;
+        if (str_starts_with($path, 'backend/public/')) return $path;
+        if (str_starts_with($path, 'assets/')) return $path;
+        if (str_starts_with($path, 'uploads/')) return ($publicRoot !== '' ? $publicRoot : '') . '/' . $path;
+        return ($publicRoot !== '' ? $publicRoot : '') . '/' . ltrim($path, '/');
+    };
+    $items=array_map(static function(array $r) use ($lang, $publicMediaUrl): array {
+        $fileUrl = $publicMediaUrl($r['file_path'] ?? null);
+        $thumbnailUrl = $publicMediaUrl($r['thumbnail_path'] ?? null);
         return [
             'id'=>(int)$r['id'],
             'circuit'=> $r['circuit_id'] === null ? null : ['id'=>(int)$r['circuit_id'],'slug'=>$r['circuit_slug'],'title'=>($lang==='en' && !empty($r['circuit_title_en']))?$r['circuit_title_en']:$r['circuit_title_fr']],
@@ -44,8 +56,8 @@ try {
             'title'=>($lang==='en' && !empty($r['title_en']))?$r['title_en']:$r['title_fr'],
             'description'=>($lang==='en' && !empty($r['description_en']))?$r['description_en']:$r['description_fr'],
             'alt'=>$r['alt_text'],
-            'url'=>$r['file_path'] ? rtrim(dirname(dirname((string)($_SERVER['SCRIPT_NAME'] ?? '/api/gallery.php'))), '/').'/'.$r['file_path'] : $r['external_url'],
-            'thumbnail'=>$r['thumbnail_path'] ?: ($r['file_path'] ? rtrim(dirname(dirname((string)($_SERVER['SCRIPT_NAME'] ?? '/api/gallery.php'))), '/').'/'.$r['file_path'] : null),
+            'url'=>$fileUrl ?: ($r['external_url'] ?: null),
+            'thumbnail'=>$thumbnailUrl ?: $fileUrl,
             'updatedAt'=>$r['updated_at']
         ];
     },$stmt->fetchAll());
