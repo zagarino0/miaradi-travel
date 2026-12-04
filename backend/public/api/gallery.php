@@ -16,9 +16,9 @@ if (!in_array($lang,['fr','en'],true)) {
     exit;
 }
 try {
-    // The public gallery is a cross-circuit library: include every gallery record by default.
-    // Keep circuit_id as optional filtering only for callers that explicitly request one circuit.
-    $sql="SELECT g.id,g.circuit_id,c.slug AS circuit_slug,c.title_fr AS circuit_title_fr,c.title_en AS circuit_title_en,g.region,g.is_hero,g.media_type,g.source_type,g.title_fr,g.title_en,g.description_fr,g.description_en,g.alt_text,g.file_path,g.external_url,g.thumbnail_path,g.sort_order,g.updated_at,g.is_published FROM miaradi_gallery_items g LEFT JOIN miaradi_circuits c ON c.id=g.circuit_id WHERE 1=1";
+    // Public gallery: include every published image across all circuits by default.
+    // Unpublished media remain available only through the authenticated admin API.
+    $sql="SELECT g.id,g.circuit_id,c.slug AS circuit_slug,c.title_fr AS circuit_title_fr,c.title_en AS circuit_title_en,g.region,g.is_hero,g.media_type,g.source_type,g.title_fr,g.title_en,g.description_fr,g.description_en,g.alt_text,g.file_path,g.external_url,g.thumbnail_path,g.sort_order,g.updated_at,g.is_published FROM miaradi_gallery_items g LEFT JOIN miaradi_circuits c ON c.id=g.circuit_id WHERE g.is_published=1";
     $params=[];
     $circuitIdRaw=$_GET['circuit_id'] ?? null;
     if ($circuitIdRaw !== null && $circuitIdRaw !== '') {
