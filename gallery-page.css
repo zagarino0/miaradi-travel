@@ -1027,3 +1027,36 @@ body.gallery-page main > .gallery-page-main > .gallery-page-editorial {
     overflow-y: hidden !important;
   }
 }
+
+
+/* Match the principal photo to the red-marked reference area:
+   taller desktop/tablet stage, with the thumbnail rail capped to that same height. */
+@media (min-width: 701px) {
+  body.gallery-page main > .gallery-page-main > .gallery-page-viewer {
+    grid-template-rows: 18px auto auto !important;
+    align-items: start !important;
+  }
+  body.gallery-page main > .gallery-page-main .gallery-page-stage {
+    aspect-ratio: 1.8 / 1 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: min(66vh, 760px) !important;
+  }
+  body.gallery-page main > .gallery-page-main .gallery-page-thumbnails {
+    height: min(calc((95.6vw - 70px) / 1.8 - 22px), calc(66vh - 22px)) !important;
+    min-height: 0 !important;
+    max-height: calc(66vh - 22px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  body.gallery-page main > .gallery-page-main .gallery-page-stage {
+    aspect-ratio: 1.8 / 1 !important;
+    max-height: 62vh !important;
+  }
+  body.gallery-page main > .gallery-page-main .gallery-page-thumbnails {
+    height: min(calc((100vw - 122px) / 1.8 - 22px), calc(62vh - 22px)) !important;
+    max-height: calc(62vh - 22px) !important;
+  }
+}
