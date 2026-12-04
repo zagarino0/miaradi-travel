@@ -1553,3 +1553,7 @@ body.gallery-page .gallery-page-bottom {
     height: auto !important;
   }
 }
+
+
+/* Les miniatures restent visuelles uniquement, sans légende superposée. */
+body.gallery-page .gallery-page-thumb-label { display: none !important; }
