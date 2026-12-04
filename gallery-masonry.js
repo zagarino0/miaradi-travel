@@ -35,28 +35,7 @@
   `;
   root.insertAdjacentElement("afterend", page);
 
-  const data = [
-    {title:"Allée des Baobabs",region:"Région Menabe",category:"landscape",image:"Walking_the_Avenue_of_the_Baobabs.jpg",ratio:1.12,alt:"Baobabs majestueux de Madagascar"},
-    {title:"Indri d’Andasibe",region:"Faune endémique",category:"wildlife",image:"Indri_Andasibe.JPG",ratio:1.2,alt:"Indri dans la forêt humide d’Andasibe"},
-    {title:"Cascade naturelle",region:"Région Analamanga",category:"landscape",image:"Andasibe-Mantadia_National_Park.jpg",ratio:.91,alt:"Végétation luxuriante et cascade naturelle"},
-    {title:"Anakao",region:"Côte Sud-Ouest",category:"coast",image:"Nosy_Iranja_Madagascar.jpg",ratio:1.12,alt:"Lagon turquoise et plage de sable blanc"},
-    {title:"Massif de l’Isalo",region:"Région Ihorombe",category:"adventure",image:"Isalo-madagascar.jpg",ratio:1.3,alt:"Montagnes rocheuses du massif de l’Isalo"},
-    {title:"Caméléon de Madagascar",region:"Faune endémique",category:"wildlife",image:"Furcifer_pardalis.jpg",ratio:1.03,alt:"Caméléon coloré de Madagascar"},
-    {title:"Nosy Be",region:"Plages & lagons",category:"coast",image:"Beach_at_Nosy_Be.jpg",ratio:1.16,alt:"Plage et lagon lumineux de Nosy Be"},
-    {title:"Pirogue au coucher du soleil",region:"Littoral malgache",category:"coast",image:"Madagascar_RN7.jpg",ratio:1.02,alt:"Paysage du littoral malgache au coucher du soleil"},
-    {title:"Artisanat local",region:"Culture malgache",category:"culture",image:"Malagasy_crafts.jpg",ratio:1.12,alt:"Objets artisanaux et savoir-faire malgaches"},
-    {title:"Les forêts de l’Est",region:"Andasibe · Est",category:"wildlife",image:"Andasibe-Mantadia_National_Park.jpg",ratio:1.18,alt:"Forêt humide de l’Est de Madagascar"},
-    {title:"Canyons du Sud",region:"Région Ihorombe",category:"adventure",image:"Isalo_landscape.jpg",ratio:1.05,alt:"Canyons et vastes espaces du Sud"},
-    {title:"Tsingy de Bemaraha",region:"Ouest malgache",category:"adventure",image:"Tsingy_de_Bemaraha,_Madagascar.jpg",ratio:1.12,alt:"Formations calcaires spectaculaires des Tsingy"},
-    {title:"Lémurien dans les arbres",region:"Faune endémique",category:"wildlife",image:"Indri_indri_Andasibe.jpg",ratio:.94,alt:"Lémurien observé dans la végétation"},
-    {title:"Paysages des Hautes Terres",region:"Centre de Madagascar",category:"landscape",image:"Antsirabe_Madagascar_landscape.jpg",ratio:1.14,alt:"Paysages vallonnés des Hautes Terres"},
-    {title:"Plage de Sainte-Marie",region:"Côte Est",category:"coast",image:"Sainte_Marie_Madagascar_beach.jpg",ratio:1.04,alt:"Littoral et plages de Sainte-Marie"},
-    {title:"Rencontres malgaches",region:"Culture malgache",category:"culture",image:"Madagascar_Highlands_landscape.jpg",ratio:1.14,alt:"Vie et traditions de Madagascar"},
-    {title:"Route vers le Sud",region:"Route nationale 7",category:"adventure",image:"Isalo-madagascar.jpg",ratio:1.22,alt:"La route et les paysages du Sud malgache"},
-    {title:"Forêt tropicale",region:"Faune & flore",category:"wildlife",image:"Andasibe-Mantadia_National_Park.jpg",ratio:1,alt:"Canopée de la forêt tropicale"},
-    {title:"Baobabs de l’Ouest",region:"Région Menabe",category:"landscape",image:"Avenue_of_the_Baobabs_Madagascar.jpg",ratio:1.16,alt:"Baobabs dans les paysages de l’Ouest"},
-    {title:"Eaux turquoise",region:"Plages & lagons",category:"coast",image:"Beach_at_Nosy_Be.jpg",ratio:1,alt:"Eaux claires d’un lagon malgache"}
-  ];
+  let data = [];
   const columns = [...page.querySelectorAll(".gallery-column")];
   const filters = [...page.querySelectorAll(".gallery-filter")];
   const search = page.querySelector("#gallery-masonry-search");
@@ -74,7 +53,60 @@
   let visiblePhotos = [];
   let lightboxIndex = 0;
 
-  const imageUrl = file => "https://commons.wikimedia.org/wiki/Special:FilePath/" + file.split("/").map(encodeURIComponent).join("/") + "?width=1200";
+  const imageUrl = value => {
+    if (!value) return "";
+    try { return new URL(value, document.baseURI).href; } catch (_) { return ""; }
+  };
+
+  function categoryFor(item) {
+    const text = [item.title, item.region, item.description, item.alt].filter(Boolean).join(" ").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+    if (/lemur|indri|cam[eé]leon|faune|oiseau|foret|for[eê]t|flore|parc national|animal/.test(text)) return "wildlife";
+    if (/rencontre|culture|artisan|village|tradition|peuple|marche|march[eé]/.test(text)) return "culture";
+    if (/plage|lagon|mer|cote|côte|nosy|ankao|baie|littoral|pirogu/.test(text)) return "coast";
+    if (/tsingy|isalo|aventure|canyon|randon|montagne|massif|route|rn7/.test(text)) return "adventure";
+    return "landscape";
+  }
+
+  async function loadGallery() {
+    const lang = (document.documentElement.lang || "fr").toLowerCase() === "en" ? "en" : "fr";
+    try {
+      const response = await fetch("backend/public/api/gallery.php?lang=" + encodeURIComponent(lang), {
+        headers: { Accept: "application/json" },
+        credentials: "same-origin",
+        cache: "no-store"
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok || payload.error) {
+        throw new Error(payload.error?.message || "L’API de la galerie est momentanément indisponible.");
+      }
+      data = (Array.isArray(payload.data) ? payload.data : [])
+        .filter(item => String(item.type || item.media_type || "image").toLowerCase() === "image")
+        .map((item, index) => {
+          const source = item.thumbnail || item.url || item.file_path || "";
+          return {
+            id: item.id,
+            title: item.title || item.alt || "Madagascar en images",
+            region: item.region || item.circuit?.title || "Madagascar",
+            category: categoryFor(item),
+            image: imageUrl(source),
+            ratio: [1.12, 1.2, .91, 1.12, 1.3, 1.03, 1.16, 1.02, 1.12, 1.18, 1.05, 1.12][index % 12],
+            alt: item.alt || item.title || "Photo de Madagascar",
+            description: item.description || ""
+          };
+        })
+        .filter(item => item.image);
+      empty.textContent = data.length
+        ? "Aucune photo ne correspond à votre recherche."
+        : "Aucune photo publiée n’est disponible dans la galerie pour le moment.";
+      render();
+    } catch (error) {
+      data = [];
+      empty.textContent = "Impossible de charger les photos depuis l’API de la galerie. Réessayez plus tard.";
+      count.textContent = "Galerie indisponible";
+      empty.hidden = false;
+      page.querySelector("#gallery-masonry-grid").hidden = true;
+    }
+  }
 
   function closeLightbox() {
     if (!lightbox) return;
@@ -126,9 +158,9 @@
       img.loading = index < 8 ? "eager" : "lazy";
       img.decoding = "async";
       img.addEventListener("error", () => {
-        tile.classList.add("gallery-image-unavailable");
-        img.alt = "Image indisponible : " + photo.alt;
-      });
+        data = data.filter(item => item !== photo);
+        render();
+      }, { once: true });
       const caption = document.createElement("span");
       caption.className = "gallery-tile-caption";
       const heading = document.createElement("strong");
@@ -169,5 +201,6 @@
       else if (event.key === "ArrowRight") navigateLightbox(1);
     });
   }
-  render();
+  count.textContent = "Chargement des photos…";
+  loadGallery();
 })();
