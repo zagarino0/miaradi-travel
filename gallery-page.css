@@ -1948,3 +1948,41 @@ body.gallery-page:has(dialog.gallery-lightbox[open]) {
 body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure {
   overflow: hidden !important;
 }
+
+
+/* Visionneuse : marges visuelles égales autour de la zone photo. */
+body.gallery-page dialog.gallery-lightbox {
+  padding: 38px !important;
+  box-sizing: border-box !important;
+}
+body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  gap: 10px !important;
+}
+body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure img {
+  box-sizing: border-box !important;
+  display: block !important;
+  flex: 1 1 0% !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: calc(100% - 28px) !important;
+  object-fit: contain !important;
+}
+body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure figcaption {
+  flex: 0 0 auto !important;
+  min-height: 16px !important;
+}
+@media (max-width: 700px) {
+  body.gallery-page dialog.gallery-lightbox {
+    padding: 44px 12px 12px !important;
+  }
+}
