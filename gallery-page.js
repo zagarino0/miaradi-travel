@@ -691,26 +691,7 @@
   });
 
 
-  fullscreenButton?.addEventListener("click", async () => {
-    try {
-      if (!document.fullscreenElement) {
-        await stage.requestFullscreen();
-        fullscreenButton.setAttribute("aria-label", "Quitter le plein écran");
-        fullscreenButton.setAttribute("title", "Quitter le plein écran");
-      } else {
-        await document.exitFullscreen();
-      }
-    } catch (_) {
-      // Le plein écran peut être désactivé par le navigateur ou l'appareil.
-    }
-  });
-  document.addEventListener("fullscreenchange", () => {
-    const active = document.fullscreenElement === stage;
-    if (fullscreenButton) {
-      fullscreenButton.setAttribute("aria-label", active ? "Quitter le plein écran" : "Afficher la photo en plein écran");
-      fullscreenButton.setAttribute("title", active ? "Quitter le plein écran" : "Plein écran");
-    }
-  });
+  // Le bouton d'agrandissement ouvre le dialogue photo (lightbox), pas le plein écran natif du navigateur.
 
   let touchStartX = 0;
   let touchStartY = 0;
