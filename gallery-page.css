@@ -1583,3 +1583,21 @@ body.gallery-page .gallery-page-heading-row .gallery-page-intro {
   body.gallery-page .gallery-page-heading-row .gallery-page-kicker { font-size: 9px; }
   body.gallery-page .gallery-page-heading-row .gallery-page-intro { flex-basis: 100%; font-size: 12px; }
 }
+
+
+/* Description de galerie calée à l'extrémité droite de l'en-tête */
+body.gallery-page .gallery-page-heading-row {
+  width: 100%;
+}
+body.gallery-page .gallery-page-heading-row .gallery-page-intro {
+  margin-left: auto !important;
+  flex: 0 1 auto !important;
+  text-align: right !important;
+}
+@media (max-width: 700px) {
+  body.gallery-page .gallery-page-heading-row .gallery-page-intro {
+    flex: 1 1 100% !important;
+    width: 100%;
+    text-align: right !important;
+  }
+}
