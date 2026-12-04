@@ -5,15 +5,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FBF8F5">
-  <meta name="description" content="Parcourez les photos et vidéos des circuits MIARADI-TRAVEL à Madagascar.">
-  <title>Galerie du circuit — MIARADI-TRAVEL</title>
+  <meta name="description" content="Explorez Madagascar en images : paysages, rencontres et circuits photographiques de MIARADI-TRAVEL.">
+  <title>Madagascar en images — MIARADI-TRAVEL</title>
   <link rel="preconnect" href="https://commons.wikimedia.org">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="site.css">
   <script src="https://unpkg.com/lucide@latest" defer></script><script src="icons.js" defer></script>
-  <link rel="stylesheet" href="gallery-page.css">
-  <script src="gallery-page.js" defer></script>
+  <link rel="stylesheet" href="gallery-page.css?v=20261204-immersive-gallery">
+  <script src="gallery-page.js?v=20261204-immersive-gallery" defer></script>
   <script src="floating-contact.js" defer></script><script src="footer-partners.js" defer></script><script src="public-site-settings.js?v=20261201-language-fix" defer></script>
   <link rel="icon" type="image/png" href="assets/miaradi-logo.png">
 
@@ -27,8 +27,8 @@
     <section class="gallery-page-main" aria-labelledby="gallery-page-title">
       <div class="gallery-page-editorial">
         <p class="gallery-page-kicker"><span></span><span id="gallery-region">MADAGASCAR · INSPIRATIONS</span></p>
-        <h1 id="gallery-page-title">Laissez-vous inspirer</h1>
-        <p class="gallery-page-intro" id="gallery-page-description">Une sélection de photographies de Madagascar, réunies dans un diaporama immersif.</p>
+        <h1 id="gallery-page-title">Des paysages qui racontent <em>une histoire.</em></h1>
+        <p class="gallery-page-intro" id="gallery-page-description">Explorez les régions, les rencontres et les merveilles de Madagascar à travers notre galerie.</p>
         <p class="gallery-page-load-status" id="gallery-page-load-status" role="status" hidden></p>
         <div class="gallery-page-meta" aria-label="Informations du circuit">
           <div class="gallery-meta-item"><svg class="icon gallery-meta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="gallery-meta-label">Région</span><span class="gallery-meta-value" id="gallery-region-short">Madagascar</span></div>
@@ -38,8 +38,8 @@
         <div class="gallery-page-bottom">
           <p class="gallery-page-note">LE VOYAGE COMMENCE ICI</p>
           <p class="gallery-page-note-copy">Un itinéraire imaginé avec vous, au rythme de vos envies.</p>
-          <a class="gallery-page-quote" id="gallery-page-quote" href="index.html#contact">Demander un devis pour ce circuit <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-          <p class="gallery-page-caption-note">Photographies et vidéos illustratives de Madagascar.</p>
+          <a class="gallery-page-quote" id="gallery-page-quote" href="index.html#contact">Imaginer mon voyage <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          
         </div>
       </div>
 
@@ -56,6 +56,7 @@
           <button class="gallery-page-nav gallery-page-prev" id="gallery-page-prev" type="button" aria-label="Média précédent"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
           <button class="gallery-page-nav gallery-page-next" id="gallery-page-next" type="button" aria-label="Photo suivante"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
           <button class="gallery-page-toggle" id="gallery-page-toggle" type="button" aria-pressed="false" aria-label="Mettre le diaporama en pause"><svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><span>Pause</span></button>
+          <button class="gallery-page-fullscreen" id="gallery-page-fullscreen" type="button" aria-label="Afficher la photo en plein écran" title="Plein écran"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg></button>
           <div class="gallery-page-stage-caption">
             <strong id="gallery-stage-title"></strong>
             <span id="gallery-stage-description"></span>
