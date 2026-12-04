@@ -1173,3 +1173,62 @@ body.gallery-page .gallery-lightbox-next { right: 14px !important; }
   body.gallery-page .gallery-lightbox-prev { left: 5px !important; }
   body.gallery-page .gallery-lightbox-next { right: 5px !important; }
 }
+
+
+/* Lightbox : le panneau épouse la taille réelle de la photo, au lieu de remplir l'écran. */
+body.gallery-page dialog.gallery-lightbox {
+  inset: 0 !important;
+  width: fit-content !important;
+  height: fit-content !important;
+  max-width: calc(100vw - 28px) !important;
+  max-height: calc(100vh - 28px) !important;
+  margin: auto !important;
+  padding: 46px 18px 14px !important;
+  display: none;
+  overflow: visible !important;
+}
+body.gallery-page dialog.gallery-lightbox[open] {
+  display: block !important;
+}
+body.gallery-page .gallery-lightbox-figure {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: fit-content !important;
+  height: fit-content !important;
+  max-width: calc(100vw - 64px) !important;
+  max-height: calc(100vh - 78px) !important;
+  margin: 0 auto !important;
+}
+body.gallery-page .gallery-lightbox-figure img {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: min(calc(100vw - 64px), 1500px) !important;
+  max-height: calc(100vh - 132px) !important;
+  object-fit: contain !important;
+}
+body.gallery-page .gallery-lightbox-figure figcaption {
+  max-width: min(calc(100vw - 64px), 1500px) !important;
+  margin-top: 10px !important;
+  text-align: center !important;
+}
+@media (max-width: 700px) {
+  body.gallery-page dialog.gallery-lightbox {
+    max-width: calc(100vw - 16px) !important;
+    max-height: calc(100vh - 16px) !important;
+    padding: 42px 8px 10px !important;
+  }
+  body.gallery-page .gallery-lightbox-figure {
+    max-width: calc(100vw - 32px) !important;
+    max-height: calc(100vh - 66px) !important;
+  }
+  body.gallery-page .gallery-lightbox-figure img {
+    max-width: calc(100vw - 32px) !important;
+    max-height: calc(100vh - 118px) !important;
+  }
+  body.gallery-page .gallery-lightbox-figure figcaption {
+    max-width: calc(100vw - 32px) !important;
+  }
+}
