@@ -30,6 +30,12 @@
   let isManuallyPaused = false;
   const toggleButton = $("gallery-page-toggle");
   const fullscreenButton = $("gallery-page-fullscreen");
+  const lightbox = $("gallery-lightbox");
+  const lightboxImage = $("gallery-lightbox-image");
+  const lightboxCaption = $("gallery-lightbox-caption");
+  const lightboxClose = $("gallery-lightbox-close");
+  const lightboxPrev = $("gallery-lightbox-prev");
+  const lightboxNext = $("gallery-lightbox-next");
   const AUTOPLAY_DELAY = 3000;
 
   const text = (value, backup = "") => String(value == null || value === "" ? backup : value);
@@ -186,6 +192,7 @@
     prevButton.disabled = allMedia.length < 2;
     nextButton.disabled = allMedia.length < 2;
     scheduleAutoAdvance();
+    syncLightbox();
   }
 
   function stopAutoAdvance() {
@@ -197,7 +204,7 @@
 
   function scheduleAutoAdvance() {
     stopAutoAdvance();
-    if (isManuallyPaused || allMedia.length < 2 || document.hidden ||
+    if (isManuallyPaused || (lightbox && lightbox.open) || allMedia.length < 2 || document.hidden ||
         window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
         stage.matches(":hover") || stage.contains(document.activeElement)) return;
 
@@ -427,6 +434,72 @@
       suggestionsGrid.addEventListener("touchstart", () => { paused = true; }, { passive: true });
       suggestionsGrid.addEventListener("touchend", () => { paused = false; }, { passive: true });
     }
+  }
+
+
+  function syncLightbox() {
+    if (!lightbox || !lightbox.open) return;
+    const item = allMedia[activeIndex];
+    if (!item || isVideo(item)) {
+      lightboxImage.removeAttribute("src");
+      lightboxImage.alt = "";
+      lightboxCaption.textContent = item ? "Les vidéos restent visibles dans la galerie." : "";
+      return;
+    }
+    lightboxImage.src = rootUrl(item.url);
+    lightboxImage.alt = text(item.alt, text(item.title, "Photo de Madagascar"));
+    lightboxCaption.textContent = text(item.title, "Photo de Madagascar") + " · " + (activeIndex + 1) + " / " + allMedia.length;
+  }
+
+  function openLightbox() {
+    const item = allMedia[activeIndex];
+    if (!item || isVideo(item)) return;
+    if (typeof lightbox.showModal === "function") lightbox.showModal();
+    syncLightbox();
+    stopAutoAdvance();
+  }
+
+  function closeLightbox() {
+    if (lightbox && lightbox.open) lightbox.close();
+    scheduleAutoAdvance();
+  }
+
+  if (fullscreenButton) fullscreenButton.addEventListener("click", openLightbox);
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightboxPrev) lightboxPrev.addEventListener("click", () => { showMedia(activeIndex - 1); syncLightbox(); });
+  if (lightboxNext) lightboxNext.addEventListener("click", () => { showMedia(activeIndex + 1); syncLightbox(); });
+  if (lightbox) {
+    lightbox.addEventListener("click", (event) => { if (event.target === lightbox) closeLightbox(); });
+    lightbox.addEventListener("close", scheduleAutoAdvance);
+  }
+  document.addEventListener("keydown", (event) => {
+    if (lightbox && lightbox.open) {
+      if (event.key === "ArrowLeft") { event.preventDefault(); showMedia(activeIndex - 1); syncLightbox(); }
+      if (event.key === "ArrowRight") { event.preventDefault(); showMedia(activeIndex + 1); syncLightbox(); }
+      if (event.key === "Escape") closeLightbox();
+      return;
+    }
+  });
+
+
+  let galleryTouchStartX = 0;
+  let galleryTouchStartY = 0;
+  if (stage) {
+    stage.addEventListener("touchstart", (event) => {
+      const touch = event.changedTouches && event.changedTouches[0];
+      if (!touch) return;
+      galleryTouchStartX = touch.clientX;
+      galleryTouchStartY = touch.clientY;
+    }, { passive: true });
+    stage.addEventListener("touchend", (event) => {
+      const touch = event.changedTouches && event.changedTouches[0];
+      if (!touch) return;
+      const dx = touch.clientX - galleryTouchStartX;
+      const dy = touch.clientY - galleryTouchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        showMedia(activeIndex + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
   }
 
   async function init() {
