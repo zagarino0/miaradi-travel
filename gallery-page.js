@@ -180,6 +180,7 @@
       const selected = Number(button.dataset.index) === activeIndex;
       button.classList.toggle("is-active", selected);
       button.setAttribute("aria-pressed", String(selected));
+      if (selected) button.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest", inline: "nearest" });
     });
 
     prevButton.disabled = allMedia.length < 2;
