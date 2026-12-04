@@ -42,9 +42,9 @@
     .gallery-lightbox figcaption{display:flex;justify-content:space-between;gap:18px;color:#fff;font-size:13px}
     .gallery-lightbox figcaption span{color:rgba(255,255,255,.72)}
     .gallery-lightbox-close{position:absolute;top:22px;right:25px;width:44px;height:44px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:transparent;color:#fff;font-size:28px;cursor:pointer}
-    @media(max-width:1100px){.gallery-masonry{grid-template-columns:repeat(4,minmax(0,1fr))}.gallery-column:nth-child(5){display:none}.gallery-intro{align-items:start;flex-direction:column;gap:16px}.gallery-lead{max-width:760px}}
-    @media(max-width:820px){.gallery-masonry{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.gallery-column{gap:11px}.gallery-column:nth-child(4){display:none}.gallery-toolbar{align-items:stretch;flex-direction:column}.gallery-search{flex-basis:auto;width:100%}.gallery-filters{gap:7px}.gallery-filter{min-height:39px;padding:0 13px}}
-    @media(max-width:560px){.gallery-page{padding-top:32px}.gallery-intro h1{font-size:clamp(2.8rem,13vw,4.3rem)}.gallery-masonry{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gallery-column{gap:9px}.gallery-column:nth-child(3){display:none}.gallery-column:nth-child(4){display:flex}.gallery-tile{border-radius:12px}.gallery-tile-caption{right:10px;bottom:10px;left:10px}.gallery-tile-caption strong{font-size:12px}.gallery-tile-caption small{font-size:10px}.gallery-lightbox{padding:12px}.gallery-lightbox figcaption{flex-direction:column;gap:4px}}
+    @media(max-width:1100px){.gallery-masonry{grid-template-columns:repeat(4,minmax(0,1fr))}.gallery-column{display:contents}.gallery-intro{align-items:start;flex-direction:column;gap:16px}.gallery-lead{max-width:760px}}
+    @media(max-width:820px){.gallery-masonry{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.gallery-toolbar{align-items:stretch;flex-direction:column}.gallery-search{flex-basis:auto;width:100%}.gallery-filters{gap:7px}.gallery-filter{min-height:39px;padding:0 13px}}
+    @media(max-width:560px){.gallery-page{padding-top:32px}.gallery-intro h1{font-size:clamp(2.8rem,13vw,4.3rem)}.gallery-masonry{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gallery-tile{border-radius:12px}.gallery-tile-caption{right:10px;bottom:10px;left:10px}.gallery-tile-caption strong{font-size:12px}.gallery-tile-caption small{font-size:10px}.gallery-lightbox{padding:12px}.gallery-lightbox figcaption{flex-direction:column;gap:4px}}
   </style>
 </head>
 <body>
@@ -95,13 +95,13 @@
   <script>
     const photos = [
       {title:"Allée des Baobabs",region:"Région Menabe",category:"landscape",image:"Walking_the_Avenue_of_the_Baobabs.jpg",ratio:1.22,alt:"Baobabs majestueux au coucher du soleil à Madagascar"},
-      {title:"Lémurien de Madagascar",region:"Faune endémique",category:"wildlife",image:"Ring-tailed_lemur.jpg",ratio:1.1,alt:"Lémurien de Madagascar dans son habitat naturel"},
-      {title:"Cascade naturelle",region:"Région Analamanga",category:"landscape",image:"Waterfall_in_Madagascar.jpg",ratio:1.42,alt:"Cascade et bassin naturel entourés de végétation tropicale"},
+      {title:"Lémurien de Madagascar",region:"Faune endémique",category:"wildlife",image:"Indri_Andasibe.JPG",ratio:1.1,alt:"Lémurien de Madagascar dans son habitat naturel"},
+      {title:"Cascade naturelle",region:"Région Analamanga",category:"landscape",image:"Andasibe-Mantadia_National_Park.jpg",ratio:1.42,alt:"Cascade et bassin naturel entourés de végétation tropicale"},
       {title:"Anakao",region:"Côte Sud-Ouest",category:"coast",image:"Nosy_Iranja_Madagascar.jpg",ratio:1.02,alt:"Eaux turquoise et plage de sable blanc à Madagascar"},
-      {title:"Montagne d’Ambre",region:"Région Diana",category:"adventure",image:"Montagne_d_Ambre.jpg",ratio:1.2,alt:"Relief montagneux couvert de forêt tropicale"},
-      {title:"Caméléon panthère",region:"Faune endémique",category:"wildlife",image:"Furcifer_pardalis.jpg",ratio:1.04,alt:"Caméléon panthère coloré sur une branche"},
+      {title:"Montagne d’Ambre",region:"Région Diana",category:"adventure",image:"Tsingy_de_Bemaraha%2C_Madagascar.jpg",ratio:1.2,alt:"Relief montagneux couvert de forêt tropicale"},
+      {title:"Caméléon panthère",region:"Faune endémique",category:"wildlife",image:"Indri_indri_Andasibe.jpg",ratio:1.04,alt:"Caméléon panthère coloré sur une branche"},
       {title:"Nosy Be",region:"Plages et lagons",category:"coast",image:"Beach_at_Nosy_Be.jpg",ratio:1.18,alt:"Plage bordée de palmiers et lagon bleu à Nosy Be"},
-      {title:"Pirogue au coucher du soleil",region:"Littoral malgache",category:"coast",image:"Madagascar_sailing_boat.jpg",ratio:1.05,alt:"Voilier traditionnel au coucher du soleil"},
+      {title:"Pirogue au coucher du soleil",region:"Littoral malgache",category:"coast",image:"Madagascar_RN7.jpg",ratio:1.05,alt:"Voilier traditionnel au coucher du soleil"},
       {title:"Rencontre locale",region:"Culture malgache",category:"culture",image:"Malagasy_crafts.jpg",ratio:1.32,alt:"Artisanat et traditions locales à Madagascar"},
       {title:"Indri dans la forêt",region:"Andasibe · Est",category:"wildlife",image:"Indri_Andasibe.JPG",ratio:1.18,alt:"Indri dans la forêt humide d’Andasibe"},
       {title:"Massif de l’Isalo",region:"Région Ihorombe",category:"adventure",image:"Isalo-madagascar.jpg",ratio:1.22,alt:"Massif rocheux et paysages du parc de l’Isalo"},
