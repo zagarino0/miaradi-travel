@@ -283,17 +283,16 @@
 
   function setCircuitHeader(circuit, media) {
     activeCircuit = circuit;
-    $("gallery-active-circuit-title").textContent = circuit.title || "";
-    $("gallery-page-title").textContent = circuit.title;
-    $("gallery-region").textContent = text(circuit.region, "MADAGASCAR · INSPIRATIONS").toUpperCase();
-    $("gallery-region-short").textContent = text(circuit.region, "Madagascar");
-    $("gallery-theme").textContent = text(circuit.theme, "Découverte");
-    $("gallery-page-description").textContent = text(circuit.summary, "Découvrez Madagascar à travers nos inspirations de voyage.");
+    $("gallery-active-circuit-title").textContent = text(circuit.title, "MADAGASCAR");
+    // Le titre éditorial et son introduction restent fixes, comme sur la capture de référence.
+    $("gallery-region").textContent = "MADAGASCAR EN IMAGES";
+    $("gallery-region-short").textContent = text(circuit.region, "Toutes les régions");
+    $("gallery-theme").textContent = text(circuit.theme, "Toutes les thématiques");
     const mediaCount = $("gallery-media-count");
     if (mediaCount) mediaCount.textContent = media.length + " média" + (media.length > 1 ? "s" : "");
     $("gallery-page-thumbs-count").textContent = String(media.length).padStart(2, "0") + " MÉDIAS";
     $("gallery-page-quote").href = "index.html?circuit=" + encodeURIComponent(circuit.slug || circuit.id) + "#contact";
-    document.title = circuit.title + " — Galerie MIARADI-TRAVEL";
+    document.title = "Madagascar en images — MIARADI-TRAVEL";
   }
 
   function renderSuggestions(suggestions, mediaByCircuit) {
