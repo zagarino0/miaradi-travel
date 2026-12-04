@@ -525,3 +525,104 @@ body.gallery-page .gallery-page-editorial > .gallery-page-bottom {
 body.gallery-page .gallery-page-main {
   margin-top: clamp(12px, 1.5vw, 24px);
 }
+
+/* Galerie — les miniatures restent strictement dans la hauteur du diaporama sur ordinateur et tablette. */
+@media (min-width: 701px) {
+  body.gallery-page .gallery-page-viewer {
+    grid-template-columns: minmax(0, 1fr) clamp(76px, 7.2vw, 112px);
+    grid-template-rows: 24px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "stage thumbshead"
+      "stage thumbs"
+      "note .";
+    align-items: stretch;
+    min-width: 0;
+  }
+
+  body.gallery-page .gallery-page-stage {
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    min-height: 0;
+    max-height: min( calc(100vh - 220px), 66vh );
+    aspect-ratio: 2.05 / 1;
+  }
+
+  body.gallery-page .gallery-page-thumbs-head {
+    grid-area: thumbshead;
+    min-width: 0;
+    margin: 0 0 5px;
+    height: 19px;
+    overflow: hidden;
+  }
+
+  body.gallery-page .gallery-page-thumbnails {
+    grid-area: thumbs;
+    align-self: stretch;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding: 0 3px 3px 0;
+  }
+
+  body.gallery-page .gallery-page-thumb {
+    flex: 0 0 auto;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.55 / 1;
+  }
+}
+
+/* Sur tablette, garder la colonne verticale ; le mobile conserve la bande horizontale. */
+@media (min-width: 701px) and (max-width: 1100px) {
+  body.gallery-page .gallery-page-main {
+    width: calc(100% - 36px);
+  }
+  body.gallery-page .gallery-page-viewer {
+    grid-template-columns: minmax(0, 1fr) 76px;
+    column-gap: 10px;
+  }
+  body.gallery-page .gallery-page-stage {
+    aspect-ratio: 1.65 / 1;
+    max-height: 58vh;
+  }
+  body.gallery-page .gallery-page-thumb {
+    aspect-ratio: 1.35 / 1;
+  }
+}
+
+/* Bande horizontale compacte uniquement sur mobile. */
+@media (max-width: 700px) {
+  body.gallery-page .gallery-page-viewer {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  body.gallery-page .gallery-page-stage {
+    aspect-ratio: 1.65 / 1;
+    min-height: 230px;
+    max-height: 58vh;
+  }
+  body.gallery-page .gallery-page-thumbnails {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 58px;
+    min-height: 58px;
+    max-height: 58px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  body.gallery-page .gallery-page-thumb {
+    flex: 0 0 78px;
+    width: 78px;
+    min-width: 78px;
+    height: 48px;
+    aspect-ratio: auto;
+  }
+}
