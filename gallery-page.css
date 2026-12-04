@@ -1704,3 +1704,76 @@ body.gallery-page main > .gallery-page-main > .gallery-page-cta-row > .gallery-p
     grid-row: auto !important;
   }
 }
+
+
+/* Correction d'après la capture : le titre/filtres et le bouton partagent réellement la même rangée.
+   Le conteneur principal était resté en flex-colonne, donc les anciennes propriétés de grille n'agissaient pas. */
+@media (min-width: 701px) {
+  body.gallery-page main > .gallery-page-main {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) max-content !important;
+    grid-template-areas:
+      "heading heading"
+      "viewer viewer"
+      "editorial cta" !important;
+    align-items: center !important;
+    column-gap: 0 !important;
+    row-gap: 0 !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-heading-row {
+    grid-area: heading !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 12px !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-viewer {
+    grid-area: viewer !important;
+    width: 100% !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-editorial {
+    grid-area: editorial !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas: "circuit" "meta" !important;
+    align-self: center !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-cta-row {
+    grid-area: cta !important;
+    justify-self: end !important;
+    align-self: center !important;
+    display: flex !important;
+    width: max-content !important;
+    max-width: calc(100% - 12px) !important;
+    margin: 0 110px 0 16px !important;
+    padding: 0 !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-cta-row > .gallery-page-bottom {
+    display: flex !important;
+    width: auto !important;
+    justify-content: flex-end !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+@media (max-width: 700px) {
+  body.gallery-page main > .gallery-page-main {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-cta-row {
+    order: 3 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 10px 0 !important;
+    justify-content: flex-end !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-editorial {
+    order: 4 !important;
+    width: 100% !important;
+  }
+}
