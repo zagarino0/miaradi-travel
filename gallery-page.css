@@ -1898,3 +1898,191 @@ body.gallery-page .gallery-page-stage {
     border-radius: 7px !important;
   }
 }
+
+
+/* Ajustement fidèle à la maquette : galerie panoramique et miniatures latérales. */
+@media (min-width: 901px) {
+  body.gallery-page main > .gallery-page-main {
+    width: min(1376px, calc(100% - 10.5vw)) !important;
+    gap: 12px !important;
+    margin: 24px auto 44px !important;
+  }
+  body.gallery-page .gallery-page-editorial {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-areas:
+      "kicker kicker"
+      "title title"
+      "intro intro"
+      "circuit-title circuit-title"
+      "meta cta" !important;
+    gap: 6px 22px !important;
+  }
+  body.gallery-page .gallery-page-editorial h1 {
+    font-size: clamp(2.6rem, 4.1vw, 3.8rem) !important;
+    line-height: 1.02 !important;
+  }
+  body.gallery-page .gallery-page-intro { max-width: none !important; }
+  body.gallery-page .gallery-page-viewer {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 86px !important;
+    grid-template-rows: auto auto auto !important;
+    grid-template-areas:
+      "stage thumbshead"
+      "stage thumbnails"
+      "keyboard keyboard" !important;
+    align-items: start !important;
+    column-gap: 14px !important;
+    row-gap: 7px !important;
+    overflow: visible !important;
+  }
+  body.gallery-page .gallery-page-stage {
+    grid-area: stage !important;
+    aspect-ratio: 4.25 / 1 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+  }
+  body.gallery-page .gallery-page-thumbs-head {
+    grid-area: thumbshead !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 8px !important;
+    line-height: 1.2 !important;
+  }
+  body.gallery-page .gallery-page-thumbs-head span:first-child {
+    display: none !important;
+  }
+  body.gallery-page .gallery-page-thumbs-head span:last-child {
+    font-size: 8px !important;
+    white-space: normal !important;
+  }
+  body.gallery-page .gallery-page-thumbnails {
+    grid-area: thumbnails !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 86px !important;
+    max-width: 86px !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding: 0 2px 2px 0 !important;
+    scroll-snap-type: y mandatory !important;
+  }
+  body.gallery-page .gallery-page-thumbnails > * {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    aspect-ratio: 1.55 / 1 !important;
+    scroll-snap-align: start !important;
+  }
+  body.gallery-page .gallery-page-keyboard-note {
+    grid-area: keyboard !important;
+    margin: 5px 0 0 !important;
+  }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  body.gallery-page main > .gallery-page-main {
+    width: calc(100% - 48px) !important;
+    gap: 12px !important;
+  }
+  body.gallery-page .gallery-page-viewer {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 72px !important;
+    grid-template-areas:
+      "stage thumbshead"
+      "stage thumbnails"
+      "keyboard keyboard" !important;
+    column-gap: 10px !important;
+    row-gap: 6px !important;
+    overflow: visible !important;
+  }
+  body.gallery-page .gallery-page-stage {
+    grid-area: stage !important;
+    aspect-ratio: 3.15 / 1 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    border-radius: 10px !important;
+  }
+  body.gallery-page .gallery-page-thumbs-head {
+    grid-area: thumbshead !important;
+    display: flex !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 7px !important;
+  }
+  body.gallery-page .gallery-page-thumbs-head span:first-child { display: none !important; }
+  body.gallery-page .gallery-page-thumbnails {
+    grid-area: thumbnails !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 72px !important;
+    max-width: 72px !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    gap: 6px !important;
+    padding: 0 2px 2px 0 !important;
+    scroll-snap-type: y mandatory !important;
+  }
+  body.gallery-page .gallery-page-thumbnails > * {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    aspect-ratio: 1.35 / 1 !important;
+    scroll-snap-align: start !important;
+  }
+  body.gallery-page .gallery-page-keyboard-note { grid-area: keyboard !important; }
+}
+@media (max-width: 640px) {
+  body.gallery-page .gallery-page-viewer {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    overflow: visible !important;
+  }
+  body.gallery-page .gallery-page-stage {
+    aspect-ratio: 4 / 3 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: 62vh !important;
+  }
+  body.gallery-page .gallery-page-thumbs-head {
+    display: flex !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    margin: 2px 0 0 !important;
+  }
+  body.gallery-page .gallery-page-thumbnails {
+    display: flex !important;
+    flex-direction: row !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    gap: 7px !important;
+    padding: 2px 0 7px !important;
+    scroll-snap-type: x mandatory !important;
+  }
+  body.gallery-page .gallery-page-thumbnails > * {
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    aspect-ratio: 1.15 / 1 !important;
+    scroll-snap-align: start !important;
+  }
+  body.gallery-page .gallery-page-keyboard-note { display: none !important; }
+}
