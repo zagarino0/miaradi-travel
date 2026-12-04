@@ -74,7 +74,18 @@ try {
                    LEFT JOIN miaradi_circuit_pages p ON p.circuit_id = c.id
                    WHERE c.is_published = 1 AND (p.id IS NULL OR p.is_published = 1)
                    ORDER BY ci.sort_order ASC, ci.id ASC";
-    $centralRows = database_connection()->query($centralSql)->fetchAll();
+    $centralParams = [];
+    if (isset($circuitId) && $circuitId) {
+        $centralSql = str_replace('WHERE c.is_published = 1 AND (p.id IS NULL OR p.is_published = 1)', 'WHERE c.is_published = 1 AND (p.id IS NULL OR p.is_published = 1) AND ci.circuit_id = :central_circuit_id', $centralSql);
+        $centralParams['central_circuit_id'] = $circuitId;
+    }
+    if (!empty($regionRaw)) {
+        $centralSql = str_replace('ORDER BY ci.sort_order ASC, ci.id ASC', 'AND c.region = :central_region ORDER BY ci.sort_order ASC, ci.id ASC', $centralSql);
+        $centralParams['central_region'] = $regionRaw;
+    }
+    $centralStmt = database_connection()->prepare($centralSql);
+    $centralStmt->execute($centralParams);
+    $centralRows = $centralStmt->fetchAll();
     $knownUrls = [];
     foreach ($items as $item) {
         if (!empty($item['url'])) $knownUrls[strtolower(rtrim((string)$item['url'], '/'))] = true;
