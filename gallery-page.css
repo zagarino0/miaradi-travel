@@ -1621,3 +1621,71 @@ body.gallery-page .gallery-lightbox-figure figcaption {
     max-height: 100% !important;
   }
 }
+
+
+/* Lightbox ajustée aux dimensions réelles de la photo, dans les limites de l'écran. */
+body.gallery-page dialog.gallery-lightbox {
+  box-sizing: border-box !important;
+  display: none;
+  width: max-content !important;
+  height: max-content !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(100dvh - 24px) !important;
+  padding: 54px 24px 20px !important;
+  margin: auto !important;
+  overflow: visible !important;
+}
+body.gallery-page dialog.gallery-lightbox[open] {
+  display: block !important;
+}
+body.gallery-page .gallery-lightbox-figure {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: calc(100dvh - 98px) !important;
+  margin: 0 auto !important;
+  overflow: visible !important;
+}
+body.gallery-page .gallery-lightbox-figure img {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: min(calc(100vw - 72px), 1800px) !important;
+  max-height: calc(100dvh - 150px) !important;
+  object-fit: contain !important;
+  flex: 0 1 auto !important;
+}
+body.gallery-page .gallery-lightbox-figure figcaption {
+  max-width: 100% !important;
+  margin-top: 10px !important;
+  text-align: center !important;
+}
+body.gallery-page .gallery-lightbox-nav {
+  position: absolute !important;
+  top: 50% !important;
+  z-index: 2 !important;
+  transform: translateY(-50%) !important;
+}
+body.gallery-page .gallery-lightbox-prev { left: 10px !important; }
+body.gallery-page .gallery-lightbox-next { right: 10px !important; }
+@media (max-width: 640px) {
+  body.gallery-page dialog.gallery-lightbox {
+    width: max-content !important;
+    max-width: calc(100vw - 12px) !important;
+    max-height: calc(100dvh - 12px) !important;
+    padding: 48px 8px 14px !important;
+  }
+  body.gallery-page .gallery-lightbox-figure {
+    max-height: calc(100dvh - 76px) !important;
+  }
+  body.gallery-page .gallery-lightbox-figure img {
+    max-width: calc(100vw - 28px) !important;
+    max-height: calc(100dvh - 116px) !important;
+  }
+  body.gallery-page .gallery-lightbox-prev { left: 4px !important; }
+  body.gallery-page .gallery-lightbox-next { right: 4px !important; }
+}
