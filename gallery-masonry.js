@@ -3,7 +3,6 @@
 
   const root = document.querySelector(".gallery-page-main");
   if (!root || document.getElementById("gallery-masonry-page")) return;
-  document.getElementById("gallery-lightbox")?.remove();
 
   const page = document.createElement("section");
   page.id = "gallery-masonry-page";
@@ -67,12 +66,13 @@
   lightbox.className = "gallery-masonry-lightbox";
   lightbox.id = "gallery-masonry-lightbox";
   lightbox.setAttribute("aria-label", "Photo agrandie");
-  lightbox.innerHTML = '<button class="gallery-lightbox-close" type="button" aria-label="Fermer la photo">×</button><figure><img id="gallery-masonry-lightbox-image" alt=""><figcaption id="gallery-masonry-lightbox-caption"></figcaption></figure>';
+  lightbox.innerHTML = '<button class="gallery-lightbox-close" type="button" aria-label="Fermer la photo">×</button><button class="gallery-lightbox-nav gallery-lightbox-prev" type="button" aria-label="Photo précédente">‹</button><figure><img id="gallery-masonry-lightbox-image" alt=""><figcaption id="gallery-masonry-lightbox-caption"></figcaption></figure><button class="gallery-lightbox-nav gallery-lightbox-next" type="button" aria-label="Photo suivante">›</button>';
   document.body.append(lightbox);
   const lightboxImage = lightbox.querySelector("#gallery-masonry-lightbox-image");
   const lightboxCaption = lightbox.querySelector("#gallery-masonry-lightbox-caption");
   let activeFilter = "all";
   let visiblePhotos = [];
+  let lightboxIndex = 0;
 
   const imageUrl = file => "https://commons.wikimedia.org/wiki/Special:FilePath/" + file.split("/").map(encodeURIComponent).join("/") + "?width=1200";
 
@@ -83,17 +83,29 @@
   }
   function openPhoto(photo) {
     if (!lightbox || !lightboxImage || !lightboxCaption) return;
-    lightboxImage.src = imageUrl(photo.image);
-    lightboxImage.alt = photo.alt;
-    lightboxCaption.replaceChildren();
-    const title = document.createElement("strong");
-    title.textContent = photo.title;
-    const region = document.createElement("span");
-    region.textContent = photo.region;
-    lightboxCaption.append(title, region);
+    const idx = visiblePhotos.findIndex(item => item === photo);
+    lightboxIndex = idx >= 0 ? idx : 0;
+    renderLightboxPhoto();
     if (!lightbox.open) lightbox.showModal();
     document.body.classList.add("gallery-masonry-open");
     lightbox.querySelector(".gallery-lightbox-close")?.focus();
+  }
+  function renderLightboxPhoto() {
+    const photo = visiblePhotos[lightboxIndex];
+    if (!photo || !lightboxImage || !lightboxCaption) return;
+    lightboxImage.src = imageUrl(photo.image);
+    lightboxImage.alt = photo.alt;
+    lightboxCaption.replaceChildren();
+    const heading = document.createElement("strong");
+    heading.textContent = photo.title;
+    const region = document.createElement("span");
+    region.textContent = photo.region + " · " + (lightboxIndex + 1) + " / " + visiblePhotos.length;
+    lightboxCaption.append(heading, region);
+  }
+  function navigateLightbox(delta) {
+    if (!visiblePhotos.length) return;
+    lightboxIndex = (lightboxIndex + delta + visiblePhotos.length) % visiblePhotos.length;
+    renderLightboxPhoto();
   }
   function render() {
     columns.forEach(column => column.replaceChildren());
@@ -144,12 +156,17 @@
   search.addEventListener("input", render);
   if (lightbox) {
     lightbox.querySelector(".gallery-lightbox-close")?.addEventListener("click", closeLightbox);
+    lightbox.querySelector(".gallery-lightbox-prev")?.addEventListener("click", () => navigateLightbox(-1));
+    lightbox.querySelector(".gallery-lightbox-next")?.addEventListener("click", () => navigateLightbox(1));
     lightbox.addEventListener("click", event => {
       if (event.target === lightbox) closeLightbox();
     });
     lightbox.addEventListener("close", () => document.body.classList.remove("gallery-masonry-open"));
     document.addEventListener("keydown", event => {
+      if (!lightbox.open) return;
       if (event.key === "Escape") closeLightbox();
+      else if (event.key === "ArrowLeft") navigateLightbox(-1);
+      else if (event.key === "ArrowRight") navigateLightbox(1);
     });
   }
   render();
