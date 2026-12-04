@@ -29,6 +29,7 @@
   let autoplayTimer = null;
   let isManuallyPaused = false;
   const toggleButton = $("gallery-page-toggle");
+  const fullscreenButton = $("gallery-page-fullscreen");
   const AUTOPLAY_DELAY = 3000;
 
   const text = (value, backup = "") => String(value == null || value === "" ? backup : value);
@@ -433,8 +434,8 @@
       circuits = Array.isArray(circuitPayload.data) ? circuitPayload.data : [];
       if (!circuits.length) throw new Error("Aucun circuit publié n’est disponible pour le moment.");
 
-      $("gallery-page-title").textContent = "Laissez-vous inspirer";
-      $("gallery-page-description").textContent = "Une sélection de photographies de Madagascar, des paysages côtiers aux hauts plateaux, réunies dans un diaporama.";
+      $("gallery-page-title").innerHTML = "Des paysages qui racontent <em>une histoire.</em>";
+      $("gallery-page-description").textContent = "Explorez les régions, les rencontres et les merveilles de Madagascar à travers notre galerie.";
       $("gallery-region").textContent = "MADAGASCAR EN IMAGES";
       $("gallery-region-short").textContent = "Toutes les régions";
       $("gallery-theme").textContent = "Toutes les thématiques";
@@ -518,6 +519,7 @@
         $("gallery-media-count").textContent = allMedia.length + " photo" + (allMedia.length > 1 ? "s" : "");
         $("gallery-page-thumbs-count").textContent = String(allMedia.length).padStart(2, "0") + " PHOTOS";
         $("gallery-page-quote").href = "index.html#contact";
+        $("gallery-page-quote").innerHTML = "Imaginer mon voyage <svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg>";
         activeCircuit = allMedia.length && allMedia[0].circuit
           ? circuits.find((circuit) => String(circuit.id) === String(allMedia[0].circuit.id)) || circuits[0]
           : circuits[0];
@@ -602,6 +604,47 @@
     if (isManuallyPaused) stopAutoAdvance();
     else scheduleAutoAdvance();
   });
+
+
+  fullscreenButton?.addEventListener("click", async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await stage.requestFullscreen();
+        fullscreenButton.setAttribute("aria-label", "Quitter le plein écran");
+        fullscreenButton.setAttribute("title", "Quitter le plein écran");
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (_) {
+      // Le plein écran peut être désactivé par le navigateur ou l'appareil.
+    }
+  });
+  document.addEventListener("fullscreenchange", () => {
+    const active = document.fullscreenElement === stage;
+    if (fullscreenButton) {
+      fullscreenButton.setAttribute("aria-label", active ? "Quitter le plein écran" : "Afficher la photo en plein écran");
+      fullscreenButton.setAttribute("title", active ? "Quitter le plein écran" : "Plein écran");
+    }
+  });
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+  stage.addEventListener("touchstart", (event) => {
+    if (!event.changedTouches.length) return;
+    touchStartX = event.changedTouches[0].clientX;
+    touchStartY = event.changedTouches[0].clientY;
+    stopAutoAdvance();
+  }, { passive: true });
+  stage.addEventListener("touchend", (event) => {
+    if (!event.changedTouches.length) return;
+    const deltaX = event.changedTouches[0].clientX - touchStartX;
+    const deltaY = event.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+      showMedia(activeIndex + (deltaX < 0 ? 1 : -1));
+    } else {
+      scheduleAutoAdvance();
+    }
+  }, { passive: true });
 
   prevButton.addEventListener("click", () => showMedia(activeIndex - 1));
   nextButton.addEventListener("click", () => showMedia(activeIndex + 1));
