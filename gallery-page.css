@@ -945,3 +945,85 @@ body.gallery-page main > .gallery-page-main > .gallery-page-editorial > .gallery
     justify-content: flex-start !important;
   }
 }
+
+
+/* Final correction: the thumbnail rail must not determine the viewer height.
+   Its height is explicitly bounded by the stage's desktop/tablet viewport. */
+body.gallery-page main > .gallery-page-main > .gallery-page-viewer {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) clamp(48px, 3.5vw, 60px) !important;
+  grid-template-rows: 18px auto auto !important;
+  grid-template-areas: "stage thumbshead" "stage thumbs" "note ." !important;
+  align-items: start !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+body.gallery-page main > .gallery-page-main .gallery-page-stage {
+  grid-area: stage !important;
+  grid-row: 1 / span 2 !important;
+  align-self: start !important;
+  height: auto !important;
+  aspect-ratio: 2.27 / 1 !important;
+  min-height: 0 !important;
+  max-height: min(66vh, 760px) !important;
+}
+body.gallery-page main > .gallery-page-main .gallery-page-thumbs-head {
+  grid-area: thumbshead !important;
+  height: 18px !important;
+  margin: 0 0 4px !important;
+}
+body.gallery-page main > .gallery-page-main .gallery-page-thumbnails {
+  grid-area: thumbs !important;
+  align-self: start !important;
+  height: min(calc((95.6vw - 70px) / 2.27 - 22px), calc(66vh - 22px)) !important;
+  min-height: 0 !important;
+  max-height: calc(66vh - 22px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+body.gallery-page main > .gallery-page-main .gallery-page-thumb {
+  flex: 0 0 30px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+}
+body.gallery-page main > .gallery-page-main > .gallery-page-editorial {
+  display: grid !important;
+  visibility: visible !important;
+  order: 2 !important;
+  position: relative !important;
+  margin-top: 0 !important;
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  body.gallery-page main > .gallery-page-main > .gallery-page-viewer {
+    grid-template-columns: minmax(0, 1fr) 76px !important;
+  }
+  body.gallery-page main > .gallery-page-main .gallery-page-stage {
+    aspect-ratio: 1.65 / 1 !important;
+    max-height: 58vh !important;
+  }
+  body.gallery-page main > .gallery-page-main .gallery-page-thumbnails {
+    height: min(calc((100vw - 122px) / 1.65 - 22px), calc(58vh - 22px)) !important;
+    max-height: calc(58vh - 22px) !important;
+  }
+}
+@media (max-width: 700px) {
+  body.gallery-page main > .gallery-page-main > .gallery-page-viewer {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    gap: 7px !important;
+  }
+  body.gallery-page main > .gallery-page-main .gallery-page-stage {
+    aspect-ratio: 4 / 3 !important;
+    width: 100% !important;
+    max-height: 58vh !important;
+  }
+  body.gallery-page main > .gallery-page-main .gallery-page-thumbnails {
+    width: 100% !important;
+    height: 58px !important;
+    min-height: 58px !important;
+    max-height: 58px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+}
