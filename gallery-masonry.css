@@ -1,7 +1,7 @@
 /* Galerie photo MIARADI — mosaïque éditoriale inspirée Pinterest */
 body.gallery-page{--masonry-gap:14px}
-body.gallery-page .gallery-page-main{display:block!important;position:relative!important;width:1px!important;height:1px!important;min-height:0!important;overflow:hidden!important;margin:0!important;padding:0!important;border:0!important}
-body.gallery-page .gallery-page-main>*{display:none!important}
+body.gallery-page .gallery-page-main{position:absolute!important;left:-10000px!important;top:0!important;width:1px!important;height:1px!important;min-height:0!important;overflow:hidden!important;margin:0!important;padding:0!important;border:0!important;visibility:hidden!important}
+body.gallery-page .gallery-page-main>*{visibility:hidden!important;display:none!important}
 body.gallery-page .gallery-page-main #gallery-stage-image,
 body.gallery-page .gallery-page-main #gallery-stage-video{display:none!important}
 body.gallery-page .gallery-suggestions{display:none!important}
