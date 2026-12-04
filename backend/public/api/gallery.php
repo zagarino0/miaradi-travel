@@ -64,6 +64,60 @@ try {
             'updatedAt'=>$r['updated_at']
         ];
     },$stmt->fetchAll());
+    // Include the canonical registry populated from detailed circuit pages.
+    // This makes legacy URL/path media visible in the mosaic without moving physical files.
+    $centralSql = "SELECT ci.id, ci.circuit_id, ci.image_path, ci.alt_text, ci.image_role, ci.sort_order,
+                          c.slug AS circuit_slug, c.title_fr AS circuit_title_fr, c.title_en AS circuit_title_en,
+                          c.region AS circuit_region, p.is_published AS page_is_published
+                   FROM miaradi_circuit_images ci
+                   INNER JOIN miaradi_circuits c ON c.id = ci.circuit_id
+                   LEFT JOIN miaradi_circuit_pages p ON p.circuit_id = c.id
+                   WHERE c.is_published = 1 AND (p.id IS NULL OR p.is_published = 1)
+                   ORDER BY ci.sort_order ASC, ci.id ASC";
+    $centralRows = database_connection()->query($centralSql)->fetchAll();
+    $knownUrls = [];
+    foreach ($items as $item) {
+        if (!empty($item['url'])) $knownUrls[strtolower(rtrim((string)$item['url'], '/'))] = true;
+    }
+    $centralRoot = rtrim(dirname(dirname((string)($_SERVER['SCRIPT_NAME'] ?? '/api/gallery.php'))), '/');
+    foreach ($centralRows as $r) {
+        $path = trim((string)($r['image_path'] ?? ''));
+        if ($path === '') continue;
+        if (!preg_match('~^(https?:)?//|^/~i', $path)) {
+            if (str_starts_with($path, 'backend/public/')) {
+                // already web-root relative
+            } elseif (str_starts_with($path, 'assets/')) {
+                // assets are served from the site root
+            } elseif (str_starts_with($path, 'uploads/')) {
+                $path = ($centralRoot !== '' ? $centralRoot : '') . '/' . $path;
+            } else {
+                $path = ($centralRoot !== '' ? $centralRoot : '') . '/' . ltrim($path, '/');
+            }
+        }
+        $key = strtolower(rtrim($path, '/'));
+        if (isset($knownUrls[$key])) continue;
+        $knownUrls[$key] = true;
+        $title = ($lang === 'en' && !empty($r['circuit_title_en'])) ? $r['circuit_title_en'] : ($r['circuit_title_fr'] ?? 'Madagascar en images');
+        $role = strtolower((string)($r['image_role'] ?? 'gallery'));
+        $isVideo = $role === 'video' || preg_match('~\\.(mp4|webm|ogg|mov)(?:[?#].*)?$~i', $path)
+            || preg_match('~(?:youtu\\.be/|youtube(?:-nocookie)?\\.com/|vimeo\\.com/)~i', $path);
+        $items[] = [
+            'id' => 'circuit-image-' . (int)$r['id'],
+            'circuit' => ['id' => (int)$r['circuit_id'], 'slug' => $r['circuit_slug'], 'title' => $title],
+            'region' => $r['circuit_region'] ?? null,
+            'isHero' => $role === 'cover',
+            'isPublished' => true,
+            'type' => $isVideo ? 'video' : 'image',
+            'source' => 'circuit-page',
+            'title' => $r['alt_text'] ?: $title,
+            'description' => '',
+            'alt' => $r['alt_text'] ?: $title,
+            'url' => $path,
+            'thumbnail' => $path,
+            'updatedAt' => null,
+        ];
+    }
+    $items = array_values($items);
     echo json_encode(['data'=>$items,'meta'=>['count'=>count($items),'language'=>$lang]],JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
 } catch (Throwable $e) {
     error_log('[miaradi-api] Public gallery read failed: '.$e->getMessage());
