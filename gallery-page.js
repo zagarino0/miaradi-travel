@@ -621,25 +621,34 @@
         }
       }
     } catch (error) {
-      $("gallery-page-title").textContent = "Galerie momentanément indisponible";
-      $("gallery-page-description").textContent = error.message || "Impossible de charger les photos de Madagascar.";
-      $("gallery-region").textContent = "MIARADI-TRAVEL";
-      $("gallery-region-short").textContent = "Madagascar";
-      $("gallery-media-count").textContent = "0 photo";
-      $("gallery-page-thumbs-count").textContent = "00 PHOTOS";
-      title.textContent = "La galerie n’a pas pu être chargée";
-      description.textContent = "Vérifiez que l’API PHP et la base de données sont accessibles.";
-      thumbs.replaceChildren();
-      suggestionsGrid.replaceChildren();
+      // Keep the error handler resilient: some optional counters/sections may not
+      // exist on every gallery layout, and must not mask the original failure.
+      const pageTitle = $("gallery-page-title");
+      const pageDescription = $("gallery-page-description");
+      const region = $("gallery-region");
+      const regionShort = $("gallery-region-short");
+      const mediaCount = $("gallery-media-count");
+      const thumbsCount = $("gallery-page-thumbs-count");
+      if (pageTitle) pageTitle.textContent = "Galerie momentanément indisponible";
+      if (pageDescription) pageDescription.textContent = error.message || "Impossible de charger les photos de Madagascar.";
+      if (region) region.textContent = "MIARADI-TRAVEL";
+      if (regionShort) regionShort.textContent = "Madagascar";
+      if (mediaCount) mediaCount.textContent = "0 photo";
+      if (thumbsCount) thumbsCount.textContent = "00 PHOTOS";
+      if (title) title.textContent = "La galerie n’a pas pu être chargée";
+      if (description) description.textContent = "Vérifiez que l’API PHP et la base de données sont accessibles.";
+      if (thumbs) thumbs.replaceChildren();
+      if (suggestionsGrid) suggestionsGrid.replaceChildren();
       updateSuggestionsControls();
-      showUnavailable("Galerie momentanément indisponible");
-      prevButton.disabled = true;
-      nextButton.disabled = true;
+      if (fallback) showUnavailable("Galerie momentanément indisponible");
+      if (prevButton) prevButton.disabled = true;
+      if (nextButton) nextButton.disabled = true;
       const status = $("gallery-page-load-status");
       if (status) {
         status.hidden = false;
         status.textContent = error.message || "Erreur de chargement.";
       }
+      console.error("[MIARADI galerie] Échec du chargement :", error);
     }
   }
 
