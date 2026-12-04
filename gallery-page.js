@@ -589,7 +589,7 @@
         if (mediaCount) mediaCount.textContent = allMedia.length + " photo" + (allMedia.length > 1 ? "s" : "");
         $("gallery-page-thumbs-count").textContent = String(allMedia.length).padStart(2, "0") + " PHOTOS";
         $("gallery-page-quote").href = "index.html#contact";
-        $("gallery-page-quote").innerHTML = "Imaginer mon voyage <svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg>";
+        $("gallery-page-quote").innerHTML = "Demander un devis pour ce circuit <svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg>";
         activeCircuit = allMedia.length && allMedia[0].circuit
           ? circuits.find((circuit) => String(circuit.id) === String(allMedia[0].circuit.id)) || circuits[0]
           : circuits[0];
