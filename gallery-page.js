@@ -246,9 +246,7 @@
         } else {
           button.classList.add("is-unavailable");
           const label = document.createElement("span");
-          label.className = "gallery-page-thumb-label";
-          label.textContent = "▶ Vidéo";
-          button.append(label);
+          button.setAttribute("aria-label", text(item.title, "Vidéo du circuit"));
         }
       } else {
         const thumb = document.createElement("img");
@@ -258,10 +256,7 @@
         thumb.onerror = () => {
           thumb.remove();
           button.classList.add("is-unavailable");
-          const label = document.createElement("span");
-          label.className = "gallery-page-thumb-label";
-          label.textContent = "Photo indisponible";
-          button.append(label);
+          button.setAttribute("aria-label", "Photo indisponible");
         };
         button.append(thumb);
       }
