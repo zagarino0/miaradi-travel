@@ -1924,3 +1924,27 @@ body.gallery-page .gallery-lightbox-next { right: 12px !important; }
   body.gallery-page .gallery-lightbox-prev { left: 5px !important; }
   body.gallery-page .gallery-lightbox-next { right: 5px !important; }
 }
+
+
+/* Lightbox stable : fond extérieur presque transparent et page immobile. */
+body.gallery-page dialog.gallery-lightbox {
+  position: fixed !important;
+  inset: 50% auto auto 50% !important;
+  transform: translate(-50%, -50%) !important;
+  overscroll-behavior: contain !important;
+  overflow: hidden !important;
+}
+body.gallery-page dialog.gallery-lightbox::backdrop {
+  background: rgba(251, 248, 245, .012) !important;
+  -webkit-backdrop-filter: blur(1px) !important;
+  backdrop-filter: blur(1px) !important;
+}
+html:has(body.gallery-page dialog.gallery-lightbox[open]),
+body.gallery-page:has(dialog.gallery-lightbox[open]) {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: none !important;
+}
+body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure {
+  overflow: hidden !important;
+}
