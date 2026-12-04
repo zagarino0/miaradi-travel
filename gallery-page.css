@@ -505,8 +505,21 @@ body.gallery-page .gallery-page-fullscreen{left:18px;top:18px}
   body.gallery-page .gallery-page-thumbnails{scroll-behavior:auto!important}
 }
 
-/* Demande utilisateur — retirer le bloc éditorial barré sur la capture, sans toucher au diaporama. */
+/* Demande utilisateur — conserver le petit surtitre et masquer uniquement les éléments barrés. */
 body.gallery-page .gallery-page-editorial {
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+body.gallery-page .gallery-page-editorial > .gallery-page-kicker {
+  display: flex !important;
+  margin: 0 !important;
+}
+body.gallery-page .gallery-page-editorial > h1,
+body.gallery-page .gallery-page-editorial > .gallery-page-intro,
+body.gallery-page .gallery-page-editorial > .gallery-active-circuit-title,
+body.gallery-page .gallery-page-editorial > .gallery-page-meta,
+body.gallery-page .gallery-page-editorial > .gallery-page-bottom {
   display: none !important;
 }
 body.gallery-page .gallery-page-main {
