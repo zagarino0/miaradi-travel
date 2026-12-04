@@ -3,6 +3,7 @@
 
   const root = document.querySelector(".gallery-page-main");
   if (!root || document.getElementById("gallery-masonry-page")) return;
+  document.getElementById("gallery-lightbox")?.remove();
 
   const page = document.createElement("section");
   page.id = "gallery-masonry-page";
@@ -62,9 +63,14 @@
   const search = page.querySelector("#gallery-masonry-search");
   const empty = page.querySelector("#gallery-masonry-empty");
   const count = page.querySelector("#gallery-masonry-count");
-  const lightbox = document.getElementById("gallery-lightbox");
-  const lightboxImage = document.getElementById("gallery-lightbox-image");
-  const lightboxCaption = document.getElementById("gallery-lightbox-caption");
+  const lightbox = document.createElement("dialog");
+  lightbox.className = "gallery-masonry-lightbox";
+  lightbox.id = "gallery-masonry-lightbox";
+  lightbox.setAttribute("aria-label", "Photo agrandie");
+  lightbox.innerHTML = '<button class="gallery-lightbox-close" type="button" aria-label="Fermer la photo">×</button><figure><img id="gallery-masonry-lightbox-image" alt=""><figcaption id="gallery-masonry-lightbox-caption"></figcaption></figure>';
+  document.body.append(lightbox);
+  const lightboxImage = lightbox.querySelector("#gallery-masonry-lightbox-image");
+  const lightboxCaption = lightbox.querySelector("#gallery-masonry-lightbox-caption");
   let activeFilter = "all";
   let visiblePhotos = [];
 
@@ -87,7 +93,7 @@
     lightboxCaption.append(title, region);
     if (!lightbox.open) lightbox.showModal();
     document.body.classList.add("gallery-masonry-open");
-    page.querySelector(".gallery-lightbox-close")?.focus();
+    lightbox.querySelector(".gallery-lightbox-close")?.focus();
   }
   function render() {
     columns.forEach(column => column.replaceChildren());
@@ -137,7 +143,7 @@
   }));
   search.addEventListener("input", render);
   if (lightbox) {
-    page.querySelector(".gallery-lightbox-close")?.addEventListener("click", closeLightbox);
+    lightbox.querySelector(".gallery-lightbox-close")?.addEventListener("click", closeLightbox);
     lightbox.addEventListener("click", event => {
       if (event.target === lightbox) closeLightbox();
     });
