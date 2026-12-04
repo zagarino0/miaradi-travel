@@ -504,3 +504,11 @@ body.gallery-page .gallery-page-fullscreen{left:18px;top:18px}
 @media(prefers-reduced-motion:reduce){
   body.gallery-page .gallery-page-thumbnails{scroll-behavior:auto!important}
 }
+
+/* Demande utilisateur — retirer le bloc éditorial barré sur la capture, sans toucher au diaporama. */
+body.gallery-page .gallery-page-editorial {
+  display: none !important;
+}
+body.gallery-page .gallery-page-main {
+  margin-top: clamp(12px, 1.5vw, 24px);
+}
