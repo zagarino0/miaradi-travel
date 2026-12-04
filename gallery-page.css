@@ -1551,3 +1551,35 @@ body.gallery-page main > .gallery-page-main > .gallery-page-editorial > .gallery
     width: auto !important;
   }
 }
+
+
+/* En-tête galerie : description alignée sur la ligne du libellé */
+body.gallery-page .gallery-page-heading-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 18px;
+  row-gap: 6px;
+  min-width: 0;
+  margin: 0 0 0;
+}
+body.gallery-page .gallery-page-heading-row .gallery-page-kicker {
+  flex: 0 0 auto;
+  align-items: center;
+  margin: 0;
+  line-height: 1.5;
+}
+body.gallery-page .gallery-page-heading-row .gallery-page-intro {
+  flex: 1 1 420px;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  font-size: clamp(12px, 1vw, 15px);
+  line-height: 1.5;
+  text-align: left;
+}
+@media (max-width: 640px) {
+  body.gallery-page .gallery-page-heading-row { column-gap: 10px; row-gap: 5px; }
+  body.gallery-page .gallery-page-heading-row .gallery-page-kicker { font-size: 9px; }
+  body.gallery-page .gallery-page-heading-row .gallery-page-intro { flex-basis: 100%; font-size: 12px; }
+}
