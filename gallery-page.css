@@ -1601,3 +1601,28 @@ body.gallery-page .gallery-page-heading-row .gallery-page-intro {
     text-align: right !important;
   }
 }
+
+
+/* Alignement final : le texte descriptif s'arrête au bord droit de la photo principale,
+   sans déborder sur la colonne des miniatures. */
+@media (min-width: 701px) {
+  body.gallery-page main > .gallery-page-main > .gallery-page-heading-row {
+    width: calc(100% - 110px) !important;
+    max-width: calc(100% - 110px) !important;
+    box-sizing: border-box;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-heading-row > .gallery-page-intro {
+    margin-left: auto !important;
+    text-align: right !important;
+  }
+}
+@media (max-width: 700px) {
+  body.gallery-page main > .gallery-page-main > .gallery-page-heading-row {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-heading-row > .gallery-page-intro {
+    width: 100% !important;
+    text-align: right !important;
+  }
+}
