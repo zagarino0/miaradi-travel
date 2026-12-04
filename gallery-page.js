@@ -176,6 +176,9 @@
 
     activeIndex = (nextIndex + allMedia.length) % allMedia.length;
     const item = allMedia[activeIndex];
+    const currentCircuitTitle = item.circuit && item.circuit.title ? item.circuit.title : (activeCircuit && activeCircuit.title ? activeCircuit.title : "");
+    const circuitTitleElement = $("gallery-active-circuit-title");
+    if (circuitTitleElement) circuitTitleElement.textContent = currentCircuitTitle;
     renderMediaContent(item);
 
     title.textContent = text(item.title, isVideo(item) ? "Vidéo du circuit" : "Photo du circuit");
@@ -289,6 +292,7 @@
 
   function setCircuitHeader(circuit, media) {
     activeCircuit = circuit;
+    $("gallery-active-circuit-title").textContent = circuit.title || "";
     $("gallery-page-title").textContent = circuit.title;
     $("gallery-region").textContent = text(circuit.region, "MADAGASCAR · INSPIRATIONS").toUpperCase();
     $("gallery-region-short").textContent = text(circuit.region, "Madagascar");
