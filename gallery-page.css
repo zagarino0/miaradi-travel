@@ -1842,10 +1842,22 @@ body.gallery-page dialog.gallery-lightbox[open] {
   justify-content: center !important;
 }
 body.gallery-page dialog.gallery-lightbox::backdrop {
-  /* Fond plus transparent : le contenu de la galerie reste visible autour de la fenêtre. */
-  background: rgba(35, 28, 24, .08) !important;
-  -webkit-backdrop-filter: blur(5px) !important;
-  backdrop-filter: blur(5px) !important;
+  /* Voile quasi transparent : la page reste visible autour de la fenêtre. */
+  background: rgba(35, 28, 24, .025) !important;
+  -webkit-backdrop-filter: blur(2px) !important;
+  backdrop-filter: blur(2px) !important;
+}
+
+/* Bloquer le défilement de la page tant que la visionneuse est ouverte. */
+html:has(body.gallery-page dialog.gallery-lightbox[open]),
+body.gallery-page:has(dialog.gallery-lightbox[open]) {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: none !important;
+}
+body.gallery-page dialog.gallery-lightbox[open] {
+  overscroll-behavior: contain !important;
+  touch-action: auto !important;
 }
 body.gallery-page .gallery-lightbox-figure {
   box-sizing: border-box !important;
