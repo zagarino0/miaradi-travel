@@ -2051,3 +2051,207 @@ body.gallery-page .gallery-page-quote {
     animation: none !important;
   }
 }
+
+
+/* MIARADI gallery layout — editorial above stage, controls below, responsive thumbnail rail. */
+body.gallery-page main > .gallery-page-main {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) max-content 104px !important;
+  grid-template-areas:
+    "kicker kicker ."
+    "title title ."
+    "intro intro ."
+    "stage stage thumbs"
+    "circuit-title circuit-title ."
+    "meta bottom ."
+    "keyboard keyboard ." !important;
+  align-items: start !important;
+  gap: 8px 14px !important;
+  width: min(1680px, calc(100% - 8vw)) !important;
+  margin: 24px auto 64px !important;
+}
+body.gallery-page .gallery-page-editorial,
+body.gallery-page .gallery-page-viewer { display: contents !important; }
+body.gallery-page .gallery-page-kicker { grid-area: kicker !important; margin: 0 0 2px !important; }
+body.gallery-page .gallery-page-editorial h1 {
+  grid-area: title !important;
+  max-width: none !important;
+  margin: 0 !important;
+  font-family: var(--sans, Arial, sans-serif) !important;
+  font-size: clamp(2.1rem, 4.1vw, 4.2rem) !important;
+  line-height: 1.02 !important;
+  letter-spacing: -.055em !important;
+  text-wrap: balance;
+}
+body.gallery-page .gallery-page-intro {
+  grid-area: intro !important;
+  max-width: 1000px !important;
+  margin: 0 0 8px !important;
+  font-size: clamp(13px, 1.1vw, 17px) !important;
+  line-height: 1.55 !important;
+}
+body.gallery-page .gallery-page-load-status { grid-area: intro !important; }
+body.gallery-page .gallery-page-stage {
+  grid-area: stage !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  aspect-ratio: 16 / 8.4 !important;
+  height: auto !important;
+  min-height: 300px !important;
+  max-height: 72vh !important;
+  border-radius: 13px !important;
+}
+body.gallery-page .gallery-page-thumbs-head { display: none !important; }
+body.gallery-page .gallery-page-thumbnails {
+  grid-area: thumbs !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  height: min(72vh, 660px) !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  gap: 7px !important;
+  padding: 0 3px 3px 0 !important;
+  scroll-snap-type: y proximity !important;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+body.gallery-page .gallery-page-thumb {
+  position: relative !important;
+  flex: 0 0 66px !important;
+  width: 100% !important;
+  height: 66px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 5px !important;
+  overflow: hidden !important;
+  text-align: center !important;
+}
+body.gallery-page .gallery-page-thumb img { display: block !important; width: 100% !important; height: 100% !important; object-fit: cover !important; }
+body.gallery-page .gallery-page-thumb.is-active {
+  border: 2px solid #922d20 !important;
+  box-shadow: 0 0 0 1px var(--paper), 0 0 0 3px rgba(146,45,32,.14) !important;
+}
+body.gallery-page .gallery-page-thumb-label { display: none !important; }
+body.gallery-page .gallery-page-thumb.is-video:after { content: "▶" !important; left: 6px; bottom: 6px; padding: 4px 6px; }
+body.gallery-page .gallery-active-circuit-title {
+  grid-area: circuit-title !important;
+  position: static !important;
+  margin: 5px 0 0 !important;
+  font-family: var(--serif) !important;
+  font-size: clamp(1.1rem, 1.6vw, 1.55rem) !important;
+  line-height: 1.2 !important;
+}
+body.gallery-page .gallery-page-meta {
+  grid-area: meta !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px 18px !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  font-size: 12px !important;
+}
+body.gallery-page .gallery-page-bottom {
+  grid-area: bottom !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body.gallery-page .gallery-page-note,
+body.gallery-page .gallery-page-note-copy { display: none !important; }
+body.gallery-page .gallery-page-quote {
+  width: max-content !important;
+  min-height: 42px !important;
+  padding: 10px 16px !important;
+  border-radius: 5px !important;
+  font-size: 12px !important;
+  white-space: nowrap !important;
+}
+body.gallery-page .gallery-page-keyboard-note {
+  grid-area: keyboard !important;
+  margin: 0 !important;
+  font-size: 10px !important;
+}
+body.gallery-page .gallery-page-stage-caption { padding: 50px 18px 16px !important; }
+body.gallery-page .gallery-page-fullscreen { top: 14px; left: 14px; }
+@media (min-width: 1100px) {
+  body.gallery-page .gallery-page-editorial h1 { white-space: nowrap !important; font-size: clamp(2.4rem, 4vw, 4.2rem) !important; }
+}
+@media (max-width: 1099px) and (min-width: 641px) {
+  body.gallery-page main > .gallery-page-main {
+    grid-template-columns: minmax(0, 1fr) 92px !important;
+    grid-template-areas:
+      "kicker ."
+      "title ."
+      "intro ."
+      "stage thumbs"
+      "circuit-title ."
+      "meta meta"
+      "bottom bottom"
+      "keyboard keyboard" !important;
+    gap: 9px 12px !important;
+    width: calc(100% - 40px) !important;
+    margin-top: 22px !important;
+  }
+  body.gallery-page .gallery-page-editorial h1 { font-size: clamp(2rem, 4.2vw, 3.4rem) !important; white-space: normal !important; }
+  body.gallery-page .gallery-page-stage { aspect-ratio: 4 / 3 !important; min-height: 260px !important; max-height: 62vh !important; }
+  body.gallery-page .gallery-page-thumbnails { height: min(62vh, 520px) !important; }
+  body.gallery-page .gallery-page-thumb { flex-basis: 58px !important; height: 58px !important; }
+  body.gallery-page .gallery-page-bottom { justify-content: flex-start !important; }
+}
+@media (max-width: 640px) {
+  body.gallery-page main > .gallery-page-main {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas:
+      "kicker"
+      "title"
+      "intro"
+      "stage"
+      "thumbs"
+      "circuit-title"
+      "meta"
+      "bottom"
+      "keyboard" !important;
+    gap: 9px !important;
+    width: calc(100% - 28px) !important;
+    margin: 18px auto 48px !important;
+  }
+  body.gallery-page .gallery-page-editorial,
+  body.gallery-page .gallery-page-viewer { display: contents !important; }
+  body.gallery-page .gallery-page-editorial h1 { font-size: clamp(2rem, 9.5vw, 3.2rem) !important; line-height: 1.03 !important; white-space: normal !important; }
+  body.gallery-page .gallery-page-intro { margin: 0 0 3px !important; font-size: 13px !important; }
+  body.gallery-page .gallery-page-stage { aspect-ratio: 4 / 3 !important; min-height: 0 !important; max-height: 58vh !important; border-radius: 9px !important; }
+  body.gallery-page .gallery-page-thumbnails {
+    height: auto !important;
+    max-height: none !important;
+    flex-direction: row !important;
+    align-self: auto !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    gap: 7px !important;
+    padding: 0 0 7px !important;
+    scroll-snap-type: x proximity !important;
+  }
+  body.gallery-page .gallery-page-thumb { flex: 0 0 76px !important; width: 76px !important; height: 56px !important; }
+  body.gallery-page .gallery-active-circuit-title { margin-top: 4px !important; }
+  body.gallery-page .gallery-page-meta { gap: 8px 14px !important; }
+  body.gallery-page .gallery-page-bottom { justify-content: flex-start !important; }
+  body.gallery-page .gallery-page-quote { white-space: normal !important; }
+  body.gallery-page .gallery-page-stage-caption { padding: 42px 12px 12px !important; }
+  body.gallery-page .gallery-page-stage-caption strong { font-size: 12px !important; }
+  body.gallery-page .gallery-page-stage-caption span { font-size: 10px !important; }
+  body.gallery-page .gallery-page-fullscreen { top: 9px; left: 9px; width: 35px; height: 35px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.gallery-page .gallery-page-stage *,
+  body.gallery-page .gallery-page-thumb img { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
