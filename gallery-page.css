@@ -1777,3 +1777,42 @@ body.gallery-page main > .gallery-page-main > .gallery-page-cta-row > .gallery-p
     width: 100% !important;
   }
 }
+
+
+/* Fix final: align the descriptive text's right edge with the main photo,
+   not with the outer gallery container or the thumbnail rail. */
+@media (min-width: 1101px) {
+  body.gallery-page main > .gallery-page-main > .gallery-page-heading-row {
+    width: calc(100% - 76px) !important;
+    max-width: calc(100% - 76px) !important;
+    box-sizing: border-box !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-heading-row > .gallery-page-intro {
+    max-width: 100% !important;
+    margin-left: auto !important;
+    text-align: right !important;
+  }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  body.gallery-page main > .gallery-page-main > .gallery-page-heading-row {
+    width: calc(100% - 88px) !important;
+    max-width: calc(100% - 88px) !important;
+    box-sizing: border-box !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-heading-row > .gallery-page-intro {
+    max-width: 100% !important;
+    margin-left: auto !important;
+    text-align: right !important;
+  }
+}
+@media (max-width: 700px) {
+  body.gallery-page main > .gallery-page-main > .gallery-page-heading-row {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-heading-row > .gallery-page-intro {
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: right !important;
+  }
+}
