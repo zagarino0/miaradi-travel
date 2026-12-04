@@ -1720,3 +1720,20 @@ body.gallery-page .gallery-lightbox-nav:hover {
   background: #8f2e20 !important;
   color: #fff !important;
 }
+
+
+/* Desktop: abaisser légèrement le titre du circuit et les métadonnées
+   pour mieux les équilibrer avec le bouton « Imaginer mon voyage ». */
+@media (min-width: 901px) {
+  body.gallery-page .gallery-active-circuit-title,
+  body.gallery-page .gallery-page-meta {
+    position: relative !important;
+    top: 14px !important;
+  }
+}
+@media (max-width: 900px) {
+  body.gallery-page .gallery-active-circuit-title,
+  body.gallery-page .gallery-page-meta {
+    top: auto !important;
+  }
+}
