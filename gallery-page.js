@@ -266,10 +266,6 @@
         button.append(thumb);
       }
 
-      const caption = document.createElement("span");
-      caption.className = "gallery-page-thumb-label";
-      caption.textContent = text(item.title, isVideo(item) ? "Vidéo" : "Photo");
-      button.append(caption);
       thumbs.append(button);
     });
   }
@@ -298,7 +294,8 @@
     $("gallery-region-short").textContent = text(circuit.region, "Madagascar");
     $("gallery-theme").textContent = text(circuit.theme, "Découverte");
     $("gallery-page-description").textContent = text(circuit.summary, "Découvrez Madagascar à travers nos inspirations de voyage.");
-    $("gallery-media-count").textContent = media.length + " média" + (media.length > 1 ? "s" : "");
+    const mediaCount = $("gallery-media-count");
+    if (mediaCount) mediaCount.textContent = media.length + " média" + (media.length > 1 ? "s" : "");
     $("gallery-page-thumbs-count").textContent = String(media.length).padStart(2, "0") + " MÉDIAS";
     $("gallery-page-quote").href = "index.html?circuit=" + encodeURIComponent(circuit.slug || circuit.id) + "#contact";
     document.title = circuit.title + " — Galerie MIARADI-TRAVEL";
@@ -594,7 +591,8 @@
         }
         setCircuitHeader(selectedCircuit, allMedia);
       } else {
-        $("gallery-media-count").textContent = allMedia.length + " photo" + (allMedia.length > 1 ? "s" : "");
+        const mediaCount = $("gallery-media-count");
+        if (mediaCount) mediaCount.textContent = allMedia.length + " photo" + (allMedia.length > 1 ? "s" : "");
         $("gallery-page-thumbs-count").textContent = String(allMedia.length).padStart(2, "0") + " PHOTOS";
         $("gallery-page-quote").href = "index.html#contact";
         $("gallery-page-quote").innerHTML = "Imaginer mon voyage <svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg>";
