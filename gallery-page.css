@@ -1327,3 +1327,80 @@ body.gallery-page main > .gallery-page-main .gallery-page-quote {
     justify-content: flex-start !important;
   }
 }
+
+
+/* Correctif responsive : l'en-tête associe le surtitre et son descriptif sur desktop, tablette et mobile. */
+body.gallery-page main > .gallery-page-main {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  grid-template-areas: none !important;
+  gap: 0 !important;
+}
+body.gallery-page main > .gallery-page-main > .gallery-page-heading-row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: baseline !important;
+  column-gap: 18px !important;
+  row-gap: 4px !important;
+  width: 100% !important;
+  margin: 0 0 12px !important;
+}
+body.gallery-page main > .gallery-page-main > .gallery-page-heading-row > .gallery-page-kicker {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  margin: 0 !important;
+}
+body.gallery-page main > .gallery-page-main > .gallery-page-heading-row > .gallery-page-intro {
+  display: block !important;
+  flex: 1 1 280px !important;
+  min-width: 0 !important;
+  width: auto !important;
+  margin: 0 !important;
+  line-height: 1.5 !important;
+}
+body.gallery-page main > .gallery-page-main > .gallery-page-viewer {
+  width: 100% !important;
+  margin-top: 0 !important;
+}
+body.gallery-page main > .gallery-page-main > .gallery-page-editorial {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 30%) !important;
+  grid-template-areas: "circuit circuit" "meta cta" !important;
+  gap: 8px 20px !important;
+  width: 100% !important;
+  margin-top: 0 !important;
+}
+body.gallery-page main > .gallery-page-main > .gallery-page-editorial > .gallery-page-intro {
+  display: none !important;
+}
+body.gallery-page main > .gallery-page-main > .gallery-page-editorial > .gallery-active-circuit-title {
+  grid-area: circuit !important;
+}
+body.gallery-page main > .gallery-page-main > .gallery-page-editorial > .gallery-page-meta {
+  grid-area: meta !important;
+}
+body.gallery-page main > .gallery-page-main > .gallery-page-editorial > .gallery-page-bottom {
+  grid-area: cta !important;
+  justify-content: flex-end !important;
+  align-self: center !important;
+}
+@media (max-width: 700px) {
+  body.gallery-page main > .gallery-page-main > .gallery-page-heading-row {
+    column-gap: 10px !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-heading-row > .gallery-page-intro {
+    flex-basis: 220px !important;
+    font-size: 12px !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-editorial {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas: "circuit" "meta" "cta" !important;
+  }
+  body.gallery-page main > .gallery-page-main > .gallery-page-editorial > .gallery-page-bottom {
+    justify-content: flex-end !important;
+    width: 100% !important;
+  }
+}
