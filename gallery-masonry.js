@@ -70,7 +70,7 @@
   async function loadGallery() {
     const lang = (document.documentElement.lang || "fr").toLowerCase() === "en" ? "en" : "fr";
     try {
-      const response = await fetch("backend/public/api/gallery.php?lang=" + encodeURIComponent(lang), {
+      const response = await fetch("backend/public/api/media.php?lang=" + encodeURIComponent(lang), {
         headers: { Accept: "application/json" },
         credentials: "same-origin",
         cache: "no-store"
