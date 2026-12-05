@@ -88,12 +88,36 @@
     </section><section class="about-final-cta"><div class="container"><p class="eyebrow" data-about-key="ctaEyebrow">LA SUITE S’ÉCRIT ENSEMBLE</p><h2><span data-about-key="ctaTitle">Et si nous imaginions</span><br><em data-about-key="ctaAccent">votre voyage ?</em></h2><a class="button button-primary" href="index.html#contact"><span data-about-key="ctaButton">Parlons de votre projet</span> <span aria-hidden="true">↗</span></a></div></section>
   </main>
 <footer class="site-footer">
-    <div class="container footer-editorial">
-      <div class="footer-brand-block"><a class="brand brand-footer" href="index.html#top"><img class="brand-logo brand-logo-footer" src="assets/miaradi-logo.png" alt="MIARADI-TRAVEL — Tour Operator Madagascar"></a><p>Madagascar se découvre mieux quand le voyage a du sens.</p></div>
-      <div class="footer-link-group"><h2>Explorer</h2><a href="a-propos.html">Esprit MIARADI</a><a href="circuits.html">Nos circuits</a><a href="galerie.html">Galerie de voyage</a><a href="index.html#contact">Contact</a></div>
-      <div class="footer-link-group"><h2>Préparer son voyage</h2><a href="index.html#contact">Voyage sur mesure</a><a href="index.html#contact">Demande de devis</a><a href="faq.html">Questions fréquentes</a></div>
+    <div class="container footer-editorial footer-editorial-unified">
+      <div class="footer-brand-block">
+        <a class="brand brand-footer" href="index.html#top"><img class="brand-logo brand-logo-footer" src="assets/miaradi-logo.png" alt="MIARADI-TRAVEL — Tour Operator Madagascar"></a>
+        <p>Madagascar se découvre mieux quand le voyage a du sens.</p>
+      </div>
+      <nav class="footer-link-group" aria-label="Explorer">
+        <h2>Explorer</h2>
+        <a href="a-propos.html">Esprit MIARADI</a>
+        <a href="circuits.html">Nos circuits</a>
+        <a href="galerie.html">Galerie de voyage</a>
+        <a href="contact.html#contact-form">Contact</a>
+      </nav>
+      <nav class="footer-link-group" aria-label="Préparer son voyage">
+        <h2>Préparer son voyage</h2>
+        <a href="voyage-sur-mesure.html">Voyage sur mesure</a>
+        <a href="contact.html#contact-form">Demande de devis</a>
+        <a href="faq.html">Questions fréquentes</a>
+      </nav>
+      <div class="footer-agency">
+        <h2>AGENCE MIARADI-TRAVEL</h2>
+        <p>Lot 0203 AHO 072 Antanimalandy, Mahajanga 401, Madagascar</p>
+        <p>Langues : Français · English</p>
+      </div>
     </div>
-    <div class="container footer-bottom"><span>© <span id="year"></span> MIARADI-TRAVEL<a class="copyright-admin-access" href="backend/public/admin/login.php" aria-label="Accès administrateur" title="Accès administrateur"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></a></span><span class="footer-credit"><span class="footer-developer-label">Développé par :</span><a class="footer-developer" href="https://zagarino0.github.io/site-digital-work/" target="_blank" rel="noopener noreferrer" aria-label="Site développé par Digital Work"><img src="assets/digital-work-logo-horizontal-dark.svg" alt="Digital Work — Des solutions digitales pour un avenir plus grand"></a></span><span class="footer-legal">Mentions légales · Politique de confidentialité</span><a href="index.html#top">Retour en haut ↑</a></div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> MIARADI-TRAVEL<a class="copyright-admin-access" href="backend/public/admin/login.php" aria-label="Accès administrateur" title="Accès administrateur"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></a></span>
+      <span class="footer-credit"><span class="footer-developer-label">Développé par :</span><a class="footer-developer" href="https://zagarino0.github.io/site-digital-work/" target="_blank" rel="noopener noreferrer" aria-label="Site développé par Digital Work"><img src="assets/digital-work-logo-horizontal-dark.svg" alt="Digital Work — Des solutions digitales pour un avenir plus grand"></a></span>
+      <span class="footer-legal">Mentions légales · Politique de confidentialité</span>
+      <a href="index.html#top">Retour en haut ↑</a>
+    </div>
   </footer>
 <script>
 (async()=>{try{const response=await fetch('backend/public/api/about-settings.php',{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)return;const payload=await response.json();const data=payload.data||{};document.querySelectorAll('[data-about-key]').forEach(node=>{const key=node.dataset.aboutKey;if(typeof data[key]==='string')node.textContent=data[key];});document.querySelectorAll('[data-about-meta]').forEach(node=>{const key=node.dataset.aboutMeta;if(typeof data[key]==='string'){if(node.tagName==='META')node.content=data[key];else node.textContent=data[key];}});}catch(error){console.warn('Le contenu FAQ n’a pas pu être actualisé.',error);}})();
