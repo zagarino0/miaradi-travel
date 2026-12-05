@@ -64,19 +64,9 @@
     .contact-info-item strong{display:block;margin:1px 0 5px;font-size:13px}
     .contact-info-item p{margin:0;color:#647086;font-size:13px;line-height:1.6}
     .contact-info-item a{color:#922D20;text-decoration:underline;text-underline-offset:3px}
-    .reviews-section{padding:clamp(54px,8vw,100px) 0;background:#f1e8df}
-    .reviews-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
-    .reviews-head h2{margin:12px 0 0;font-size:clamp(2.2rem,5vw,4.3rem);line-height:1.02;letter-spacing:-.055em;font-weight:500}
-    .reviews-head>p{max-width:360px;margin:0;color:#647086;line-height:1.7;font-size:14px}
-    .reviews-empty{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:clamp(22px,4vw,38px);background:rgba(255,255,255,.72);border:1px solid rgba(146,45,32,.12);border-radius:18px}
-    .reviews-empty-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:#f3e7df;color:#922D20}
-    .reviews-empty-icon svg{width:26px;height:26px}
-    .reviews-empty h3{margin:0 0 8px;font-size:18px}
-    .reviews-empty p{margin:0;color:#647086;line-height:1.7;font-size:14px}
-    .reviews-empty a{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;color:#922D20;font-weight:700;text-decoration:none;font-size:13px}
     .contact-footer-note{padding:28px 0;color:#6a7485;font-size:12px;text-align:center}
-    @media(max-width:800px){.contact-layout{grid-template-columns:1fr}.contact-side{padding-top:0}.reviews-head{display:block}.reviews-head>p{margin-top:18px}.reviews-empty{grid-template-columns:auto 1fr}.reviews-empty>a{grid-column:2;justify-self:start}}
-    @media(max-width:540px){.contact-form{grid-template-columns:1fr}.contact-field-full,.contact-privacy,.contact-submit,.contact-form-status{grid-column:1}.contact-trust{display:grid;gap:12px}.reviews-empty{grid-template-columns:1fr}.reviews-empty>a{grid-column:1}.contact-submit button{width:100%}}
+    @media(max-width:800px){.contact-layout{grid-template-columns:1fr}.contact-side{padding-top:0}}
+    @media(max-width:540px){.contact-form{grid-template-columns:1fr}.contact-field-full,.contact-privacy,.contact-submit,.contact-form-status{grid-column:1}.contact-trust{display:grid;gap:12px}.contact-submit button{width:100%}}
 
     /* Hauteur strictement harmonisée avec la bannière FAQ : 480 px sur desktop, 460 px sur mobile. */
     html body .contact-page .contact-hero{
@@ -242,19 +232,7 @@
       </div>
     </section>
 
-    <section class="reviews-section" id="avis-clients" aria-labelledby="reviews-title">
-      <div class="container">
-        <div class="reviews-head">
-          <div><p class="contact-eyebrow">LEURS EXPÉRIENCES</p><h2 id="reviews-title">Les avis de nos<br><em>voyageurs.</em></h2></div>
-          <p>Les retours de voyageurs permettent de mieux comprendre ce qui rend une expérience inoubliable. Nous publierons ici les témoignages authentiques après vérification et accord de leurs auteurs.</p>
-        </div>
-        <div class="reviews-empty">
-          <span class="reviews-empty-icon"><i data-lucide="message-circle-heart" aria-hidden="true"></i></span>
-          <div><h3>Votre expérience compte</h3><p>Les témoignages clients ne sont pas encore disponibles dans cet espace. Vous avez voyagé avec MIARADI ? Contactez-nous pour partager votre retour d’expérience.</p></div>
-          <a href="#contact-form">Partager mon expérience <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-        </div>
-      </div>
-    </section>
+
   </main>
 
   <footer class="site-footer">
