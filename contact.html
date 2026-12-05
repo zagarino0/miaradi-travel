@@ -279,17 +279,10 @@
         submit.querySelector('span').textContent = 'Envoi en cours…';
         setStatus('Transmission de votre demande en cours…', '');
         const mode = form.dataset.mode || 'contact';
-        const tripType = values.get('tripType');
         const reviewPrefix = mode === 'review'
           ? 'AVIS CLIENT À VÉRIFIER — Note : ' + String(values.get('rating') || '') + '/5\n\n'
           : '';
-        const tripPrefix = mode === 'quote' && tripType ? 'Type de demande : ' + ({
-          'sur-mesure': 'Voyage sur mesure',
-          circuit: 'Circuit existant',
-          information: 'Question générale',
-          partenariat: 'Partenariat / autre demande'
-        }[tripType] || tripType) + '\n\n' : '';
-        const message = reviewPrefix + tripPrefix + (values.get('message') || '');
+        const message = reviewPrefix + (values.get('message') || '');
         const payload = {
           fullName: String(values.get('fullName') || '').trim(),
           email: String(values.get('email') || '').trim(),
