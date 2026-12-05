@@ -1848,7 +1848,7 @@ body.gallery-page dialog#gallery-lightbox.gallery-lightbox::backdrop {
 body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] > figure#gallery-lightbox-figure,
 body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] > figure.gallery-lightbox-figure {
   position: absolute !important;
-  inset: 12px !important;
+  inset: 20px !important;
   display: block !important;
   width: auto !important;
   height: auto !important;
@@ -1918,7 +1918,7 @@ body.gallery-page:has(dialog#gallery-lightbox[open]) {
   }
   body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] > figure#gallery-lightbox-figure,
   body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] > figure.gallery-lightbox-figure {
-    inset: 12px !important;
+    inset: 20px !important;
   }
   body.gallery-page dialog#gallery-lightbox.gallery-lightbox .gallery-lightbox-prev {
     left: 2px !important;
