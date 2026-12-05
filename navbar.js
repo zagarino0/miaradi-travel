@@ -18,6 +18,7 @@
   const isCircuits = /circuits\.html$|catalogue\.html$|circuit-detail\.php$/.test(path);
   const isAbout = path.endsWith("/a-propos.html");
   const isGallery = path.endsWith("/galerie.html");
+  const isContact = path.endsWith("/contact.html");
 
   host.outerHTML = `
     <header class="site-header" id="top">
@@ -33,7 +34,7 @@
           <a href="${gallery}" ${isGallery ? 'aria-current="page"' : ""}>Galerie</a>
           <a href="${about}#about-story" ${isAbout ? 'aria-current="page"' : ""}>Esprit MIARADI</a>
           <a href="${faq}" ${path.endsWith("/faq.html") ? 'aria-current="page"' : ""}>FAQ</a>
-          <a href="${contact}">Contactez-nous</a>
+          <a href="${contact}" ${isContact ? 'aria-current="page"' : ""}>Contactez-nous</a>
           <a class="nav-cta" href="${contact}">Préparer mon voyage
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
           </a>
