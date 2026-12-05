@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contactez MIARADI-TRAVEL pour préparer votre voyage à Madagascar ou partager votre expérience.">
+  <meta name="theme-color" content="#FBF8F5">
+  <title>Contactez-nous & avis voyageurs — MIARADI-TRAVEL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="site.css?v=20261202-whatsapp-touch-expand">
+  <link rel="stylesheet" href="navbar.css?v=20261203-navbar-click-fix">
+  <script src="navbar.js?v=20261205-contact-page" defer></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="icons.js" defer></script>
+  <script src="floating-contact.js?v=20261205-contact-page" defer></script>
+  <script src="footer-partners.js" defer></script>
+  <style>
+    .contact-page{background:var(--paper,#FBF8F5);color:#172238;min-height:70vh}
+    .contact-hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(76px,10vw,132px) 0 clamp(58px,7vw,90px);background:linear-gradient(125deg,#f7eee5 0%,#fbf8f5 52%,#efe1d3 100%)}
+    .contact-hero:after{content:"";position:absolute;z-index:-1;width:min(46vw,620px);aspect-ratio:1;right:-8vw;top:-42%;border:1px solid rgba(146,45,32,.15);border-radius:50%;box-shadow:0 0 0 48px rgba(146,45,32,.035),0 0 0 96px rgba(146,45,32,.025)}
+    .contact-hero-inner{max-width:1050px;margin:auto}
+    .contact-eyebrow{display:flex;align-items:center;gap:12px;color:var(--red,#922D20);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .contact-eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
+    .contact-hero h1{max-width:800px;margin:22px 0 20px;font-size:clamp(2.8rem,7vw,6.1rem);line-height:.98;letter-spacing:-.06em;font-weight:500}
+    .contact-hero h1 em,.contact-section-heading em{font-family:Georgia,serif;font-weight:400;color:var(--red,#922D20)}
+    .contact-lead{max-width:650px;margin:0;color:#5e6b80;font-size:clamp(17px,2vw,21px);line-height:1.75}
+    .contact-trust{display:flex;flex-wrap:wrap;gap:18px 28px;margin-top:32px;color:#536176;font-size:13px}
+    .contact-trust span{display:inline-flex;align-items:center;gap:8px}
+    .contact-trust svg{width:17px;height:17px;color:var(--red,#922D20)}
+    .contact-main{padding:clamp(48px,7vw,88px) 0}
+    .contact-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.7fr);gap:clamp(28px,5vw,72px);align-items:start}
+    .contact-form-card{background:#fff;border:1px solid #eee3da;border-radius:22px;padding:clamp(22px,4vw,42px);box-shadow:0 18px 50px rgba(49,33,22,.055)}
+    .contact-form-card h2{margin:0 0 10px;font-size:clamp(25px,3vw,34px);letter-spacing:-.035em;font-weight:550}
+    .contact-form-intro{margin:0 0 28px;color:#647086;line-height:1.7}
+    .contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .contact-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+    .contact-field-full{grid-column:1/-1}
+    .contact-field label{font-size:12px;font-weight:700;color:#344055}
+    .contact-field input,.contact-field select,.contact-field textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid #e2d9d1;border-radius:10px;background:#fff;color:#172238;font:inherit;font-size:14px;box-sizing:border-box;transition:border-color .18s,box-shadow .18s}
+    .contact-field textarea{min-height:140px;resize:vertical;line-height:1.6}
+    .contact-field input:focus,.contact-field select:focus,.contact-field textarea:focus{outline:none;border-color:#922D20;box-shadow:0 0 0 3px rgba(146,45,32,.1)}
+    .contact-privacy{grid-column:1/-1;display:flex;align-items:flex-start;gap:10px;color:#687487;font-size:12px;line-height:1.6}
+    .contact-privacy input{margin-top:3px;accent-color:#922D20}
+    .contact-submit{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .contact-submit button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border:0;border-radius:999px;background:#922D20;color:#fff;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}
+    .contact-submit button:hover{background:#742319;transform:translateY(-1px)}
+    .contact-submit button:disabled{opacity:.65;cursor:wait;transform:none}
+    .contact-submit button svg{width:17px;height:17px}
+    .contact-form-status{grid-column:1/-1;margin:0;font-size:13px;line-height:1.6}
+    .contact-form-status[data-state="success"]{color:#246b46}.contact-form-status[data-state="error"]{color:#a32e24}
+    .contact-side{padding-top:10px}
+    .contact-section-heading{margin:0 0 16px;font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.04em;font-weight:500}
+    .contact-side-copy{color:#647086;line-height:1.8;margin:0 0 28px}
+    .contact-info-list{display:grid;gap:12px}
+    .contact-info-item{display:flex;align-items:flex-start;gap:14px;padding:17px 0;border-bottom:1px solid #e9dfd6}
+    .contact-info-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#f3e7df;color:#922D20}
+    .contact-info-icon svg{width:20px;height:20px}
+    .contact-info-item strong{display:block;margin:1px 0 5px;font-size:13px}
+    .contact-info-item p{margin:0;color:#647086;font-size:13px;line-height:1.6}
+    .contact-info-item a{color:#922D20;text-decoration:underline;text-underline-offset:3px}
+    .reviews-section{padding:clamp(54px,8vw,100px) 0;background:#f1e8df}
+    .reviews-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
+    .reviews-head h2{margin:12px 0 0;font-size:clamp(2.2rem,5vw,4.3rem);line-height:1.02;letter-spacing:-.055em;font-weight:500}
+    .reviews-head>p{max-width:360px;margin:0;color:#647086;line-height:1.7;font-size:14px}
+    .reviews-empty{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:clamp(22px,4vw,38px);background:rgba(255,255,255,.72);border:1px solid rgba(146,45,32,.12);border-radius:18px}
+    .reviews-empty-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:#f3e7df;color:#922D20}
+    .reviews-empty-icon svg{width:26px;height:26px}
+    .reviews-empty h3{margin:0 0 8px;font-size:18px}
+    .reviews-empty p{margin:0;color:#647086;line-height:1.7;font-size:14px}
+    .reviews-empty a{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;color:#922D20;font-weight:700;text-decoration:none;font-size:13px}
+    .contact-footer-note{padding:28px 0;color:#6a7485;font-size:12px;text-align:center}
+    @media(max-width:800px){.contact-layout{grid-template-columns:1fr}.contact-side{padding-top:0}.reviews-head{display:block}.reviews-head>p{margin-top:18px}.reviews-empty{grid-template-columns:auto 1fr}.reviews-empty>a{grid-column:2;justify-self:start}}
+    @media(max-width:540px){.contact-form{grid-template-columns:1fr}.contact-field-full,.contact-privacy,.contact-submit,.contact-form-status{grid-column:1}.contact-trust{display:grid;gap:12px}.reviews-empty{grid-template-columns:1fr}.reviews-empty>a{grid-column:1}.contact-submit button{width:100%}}
+  </style>
+</head>
+<body class="contact-page">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div data-miaradi-navbar></div>
+  <main id="main">
+    <section class="contact-hero" aria-labelledby="contact-page-title">
+      <div class="container contact-hero-inner">
+        <p class="contact-eyebrow">LE DÉBUT D’UNE BELLE AVENTURE</p>
+        <h1 id="contact-page-title">Parlons de votre<br><em>prochain voyage.</em></h1>
+        <p class="contact-lead">Une envie de Madagascar, une question ou un itinéraire à imaginer ? Racontez-nous votre projet. Nous prendrons le temps de vous répondre et de construire la suite avec vous.</p>
+        <div class="contact-trust">
+          <span><i data-lucide="messages-square" aria-hidden="true"></i> Un échange humain</span>
+          <span><i data-lucide="map-pinned" aria-hidden="true"></i> Une connaissance du terrain</span>
+          <span><i data-lucide="route" aria-hidden="true"></i> Un voyage à votre rythme</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-main" id="contact-form" aria-labelledby="contact-form-title">
+      <div class="container contact-layout">
+        <div class="contact-form-card">
+          <h2 id="contact-form-title">Votre projet, en quelques mots</h2>
+          <p class="contact-form-intro">Les champs marqués d’un astérisque sont obligatoires. Les dates et le nombre de voyageurs peuvent être précisés plus tard.</p>
+          <form class="contact-form" id="miaradi-contact-form">
+            <div class="contact-field">
+              <label for="contact-name">Nom complet *</label>
+              <input id="contact-name" name="fullName" autocomplete="name" maxlength="180" required placeholder="Votre nom">
+            </div>
+            <div class="contact-field">
+              <label for="contact-email">Adresse e-mail *</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="vous@exemple.com">
+            </div>
+            <div class="contact-field">
+              <label for="contact-departure">Départ souhaité</label>
+              <input id="contact-departure" name="departureDate" type="date">
+            </div>
+            <div class="contact-field">
+              <label for="contact-return">Retour souhaité</label>
+              <input id="contact-return" name="returnDate" type="date">
+            </div>
+            <div class="contact-field">
+              <label for="contact-travelers">Nombre de voyageurs</label>
+              <select id="contact-travelers" name="travelerCount">
+                <option value="">À définir</option>
+                <option value="1">1 voyageur</option>
+                <option value="2">2 voyageurs</option>
+                <option value="3">3 voyageurs</option>
+                <option value="4">4 voyageurs</option>
+                <option value="5">5 voyageurs</option>
+                <option value="6">6 voyageurs</option>
+                <option value="7">7 voyageurs</option>
+                <option value="8">8 voyageurs</option>
+                <option value="9">9 voyageurs</option>
+                <option value="10">10 voyageurs</option>
+                <option value="11">11 voyageurs ou plus</option>
+              </select>
+            </div>
+            <div class="contact-field">
+              <label for="contact-circuit">Type de voyage</label>
+              <select id="contact-circuit" name="tripType">
+                <option value="sur-mesure">Voyage sur mesure</option>
+                <option value="circuit">Un circuit existant</option>
+                <option value="information">Une question générale</option>
+                <option value="partenariat">Partenariat / autre demande</option>
+              </select>
+            </div>
+            <div class="contact-field contact-field-full">
+              <label for="contact-message">Votre message *</label>
+              <textarea id="contact-message" name="message" maxlength="5000" required placeholder="Vos envies, les régions qui vous attirent, la durée envisagée…"></textarea>
+            </div>
+            <label class="contact-privacy">
+              <input type="checkbox" name="privacyConsent" required>
+              <span>J’accepte que les informations fournies soient utilisées pour traiter ma demande, conformément à la <a href="backend/public/politique-confidentialite.php" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>.</span>
+            </label>
+            <div class="contact-submit">
+              <button type="submit"><span>Envoyer ma demande</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
+            </div>
+            <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <aside class="contact-side" aria-labelledby="contact-side-title">
+          <p class="contact-eyebrow">À VOTRE ÉCOUTE</p>
+          <h2 class="contact-section-heading" id="contact-side-title">Chaque voyage commence par <em>une conversation.</em></h2>
+          <p class="contact-side-copy">Pas besoin d’avoir déjà tout organisé. Une idée, une période ou une région qui vous fait rêver suffit pour commencer.</p>
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <span class="contact-info-icon"><i data-lucide="mail" aria-hidden="true"></i></span>
+              <div><strong>Une demande personnalisée</strong><p>Décrivez votre projet dans le formulaire. Votre demande sera transmise à l’équipe MIARADI.</p></div>
+            </div>
+            <div class="contact-info-item">
+              <span class="contact-info-icon"><i data-lucide="compass" aria-hidden="true"></i></span>
+              <div><strong>Un itinéraire qui vous ressemble</strong><p>Nous échangeons avec vous sur le rythme, les envies et les étapes possibles.</p></div>
+            </div>
+            <div class="contact-info-item">
+              <span class="contact-info-icon"><i data-lucide="heart-handshake" aria-hidden="true"></i></span>
+              <div><strong>Une approche humaine</strong><p>Des rencontres et des expériences imaginées au plus près des réalités locales.</p></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="reviews-section" id="avis-clients" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="reviews-head">
+          <div><p class="contact-eyebrow">LEURS EXPÉRIENCES</p><h2 id="reviews-title">Les avis de nos<br><em>voyageurs.</em></h2></div>
+          <p>Les retours de voyageurs permettent de mieux comprendre ce qui rend une expérience inoubliable. Nous publierons ici les témoignages authentiques après vérification et accord de leurs auteurs.</p>
+        </div>
+        <div class="reviews-empty">
+          <span class="reviews-empty-icon"><i data-lucide="message-circle-heart" aria-hidden="true"></i></span>
+          <div><h3>Votre expérience compte</h3><p>Les témoignages clients ne sont pas encore disponibles dans cet espace. Vous avez voyagé avec MIARADI ? Contactez-nous pour partager votre retour d’expérience.</p></div>
+          <a href="#contact-form">Partager mon expérience <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span id="contact-year"></span> MIARADI-TRAVEL. Tous droits réservés.</p>
+      <a href="backend/public/politique-confidentialite.php">Confidentialité</a>
+      <a href="#top">Retour en haut ↑</a>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const form = document.getElementById('miaradi-contact-form');
+      const status = document.getElementById('contact-form-status');
+      const submit = form.querySelector('button[type="submit"]');
+      document.getElementById('contact-year').textContent = new Date().getFullYear();
+      const setStatus = (message, state) => {
+        status.textContent = message;
+        status.dataset.state = state || '';
+      };
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const values = new FormData(form);
+        const departureDate = values.get('departureDate') || null;
+        const returnDate = values.get('returnDate') || null;
+        if (departureDate && returnDate && returnDate < departureDate) {
+          setStatus('La date de retour doit être égale ou postérieure à la date de départ.', 'error');
+          document.getElementById('contact-return').focus();
+          return;
+        }
+        const originalLabel = submit.querySelector('span').textContent;
+        submit.disabled = true;
+        submit.querySelector('span').textContent = 'Envoi en cours…';
+        setStatus('Transmission de votre demande en cours…', '');
+        const tripType = values.get('tripType');
+        const message = (tripType ? 'Type de demande : ' + ({
+          'sur-mesure': 'Voyage sur mesure',
+          circuit: 'Circuit existant',
+          information: 'Question générale',
+          partenariat: 'Partenariat / autre demande'
+        }[tripType] || tripType) + '\n\n' : '') + (values.get('message') || '');
+        const payload = {
+          fullName: String(values.get('fullName') || '').trim(),
+          email: String(values.get('email') || '').trim(),
+          departureDate,
+          returnDate,
+          travelerCount: values.get('travelerCount') ? Number(values.get('travelerCount')) : null,
+          circuitId: null,
+          message,
+          language: 'fr',
+          privacyConsent: values.get('privacyConsent') === 'on'
+        };
+        try {
+          const response = await fetch('backend/public/api/quotes.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            const serverMessage = result?.error?.message;
+            throw new Error(serverMessage || 'Votre demande n’a pas pu être envoyée. Réessayez dans quelques instants.');
+          }
+          const reference = result?.data?.id;
+          setStatus('Merci ' + payload.fullName + ', votre demande a bien été enregistrée' + (reference ? ' (référence #' + reference + ')' : '') + '. L’équipe MIARADI pourra revenir vers vous.', 'success');
+          form.reset();
+        } catch (error) {
+          setStatus(error.message || 'Une erreur est survenue. Veuillez réessayer plus tard.', 'error');
+        } finally {
+          submit.disabled = false;
+          submit.querySelector('span').textContent = originalLabel;
+          if (window.lucide) window.lucide.createIcons();
+        }
+      });
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
