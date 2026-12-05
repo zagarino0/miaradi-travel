@@ -2088,3 +2088,83 @@ body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure img#gal
     inset: 20px !important;
   }
 }
+
+
+/* FINAL OVERRIDE v20 — image fills the lightbox with a strict 20px inset on all sides. */
+body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] {
+  position: fixed !important;
+  inset: 50% auto auto 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(88vw, 1600px) !important;
+  height: min(88vh, 1000px) !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(100dvh - 24px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  background: #fff !important;
+}
+body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] figure.gallery-lightbox-figure {
+  position: absolute !important;
+  inset: 20px !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] figure.gallery-lightbox-figure > img#gallery-lightbox-image {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  border-radius: 4px !important;
+}
+body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] figure.gallery-lightbox-figure > figcaption#gallery-lightbox-caption {
+  position: absolute !important;
+  left: 12px !important;
+  right: 145px !important;
+  bottom: 10px !important;
+  z-index: 3 !important;
+  width: auto !important;
+  color: #fff !important;
+  text-shadow: 0 1px 5px rgba(0,0,0,.9) !important;
+}
+body.gallery-page dialog#gallery-lightbox.gallery-lightbox::backdrop {
+  background: rgba(251,248,245,.008) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html:has(body.gallery-page dialog#gallery-lightbox[open]),
+body.gallery-page:has(dialog#gallery-lightbox[open]) {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+@media (max-width: 700px) {
+  body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] {
+    width: calc(100vw - 16px) !important;
+    height: calc(100dvh - 16px) !important;
+    max-width: none !important;
+    max-height: none !important;
+  }
+  body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] figure.gallery-lightbox-figure {
+    inset: 20px !important;
+  }
+}
