@@ -449,12 +449,20 @@
   // Conserver exactement la position de la page : elle ne doit pas bouger
   // pendant l'ouverture de la visionneuse, y compris sur mobile.
   let lightboxScrollY = 0;
-  let lightboxBodyPosition = "";
+  let lightboxSavedStyles = null;
 
   function lockPageScroll() {
     if (document.body.dataset.galleryScrollLocked === "true") return;
     lightboxScrollY = window.scrollY || window.pageYOffset || 0;
-    lightboxBodyPosition = document.body.style.position;
+    lightboxSavedStyles = {
+      htmlOverflow: document.documentElement.style.overflow,
+      bodyPosition: document.body.style.position,
+      bodyTop: document.body.style.top,
+      bodyLeft: document.body.style.left,
+      bodyRight: document.body.style.right,
+      bodyWidth: document.body.style.width,
+      bodyOverflow: document.body.style.overflow
+    };
     document.body.dataset.galleryScrollLocked = "true";
     document.documentElement.style.overflow = "hidden";
     document.body.style.position = "fixed";
@@ -467,13 +475,15 @@
 
   function unlockPageScroll() {
     if (document.body.dataset.galleryScrollLocked !== "true") return;
-    document.documentElement.style.overflow = "";
-    document.body.style.position = lightboxBodyPosition;
-    document.body.style.top = "";
-    document.body.style.left = "";
-    document.body.style.right = "";
-    document.body.style.width = "";
-    document.body.style.overflow = "";
+    const saved = lightboxSavedStyles || {};
+    document.documentElement.style.overflow = saved.htmlOverflow || "";
+    document.body.style.position = saved.bodyPosition || "";
+    document.body.style.top = saved.bodyTop || "";
+    document.body.style.left = saved.bodyLeft || "";
+    document.body.style.right = saved.bodyRight || "";
+    document.body.style.width = saved.bodyWidth || "";
+    document.body.style.overflow = saved.bodyOverflow || "";
+    lightboxSavedStyles = null;
     delete document.body.dataset.galleryScrollLocked;
     window.scrollTo(0, lightboxScrollY);
   }
