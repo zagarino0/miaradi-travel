@@ -70,7 +70,7 @@
     const isConfigured = /^\d{8,15}$/.test(WHATSAPP_NUMBER);
     const onHomePage = /(?:^|\/)index\.html$/.test(window.location.pathname) ||
       window.location.pathname.endsWith("/");
-    const contactUrl = onHomePage ? "#contact" : "index.html#contact";
+    const contactUrl = onHomePage ? "#contact" : "contact.html#contact-form";
     const button = document.createElement("a");
     button.className = "miaradi-floating-contact";
     button.href = isConfigured
