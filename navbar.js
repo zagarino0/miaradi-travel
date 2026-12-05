@@ -13,7 +13,8 @@
   const gallery = base + "galerie.html";
   const path = window.location.pathname.toLowerCase();
   const isHome = !backendPublic && (path.endsWith("/") || path.endsWith("/index.html"));
-  const contact = isHome ? "#contact" : home + "#contact";
+  const contactPage = base + "contact.html";
+  const contact = contactPage + "#contact-form";
   const isCircuits = /circuits\.html$|catalogue\.html$|circuit-detail\.php$/.test(path);
   const isAbout = path.endsWith("/a-propos.html");
   const isGallery = path.endsWith("/galerie.html");
