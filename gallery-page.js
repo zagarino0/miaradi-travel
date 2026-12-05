@@ -488,11 +488,41 @@
     window.scrollTo(0, lightboxScrollY);
   }
 
+  // Apply layout directly when the modal opens. This prevents stale or conflicting
+  // stylesheet rules from shrinking the photo and preserves a true 20px inset.
+  function enforceLightboxLayout() {
+    if (!lightbox || !lightboxImage) return;
+    const set = (element, property, value) => {
+      if (element) element.style.setProperty(property, value, "important");
+    };
+    const figure = lightbox.querySelector(".gallery-lightbox-figure");
+    [
+      [lightbox, "position", "fixed"], [lightbox, "left", "50%"], [lightbox, "top", "50%"],
+      [lightbox, "right", "auto"], [lightbox, "bottom", "auto"], [lightbox, "transform", "translate(-50%, -50%)"],
+      [lightbox, "width", "min(88vw, 1600px)"], [lightbox, "height", "min(88vh, 1000px)"],
+      [lightbox, "max-width", "calc(100vw - 24px)"], [lightbox, "max-height", "calc(100dvh - 24px)"],
+      [lightbox, "margin", "0"], [lightbox, "padding", "0"], [lightbox, "box-sizing", "border-box"],
+      [lightbox, "overflow", "hidden"], [lightbox, "background", "#fff"],
+      [figure, "position", "absolute"], [figure, "inset", "20px"], [figure, "width", "auto"],
+      [figure, "height", "auto"], [figure, "max-width", "none"], [figure, "max-height", "none"],
+      [figure, "min-width", "0"], [figure, "min-height", "0"], [figure, "margin", "0"],
+      [figure, "padding", "0"], [figure, "overflow", "hidden"], [figure, "box-sizing", "border-box"],
+      [lightboxImage, "position", "absolute"], [lightboxImage, "inset", "0"],
+      [lightboxImage, "display", "block"], [lightboxImage, "width", "100%"],
+      [lightboxImage, "height", "100%"], [lightboxImage, "max-width", "none"],
+      [lightboxImage, "max-height", "none"], [lightboxImage, "min-width", "0"],
+      [lightboxImage, "min-height", "0"], [lightboxImage, "margin", "0"],
+      [lightboxImage, "padding", "0"], [lightboxImage, "object-fit", "cover"],
+      [lightboxImage, "object-position", "center center"]
+    ].forEach(([element, property, value]) => set(element, property, value));
+  }
+
   function openLightbox() {
     const item = allMedia[activeIndex];
     if (!item || isVideo(item)) return;
     lockPageScroll();
     if (typeof lightbox.showModal === "function") lightbox.showModal();
+    enforceLightboxLayout();
     syncLightbox();
     stopAutoAdvance();
   }
