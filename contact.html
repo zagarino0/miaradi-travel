@@ -33,7 +33,12 @@
     .contact-form-card{background:#fff;border:1px solid #eee3da;border-radius:22px;padding:clamp(22px,4vw,42px);box-shadow:0 18px 50px rgba(49,33,22,.055)}
     .contact-form-card h2{margin:0 0 10px;font-size:clamp(25px,3vw,34px);letter-spacing:-.035em;font-weight:550}
     .contact-form-intro{margin:0 0 28px;color:#647086;line-height:1.7}
+    .contact-form-switch{display:flex;gap:6px;padding:5px;margin:0 0 24px;background:#f4ece5;border:1px solid #eadbd0;border-radius:13px}
+    .contact-mode-button{flex:1;min-height:44px;padding:10px 14px;border:0;border-radius:9px;background:transparent;color:#6b7280;font:inherit;font-size:13px;font-weight:650;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+    .contact-mode-button.is-active{background:#922D20;color:#fff;box-shadow:0 3px 10px rgba(80,32,22,.12)}
+    .contact-mode-button:focus-visible{outline:3px solid rgba(146,45,32,.28);outline-offset:2px}
     .contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .contact-form [hidden]{display:none!important}
     .contact-field{display:flex;flex-direction:column;gap:8px;min-width:0}
     .contact-field-full{grid-column:1/-1}
     .contact-field label{font-size:12px;font-weight:700;color:#344055}
@@ -94,9 +99,13 @@
     <section class="contact-main" id="contact-form" aria-labelledby="contact-form-title">
       <div class="container contact-layout">
         <div class="contact-form-card">
+          <div class="contact-form-switch" role="group" aria-label="Choisir le type de formulaire">
+            <button type="button" class="contact-mode-button is-active" id="contact-mode-quote" aria-pressed="true" data-mode="quote">Demander un devis</button>
+            <button type="button" class="contact-mode-button" id="contact-mode-review" aria-pressed="false" data-mode="review">Partager un avis</button>
+          </div>
           <h2 id="contact-form-title">Votre projet, en quelques mots</h2>
-          <p class="contact-form-intro">Les champs marqués d’un astérisque sont obligatoires. Les dates et le nombre de voyageurs peuvent être précisés plus tard.</p>
-          <form class="contact-form" id="miaradi-contact-form">
+          <p class="contact-form-intro" id="contact-form-intro">Les champs marqués d’un astérisque sont obligatoires. Les dates et le nombre de voyageurs peuvent être précisés plus tard.</p>
+          <form class="contact-form" id="miaradi-contact-form" data-mode="quote">
             <div class="contact-field">
               <label for="contact-name">Nom complet *</label>
               <input id="contact-name" name="fullName" autocomplete="name" maxlength="180" required placeholder="Votre nom">
@@ -105,15 +114,15 @@
               <label for="contact-email">Adresse e-mail *</label>
               <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="vous@exemple.com">
             </div>
-            <div class="contact-field">
+            <div class="contact-field contact-quote-only" data-quote-only>
               <label for="contact-departure">Départ souhaité</label>
               <input id="contact-departure" name="departureDate" type="date">
             </div>
-            <div class="contact-field">
+            <div class="contact-field contact-quote-only" data-quote-only>
               <label for="contact-return">Retour souhaité</label>
               <input id="contact-return" name="returnDate" type="date">
             </div>
-            <div class="contact-field">
+            <div class="contact-field contact-quote-only" data-quote-only>
               <label for="contact-travelers">Nombre de voyageurs</label>
               <select id="contact-travelers" name="travelerCount">
                 <option value="">À définir</option>
@@ -130,13 +139,24 @@
                 <option value="11">11 voyageurs ou plus</option>
               </select>
             </div>
-            <div class="contact-field">
+            <div class="contact-field contact-quote-only" data-quote-only>
               <label for="contact-circuit">Type de voyage</label>
               <select id="contact-circuit" name="tripType">
                 <option value="sur-mesure">Voyage sur mesure</option>
                 <option value="circuit">Un circuit existant</option>
                 <option value="information">Une question générale</option>
                 <option value="partenariat">Partenariat / autre demande</option>
+              </select>
+            </div>
+            <div class="contact-field contact-review-only" data-review-only hidden>
+              <label for="contact-rating">Votre note *</label>
+              <select id="contact-rating" name="rating">
+                <option value="">Choisir une note</option>
+                <option value="5">★★★★★ — Excellent</option>
+                <option value="4">★★★★☆ — Très bien</option>
+                <option value="3">★★★☆☆ — Bien</option>
+                <option value="2">★★☆☆☆ — Moyen</option>
+                <option value="1">★☆☆☆☆ — Décevant</option>
               </select>
             </div>
             <div class="contact-field contact-field-full">
@@ -204,6 +224,39 @@
       const form = document.getElementById('miaradi-contact-form');
       const status = document.getElementById('contact-form-status');
       const submit = form.querySelector('button[type="submit"]');
+      const formTitle = document.getElementById('contact-form-title');
+      const formIntro = document.getElementById('contact-form-intro');
+      const messageField = document.getElementById('contact-message');
+      const ratingField = document.getElementById('contact-rating');
+      const modeButtons = [...document.querySelectorAll('.contact-mode-button')];
+      const quoteFields = [...form.querySelectorAll('[data-quote-only]')];
+      const reviewFields = [...form.querySelectorAll('[data-review-only]')];
+      const setMode = (mode) => {
+        const isReview = mode === 'review';
+        form.dataset.mode = mode;
+        modeButtons.forEach(button => {
+          const active = button.dataset.mode === mode;
+          button.classList.toggle('is-active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+        quoteFields.forEach(field => { field.hidden = isReview; });
+        reviewFields.forEach(field => { field.hidden = !isReview; });
+        ratingField.required = isReview;
+        formTitle.textContent = isReview ? 'Votre expérience avec MIARADI' : 'Votre projet, en quelques mots';
+        formIntro.textContent = isReview
+          ? 'Racontez votre voyage et attribuez une note. Votre avis sera vérifié avant toute publication.'
+          : 'Les champs marqués d’un astérisque sont obligatoires. Les dates et le nombre de voyageurs peuvent être précisés plus tard.';
+        messageField.placeholder = isReview
+          ? 'Racontez votre expérience, les moments marquants et ce que vous avez apprécié…'
+          : 'Vos envies, les régions qui vous attirent, la durée envisagée…';
+        messageField.setAttribute('aria-label', isReview ? 'Votre avis client' : 'Votre message');
+        submit.querySelector('span').textContent = isReview ? 'Envoyer mon avis' : 'Envoyer ma demande';
+      };
+      modeButtons.forEach(button => button.addEventListener('click', () => {
+        setMode(button.dataset.mode);
+        setStatus('', '');
+      }));
+      setMode('quote');
       const footerYear = document.getElementById('year');
       if (footerYear) footerYear.textContent = new Date().getFullYear();
       const setStatus = (message, state) => {
@@ -225,19 +278,24 @@
         submit.disabled = true;
         submit.querySelector('span').textContent = 'Envoi en cours…';
         setStatus('Transmission de votre demande en cours…', '');
+        const mode = form.dataset.mode || 'quote';
         const tripType = values.get('tripType');
-        const message = (tripType ? 'Type de demande : ' + ({
+        const reviewPrefix = mode === 'review'
+          ? 'AVIS CLIENT À VÉRIFIER — Note : ' + String(values.get('rating') || '') + '/5\n\n'
+          : '';
+        const tripPrefix = mode === 'quote' && tripType ? 'Type de demande : ' + ({
           'sur-mesure': 'Voyage sur mesure',
           circuit: 'Circuit existant',
           information: 'Question générale',
           partenariat: 'Partenariat / autre demande'
-        }[tripType] || tripType) + '\n\n' : '') + (values.get('message') || '');
+        }[tripType] || tripType) + '\n\n' : '';
+        const message = reviewPrefix + tripPrefix + (values.get('message') || '');
         const payload = {
           fullName: String(values.get('fullName') || '').trim(),
           email: String(values.get('email') || '').trim(),
-          departureDate,
-          returnDate,
-          travelerCount: values.get('travelerCount') ? Number(values.get('travelerCount')) : null,
+          departureDate: mode === 'quote' ? departureDate : null,
+          returnDate: mode === 'quote' ? returnDate : null,
+          travelerCount: mode === 'quote' && values.get('travelerCount') ? Number(values.get('travelerCount')) : null,
           circuitId: null,
           message,
           language: 'fr',
@@ -255,8 +313,11 @@
             throw new Error(serverMessage || 'Votre demande n’a pas pu être envoyée. Réessayez dans quelques instants.');
           }
           const reference = result?.data?.id;
-          setStatus('Merci ' + payload.fullName + ', votre demande a bien été enregistrée' + (reference ? ' (référence #' + reference + ')' : '') + '. L’équipe MIARADI pourra revenir vers vous.', 'success');
+          setStatus(mode === 'review'
+            ? 'Merci ' + payload.fullName + ', votre avis a bien été transmis pour vérification' + (reference ? ' (référence #' + reference + ')' : '') + '. Il ne sera publié qu’après validation.'
+            : 'Merci ' + payload.fullName + ', votre demande a bien été enregistrée' + (reference ? ' (référence #' + reference + ')' : '') + '. L’équipe MIARADI pourra revenir vers vous.', 'success');
           form.reset();
+          setMode('quote');
         } catch (error) {
           setStatus(error.message || 'Une erreur est survenue. Veuillez réessayer plus tard.', 'error');
         } finally {
