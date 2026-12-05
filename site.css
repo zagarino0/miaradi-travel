@@ -9570,11 +9570,9 @@ body:has(main#main > section.about-page-hero) main#main > section.about-page-her
   }
 }
 
-/* Footer commun MIARADI-TRAVEL — partagé par toutes les pages publiques */
-.footer-editorial-unified{grid-template-columns:1.2fr .9fr .95fr 1.2fr;align-items:start;gap:clamp(24px,3.2vw,52px)}
-.footer-editorial-unified .footer-brand-block p,.footer-editorial-unified .footer-agency p{max-width:310px;margin:12px 0 0;color:#c9bdb5;font-size:12px;line-height:1.65}
-.footer-editorial-unified .footer-agency h2{margin:0 0 10px;font-size:12px;letter-spacing:.01em;font-weight:700}
-.footer-editorial-unified .footer-agency p+p{margin-top:9px}
+/* Footer commun MIARADI-TRAVEL — version sans colonne agence */
+.footer-editorial-unified{grid-template-columns:1.2fr .9fr .95fr;align-items:start;gap:clamp(24px,4vw,64px)}
+.footer-editorial-unified .footer-brand-block p{max-width:310px;margin:12px 0 0;color:#c9bdb5;font-size:12px;line-height:1.65}
 .footer-editorial-unified .footer-link-group h2{font-weight:500}
 @media(max-width:900px){.footer-editorial-unified{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
 @media(max-width:520px){.footer-editorial-unified{grid-template-columns:1fr;gap:24px}.footer-editorial-unified .footer-brand-block{grid-column:auto}}
