@@ -100,12 +100,12 @@
       <div class="container contact-layout">
         <div class="contact-form-card">
           <div class="contact-form-switch" role="group" aria-label="Choisir le type de formulaire">
-            <button type="button" class="contact-mode-button is-active" id="contact-mode-quote" aria-pressed="true" data-mode="quote">Demander un devis</button>
+            <button type="button" class="contact-mode-button is-active" id="contact-mode-contact" aria-pressed="true" data-mode="contact">Écrivez-nous</button>
             <button type="button" class="contact-mode-button" id="contact-mode-review" aria-pressed="false" data-mode="review">Partager un avis</button>
           </div>
-          <h2 id="contact-form-title">Votre projet, en quelques mots</h2>
-          <p class="contact-form-intro" id="contact-form-intro">Les champs marqués d’un astérisque sont obligatoires. Les dates et le nombre de voyageurs peuvent être précisés plus tard.</p>
-          <form class="contact-form" id="miaradi-contact-form" data-mode="quote">
+          <h2 id="contact-form-title">Écrivez-nous</h2>
+          <p class="contact-form-intro" id="contact-form-intro">Une question, une suggestion ou besoin d’une information ? Envoyez-nous votre message.</p>
+          <form class="contact-form" id="miaradi-contact-form" data-mode="contact">
             <div class="contact-field">
               <label for="contact-name">Nom complet *</label>
               <input id="contact-name" name="fullName" autocomplete="name" maxlength="180" required placeholder="Votre nom">
@@ -168,7 +168,7 @@
               <span>J’accepte que les informations fournies soient utilisées pour traiter ma demande, conformément à la <a href="backend/public/politique-confidentialite.php" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>.</span>
             </label>
             <div class="contact-submit">
-              <button type="submit"><span>Envoyer ma demande</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
+              <button type="submit"><span>Envoyer le message</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
             </div>
             <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite"></p>
           </form>
@@ -229,7 +229,7 @@
       const messageField = document.getElementById('contact-message');
       const ratingField = document.getElementById('contact-rating');
       const modeButtons = [...document.querySelectorAll('.contact-mode-button')];
-      const quoteFields = [...form.querySelectorAll('[data-quote-only]')];
+      const contactExtraFields = [...form.querySelectorAll('[data-quote-only]')];
       const reviewFields = [...form.querySelectorAll('[data-review-only]')];
       const setMode = (mode) => {
         const isReview = mode === 'review';
@@ -239,24 +239,24 @@
           button.classList.toggle('is-active', active);
           button.setAttribute('aria-pressed', String(active));
         });
-        quoteFields.forEach(field => { field.hidden = isReview; });
+        contactExtraFields.forEach(field => { field.hidden = true; });
         reviewFields.forEach(field => { field.hidden = !isReview; });
         ratingField.required = isReview;
-        formTitle.textContent = isReview ? 'Votre expérience avec MIARADI' : 'Votre projet, en quelques mots';
+        formTitle.textContent = isReview ? 'Votre expérience avec MIARADI' : 'Écrivez-nous';
         formIntro.textContent = isReview
           ? 'Racontez votre voyage et attribuez une note. Votre avis sera vérifié avant toute publication.'
-          : 'Les champs marqués d’un astérisque sont obligatoires. Les dates et le nombre de voyageurs peuvent être précisés plus tard.';
+          : 'Une question, une suggestion ou besoin d’une information ? Envoyez-nous votre message.';
         messageField.placeholder = isReview
           ? 'Racontez votre expérience, les moments marquants et ce que vous avez apprécié…'
-          : 'Vos envies, les régions qui vous attirent, la durée envisagée…';
+          : 'Écrivez votre message ici…';
         messageField.setAttribute('aria-label', isReview ? 'Votre avis client' : 'Votre message');
-        submit.querySelector('span').textContent = isReview ? 'Envoyer mon avis' : 'Envoyer ma demande';
+        submit.querySelector('span').textContent = isReview ? 'Envoyer mon avis' : 'Envoyer le message';
       };
       modeButtons.forEach(button => button.addEventListener('click', () => {
         setMode(button.dataset.mode);
         setStatus('', '');
       }));
-      setMode('quote');
+      setMode('contact');
       const footerYear = document.getElementById('year');
       if (footerYear) footerYear.textContent = new Date().getFullYear();
       const setStatus = (message, state) => {
@@ -278,7 +278,7 @@
         submit.disabled = true;
         submit.querySelector('span').textContent = 'Envoi en cours…';
         setStatus('Transmission de votre demande en cours…', '');
-        const mode = form.dataset.mode || 'quote';
+        const mode = form.dataset.mode || 'contact';
         const tripType = values.get('tripType');
         const reviewPrefix = mode === 'review'
           ? 'AVIS CLIENT À VÉRIFIER — Note : ' + String(values.get('rating') || '') + '/5\n\n'
@@ -293,9 +293,9 @@
         const payload = {
           fullName: String(values.get('fullName') || '').trim(),
           email: String(values.get('email') || '').trim(),
-          departureDate: mode === 'quote' ? departureDate : null,
-          returnDate: mode === 'quote' ? returnDate : null,
-          travelerCount: mode === 'quote' && values.get('travelerCount') ? Number(values.get('travelerCount')) : null,
+          departureDate: null,
+          returnDate: null,
+          travelerCount: null,
           circuitId: null,
           message,
           language: 'fr',
