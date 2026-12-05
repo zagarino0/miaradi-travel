@@ -2034,3 +2034,25 @@ body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure figcapt
     inset: 20px !important;
   }
 }
+
+
+/* Correctif largeur réelle : l'ID de l'image ne doit pas conserver une ancienne limite de largeur. */
+body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure img#gallery-lightbox-image {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  flex: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure {
+  inset: 20px !important;
+  box-sizing: border-box !important;
+}
