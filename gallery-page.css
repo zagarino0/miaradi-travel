@@ -1817,9 +1817,9 @@ body.gallery-page main > .gallery-page-main > .gallery-page-cta-row > .gallery-p
   }
 }
 
-/* Lightbox : agrandir la photo pour exploiter toute la surface utile du cadre. */
-body.gallery-page dialog.gallery-lightbox {
-  box-sizing: border-box !important;
+
+/* LIGHTBOX — source unique de vérité, cadre et photo avec marge égale de 20px. */
+body.gallery-page dialog#gallery-lightbox.gallery-lightbox {
   position: fixed !important;
   inset: 50% auto auto 50% !important;
   transform: translate(-50%, -50%) !important;
@@ -1828,285 +1828,25 @@ body.gallery-page dialog.gallery-lightbox {
   max-width: calc(100vw - 24px) !important;
   max-height: calc(100dvh - 24px) !important;
   margin: 0 !important;
-  padding: 38px 58px 22px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
   border: 1px solid rgba(146, 45, 32, .18) !important;
   border-radius: 18px !important;
   background: #fff !important;
   color: var(--ink, #172033) !important;
-  box-shadow: 0 24px 90px rgba(24, 20, 18, .22) !important;
-  overflow: hidden !important;
+  box-shadow: 0 24px 90px rgba(24, 20, 18, .12) !important;
 }
-body.gallery-page dialog.gallery-lightbox[open] {
-  display: flex !important;
-  align-items: stretch !important;
-  justify-content: center !important;
-}
-body.gallery-page dialog.gallery-lightbox::backdrop {
-  /* Voile quasi transparent : la page reste visible autour de la fenêtre. */
-  background: rgba(35, 28, 24, .025) !important;
-  -webkit-backdrop-filter: blur(2px) !important;
-  backdrop-filter: blur(2px) !important;
-}
-
-/* Bloquer le défilement de la page tant que la visionneuse est ouverte. */
-html:has(body.gallery-page dialog.gallery-lightbox[open]),
-body.gallery-page:has(dialog.gallery-lightbox[open]) {
-  overflow: hidden !important;
-  overscroll-behavior: none !important;
-  touch-action: none !important;
-}
-body.gallery-page dialog.gallery-lightbox[open] {
-  overscroll-behavior: contain !important;
-  touch-action: auto !important;
-}
-body.gallery-page .gallery-lightbox-figure {
-  box-sizing: border-box !important;
-  display: flex !important;
-  flex: 1 1 auto !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  max-width: none !important;
-  max-height: none !important;
-  margin: 0 !important;
-  gap: 10px !important;
-}
-body.gallery-page .gallery-lightbox-figure img {
-  display: block !important;
-  flex: 1 1 auto !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  max-width: 100% !important;
-  max-height: calc(100% - 30px) !important;
-  object-fit: contain !important;
-  border-radius: 5px !important;
-}
-body.gallery-page .gallery-lightbox-figure figcaption {
-  flex: 0 0 auto !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 !important;
-  color: #273044 !important;
-  text-align: left !important;
-  font-size: 12px !important;
-}
-body.gallery-page .gallery-lightbox-close,
-body.gallery-page .gallery-lightbox-nav {
-  border-color: rgba(30, 35, 45, .16) !important;
-  background: rgba(255, 255, 255, .96) !important;
-  color: #202633 !important;
-  box-shadow: 0 3px 12px rgba(20, 20, 20, .08) !important;
-}
-body.gallery-page .gallery-lightbox-close {
-  top: 12px !important;
-  right: 12px !important;
-}
-body.gallery-page .gallery-lightbox-prev { left: 12px !important; }
-body.gallery-page .gallery-lightbox-next { right: 12px !important; }
-@media (max-width: 700px) {
-  body.gallery-page dialog.gallery-lightbox {
-    width: calc(100vw - 16px) !important;
-    height: calc(100dvh - 16px) !important;
-    max-width: none !important;
-    max-height: none !important;
-    padding: 44px 10px 16px !important;
-    border-radius: 12px !important;
-  }
-  body.gallery-page .gallery-lightbox-figure img {
-    max-height: calc(100% - 34px) !important;
-  }
-  body.gallery-page .gallery-lightbox-prev { left: 5px !important; }
-  body.gallery-page .gallery-lightbox-next { right: 5px !important; }
-}
-
-
-/* Lightbox stable : fond extérieur presque transparent et page immobile. */
-body.gallery-page dialog.gallery-lightbox {
-  position: fixed !important;
-  inset: 50% auto auto 50% !important;
-  transform: translate(-50%, -50%) !important;
-  overscroll-behavior: contain !important;
-  overflow: hidden !important;
-}
-body.gallery-page dialog.gallery-lightbox::backdrop {
-  background: rgba(251, 248, 245, .012) !important;
-  -webkit-backdrop-filter: blur(1px) !important;
-  backdrop-filter: blur(1px) !important;
-}
-html:has(body.gallery-page dialog.gallery-lightbox[open]),
-body.gallery-page:has(dialog.gallery-lightbox[open]) {
-  overflow: hidden !important;
-  overscroll-behavior: none !important;
-  touch-action: none !important;
-}
-body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure {
-  overflow: hidden !important;
-}
-
-
-/* Visionneuse : marges visuelles égales autour de la zone photo. */
-body.gallery-page dialog.gallery-lightbox {
-  padding: 20px !important;
-  box-sizing: border-box !important;
-}
-body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure {
-  width: 100% !important;
-  height: 100% !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  display: flex !important;
-  align-items: stretch !important;
-  justify-content: center !important;
-  gap: 10px !important;
-}
-body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure img {
-  box-sizing: border-box !important;
-  display: block !important;
-  flex: 1 1 0% !important;
-  align-self: stretch !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  max-width: 100% !important;
-  max-height: calc(100% - 28px) !important;
-  object-fit: contain !important;
-}
-body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure figcaption {
-  flex: 0 0 auto !important;
-  min-height: 16px !important;
-}
-@media (max-width: 700px) {
-  body.gallery-page dialog.gallery-lightbox {
-    padding: 44px 20px 20px !important;
-  }
-}
-
-
-/* Cadre photo : retrait identique de 20 px sur les quatre côtés de la pop-up. */
-body.gallery-page dialog.gallery-lightbox[open] {
-  padding: 0 !important;
-  box-sizing: border-box !important;
-  overflow: hidden !important;
-}
-body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure {
-  position: absolute !important;
-  inset: 20px !important;
-  width: auto !important;
-  height: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  display: block !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-}
-body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure img {
-  position: absolute !important;
-  inset: 0 !important;
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  object-fit: cover !important;
-  object-position: center !important;
-}
-body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure figcaption {
-  position: absolute !important;
-  left: 12px !important;
-  right: 150px !important;
-  bottom: 8px !important;
-  z-index: 2 !important;
-  min-height: 16px !important;
-  color: #fff !important;
-  text-shadow: 0 1px 5px rgba(0,0,0,.85) !important;
-}
-@media (max-width: 700px) {
-  body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure {
-    inset: 20px !important;
-  }
-}
-
-
-/* Correctif largeur réelle : l'ID de l'image ne doit pas conserver une ancienne limite de largeur. */
-body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure img#gallery-lightbox-image {
-  position: absolute !important;
-  inset: 0 !important;
-  display: block !important;
-  flex: none !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  max-width: none !important;
-  max-height: none !important;
-  margin: 0 !important;
-  object-fit: contain !important;
-  object-position: center !important;
-}
-body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure {
-  inset: 20px !important;
-  box-sizing: border-box !important;
-}
-
-
-/* Fix final : la photo remplit la zone intérieure avec une marge uniforme de 20 px. */
-body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure {
-  position: absolute !important;
-  inset: 20px !important;
-  width: auto !important;
-  height: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  box-sizing: border-box !important;
-}
-body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure img#gallery-lightbox-image {
-  position: absolute !important;
-  inset: 0 !important;
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  max-width: none !important;
-  max-height: none !important;
-  margin: 0 !important;
-  object-fit: cover !important;
-  object-position: center !important;
-}
-@media (max-width: 700px) {
-  body.gallery-page dialog.gallery-lightbox[open] .gallery-lightbox-figure {
-    inset: 20px !important;
-  }
-}
-
-
-/* FINAL OVERRIDE v20 — image fills the lightbox with a strict 20px inset on all sides. */
 body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] {
-  position: fixed !important;
-  inset: 50% auto auto 50% !important;
-  transform: translate(-50%, -50%) !important;
-  width: min(88vw, 1600px) !important;
-  height: min(88vh, 1000px) !important;
-  max-width: calc(100vw - 24px) !important;
-  max-height: calc(100dvh - 24px) !important;
-  margin: 0 !important;
-  padding: 0 !important;
   display: block !important;
-  box-sizing: border-box !important;
-  overflow: hidden !important;
-  background: #fff !important;
 }
-body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] figure.gallery-lightbox-figure {
+body.gallery-page dialog#gallery-lightbox.gallery-lightbox::backdrop {
+  background: rgba(251, 248, 245, .008) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] > figure#gallery-lightbox-figure,
+body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] > figure.gallery-lightbox-figure {
   position: absolute !important;
   inset: 20px !important;
   display: block !important;
@@ -2121,7 +1861,7 @@ body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] figure.gallery-
   overflow: hidden !important;
   box-sizing: border-box !important;
 }
-body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] figure.gallery-lightbox-figure > img#gallery-lightbox-image {
+body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] img#gallery-lightbox-image {
   position: absolute !important;
   inset: 0 !important;
   display: block !important;
@@ -2137,20 +1877,31 @@ body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] figure.gallery-
   object-position: center center !important;
   border-radius: 4px !important;
 }
-body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] figure.gallery-lightbox-figure > figcaption#gallery-lightbox-caption {
+body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] figcaption#gallery-lightbox-caption {
   position: absolute !important;
   left: 12px !important;
   right: 145px !important;
   bottom: 10px !important;
   z-index: 3 !important;
   width: auto !important;
+  margin: 0 !important;
   color: #fff !important;
   text-shadow: 0 1px 5px rgba(0,0,0,.9) !important;
+  pointer-events: none !important;
 }
-body.gallery-page dialog#gallery-lightbox.gallery-lightbox::backdrop {
-  background: rgba(251,248,245,.008) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+body.gallery-page dialog#gallery-lightbox.gallery-lightbox .gallery-lightbox-close,
+body.gallery-page dialog#gallery-lightbox.gallery-lightbox .gallery-lightbox-nav {
+  z-index: 5 !important;
+}
+body.gallery-page dialog#gallery-lightbox.gallery-lightbox .gallery-lightbox-close {
+  top: 12px !important;
+  right: 12px !important;
+}
+body.gallery-page dialog#gallery-lightbox.gallery-lightbox .gallery-lightbox-prev {
+  left: 12px !important;
+}
+body.gallery-page dialog#gallery-lightbox.gallery-lightbox .gallery-lightbox-next {
+  right: 12px !important;
 }
 html:has(body.gallery-page dialog#gallery-lightbox[open]),
 body.gallery-page:has(dialog#gallery-lightbox[open]) {
@@ -2158,13 +1909,21 @@ body.gallery-page:has(dialog#gallery-lightbox[open]) {
   overscroll-behavior: none !important;
 }
 @media (max-width: 700px) {
-  body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] {
+  body.gallery-page dialog#gallery-lightbox.gallery-lightbox {
     width: calc(100vw - 16px) !important;
     height: calc(100dvh - 16px) !important;
     max-width: none !important;
     max-height: none !important;
+    border-radius: 12px !important;
   }
-  body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] figure.gallery-lightbox-figure {
+  body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] > figure#gallery-lightbox-figure,
+  body.gallery-page dialog#gallery-lightbox.gallery-lightbox[open] > figure.gallery-lightbox-figure {
     inset: 20px !important;
+  }
+  body.gallery-page dialog#gallery-lightbox.gallery-lightbox .gallery-lightbox-prev {
+    left: 2px !important;
+  }
+  body.gallery-page dialog#gallery-lightbox.gallery-lightbox .gallery-lightbox-next {
+    right: 2px !important;
   }
 }
