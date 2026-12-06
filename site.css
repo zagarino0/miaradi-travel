@@ -9993,9 +9993,11 @@ body:has(.about-page-hero) .about-page-hero h1 > em {
   color: var(--red, #963321);
 }
 body:has(.about-page-hero) .about-page-hero .hero-copy {
-  max-width: 650px;
+  width: 100%;
+  max-width: 1000px;
   margin: 24px auto 0;
   text-align: center;
+  text-wrap: nowrap;
 }
 @media (max-width: 760px) {
   body:has(.about-page-hero) .about-page-hero .hero-content {
@@ -10007,6 +10009,8 @@ body:has(.about-page-hero) .about-page-hero .hero-copy {
     line-height: 1.02;
   }
   body:has(.about-page-hero) .about-page-hero .hero-copy {
+    max-width: 36rem;
     margin-top: 18px;
+    text-wrap: pretty;
   }
 }
