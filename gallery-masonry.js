@@ -231,6 +231,22 @@
   }));
   search.addEventListener("input", render);
   if (lightbox) {
+    /* Navigation tactile : glisser horizontalement pour changer de photo sur mobile. */
+    let touchStartX = 0;
+    let touchStartY = 0;
+    lightbox.addEventListener("touchstart", event => {
+      if (!lightbox.open || !event.changedTouches || !event.changedTouches.length) return;
+      touchStartX = event.changedTouches[0].clientX;
+      touchStartY = event.changedTouches[0].clientY;
+    }, { passive: true });
+    lightbox.addEventListener("touchend", event => {
+      if (!lightbox.open || !event.changedTouches || !event.changedTouches.length) return;
+      const touch = event.changedTouches[0];
+      const deltaX = touch.clientX - touchStartX;
+      const deltaY = touch.clientY - touchStartY;
+      if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+      navigateLightbox(deltaX < 0 ? 1 : -1);
+    }, { passive: true });
     lightbox.querySelector(".gallery-lightbox-close")?.addEventListener("click", closeLightbox);
     lightbox.querySelector(".gallery-lightbox-prev")?.addEventListener("click", () => navigateLightbox(-1));
     lightbox.querySelector(".gallery-lightbox-next")?.addEventListener("click", () => navigateLightbox(1));
