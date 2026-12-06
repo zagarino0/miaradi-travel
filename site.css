@@ -9611,3 +9611,75 @@ dialog.quote-dialog.quote-dialog-editorial::backdrop{background:rgba(20,17,15,.6
 .quote-modal-points li{position:relative;padding-left:22px;color:rgba(255,255,255,.94);font-size:12px;line-height:1.55}
 .quote-modal-points li:before{content:"↗";position:absolute;left:0;top:0;color:#f2c9b7}
 @media(max-width:760px){dialog.quote-dialog.quote-dialog-editorial{width:calc(100vw - 16px);max-height:94vh;border-radius:16px}.quote-dialog-editorial .quote-dialog-panel{grid-template-columns:minmax(0,1fr)}.quote-modal-form-column{padding:20px 16px 22px}.quote-dialog-editorial .quote-dialog-header{margin-bottom:16px}.quote-modal-form{grid-template-columns:minmax(0,1fr);gap:13px}.quote-modal-field-full,.quote-modal-consent,.quote-modal-submit,.quote-modal-status{grid-column:1}.quote-modal-editorial{min-height:240px}.quote-modal-image{background-position:center 58%}.quote-modal-editorial-content{padding:24px 20px}.quote-modal-points{gap:8px;margin-top:16px;padding-top:14px}}
+
+
+/* Galerie de l’équipe MIARADI : quatre cartes visibles, défilement horizontal si nécessaire. */
+.about-team-gallery {
+  --team-gallery-gap: 14px;
+  margin-top: 30px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+.about-team-gallery-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (3 * var(--team-gallery-gap))) / 4);
+  gap: var(--team-gallery-gap);
+  align-items: stretch;
+  transition: transform .65s cubic-bezier(.22,.7,.2,1);
+  will-change: transform;
+}
+.about-team-photo {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #d9b3a4, #eee8e1 58%, #b9c8bd);
+  border: 1px solid rgba(34,29,25,.12);
+}
+.about-team-photo::before {
+  content: "MIARADI";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(34,29,25,.32);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.about-team-photo img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.about-team-photo img:not([src]), .about-team-photo img[src=""] { display: none; }
+.about-team-photo figcaption {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  padding: 30px 10px 12px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  background: linear-gradient(transparent, rgba(20,24,29,.76));
+}
+.about-team-gallery[data-mode="editorial"] .about-team-photo:nth-child(even) { transform: translateY(10px); }
+.about-team-gallery[data-mode="editorial"] .about-team-photo { transition: transform .45s ease; }
+@media (max-width: 900px) {
+  .about-team-gallery-track { grid-auto-columns: calc((100% - var(--team-gallery-gap)) / 2); }
+}
+@media (max-width: 560px) {
+  .about-team-gallery-track { grid-auto-columns: 78%; }
+  .about-team-gallery { margin-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-team-gallery-track, .about-team-photo { transition: none !important; }
+}
