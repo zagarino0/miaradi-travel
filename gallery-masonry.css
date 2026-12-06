@@ -606,3 +606,33 @@ body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open]
   body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] > button.gallery-lightbox-prev { left: 8px !important; }
   body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] > button.gallery-lightbox-next { right: 8px !important; }
 }
+
+
+/* Desktop: compteur placé sous la légende, tous deux centrés sous la photo. */
+@media (min-width: 701px) {
+  body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] > figure > figcaption {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 4px !important;
+    width: 100% !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+  body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] > figure > figcaption > strong {
+    position: static !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin: 0 auto !important;
+  }
+  body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] > figure > figcaption > span {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    transform: none !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    margin: 0 auto !important;
+  }
+}
