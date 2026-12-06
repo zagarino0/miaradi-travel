@@ -1927,3 +1927,51 @@ body.gallery-page:has(dialog#gallery-lightbox[open]) {
     right: 2px !important;
   }
 }
+
+
+/* Fix: toujours afficher les miniatures de la galerie sous la photo principale. */
+body.gallery-page main > .gallery-page-main > .gallery-page-viewer {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  height: auto !important;
+  gap: 8px !important;
+}
+body.gallery-page main > .gallery-page-main .gallery-page-thumbs-head {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  visibility: visible !important;
+  height: auto !important;
+  margin: 10px 0 4px !important;
+}
+body.gallery-page main > .gallery-page-main .gallery-page-thumbnails {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: row !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  height: 76px !important;
+  min-height: 76px !important;
+  max-height: 76px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  gap: 8px !important;
+  padding: 2px 2px 8px !important;
+}
+body.gallery-page main > .gallery-page-main .gallery-page-thumb {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  flex: 0 0 94px !important;
+  width: 94px !important;
+  min-width: 94px !important;
+  height: 60px !important;
+  min-height: 60px !important;
+}
+body.gallery-page main > .gallery-page-main .gallery-page-thumb img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
