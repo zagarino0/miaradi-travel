@@ -636,3 +636,11 @@ body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open]
     margin: 0 auto !important;
   }
 }
+
+
+/* Fond de la modale : blanc translucide à 25 % d'opacité. */
+body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] {
+  background: rgba(255, 255, 255, 0.25) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+}
