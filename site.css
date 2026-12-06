@@ -10048,3 +10048,27 @@ body:has(main#main > section.about-page-hero) .about-story-photo img{display:blo
     padding-top: 0;
   }
 }
+
+
+/* Section « Une force collective » — contenu du réseau local MIARADI */
+.about-team-content .about-team-highlight {
+  margin: 22px 0 28px;
+  padding: 2px 0 2px 20px;
+  border-left: 3px solid var(--terracotta, #963b2a);
+  color: #211f1c;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.about-team-content .about-team-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+  color: var(--terracotta, #963b2a);
+  text-decoration: none;
+}
+
+.about-team-content .about-team-cta:hover {
+  gap: 16px;
+}
