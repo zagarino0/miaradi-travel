@@ -52,6 +52,8 @@
   let activeFilter = "all";
   let visiblePhotos = [];
   let lightboxIndex = 0;
+  let savedScrollY = 0;
+  let savedBodyStyles = null;
 
   const imageUrl = value => {
     if (!value) return "";
@@ -108,15 +110,51 @@
     }
   }
 
+  function lockPageScroll() {
+    if (document.body.dataset.masonryScrollLocked === "true") return;
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    savedBodyStyles = {
+      position: document.body.style.position,
+      top: document.body.style.top,
+      left: document.body.style.left,
+      right: document.body.style.right,
+      width: document.body.style.width,
+      overflow: document.body.style.overflow
+    };
+    document.body.dataset.masonryScrollLocked = "true";
+    document.body.style.position = "fixed";
+    document.body.style.top = "-" + savedScrollY + "px";
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+  }
+  function unlockPageScroll() {
+    if (document.body.dataset.masonryScrollLocked !== "true") return;
+    const saved = savedBodyStyles || {};
+    document.body.style.position = saved.position || "";
+    document.body.style.top = saved.top || "";
+    document.body.style.left = saved.left || "";
+    document.body.style.right = saved.right || "";
+    document.body.style.width = saved.width || "";
+    document.body.style.overflow = saved.overflow || "";
+    document.documentElement.style.overflow = "";
+    delete document.body.dataset.masonryScrollLocked;
+    savedBodyStyles = null;
+    document.body.classList.remove("gallery-masonry-open");
+    window.scrollTo(0, savedScrollY);
+  }
   function closeLightbox() {
     if (!lightbox) return;
     if (lightbox.open) lightbox.close();
-    document.body.classList.remove("gallery-masonry-open");
+    unlockPageScroll();
   }
   function openPhoto(photo) {
     if (!lightbox || !lightboxImage || !lightboxCaption) return;
     const idx = visiblePhotos.findIndex(item => item === photo);
     lightboxIndex = idx >= 0 ? idx : 0;
+    lockPageScroll();
     renderLightboxPhoto();
     if (!lightbox.open) lightbox.showModal();
     document.body.classList.add("gallery-masonry-open");
@@ -199,7 +237,7 @@
     lightbox.addEventListener("click", event => {
       if (event.target === lightbox) closeLightbox();
     });
-    lightbox.addEventListener("close", () => document.body.classList.remove("gallery-masonry-open"));
+    lightbox.addEventListener("close", unlockPageScroll);
     document.addEventListener("keydown", event => {
       if (!lightbox.open) return;
       if (event.key === "Escape") closeLightbox();
