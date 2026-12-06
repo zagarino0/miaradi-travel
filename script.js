@@ -1037,6 +1037,19 @@ document.addEventListener("DOMContentLoaded", () => {
     else quoteDialog.setAttribute("open", "");
     window.setTimeout(() => dialogQuoteForm.querySelector('input[name="name"]')?.focus(), 50);
   };
+  // The global header CTA opens the quote dialog wherever the visitor starts.
+  document.querySelectorAll(".site-header .nav-cta").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (!quoteForm) return;
+      event.preventDefault();
+      openQuoteModal();
+    });
+  });
+  if (quoteForm && new URLSearchParams(window.location.search).get("openQuote") === "1") {
+    openQuoteModal();
+    window.history.replaceState({}, "", window.location.pathname + window.location.hash);
+  }
+
   // On the homepage, quote links should scroll to the visible contact form.
   // Circuit detail pages keep their own quote-request flow.
   const requestedCircuit = new URLSearchParams(window.location.search).get("circuit");
