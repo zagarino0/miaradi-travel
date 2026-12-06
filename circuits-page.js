@@ -442,50 +442,20 @@
   const featuredEscape = escapeHtml;
   function renderFeatured() {
     if (!featuredTrack) return;
-    // Éviter les timers/listeners empilés lorsque renderFeatured est rappelé au chargement ou après un filtre.
-    if (featuredTimer) window.clearInterval(featuredTimer);
-    featuredTimer = null;
-    if (featuredTrack._featuredScrollEndHandler) {
-      featuredTrack.removeEventListener('scrollend', featuredTrack._featuredScrollEndHandler);
-      featuredTrack._featuredScrollEndHandler = null;
-    }
-    if (featuredTrack._featuredScrollResetTimer) {
-      window.clearTimeout(featuredTrack._featuredScrollResetTimer);
-      featuredTrack._featuredScrollResetTimer = null;
-    }
     if (!circuits.length) {
       featuredTrack.innerHTML = '<p class="catalogue-empty">Aucun circuit publié pour le moment.</p>';
       return;
     }
-    // Les filtres s'appliquent aussi aux circuits phares.
-    const selectedRegion = regionFilter?.value || 'all';
-    const selectedTheme = themeFilter?.value || 'all';
-    const selectedDuration = durationFilter?.value || 'all';
-    const selectedPeriod = periodFilter?.value || 'all';
-    const matching = circuits.filter(c => {
-      if (selectedRegion !== 'all' && zoneForRegion(normal(c.region) || 'Madagascar') !== selectedRegion) return false;
-      if (selectedTheme !== 'all' && normal(c.theme) !== selectedTheme) return false;
-      const days = Number(c.duration?.max || c.duration?.min || 0);
-      if (selectedDuration === 'short' && (!days || days > 7)) return false;
-      if (selectedDuration === 'medium' && (days < 8 || days > 14)) return false;
-      if (selectedDuration === 'long' && (days < 15 || days > 21)) return false;
-      if (selectedDuration === 'extended' && days < 22) return false;
-      if (selectedPeriod !== 'all') {
-        const rawPeriod = c.period ?? c.travelPeriod ?? c.bestPeriod ?? c.recommendedPeriod ?? '';
-        const periodText = (Array.isArray(rawPeriod) ? rawPeriod.join(' ') : String(rawPeriod)).toLocaleLowerCase('fr');
-        const periodAliases = monthAliases[selectedPeriod] || (selectedPeriod === 'dry' ? ['dry','saison sèche','saison seche','mai-octobre','mai à octobre','mai a octobre'] : selectedPeriod === 'wet' ? ['wet','saison humide','saison des pluies','novembre-avril','novembre à avril'] : []);
-        // Le catalogue public ne fournit pas encore de période conseillée par circuit.
-        // Ne pas exclure arbitrairement un circuit tant que cette donnée n'est pas renseignée.
-        if (periodText && !periodAliases.some(alias => periodText.includes(alias))) return false;
-      }
-      return true;
-    });
-    const ranked = [...matching].sort((a,b) =>
-      (Number(b.requestCount)||0) - (Number(a.requestCount)||0) ||
-      Number(a.id||0) - Number(b.id||0)
-    );
-    // Le carrousel présente tous les circuits correspondants, classés par demandes réelles.
-    const featured = ranked;
+
+    // Afficher en permanence les trois circuits qui ont reçu le plus de demandes de devis.
+    // Le classement utilise les requestCount calculés par l'API à partir des demandes enregistrées.
+    const featured = [...circuits]
+      .sort((a, b) =>
+        (Number(b.requestCount) || 0) - (Number(a.requestCount) || 0) ||
+        Number(a.id || 0) - Number(b.id || 0)
+      )
+      .slice(0, 3);
+
     featuredTrack.innerHTML = featured.map(c => {
       const title = normal(c.title) || 'Circuit à découvrir';
       const image = normal(c.image);
@@ -497,6 +467,8 @@
       const mapLocations = locationsForCircuit(c);
       const mapLabel = mapLocations.map(location => location.name).join(', ') || region;
       const duration = durationLabel(c.duration);
+      const requestCount = Math.max(0, Number(c.requestCount) || 0);
+      const requestLabel = requestCount + ' demande' + (requestCount > 1 ? 's' : '') + ' de devis';
       const quoteLabel = 'Demander un devis';
       return '<article class="featured-card circuit-card" data-circuit-map-card>'+
         '<a class="circuit-image-link featured-card-image" href="'+galleryUrl+'" aria-label="Voir la galerie : '+featuredEscape(title)+'">'+
@@ -506,6 +478,7 @@
         '<div class="featured-card-body circuit-overlay">'+
           '<span class="circuit-status">'+icon('clock')+'Sur demande</span>'+
           '<h3>'+featuredEscape(title)+'</h3>'+
+          '<p class="featured-card-count">'+icon('send')+featuredEscape(requestLabel)+'</p>'+
           '<div class="featured-card-meta circuit-meta"><span>'+icon('calendar')+featuredEscape(duration)+'</span><span>'+icon('pin')+featuredEscape(region)+'</span><span>'+icon('theme')+featuredEscape(theme)+'</span></div>'+
           '<div class="circuit-card-actions">'+
             '<a class="circuit-link circuit-discover-link" href="'+detailUrl+'">Découvrir le circuit <span class="discover-arrow">'+icon('arrow')+'</span></a>'+
@@ -513,127 +486,13 @@
           '</div>'+
         '</div></article>';
     }).join('');
+
+    featuredTrack.setAttribute('aria-label', 'Les trois circuits les plus demandés');
+    featuredTrack.scrollLeft = 0;
+    if (featuredPrev) featuredPrev.hidden = true;
+    if (featuredNext) featuredNext.hidden = true;
+    if (featuredDots) featuredDots.replaceChildren();
     initCardMiniMaps(featuredTrack);
-    const originalCards = [...featuredTrack.querySelectorAll('.featured-card')];
-    const mobileCarousel = window.matchMedia('(max-width: 600px)').matches;
-    if (!originalCards.length) return;
-
-    // Cartes sentinelles aux deux extrémités : le passage dernier/premier reste visuellement continu.
-    const leadingClone = originalCards[originalCards.length - 1].cloneNode(true);
-    const trailingClone = originalCards[0].cloneNode(true);
-    leadingClone.setAttribute('data-carousel-clone', 'leading');
-    trailingClone.setAttribute('data-carousel-clone', 'trailing');
-    leadingClone.setAttribute('aria-hidden', 'true');
-    trailingClone.setAttribute('aria-hidden', 'true');
-    featuredTrack.insertBefore(leadingClone, originalCards[0]);
-    featuredTrack.appendChild(trailingClone);
-
-    const cards = [...featuredTrack.querySelectorAll('.featured-card')];
-    const firstReal = 1;
-    const realCount = originalCards.length;
-    const card = originalCards[0];
-    const step = card ? card.getBoundingClientRect().width + 18 : 1;
-    const visibleCards = Math.max(1, Math.floor((featuredTrack.clientWidth + 18) / step));
-    const pages = Math.max(1, realCount);
-    if (featuredDots) featuredDots.innerHTML = Array.from({length:pages},(_,i)=>'<span class="'+(i===0?'active':'')+'"></span>').join('');
-
-    const cardScrollLeft = target => {
-      const item = cards[target];
-      if (!item) return 0;
-      if (mobileCarousel) {
-        const trackRect = featuredTrack.getBoundingClientRect();
-        const itemRect = item.getBoundingClientRect();
-        return featuredTrack.scrollLeft + itemRect.left - trackRect.left - (featuredTrack.clientWidth - itemRect.width) / 2;
-      }
-      return item.offsetLeft - cards[0].offsetLeft;
-    };
-    const nearestCardIndex = () => {
-      if (!cards.length) return firstReal;
-      if (mobileCarousel) {
-        const trackCenter = featuredTrack.getBoundingClientRect().left + featuredTrack.clientWidth / 2;
-        let nearest = firstReal, distance = Infinity;
-        cards.forEach((item,i) => {
-          const rect = item.getBoundingClientRect();
-          const d = Math.abs(rect.left + rect.width / 2 - trackCenter);
-          if (d < distance) { distance = d; nearest = i; }
-        });
-        return nearest;
-      }
-      return Math.max(0, Math.min(cards.length-1, Math.round(featuredTrack.scrollLeft / step)));
-    };
-    const realIndex = index => Math.max(0, Math.min(realCount-1, index-firstReal));
-    const updateDots = () => {
-      if (!featuredDots) return;
-      const current = nearestCardIndex();
-      const index = current === 0 ? realCount-1 : current === cards.length-1 ? 0 : realIndex(current);
-      [...featuredDots.children].forEach((dot,i)=>dot.classList.toggle('active',i===index));
-    };
-    const resetFromClone = () => {
-      const current = nearestCardIndex();
-      if (current === 0) featuredTrack.scrollTo({left:cardScrollLeft(realCount),behavior:'auto'});
-      else if (current === cards.length-1) featuredTrack.scrollTo({left:cardScrollLeft(firstReal),behavior:'auto'});
-      updateDots();
-    };
-    // Mobile : deuxième circuit au départ pour conserver les aperçus gauche/droite.
-    const initialIndex = mobileCarousel && realCount > 2 ? firstReal + 1 : firstReal;
-    featuredTrack.scrollTo({left:cardScrollLeft(initialIndex),behavior:'auto'});
-    let scrollResetTimer = null;
-    let isResettingClone = false;
-    const move = direction => {
-      if (!cards.length) return;
-      const current = nearestCardIndex();
-      const target = Math.max(0, Math.min(cards.length - 1, current + direction));
-      featuredTrack.scrollTo({left:cardScrollLeft(target),behavior:'smooth'});
-    };
-    if (featuredPrev) featuredPrev.onclick = () => { move(-1); restartFeaturedTimer(); };
-    if (featuredNext) featuredNext.onclick = () => { move(1); restartFeaturedTimer(); };
-    const stopFeaturedTimer=()=>{if(featuredTimer)window.clearInterval(featuredTimer);featuredTimer=null;};
-    window.stopFeaturedTimer=stopFeaturedTimer;
-    // Autoplay en boucle continue toutes les 4 secondes sur ordinateur, tablette et mobile.
-    const restartFeaturedTimer=()=>{
-      stopFeaturedTimer();
-      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      featuredTimer=window.setInterval(()=>{
-        if(document.hidden) return;
-        move(1);
-      },4000);
-    };
-    featuredTrack.onmouseenter = null;
-    featuredTrack.onmouseleave = null;
-    featuredTrack.onfocusin = null;
-    featuredTrack.onfocusout = null;
-    const finishCarouselScroll = () => {
-      if (isResettingClone) return;
-      const current = nearestCardIndex();
-      // Ne repositionner qu'une fois le défilement terminé : jamais pendant l'animation.
-      if (current === 0 || current === cards.length - 1) {
-        isResettingClone = true;
-        featuredTrack.scrollTo({left:cardScrollLeft(current === 0 ? realCount : firstReal),behavior:'instant'});
-        updateDots();
-        requestAnimationFrame(() => { isResettingClone = false; });
-      } else {
-        updateDots();
-      }
-    };
-    featuredTrack.onscroll = () => {
-      updateDots();
-      // Fallback uniquement après une vraie pause de défilement, jamais au milieu de l'animation.
-      if (scrollResetTimer !== null) window.clearTimeout(scrollResetTimer);
-      scrollResetTimer = window.setTimeout(() => {
-        scrollResetTimer = null;
-        finishCarouselScroll();
-      }, 700);
-      featuredTrack._featuredScrollResetTimer = scrollResetTimer;
-    };
-    // Garder une seule écoute scrollend, même si le rendu des circuits est relancé.
-    featuredTrack._featuredScrollEndHandler = () => {
-      if (scrollResetTimer !== null) window.clearTimeout(scrollResetTimer);
-      scrollResetTimer = null;
-      featuredTrack._featuredScrollResetTimer = null;
-      finishCarouselScroll();
-    };
-    featuredTrack.addEventListener('scrollend', featuredTrack._featuredScrollEndHandler);
-    restartFeaturedTimer();
   }
   const routeStops = [
     {name:'Antananarivo',lat:-18.8792,lng:47.5079,aliases:['antananarivo','tananarive','tana']},
