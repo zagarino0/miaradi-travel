@@ -200,3 +200,76 @@ body.gallery-page dialog#gallery-lightbox[open] button.gallery-lightbox-nav:hove
   body.gallery-page dialog.gallery-masonry-lightbox[open] button.gallery-lightbox-next,
   body.gallery-page dialog#gallery-lightbox[open] button.gallery-lightbox-next { right: 10px !important; }
 }
+
+
+/* Mise en page finale de la visionneuse : légende centrée sous la photo et flèches symétriques. */
+body.gallery-page dialog.gallery-masonry-lightbox[open] {
+  --lightbox-nav-size: 58px;
+}
+body.gallery-page dialog.gallery-masonry-lightbox[open] figure {
+  display: grid !important;
+  grid-template-rows: minmax(0, 1fr) auto !important;
+  justify-items: center !important;
+  align-items: center !important;
+  width: min(82vw, 1500px) !important;
+  height: min(92dvh, 1100px) !important;
+  max-width: calc(100vw - 180px) !important;
+  max-height: 92dvh !important;
+  margin: 0 auto !important;
+  gap: 12px !important;
+}
+body.gallery-page dialog.gallery-masonry-lightbox[open] figure img {
+  display: block !important;
+  grid-row: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  object-fit: contain !important;
+  align-self: center !important;
+}
+body.gallery-page dialog.gallery-masonry-lightbox[open] figcaption {
+  grid-row: 2 !important;
+  justify-self: center !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 12px 4px !important;
+  text-align: center !important;
+  text-wrap: balance !important;
+  color: #303030 !important;
+}
+body.gallery-page dialog.gallery-masonry-lightbox[open] button.gallery-lightbox-nav {
+  position: fixed !important;
+  top: 50% !important;
+  bottom: auto !important;
+  width: var(--lightbox-nav-size) !important;
+  height: var(--lightbox-nav-size) !important;
+  min-width: var(--lightbox-nav-size) !important;
+  min-height: var(--lightbox-nav-size) !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 0 0 4px !important;
+  margin: 0 !important;
+  transform: translateY(-50%) !important;
+  border: 2px solid #fff !important;
+  border-radius: 50% !important;
+  background: #252a30 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 38px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  box-shadow: 0 4px 18px rgba(0,0,0,.4) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 2147483000 !important;
+}
+body.gallery-page dialog.gallery-masonry-lightbox[open] button.gallery-lightbox-prev { left: 24px !important; right: auto !important; }
+body.gallery-page dialog.gallery-masonry-lightbox[open] button.gallery-lightbox-next { right: 24px !important; left: auto !important; }
+@media (max-width: 700px) {
+  body.gallery-page dialog.gallery-masonry-lightbox[open] { --lightbox-nav-size: 46px; }
+  body.gallery-page dialog.gallery-masonry-lightbox[open] figure { width: calc(100vw - 100px) !important; max-width: calc(100vw - 100px) !important; }
+  body.gallery-page dialog.gallery-masonry-lightbox[open] button.gallery-lightbox-prev { left: 8px !important; }
+  body.gallery-page dialog.gallery-masonry-lightbox[open] button.gallery-lightbox-next { right: 8px !important; }
+}
