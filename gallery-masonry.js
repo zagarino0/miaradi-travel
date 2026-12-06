@@ -158,8 +158,14 @@
       img.loading = index < 8 ? "eager" : "lazy";
       img.decoding = "async";
       img.addEventListener("error", () => {
+        // Retirer uniquement la photo indisponible : reconstruire toute la mosaïque
+        // pendant le défilement provoque des sauts de mise en page et de scroll.
         data = data.filter(item => item !== photo);
-        render();
+        visiblePhotos = visiblePhotos.filter(item => item !== photo);
+        tile.remove();
+        empty.hidden = visiblePhotos.length > 0;
+        page.querySelector("#gallery-masonry-grid").hidden = visiblePhotos.length === 0;
+        count.textContent = visiblePhotos.length + (visiblePhotos.length > 1 ? " photos affichées" : " photo affichée");
       }, { once: true });
       const caption = document.createElement("span");
       caption.className = "gallery-tile-caption";
