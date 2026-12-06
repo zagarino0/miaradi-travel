@@ -359,13 +359,13 @@ body.page-circuits-phares .featured-card{scroll-snap-align:unset!important}
 /* Modal de demande de devis avec circuit présélectionné */
 .quote-modal[hidden]{display:none!important}
 .quote-modal{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:rgba(18,27,42,.68);backdrop-filter:blur(5px);overflow-y:auto}
-.quote-modal-dialog{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);width:min(100%,1160px);max-height:min(86vh,760px);overflow:auto;border-radius:22px;background:#fff;box-shadow:0 24px 90px #10182755}
-.quote-modal-form-panel{padding:clamp(20px,2.4vw,30px)}
+.quote-modal-dialog{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);width:min(100%,1120px);height:min(650px,88vh);max-height:88vh;overflow:auto;border-radius:22px;background:#fff;box-shadow:0 24px 90px #10182755}
+.quote-modal-form-panel{padding:clamp(20px,2.2vw,28px);overflow-y:auto}
 .quote-modal-close{position:absolute;right:14px;top:14px;z-index:2;width:40px;height:40px;border:1px solid #eaded7;border-radius:50%;background:#fff;color:#922d20;font-size:24px;cursor:pointer}
 .quote-modal-eyebrow{margin:0 0 8px;color:#922d20;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .quote-modal-title{margin:0 45px 8px 0;color:#172238;font-size:clamp(25px,3vw,34px);line-height:1.12;letter-spacing:-.04em}
-.quote-modal-intro{margin:0 0 22px;color:#647087;font-size:13px;line-height:1.6}
-.quote-modal-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px}
+.quote-modal-intro{margin:0 0 14px;color:#647087;font-size:13px;line-height:1.6}
+.quote-modal-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
 .quote-modal-field{display:grid;gap:6px;min-width:0}
 .quote-modal-field.full{grid-column:1/-1}
 .quote-modal-field label{color:#344054;font-size:12px;font-weight:700}
@@ -386,7 +386,7 @@ body.page-circuits-phares .featured-card{scroll-snap-align:unset!important}
 .quote-modal-editorial h3{margin:0 0 12px;font-family:var(--serif);font-size:clamp(26px,3vw,38px);line-height:1.1;font-weight:400}
 .quote-modal-editorial p:last-child{margin:0;color:#ffffffdc;font-size:13px;line-height:1.7}
 body.quote-modal-open{overflow:hidden}
-@media(max-width:900px){.quote-modal-dialog{grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);width:min(100%,900px)}.quote-modal-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.quote-modal-editorial{padding:24px}}\n@media(max-width:700px){.quote-modal{padding:10px;align-items:start}.quote-modal-dialog{grid-template-columns:1fr;max-height:calc(100dvh - 20px);border-radius:16px}.quote-modal-editorial{min-height:170px;grid-row:1;padding:22px}.quote-modal-form-panel{padding:24px 18px}.quote-modal-close{position:fixed;right:20px;top:20px}.quote-modal-fields{grid-template-columns:1fr}.quote-modal-field.full,.quote-modal-consent,.quote-modal-submit{grid-column:1}}
+@media(max-width:900px){.quote-modal-dialog{grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr);width:min(100%,900px);height:auto;max-height:88vh}.quote-modal-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.quote-modal-editorial{padding:24px}}\n@media(max-width:700px){.quote-modal{padding:10px;align-items:start}.quote-modal-dialog{grid-template-columns:1fr;height:auto;max-height:calc(100dvh - 20px);border-radius:16px}.quote-modal-editorial{min-height:170px;grid-row:1;padding:22px}.quote-modal-form-panel{padding:24px 18px}.quote-modal-close{position:fixed;right:20px;top:20px}.quote-modal-fields{grid-template-columns:1fr}.quote-modal-field.full,.quote-modal-consent,.quote-modal-submit{grid-column:1}}
 </style>
 
 <link rel="stylesheet" href="navbar.css?v=20261203-navbar-click-fix">
