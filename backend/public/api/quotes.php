@@ -20,7 +20,7 @@ $circuitId = $input['circuitId'] ?? null;
 $phone = api_clean_text($input['phone'] ?? null, 40, true);
 $consent = $input['privacyConsent'] ?? false;
 
-if ($phone === '' || preg_match('/^[+0-9().\\s-]{7,40}$/', $phone) !== 1 || preg_match('/[0-9]{7,}/', $phone) !== 1) {
+if ($phone === '' || strlen($phone) > 40 || preg_match('/^[+0-9(). -]{7,40}$/', $phone) !== 1 || preg_match('/[0-9]{7,}/', $phone) !== 1) {
     api_json(['error' => ['code' => 'invalid_phone', 'message' => 'Please provide a valid phone or WhatsApp number.']], 422);
 }
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
