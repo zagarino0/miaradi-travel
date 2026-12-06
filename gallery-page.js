@@ -189,7 +189,20 @@
       const selected = Number(button.dataset.index) === activeIndex;
       button.classList.toggle("is-active", selected);
       button.setAttribute("aria-pressed", String(selected));
-      if (selected) button.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest", inline: "nearest" });
+      if (selected) {
+        // Garder le défilement dans la rangée des miniatures : scrollIntoView()
+        // peut déplacer toute la page pendant le diaporama automatique.
+        const container = thumbs;
+        const buttonLeft = button.offsetLeft;
+        const buttonRight = buttonLeft + button.offsetWidth;
+        const visibleLeft = container.scrollLeft;
+        const visibleRight = visibleLeft + container.clientWidth;
+        if (buttonLeft < visibleLeft) {
+          container.scrollTo({ left: buttonLeft, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        } else if (buttonRight > visibleRight) {
+          container.scrollTo({ left: buttonRight - container.clientWidth, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        }
+      }
     });
 
     prevButton.disabled = allMedia.length < 2;
