@@ -484,8 +484,8 @@
       (Number(b.requestCount)||0) - (Number(a.requestCount)||0) ||
       Number(a.id||0) - Number(b.id||0)
     );
-    // Le carrousel présente tous les circuits correspondants, classés par demandes réelles.
-    const featured = ranked;
+    // Afficher uniquement les trois circuits ayant le plus de demandes de devis.
+    const featured = ranked.slice(0, 3);
     featuredTrack.innerHTML = featured.map(c => {
       const title = normal(c.title) || 'Circuit à découvrir';
       const image = normal(c.image);
