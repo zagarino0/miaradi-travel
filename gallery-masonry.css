@@ -402,3 +402,76 @@ body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open]
   body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] button.gallery-lightbox-prev,
   body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] button.gallery-lightbox-next { width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; font-size: 30px !important; }
 }
+
+
+/* Correctif après contrôle visuel : rapprocher la légende de la photo et éviter la miniature sur mobile. */
+body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] {
+  padding: 76px 92px 34px !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  align-content: center !important;
+}
+body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] figure {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 100% !important;
+  gap: 12px !important;
+}
+body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] figure > img {
+  display: block !important;
+  flex: 0 1 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: calc(100dvh - 160px) !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] figcaption {
+  flex: 0 0 auto !important;
+  position: relative !important;
+  width: 100% !important;
+  min-height: 28px !important;
+  margin: 0 !important;
+  padding: 0 190px 2px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+@media (max-width: 700px) {
+  body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] {
+    padding: 60px 56px 26px !important;
+  }
+  body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] figure {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    gap: 10px !important;
+  }
+  body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] figure > img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: calc(100dvh - 150px) !important;
+    object-fit: contain !important;
+  }
+  body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] figcaption {
+    min-height: 44px !important;
+    padding: 0 0 22px !important;
+    flex-wrap: wrap !important;
+    gap: 3px !important;
+  }
+  body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] figcaption > strong {
+    width: 100% !important;
+    text-align: center !important;
+  }
+  body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] figcaption > span {
+    position: static !important;
+    width: 100% !important;
+    transform: none !important;
+    text-align: center !important;
+  }
+}
