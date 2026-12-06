@@ -1121,6 +1121,7 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
     const fields = [
       ['Nom du client', q.full_name],
       ['Adresse e-mail', q.email],
+      ['Téléphone / WhatsApp', q.phone || 'Non renseigné'],
       ['Circuit demandé', q.circuit_title_fr || q.circuit_title_en || 'Voyage sur mesure'],
       ['Date de départ souhaitée', q.desired_departure_date || 'À définir'],
       ['Date de retour souhaitée', q.desired_return_date || 'À définir'],
@@ -1135,7 +1136,7 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
     const initials = quoteInitials(q.full_name);
     const thread = '<div class="quote-thread"><span class="quote-day-divider">'+esc(formatQuoteDate(q.created_at))+'</span><div class="quote-bubble-row"><span class="quote-avatar">'+esc(initials)+'</span><div class="quote-bubble-wrap"><div class="quote-bubble">'+esc(q.message || 'Aucun message fourni.')+'</div><div class="quote-bubble-meta">Demande initiale · '+esc(formatQuoteDate(q.created_at))+'</div></div></div>'+(q.reply_message ? '<div class="quote-bubble-row outgoing"><span class="quote-avatar">M</span><div class="quote-bubble-wrap"><div class="quote-bubble">'+esc(q.reply_message)+'</div><div class="quote-bubble-meta">MIARADI · '+esc(formatQuoteDate(q.replied_at || q.updated_at || q.created_at))+'</div></div></div>' : '<div class="quote-thread-empty">Aucune réponse envoyée. Vous pouvez répondre au client ci-dessous.</div>')+'</div>';
     const clientHeader = '<div class="quote-client-header"><span class="quote-avatar">'+esc(initials)+'</span><div><strong>'+esc(q.full_name || 'Client')+'</strong><a href="mailto:'+esc(q.email || '')+'">'+esc(q.email || 'E-mail non renseigné')+'</a></div><div class="quote-client-meta">'+quoteStatusBadge(q.status)+'<br>'+esc(q.traveler_count ?? '—')+' voyageur(s)</div></div>';
-    const detailGrid = '<div class="detail-grid">' + fields.filter(([label]) => !['Nom du client','Adresse e-mail','Message du client','Dernière réponse envoyée'].includes(label)).map(([label,value,wide]) => '<div class="detail-item '+(wide?'detail-wide':'')+'"><strong>'+esc(label)+'</strong><p>'+esc(value)+'</p></div>').join('') + '<div class="detail-item"><strong>Statut actuel</strong><p>'+quoteStatusBadge(q.status)+'</p><p class="hint">Le statut évolue automatiquement selon le traitement de la demande.</p></div></div>';
+    const detailGrid = '<div class="detail-grid">' + fields.filter(([label]) => !['Nom du client','Adresse e-mail','Téléphone / WhatsApp','Message du client','Dernière réponse envoyée'].includes(label)).map(([label,value,wide]) => '<div class="detail-item '+(wide?'detail-wide':'')+'"><strong>'+esc(label)+'</strong><p>'+esc(value)+'</p></div>').join('') + '<div class="detail-item"><strong>Statut actuel</strong><p>'+quoteStatusBadge(q.status)+'</p><p class="hint">Le statut évolue automatiquement selon le traitement de la demande.</p></div></div>';
     $('#quote-detail-content').innerHTML = clientHeader + thread + detailGrid;
     const subject = q.reply_subject || 'Votre demande de voyage — MIARADI-TRAVEL';
     const firstName = String(q.full_name || '').trim().split(/\s+/)[0] || 'Bonjour';
