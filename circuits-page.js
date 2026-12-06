@@ -474,7 +474,7 @@
         '<a class="circuit-image-link featured-card-image" href="'+galleryUrl+'" aria-label="Voir la galerie : '+featuredEscape(title)+'">'+
           (image?'<img src="'+featuredEscape(image)+'" alt="'+featuredEscape(title)+'" loading="lazy" decoding="async" onerror="this.classList.add(\'image-unavailable\')">':'')+
           '<span class="featured-card-tag image-index">'+featuredEscape(theme)+'</span><span class="image-arrow" aria-hidden="true">↗</span></a>'+
-        '<div class="catalogue-card-mini-map featured-card-mini-map" aria-label="Carte indicative du circuit : '+featuredEscape(mapLabel)+'" data-mini-map data-map-locations="'+featuredEscape(JSON.stringify(mapLocations))+'"></div>'+
+
         '<div class="featured-card-body circuit-overlay">'+
           '<span class="circuit-status">'+icon('clock')+'Sur demande</span>'+
           '<h3>'+featuredEscape(title)+'</h3>'+
@@ -492,7 +492,7 @@
     if (featuredPrev) featuredPrev.hidden = true;
     if (featuredNext) featuredNext.hidden = true;
     if (featuredDots) featuredDots.replaceChildren();
-    initCardMiniMaps(featuredTrack);
+    // Les cartes phares restent en photographie : aucune carte ne remplace l'image au survol.
   }
   const routeStops = [
     {name:'Antananarivo',lat:-18.8792,lng:47.5079,aliases:['antananarivo','tananarive','tana']},
