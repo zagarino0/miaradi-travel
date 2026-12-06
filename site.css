@@ -9960,3 +9960,53 @@ body:has(main#main > section.about-page-hero) .about-closing .underlined-link {
     grid-auto-columns: 78%;
   }
 }
+
+
+/* Esprit MIARADI — bannière d’introduction centrée */
+body:has(.about-page-hero) .about-page-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body:has(.about-page-hero) .about-page-hero .hero-content {
+  width: min(100% - 48px, 1000px);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-block: clamp(76px, 10vh, 112px);
+  text-align: center;
+}
+body:has(.about-page-hero) .about-page-hero .eyebrow {
+  margin-inline: auto;
+  justify-content: center;
+  text-align: center;
+}
+body:has(.about-page-hero) .about-page-hero h1 {
+  max-width: 1000px;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+}
+body:has(.about-page-hero) .about-page-hero h1 > span {
+  color: var(--ink, #111b30);
+}
+body:has(.about-page-hero) .about-page-hero h1 > em {
+  color: var(--red, #963321);
+}
+body:has(.about-page-hero) .about-page-hero .hero-copy {
+  max-width: 650px;
+  margin: 24px auto 0;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  body:has(.about-page-hero) .about-page-hero .hero-content {
+    width: calc(100% - 36px);
+    padding-block: 64px 72px;
+  }
+  body:has(.about-page-hero) .about-page-hero h1 {
+    font-size: clamp(2.7rem, 10vw, 4.2rem);
+    line-height: 1.02;
+  }
+  body:has(.about-page-hero) .about-page-hero .hero-copy {
+    margin-top: 18px;
+  }
+}
