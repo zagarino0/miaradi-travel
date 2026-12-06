@@ -2018,3 +2018,66 @@ body.gallery-page:has(dialog#gallery-lightbox[open]) {
   overflow: hidden !important;
   overscroll-behavior: none !important;
 }
+
+
+/* Navigation de la lightbox : boutons visibles et centrés sur les côtés de l'écran. */
+body.gallery-page dialog#gallery-lightbox[open] .gallery-lightbox-nav,
+body.gallery-page dialog.gallery-masonry-lightbox[open] .gallery-lightbox-nav {
+  position: fixed !important;
+  top: 50% !important;
+  bottom: auto !important;
+  z-index: 10020 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px !important;
+  min-height: 58px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: translateY(-50%) !important;
+  border: 2px solid rgba(255,255,255,.95) !important;
+  border-radius: 50% !important;
+  background: rgba(28, 32, 36, .88) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 18px rgba(0,0,0,.32) !important;
+  font-size: 36px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  cursor: pointer !important;
+}
+body.gallery-page dialog#gallery-lightbox[open] .gallery-lightbox-prev,
+body.gallery-page dialog.gallery-masonry-lightbox[open] .gallery-lightbox-prev {
+  left: 24px !important;
+  right: auto !important;
+}
+body.gallery-page dialog#gallery-lightbox[open] .gallery-lightbox-next,
+body.gallery-page dialog.gallery-masonry-lightbox[open] .gallery-lightbox-next {
+  right: 24px !important;
+  left: auto !important;
+}
+body.gallery-page dialog#gallery-lightbox[open] .gallery-lightbox-nav:hover,
+body.gallery-page dialog.gallery-masonry-lightbox[open] .gallery-lightbox-nav:hover {
+  background: rgba(15, 18, 22, .98) !important;
+  transform: translateY(-50%) scale(1.06) !important;
+}
+@media (max-width: 600px) {
+  body.gallery-page dialog#gallery-lightbox[open] .gallery-lightbox-nav,
+  body.gallery-page dialog.gallery-masonry-lightbox[open] .gallery-lightbox-nav {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    min-height: 46px !important;
+    font-size: 30px !important;
+  }
+  body.gallery-page dialog#gallery-lightbox[open] .gallery-lightbox-prev,
+  body.gallery-page dialog.gallery-masonry-lightbox[open] .gallery-lightbox-prev {
+    left: 10px !important;
+  }
+  body.gallery-page dialog#gallery-lightbox[open] .gallery-lightbox-next,
+  body.gallery-page dialog.gallery-masonry-lightbox[open] .gallery-lightbox-next {
+    right: 10px !important;
+  }
+}
