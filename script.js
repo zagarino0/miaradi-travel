@@ -965,257 +965,105 @@ document.addEventListener("DOMContentLoaded", () => {
   detailDialog.addEventListener("click", (event) => { if (event.target === detailDialog) detailDialog.close(); });
 
   const quoteForm = document.getElementById("quote-form");
-  const quoteStatus = document.getElementById("form-status");
-  const circuitSelect = document.getElementById("circuit-select");
-  let quoteDialog = null;
-  let dialogQuoteForm = null;
-  const openQuoteModal = () => {
-    if (!quoteForm) return;
-    if (!quoteDialog) {
-      // Keep the original form in the homepage Contact section; the popup uses a synchronized copy.
-      quoteDialog = document.createElement("dialog");
-      quoteDialog.className = "quote-dialog";
-      quoteDialog.setAttribute("aria-labelledby", "quote-dialog-title");
-      const panel = document.createElement("div");
-      panel.className = "quote-dialog-panel";
-      const header = document.createElement("div");
-      header.className = "quote-dialog-header";
-      const title = document.createElement("h2");
-      title.id = "quote-dialog-title";
-      title.textContent = currentLanguage === "fr" ? "Demander un devis" : "Request a quote";
-      const close = document.createElement("button");
-      close.type = "button";
-      close.className = "quote-dialog-close";
-      close.setAttribute("aria-label", currentLanguage === "fr" ? "Fermer le formulaire" : "Close form");
-      close.textContent = "×";
-      close.addEventListener("click", () => quoteDialog.close());
-      header.append(title, close);
-
-      dialogQuoteForm = quoteForm.cloneNode(true);
-      dialogQuoteForm.id = "quote-form-dialog";
-      dialogQuoteForm.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
-      dialogQuoteForm.querySelectorAll("label[for]").forEach((element) => element.removeAttribute("for"));
-      const dialogStatus = dialogQuoteForm.querySelector(".form-status");
-      if (dialogStatus) dialogStatus.id = "form-status-dialog";
-      dialogQuoteForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const originalControls = Array.from(quoteForm.elements);
-        const popupControls = Array.from(dialogQuoteForm.elements);
-        originalControls.forEach((original) => {
-          if (!original.name) return;
-          const matching = popupControls.filter((control) => control.name === original.name);
-          if (original.type === "checkbox" || original.type === "radio") {
-            original.checked = matching.some((control) => control.value === original.value && control.checked);
-          } else {
-            const source = matching[0];
-            if (source) original.value = source.value;
-          }
-        });
-        quoteDialog.close();
-        quoteForm.requestSubmit();
-      });
-      panel.append(header, dialogQuoteForm);
-      quoteDialog.append(panel);
-      quoteDialog.addEventListener("click", (event) => { if (event.target === quoteDialog) quoteDialog.close(); });
-      document.body.append(quoteDialog);
-    }
-    // Keep circuit selection and message current each time the popup opens.
-    dialogQuoteForm.replaceChildren(...Array.from(quoteForm.cloneNode(true).childNodes).map((node) => node.cloneNode(true)));
-    dialogQuoteForm.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
-    dialogQuoteForm.querySelectorAll("label[for]").forEach((element) => element.removeAttribute("for"));
-    Array.from(quoteForm.elements).forEach((original) => {
-      if (!original.name) return;
-      const matches = Array.from(dialogQuoteForm.elements).filter((control) => control.name === original.name);
-      if (original.type === "checkbox" || original.type === "radio") {
-        matches.forEach((control) => { control.checked = control.value === original.value ? original.checked : control.checked; });
-      } else {
-        const target = matches[0];
-        if (target) target.value = original.value;
-      }
-    });
-    if (typeof quoteDialog.showModal === "function") quoteDialog.showModal();
-    else quoteDialog.setAttribute("open", "");
-    window.setTimeout(() => dialogQuoteForm.querySelector('input[name="name"]')?.focus(), 50);
-  };
-  // The global header CTA opens the quote dialog wherever the visitor starts.
-  document.querySelectorAll(".site-header .nav-cta").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      if (!quoteForm) return;
-      event.preventDefault();
-      openQuoteModal();
-    });
-  });
-  if (quoteForm && new URLSearchParams(window.location.search).get("openQuote") === "1") {
-    openQuoteModal();
-    window.history.replaceState({}, "", window.location.pathname + window.location.hash);
-  }
-
-  // On the homepage, quote links should scroll to the visible contact form.
-  // Circuit detail pages keep their own quote-request flow.
-  const requestedCircuit = new URLSearchParams(window.location.search).get("circuit");
-  let requestedCircuitApplied = false;
   const quoteApiBase = document.documentElement.dataset.apiBase || "backend/public/api";
-
-  const showQuoteStatus = (message, isError = false) => {
-    if (!quoteStatus) return;
-    quoteStatus.textContent = message;
-    quoteStatus.hidden = false;
-    quoteStatus.classList.toggle("is-error", isError);
-    quoteStatus.setAttribute("role", isError ? "alert" : "status");
+  let quoteDialog, quoteModalForm, quoteModalStatus;
+  const quoteWords = {
+    fr: {title:"Préparer mon voyage", eyebrow:"VOTRE VOYAGE, VOTRE HISTOIRE", asideEyebrow:"À VOTRE ÉCOUTE", asideTitle:"Un voyage qui vous ressemble.", asideText:"Chaque voyage commence par une conversation. Partagez vos dates, vos envies et les lieux qui vous attirent : notre équipe préparera une proposition adaptée.", p1:"Des circuits authentiques",p2:"Un itinéraire personnalisé",p3:"Un échange humain, du premier contact au départ", phone:"Téléphone ou WhatsApp *",destination:"Destination ou circuit *",departure:"Date de départ *",returnDate:"Date de retour *",people:"Nombre de voyageurs *",wishes:"Souhaits particuliers",custom:"Je souhaite un voyage sur mesure",placeholder:"+261 ...",wishesPlaceholder:"Activités, hébergement, rythme du séjour, besoins particuliers…",consent:"J’accepte que MIARADI-TRAVEL utilise ces informations pour traiter ma demande, conformément à la",privacy:"politique de confidentialité",submit:"Envoyer ma demande de devis",sending:"Envoi en cours…",close:"Fermer la fenêtre de demande de devis",dateError:"La date de retour doit être égale ou postérieure à la date de départ.",error:"Votre demande n’a pas pu être envoyée. Réessayez dans quelques instants.",success:(n,id)=>`Merci ${n}, votre demande de voyage a bien été enregistrée (référence #${id}).`},
+    en: {title:"Plan my trip",eyebrow:"YOUR JOURNEY, YOUR STORY",asideEyebrow:"HERE TO LISTEN",asideTitle:"A journey made for you.",asideText:"Every journey begins with a conversation. Share your dates, interests and the places that draw you in; our team will prepare a tailored proposal.",p1:"Authentic journeys",p2:"A personalised itinerary",p3:"A human connection from first contact to departure",phone:"Phone or WhatsApp *",destination:"Destination or circuit *",departure:"Departure date *",returnDate:"Return date *",people:"Number of travellers *",wishes:"Special requests",custom:"I would like a tailor-made trip",placeholder:"+261 ...",wishesPlaceholder:"Activities, accommodation, pace, special requirements…",consent:"I agree that MIARADI-TRAVEL may use this information to process my request, in accordance with the",privacy:"privacy policy",submit:"Send my quote request",sending:"Sending…",close:"Close quote request",dateError:"The return date must be on or after the departure date.",error:"Your request could not be sent. Please try again shortly.",success:(n,id)=>`Thank you ${n}, your travel request has been successfully recorded (reference #${id}).`}
   };
-
-  const loadQuoteCircuits = async () => {
-    if (!circuitSelect) return;
+  const quoteWordsNow=()=>quoteWords[currentLanguage]||quoteWords.fr;
+  const fetchQuoteCircuits=async(select)=>{
+    const w=quoteWordsNow();
+    select.replaceChildren(new Option(w.custom,""));
     try {
-      const response = await fetch(`${quoteApiBase}/circuits.php?lang=${encodeURIComponent(currentLanguage)}`, {
-        headers: { Accept: "application/json" },
-        cache: "no-store"
-      });
-      const payload = await response.json();
-      if (!response.ok || !Array.isArray(payload.data)) {
-        throw new Error(payload.error?.message || "Circuit catalogue unavailable.");
-      }
-      const selected = circuitSelect.value;
-      const customLabel = currentLanguage === "fr" ? "Je souhaite un voyage sur mesure" : "I would like a tailor-made trip";
-      circuitSelect.replaceChildren(new Option(customLabel, ""));
-      payload.data.forEach((circuit) => {
-        const option = new Option(circuit.title, String(circuit.id));
-        option.dataset.slug = circuit.slug;
-        circuitSelect.add(option);
-      });
-      if (pendingQuoteCircuitId) applyQuoteCircuit(pendingQuoteCircuitId);
-      if (requestedCircuit && !requestedCircuitApplied) {
-        const matchingOption = Array.from(circuitSelect.options).find((option) =>
-          option.value === requestedCircuit ||
-          option.dataset.slug === requestedCircuit ||
-          option.textContent.trim() === requestedCircuit
-        );
-        if (matchingOption) {
-          requestedCircuitApplied = true;
-          circuitSelect.value = matchingOption.value;
-          const messageField = document.querySelector('#quote-form textarea[name="message"]');
-          if (messageField && !messageField.value.trim()) {
-            messageField.value = (currentLanguage === "fr"
-              ? "Je souhaite recevoir un devis pour le circuit : "
-              : "I would like a quote for the circuit: ") + matchingOption.textContent.trim() + ".";
-          }
-          circuitSelect.dispatchEvent(new Event("change", { bubbles: true }));
-        } else if ([...circuitSelect.options].some((option) => option.value === selected)) {
-          circuitSelect.value = selected;
-        }
-      } else if ([...circuitSelect.options].some((option) => option.value === selected)) {
-        circuitSelect.value = selected;
-      }
-    } catch (error) {
-      console.error("[MIARADI] Could not load published circuits:", error);
-      showQuoteStatus(
-        currentLanguage === "fr"
-          ? "Les circuits ne peuvent pas être chargés pour le moment. Vous pouvez toujours demander un voyage sur mesure."
-          : "Circuits cannot be loaded right now. You can still request a tailor-made trip.",
-        true
-      );
-    }
+      const response=await fetch(`${quoteApiBase}/circuits.php?lang=${encodeURIComponent(currentLanguage)}`,{headers:{Accept:"application/json"},cache:"no-store"});
+      const data=await response.json();
+      if(!response.ok||!Array.isArray(data.data)) throw new Error("Circuit list unavailable");
+      data.data.forEach(c=>{const o=new Option(c.title,String(c.id));o.dataset.slug=c.slug;select.add(o);});
+    } catch(e) { console.warn("[MIARADI] Circuit list unavailable",e); }
   };
-
-  const departureDateInput = document.getElementById("quote-departure-date");
-  const returnDateInput = document.getElementById("quote-return-date");
-  function validateQuoteDateRange() {
-    if (!departureDateInput || !returnDateInput) return true;
-    returnDateInput.min = departureDateInput.value || "";
-    const invalid = Boolean(departureDateInput.value && returnDateInput.value && returnDateInput.value < departureDateInput.value);
-    returnDateInput.setCustomValidity(invalid
-      ? (currentLanguage === "fr" ? "La date de retour doit être égale ou postérieure à la date de départ." : "The return date must be on or after the departure date.")
-      : "");
-    return !invalid;
-  }
-  departureDateInput?.addEventListener("change", validateQuoteDateRange);
-  returnDateInput?.addEventListener("change", validateQuoteDateRange);
-
-  quoteForm?.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    if (!(form instanceof HTMLFormElement)) return;
-    validateQuoteDateRange();
-    if (!form.reportValidity()) return;
-
-    const data = new FormData(form);
-    const rawCircuit = String(data.get("circuit") || "");
-    const selectedInterests = data.getAll("interest").map((value) => String(value).trim()).filter(Boolean);
-    const projectMessage = String(data.get("message") || "").trim();
-    const messageWithInterests = selectedInterests.length
-      ? `${projectMessage}\n\nCentres d’intérêt : ${selectedInterests.join(", ")}.`
-      : projectMessage;
-    const payload = {
-      fullName: String(data.get("name") || "").trim(),
-      email: String(data.get("email") || "").trim(),
-      departureDate: String(data.get("date") || "") || null,
-      returnDate: String(data.get("returnDate") || "") || null,
-      travelerCount: Number(data.get("people") || 2),
-      circuitId: rawCircuit ? Number(rawCircuit) : null,
-      message: messageWithInterests,
-      language: currentLanguage === "en" ? "en" : "fr",
-      privacyConsent: data.get("privacyConsent") === "on"
-    };
-
-    if (!Number.isInteger(payload.travelerCount) || payload.travelerCount < 1 || payload.travelerCount > 100) {
-      showQuoteStatus(currentLanguage === "fr" ? "Le nombre de voyageurs est invalide." : "The number of travellers is invalid.", true);
-      return;
+  const openQuoteModal=async(circuitHint="")=>{
+    if(!quoteForm)return;
+    if(!quoteDialog){
+      quoteDialog=document.createElement("dialog");quoteDialog.className="quote-dialog quote-dialog-editorial";quoteDialog.setAttribute("aria-labelledby","quote-dialog-title");
+      const panel=document.createElement("div");panel.className="quote-dialog-panel";
+      const left=document.createElement("section");left.className="quote-modal-form-column";
+      const header=document.createElement("div");header.className="quote-dialog-header";
+      const titles=document.createElement("div");const eyebrow=document.createElement("p");eyebrow.className="eyebrow quote-modal-eyebrow";
+      const title=document.createElement("h2");title.id="quote-dialog-title";titles.append(eyebrow,title);
+      const close=document.createElement("button");close.type="button";close.className="quote-dialog-close";close.textContent="×";close.addEventListener("click",()=>quoteDialog.close());header.append(titles,close);
+      quoteModalForm=document.createElement("form");quoteModalForm.id="quote-form-dialog";quoteModalForm.className="quote-form quote-modal-form";
+      const field=(label,control,full=false)=>{const wrap=document.createElement("label");wrap.className="quote-modal-field"+(full?" quote-modal-field-full":"");const span=document.createElement("span");span.textContent=label;wrap.append(span,control);return wrap;};
+      const inp=(type,name,placeholder="",required=true)=>{const el=document.createElement("input");el.type=type;el.name=name;el.placeholder=placeholder;el.required=required;el.autocomplete=({name:"name",email:"email",phone:"tel"})[name]||"off";return el;};
+      const name=inp("text","name","Votre nom");name.maxLength=180;
+      const email=inp("email","email","vous@exemple.com");email.maxLength=254;
+      const phone=inp("tel","phone","+261 ...");phone.maxLength=40;
+      const destination=document.createElement("select");destination.name="destination";destination.required=true;
+      const departure=inp("date","date");const returned=inp("date","returnDate");
+      departure.addEventListener("change",()=>{returned.min=departure.value||"";if(returned.value&&departure.value&&returned.value<departure.value)returned.value="";});
+      const people=document.createElement("select");people.name="people";people.required=true;for(let n=1;n<=20;n++)people.add(new Option(`${n} ${n===1?"voyageur":"voyageurs"}`,String(n)));people.add(new Option("25 voyageurs","25"));people.add(new Option("50 voyageurs","50"));people.add(new Option("100 voyageurs","100"));people.value="2";
+      const wishes=document.createElement("textarea");wishes.name="message";wishes.rows=3;wishes.maxLength=5000;wishes.required=false;
+      const consentLabel=document.createElement("label");consentLabel.className="quote-modal-consent";
+      const consent=document.createElement("input");consent.type="checkbox";consent.name="privacyConsent";consent.required=true;
+      const consentText=document.createElement("span");const privacy=document.createElement("a");privacy.href="backend/public/politique-confidentialite.php?lang=fr";privacy.target="_blank";privacy.rel="noopener noreferrer";privacy.textContent=quoteWordsNow().privacy;
+      consentLabel.append(consent);consentText.append(document.createTextNode(quoteWordsNow().consent+" "),privacy,document.createTextNode("."));consentLabel.append(consentText);
+      const submit=document.createElement("button");submit.type="submit";submit.className="button button-dark form-submit quote-modal-submit";
+      quoteModalStatus=document.createElement("p");quoteModalStatus.className="form-status quote-modal-status";quoteModalStatus.setAttribute("role","status");quoteModalStatus.setAttribute("aria-live","polite");
+      quoteModalForm.append(field(currentLanguage==="fr"?"Nom complet *":"Full name *",name),field(currentLanguage==="fr"?"Adresse e-mail *":"Email address *",email),field(quoteWordsNow().phone,phone),field(quoteWordsNow().destination,destination),field(quoteWordsNow().departure,departure),field(quoteWordsNow().returnDate,returned),field(quoteWordsNow().people,people),field(quoteWordsNow().wishes,wishes,true),consentLabel,submit,quoteModalStatus);
+      left.append(header,quoteModalForm);
+      const aside=document.createElement("aside");aside.className="quote-modal-editorial";
+      const photo=document.createElement("div");photo.className="quote-modal-image";photo.setAttribute("role","img");photo.setAttribute("aria-label","Paysage de Madagascar, avenue des baobabs");
+      const content=document.createElement("div");content.className="quote-modal-editorial-content";
+      const se=document.createElement("p");se.className="eyebrow";const sh=document.createElement("h3");const sp=document.createElement("p");const list=document.createElement("ul");list.className="quote-modal-points";
+      content.append(se,sh,sp,list);aside.append(photo,content);panel.append(left,aside);quoteDialog.append(panel);
+      quoteDialog.addEventListener("click",e=>{if(e.target===quoteDialog)quoteDialog.close();});
+      quoteDialog.addEventListener("close",()=>document.body.classList.remove("quote-modal-open"));document.body.append(quoteDialog);
     }
-
-    const submitButton = form.querySelector('[type="submit"]');
-    if (submitButton) submitButton.disabled = true;
-    if (quoteStatus) quoteStatus.hidden = true;
-
-    try {
-      const response = await fetch(`${quoteApiBase}/quotes.php`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify(payload)
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        const code = result.error?.code || "quote_unavailable";
-        const messages = {
-          invalid_email: currentLanguage === "fr" ? "Veuillez saisir une adresse e-mail valide." : "Please enter a valid email address.",
-          consent_required: currentLanguage === "fr" ? "Votre consentement est nécessaire pour envoyer la demande." : "Your consent is required to submit this request.",
-          invalid_departure_date: currentLanguage === "fr" ? "La date de départ est invalide." : "The departure date is invalid.",
-          invalid_return_date: currentLanguage === "fr" ? "La date de retour est invalide." : "The return date is invalid.",
-          return_before_departure: currentLanguage === "fr" ? "La date de retour doit être égale ou postérieure à la date de départ." : "The return date must be on or after the departure date.",
-          invalid_traveler_count: currentLanguage === "fr" ? "Le nombre de voyageurs doit être compris entre 1 et 100." : "The number of travellers must be between 1 and 100.",
-          circuit_not_found: currentLanguage === "fr" ? "Ce circuit n’est plus disponible. Choisissez un autre circuit ou un voyage sur mesure." : "This circuit is no longer available. Choose another circuit or a tailor-made trip."
-        };
-        throw new Error(messages[code] || (currentLanguage === "fr"
-          ? "Votre demande n’a pas pu être envoyée. Réessayez dans quelques instants."
-          : "Your request could not be sent. Please try again shortly."));
-      }
-
-      showQuoteStatus(
-        currentLanguage === "fr"
-          ? `Merci ${payload.fullName}, votre demande de voyage a bien été enregistrée (référence #${result.data?.id ?? "—"}).`
-          : `Thank you ${payload.fullName}, your travel request has been successfully recorded (reference #${result.data?.id ?? "—"}).`
-      );
-      form.reset();
-      await loadQuoteCircuits();
-    } catch (error) {
-      showQuoteStatus(
-        error instanceof TypeError
-          ? (currentLanguage === "fr"
-            ? "Impossible de joindre le serveur. Vérifiez que l’API locale est démarrée et que son URL est correcte."
-            : "Could not reach the server. Check that the local API is running and its URL is correct.")
-          : (error.message || (currentLanguage === "fr" ? "Une erreur est survenue." : "Something went wrong.")),
-        true
-      );
-    } finally {
-      if (submitButton) submitButton.disabled = false;
-    }
+    const w=quoteWordsNow();const title=quoteDialog.querySelector("#quote-dialog-title");
+    title.textContent=w.title;quoteDialog.querySelector(".quote-modal-eyebrow").textContent=w.eyebrow;
+    quoteDialog.querySelector(".quote-dialog-close").setAttribute("aria-label",w.close);
+    quoteDialog.querySelector(".quote-modal-editorial .eyebrow").textContent=w.asideEyebrow;
+    quoteDialog.querySelector(".quote-modal-editorial h3").textContent=w.asideTitle;
+    quoteDialog.querySelector(".quote-modal-editorial-content>p:not(.eyebrow)").textContent=w.asideText;
+    quoteDialog.querySelector(".quote-modal-points").replaceChildren(...[w.p1,w.p2,w.p3].map(t=>{const li=document.createElement("li");li.textContent=t;return li;}));
+    const fields=quoteModalForm.elements;
+    quoteDialog.querySelector("label:nth-child(3) span").textContent=w.phone;
+    quoteDialog.querySelector("label:nth-child(4) span").textContent=w.destination;
+    quoteDialog.querySelector("label:nth-child(5) span").textContent=w.departure;
+    quoteDialog.querySelector("label:nth-child(6) span").textContent=w.returnDate;
+    quoteDialog.querySelector("label:nth-child(7) span").textContent=w.people;
+    quoteDialog.querySelector("label:nth-child(8) span").textContent=w.wishes;
+    fields.namedItem("phone").placeholder=w.placeholder;fields.namedItem("message").placeholder=w.wishesPlaceholder;
+    quoteDialog.querySelector(".quote-modal-consent span").firstChild.textContent=w.consent+" ";
+    quoteDialog.querySelector(".quote-modal-consent a").textContent=w.privacy;
+    quoteDialog.querySelector(".quote-modal-submit").textContent=w.submit;
+    await fetchQuoteCircuits(fields.namedItem("destination"));
+    const hint=circuitHint||new URLSearchParams(window.location.search).get("circuit")||"";
+    if(hint){const option=Array.from(fields.namedItem("destination").options).find(o=>o.value===hint||o.dataset.slug===hint||o.textContent.trim()===hint);if(option)fields.namedItem("destination").value=option.value;else{const other=new Option(hint,"");other.dataset.customDestination="true";fields.namedItem("destination").add(other);fields.namedItem("destination").value="";}}
+    quoteModalStatus.textContent="";quoteModalStatus.classList.remove("is-error");
+    if(!quoteDialog.open){if(typeof quoteDialog.showModal==="function")quoteDialog.showModal();else quoteDialog.setAttribute("open","");document.body.classList.add("quote-modal-open");setTimeout(()=>fields.namedItem("name").focus(),50);}
+  };
+  document.addEventListener("submit",async(event)=>{
+    if(event.target?.id!=="quote-form-dialog")return;
+    event.preventDefault();const form=event.target,w=quoteWordsNow(),data=new FormData(form);
+    const departure=String(data.get("date")||""),returned=String(data.get("returnDate")||""),returnInput=form.elements.namedItem("returnDate");
+    if(departure&&returned&&returned<departure){returnInput.setCustomValidity(w.dateError);form.reportValidity();return;}returnInput.setCustomValidity("");
+    if(!form.reportValidity())return;
+    const destination=form.elements.namedItem("destination"),selected=destination.options[destination.selectedIndex],custom=!destination.value||selected?.dataset.customDestination==="true";
+    const destinationText=selected?.textContent?.trim()||"Voyage sur mesure";
+    const wishes=String(data.get("message")||"").trim();
+    const payload={fullName:String(data.get("name")||"").trim(),email:String(data.get("email")||"").trim(),phone:String(data.get("phone")||"").trim(),departureDate:departure||null,returnDate:returned||null,travelerCount:Number(data.get("people")||2),circuitId:custom?null:Number(destination.value),message:[custom?`Destination demandée : ${destinationText}.`:`Circuit sélectionné : ${destinationText}.`,wishes].filter(Boolean).join("\n\n"),language:currentLanguage==="en"?"en":"fr",privacyConsent:data.get("privacyConsent")==="on"};
+    const submit=form.querySelector('[type="submit"]');submit.disabled=true;submit.textContent=w.sending;quoteModalStatus.textContent="";quoteModalStatus.classList.remove("is-error");
+    try{
+      const response=await fetch(`${quoteApiBase}/quotes.php`,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(payload)});
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok){const code=result.error?.code||"";const messages={invalid_email:currentLanguage==="fr"?"Veuillez saisir une adresse e-mail valide.":"Please enter a valid email address.",invalid_phone:currentLanguage==="fr"?"Veuillez saisir un numéro de téléphone valide.":"Please enter a valid phone number.",consent_required:currentLanguage==="fr"?"Veuillez accepter la politique de confidentialité.":"Please accept the privacy policy.",invalid_departure_date:currentLanguage==="fr"?"La date de départ est invalide.":"The departure date is invalid.",invalid_return_date:currentLanguage==="fr"?"La date de retour est invalide.":"The return date is invalid.",return_before_departure:w.dateError,invalid_traveler_count:currentLanguage==="fr"?"Le nombre de voyageurs doit être compris entre 1 et 100.":"Travellers must be between 1 and 100.",circuit_not_found:currentLanguage==="fr"?"Ce circuit n’est plus disponible. Choisissez une autre destination.":"This circuit is no longer available. Choose another destination."};throw new Error(messages[code]||w.error);}
+      quoteModalStatus.textContent=w.success(payload.fullName,result.data?.id??"—");form.reset();form.elements.namedItem("people").value="2";form.elements.namedItem("destination").value="";
+    }catch(error){quoteModalStatus.textContent=error.message||w.error;quoteModalStatus.classList.add("is-error");}
+    finally{submit.disabled=false;submit.textContent=w.submit;}
   });
-
-  loadQuoteCircuits();
-
-
+  document.querySelectorAll(".nav-cta,.hero-quote,a[href='#contact'],a[href*='openQuote=1'],.circuit-detail-quote,[data-open-quote]").forEach(trigger=>trigger.addEventListener("click",event=>{if(!quoteForm)return;event.preventDefault();openQuoteModal(trigger.dataset.circuit||new URLSearchParams(window.location.search).get("circuit")||"");}));
+  if(quoteForm&&new URLSearchParams(window.location.search).get("openQuote")==="1"){openQuoteModal();window.history.replaceState({},"",window.location.pathname+window.location.hash);}
   const homepageFinder = document.getElementById("homepage-finder");
   homepageFinder?.addEventListener("submit", (event) => {
     event.preventDefault();
