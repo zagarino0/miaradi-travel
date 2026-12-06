@@ -9576,3 +9576,38 @@ body:has(main#main > section.about-page-hero) main#main > section.about-page-her
 .footer-editorial-unified .footer-link-group h2{font-weight:500}
 @media(max-width:900px){.footer-editorial-unified{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
 @media(max-width:520px){.footer-editorial-unified{grid-template-columns:1fr;gap:24px}.footer-editorial-unified .footer-brand-block{grid-column:auto}}
+
+
+/* Editorial quote request modal. */
+body.quote-modal-open{overflow:hidden}
+dialog.quote-dialog.quote-dialog-editorial{width:min(1120px,calc(100vw - 36px));max-width:1120px;max-height:min(92vh,900px);padding:0;overflow:auto;border:1px solid #eadbd0;border-radius:22px;background:#fffdfa;color:#211d1a;box-shadow:0 28px 100px rgba(17,19,28,.28)}
+dialog.quote-dialog.quote-dialog-editorial::backdrop{background:rgba(20,17,15,.67);backdrop-filter:blur(5px)}
+.quote-dialog-editorial .quote-dialog-panel{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(300px,.78fr);gap:0;max-height:none;overflow:visible;padding:0;border-radius:inherit;background:#fffdfa;box-shadow:none}
+.quote-modal-form-column{min-width:0;padding:clamp(22px,3vw,38px)}
+.quote-dialog-editorial .quote-dialog-header{margin-bottom:20px;align-items:flex-start}
+.quote-dialog-editorial .quote-dialog-header h2{margin:0;font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:-.045em}
+.quote-modal-eyebrow{margin:0 0 8px;color:#922d20;font-size:10px;font-weight:700;letter-spacing:.15em}
+.quote-dialog-editorial .quote-dialog-close{flex-basis:36px;width:36px;height:36px;font-size:24px}
+.quote-modal-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.quote-modal-field{display:flex;flex-direction:column;gap:6px;min-width:0;color:#344055;font-size:11px;font-weight:700}
+.quote-modal-field-full{grid-column:1/-1}
+.quote-modal-form input,.quote-modal-form select,.quote-modal-form textarea{width:100%;min-width:0;min-height:43px;box-sizing:border-box;padding:10px 12px;border:1px solid #e2d9d1;border-radius:9px;background:#fff;color:#172238;font:13px/1.4 var(--sans,Arial,sans-serif)}
+.quote-modal-form textarea{min-height:82px;resize:vertical}
+.quote-modal-form input:focus,.quote-modal-form select:focus,.quote-modal-form textarea:focus{outline:none;border-color:#922d20;box-shadow:0 0 0 3px rgba(146,45,32,.10)}
+.quote-modal-consent{grid-column:1/-1;display:flex;align-items:flex-start;gap:9px;color:#6a7485;font-size:10px;line-height:1.55;font-weight:400}
+.quote-modal-consent input{width:15px;min-height:15px;height:15px;flex:0 0 15px;margin-top:2px;accent-color:#922d20}
+.quote-modal-consent a{color:#922d20;text-decoration:underline;text-underline-offset:2px}
+.quote-modal-submit{grid-column:1/-1;width:100%;min-height:48px;justify-content:center}
+.quote-modal-status{grid-column:1/-1;margin:0;font-size:12px;line-height:1.5}
+.quote-modal-status.is-error{color:#a32e24}
+.quote-modal-editorial{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:100%;overflow:hidden;isolation:isolate;background:#3a302a;color:#fff}
+.quote-modal-image{position:absolute;inset:0;z-index:-2;background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Walking_the_Avenue_of_the_Baobabs.jpg?width=1400");background-size:cover;background-position:center;background-color:#766252}
+.quote-modal-editorial:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(24,18,15,.04),rgba(24,18,15,.28) 38%,rgba(24,18,15,.88))}
+.quote-modal-editorial-content{padding:clamp(24px,3vw,36px);margin-top:auto}
+.quote-modal-editorial-content .eyebrow{margin:0 0 12px;color:#f2c9b7;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.quote-modal-editorial-content h3{margin:0 0 14px;max-width:360px;font:400 clamp(27px,3vw,38px)/1.1 var(--serif,Georgia,serif);letter-spacing:-.03em}
+.quote-modal-editorial-content>p:not(.eyebrow){margin:0;color:rgba(255,255,255,.86);font-size:13px;line-height:1.75}
+.quote-modal-points{display:grid;gap:12px;margin:24px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.25);list-style:none}
+.quote-modal-points li{position:relative;padding-left:22px;color:rgba(255,255,255,.94);font-size:12px;line-height:1.55}
+.quote-modal-points li:before{content:"↗";position:absolute;left:0;top:0;color:#f2c9b7}
+@media(max-width:760px){dialog.quote-dialog.quote-dialog-editorial{width:calc(100vw - 16px);max-height:94vh;border-radius:16px}.quote-dialog-editorial .quote-dialog-panel{grid-template-columns:minmax(0,1fr)}.quote-modal-form-column{padding:20px 16px 22px}.quote-dialog-editorial .quote-dialog-header{margin-bottom:16px}.quote-modal-form{grid-template-columns:minmax(0,1fr);gap:13px}.quote-modal-field-full,.quote-modal-consent,.quote-modal-submit,.quote-modal-status{grid-column:1}.quote-modal-editorial{min-height:240px}.quote-modal-image{background-position:center 58%}.quote-modal-editorial-content{padding:24px 20px}.quote-modal-points{gap:8px;margin-top:16px;padding-top:14px}}
