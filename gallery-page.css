@@ -1929,24 +1929,27 @@ body.gallery-page:has(dialog#gallery-lightbox[open]) {
 }
 
 
-/* Fix: toujours afficher les miniatures de la galerie sous la photo principale. */
-body.gallery-page main > .gallery-page-main > .gallery-page-viewer {
+/* Miniatures visibles sous le média principal dans la visionneuse de la galerie. */
+body.gallery-page .gallery-page-main .gallery-page-viewer {
   display: flex !important;
   flex-direction: column !important;
+  align-items: stretch !important;
   min-width: 0 !important;
   height: auto !important;
   gap: 8px !important;
 }
-body.gallery-page main > .gallery-page-main .gallery-page-thumbs-head {
+body.gallery-page .gallery-page-main .gallery-page-thumbs-head {
   display: flex !important;
   flex: 0 0 auto !important;
   visibility: visible !important;
+  opacity: 1 !important;
   height: auto !important;
+  min-height: 20px !important;
   margin: 10px 0 4px !important;
 }
-body.gallery-page main > .gallery-page-main .gallery-page-thumbnails {
+body.gallery-page .gallery-page-main .gallery-page-thumbnails {
   display: flex !important;
-  flex: 0 0 auto !important;
+  flex: 0 0 76px !important;
   flex-direction: row !important;
   visibility: visible !important;
   opacity: 1 !important;
@@ -1959,7 +1962,7 @@ body.gallery-page main > .gallery-page-main .gallery-page-thumbnails {
   gap: 8px !important;
   padding: 2px 2px 8px !important;
 }
-body.gallery-page main > .gallery-page-main .gallery-page-thumb {
+body.gallery-page .gallery-page-main .gallery-page-thumb {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
@@ -1969,8 +1972,10 @@ body.gallery-page main > .gallery-page-main .gallery-page-thumb {
   height: 60px !important;
   min-height: 60px !important;
 }
-body.gallery-page main > .gallery-page-main .gallery-page-thumb img {
+body.gallery-page .gallery-page-main .gallery-page-thumb img {
   display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
