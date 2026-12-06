@@ -663,6 +663,101 @@
 
     if(window.lucide) window.lucide.createIcons();
   }
+
+  // Ouvrir le formulaire modal avec le circuit cliqué déjà sélectionné.
+  const quoteModal = document.getElementById('circuit-quote-modal');
+  const quoteForm = document.getElementById('circuit-quote-form');
+  const quoteStatus = document.getElementById('quote-modal-status');
+  const quoteSubmit = quoteForm?.querySelector('button[type="submit"]');
+  let quoteReturnFocus = null;
+  const closeQuoteModal = () => {
+    if (!quoteModal) return;
+    quoteModal.hidden = true;
+    quoteModal.setAttribute('aria-hidden','true');
+    document.body.classList.remove('quote-modal-open');
+    quoteReturnFocus?.focus();
+  };
+  const openQuoteModal = (circuitId, circuitTitle, trigger) => {
+    if (!quoteModal || !quoteForm) return;
+    quoteReturnFocus = trigger;
+    quoteForm.reset();
+    document.getElementById('quote-circuit-id').value = String(circuitId);
+    document.getElementById('quote-circuit-name').value = circuitTitle;
+    quoteStatus.textContent = '';
+    quoteStatus.dataset.state = '';
+    quoteModal.hidden = false;
+    quoteModal.setAttribute('aria-hidden','false');
+    document.body.classList.add('quote-modal-open');
+    window.setTimeout(() => document.getElementById('quote-full-name')?.focus(), 30);
+  };
+  document.addEventListener('click', event => {
+    const quoteLink = event.target.closest('.featured-card [data-circuit]');
+    if (quoteLink) {
+      event.preventDefault();
+      const id = quoteLink.dataset.circuit;
+      const circuit = circuits.find(item => String(item.id) === String(id));
+      openQuoteModal(id, circuit?.title || quoteLink.closest('.featured-card')?.querySelector('h3')?.textContent?.trim() || 'Circuit choisi', quoteLink);
+      return;
+    }
+    if (event.target.closest('[data-quote-close]') || event.target === quoteModal) closeQuoteModal();
+  });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && quoteModal && !quoteModal.hidden) closeQuoteModal(); });
+  quoteForm?.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!quoteForm.reportValidity()) return;
+    const values = new FormData(quoteForm);
+    const departureDate = values.get('departureDate') || null;
+    const returnDate = values.get('returnDate') || null;
+    if (departureDate && returnDate && returnDate < departureDate) {
+      quoteStatus.textContent = 'La date de retour doit être égale ou postérieure à la date de départ.';
+      quoteStatus.dataset.state = 'error';
+      document.getElementById('quote-return').focus();
+      return;
+    }
+    const phone = String(values.get('phone') || '').trim();
+    if (!/[0-9]{7,}/.test(phone)) {
+      quoteStatus.textContent = 'Veuillez saisir un numéro de téléphone ou WhatsApp valide.';
+      quoteStatus.dataset.state = 'error';
+      document.getElementById('quote-phone').focus();
+      return;
+    }
+    quoteSubmit.disabled = true;
+    quoteSubmit.textContent = 'Envoi en cours…';
+    quoteStatus.textContent = 'Transmission de votre demande en cours…';
+    quoteStatus.dataset.state = '';
+    const payload = {
+      fullName: String(values.get('fullName') || '').trim(),
+      email: String(values.get('email') || '').trim(),
+      phone,
+      departureDate,
+      returnDate,
+      travelerCount: values.get('travelerCount') ? Number(values.get('travelerCount')) : null,
+      circuitId: Number(values.get('circuitId')),
+      message: String(values.get('message') || '').trim(),
+      language: 'fr',
+      privacyConsent: values.get('privacyConsent') === 'on'
+    };
+    try {
+      const response = await fetch('backend/public/api/quotes.php', {
+        method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(payload)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result?.error?.message || 'Votre demande n’a pas pu être envoyée. Réessayez.');
+      const reference = result?.data?.id;
+      quoteStatus.textContent = 'Merci ' + payload.fullName + ', votre demande de devis a bien été enregistrée' + (reference ? ' (référence #' + reference + ')' : '') + '.';
+      quoteStatus.dataset.state = 'success';
+      quoteForm.reset();
+      document.getElementById('quote-circuit-id').value = String(payload.circuitId);
+      document.getElementById('quote-circuit-name').value = String(values.get('circuitName') || '');
+    } catch (error) {
+      quoteStatus.textContent = error.message || 'Une erreur est survenue. Veuillez réessayer.';
+      quoteStatus.dataset.state = 'error';
+    } finally {
+      quoteSubmit.disabled = false;
+      quoteSubmit.textContent = 'Envoyer ma demande de devis ↗';
+    }
+  });
+
   [regionFilter,themeFilter,durationFilter,periodFilter].filter(Boolean).forEach(select=>select.addEventListener('change',()=>{if(select===periodFilter)syncPeriodMenu();render()}));
   fetch('backend/public/api/circuits.php?lang=fr',{headers:{Accept:'application/json'},cache:'no-store'})
     .then(response=>{if(!response.ok)throw new Error('Le catalogue est momentanément indisponible.');return response.json();})
