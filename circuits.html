@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#FBF8F5">
 <title>Nos circuits phares — MIARADI-TRAVEL</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261206-top3-photo-bg">
+<link rel="stylesheet" href="site.css?v=20261206-unified-footer">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="icon" type="image/png" href="assets/miaradi-logo.png">
 <script src="https://unpkg.com/lucide@latest" defer></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script><script src="icons.js" defer></script><script src="floating-contact.js?v=20261203-touch-expand-25s" defer></script><script src="footer-partners.js" defer></script><script src="public-site-settings.js?v=20261201-language-fix" defer></script><script src="circuits-page.js?v=20261203-carousel-timing-fix" defer></script>
@@ -335,43 +335,6 @@ body.page-circuits-phares .featured-circuits-track:focus-visible {
   box-shadow: none !important;
 }
 
-
-/* Circuits phares : trois cartes fixes sur une photographie panoramique de Madagascar. */
-body.page-circuits-phares main#main{
-  background-color:#f8f5f2!important;
-}
-body.page-circuits-phares main#main::before{
-  content:none!important;
-  display:none!important;
-}
-body.page-circuits-phares .catalogue-main{
-  background-color:#f8f5f2!important;
-  background-image:linear-gradient(rgba(250,247,243,.70),rgba(250,247,243,.76)),url("assets/images/circuits/majunga.jpg")!important;
-  background-position:center center!important;
-  background-size:cover!important;
-  background-attachment:fixed!important;
-  background-repeat:no-repeat!important;
-}
-body.page-circuits-phares .featured-circuits-track{
-  display:grid!important;
-  grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  grid-auto-columns:auto!important;
-  grid-auto-flow:row!important;
-  gap:18px!important;
-  overflow:visible!important;
-  padding:2px 2px 12px!important;
-  scroll-snap-type:none!important;
-  scroll-behavior:auto!important;
-}
-body.page-circuits-phares .featured-circuits-controls{display:none!important}
-body.page-circuits-phares .featured-card-count{display:flex;align-items:center;gap:7px;color:#922d20;font-size:12px;font-weight:750;margin:0 0 4px}
-@media(max-width:760px){
-  body.page-circuits-phares .featured-circuits-track{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
-}
-@media(max-width:520px){
-  body.page-circuits-phares .featured-circuits-track{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
-}
-
 </style>
 
 <link rel="stylesheet" href="navbar.css?v=20261203-navbar-click-fix">
@@ -384,7 +347,7 @@ body.page-circuits-phares .featured-card-count{display:flex;align-items:center;g
 <section class="circuits-phares-hero" aria-labelledby="circuits-phares-hero-title"><div class="circuits-phares-hero-shade" aria-hidden="true"></div><div class="container circuits-phares-hero-content"><p class="circuits-phares-hero-kicker">MIARADI-TRAVEL · MADAGASCAR</p><h1 id="circuits-phares-hero-title">Nos circuits <em>phares</em></h1><p>Découvrez nos circuits les plus appréciés : des itinéraires incontournables pour explorer les paysages, les cultures et les trésors de Madagascar.</p></div></section>
 <section class="catalogue-main"><div class="container">
 <div class="catalogue-layout"><div class="catalogue-results"><div class="catalogue-tools"><div class="catalogue-filters"><label><span class="skip-link">Filtrer par zone</span><select id="catalogue-region"><option value="all">Toutes les régions</option></select></label><label><span class="skip-link">Filtrer par thématique</span><select id="catalogue-theme"><option value="all">Toutes les thématiques</option></select></label><label><span class="skip-link">Filtrer par durée</span><select id="catalogue-duration"><option value="all">Toutes les durées</option><option value="short">1 à 5 jours</option><option value="medium">6 à 10 jours</option><option value="long">11 jours et plus</option></select></label></div><p class="catalogue-count" id="catalogue-count" aria-live="polite">Chargement des circuits…</p></div>
-<section class="featured-circuits" aria-labelledby="featured-circuits-title"><div class="featured-circuits-heading"><div><span class="catalogue-kicker">Nos circuits</span><h2 id="featured-circuits-title">Nos circuits phares</h2><p>Les voyages qui suscitent le plus de demandes.</p></div><a href="catalogue.html" class="featured-see-all">Voir tous les circuits <span aria-hidden="true">→</span></a></div><div class="featured-circuits-track" id="featured-circuits-track" tabindex="-1" aria-live="polite"><p class="catalogue-loading">Chargement des circuits phares…</p></div></section>
+<section class="featured-circuits" aria-labelledby="featured-circuits-title"><div class="featured-circuits-heading"><div><span class="catalogue-kicker">Nos circuits</span><h2 id="featured-circuits-title">Nos circuits phares</h2><p>Les voyages qui suscitent le plus de demandes.</p></div><a href="catalogue.html" class="featured-see-all">Voir tous les circuits <span aria-hidden="true">→</span></a></div><div class="featured-circuits-track" id="featured-circuits-track" tabindex="-1" aria-live="polite"><p class="catalogue-loading">Chargement des circuits phares…</p></div><div class="featured-circuits-controls"><button type="button" id="featured-prev" aria-label="Circuits phares précédents">‹</button><div class="featured-circuits-dots" id="featured-dots" aria-hidden="true"></div><button type="button" id="featured-next" aria-label="Circuits phares suivants">›</button></div></section>
 </div></div>
 </div></section>
 </main>
