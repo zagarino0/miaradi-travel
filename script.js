@@ -1436,10 +1436,10 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-team-gallery]").forEach((gallery) => {
     const track = gallery.querySelector("[data-team-gallery-track]");
-    const cards = Array.from(track?.querySelectorAll(".about-team-photo") || []);
+    const cards = Array.from(track?.querySelectorAll(".about-team-card") || []);
     cards.forEach((card) => {
       const image = card.querySelector("img");
-      image?.addEventListener("error", () => { image.style.display = "none"; });
+      image?.addEventListener("error", () => { image.style.visibility = "hidden"; });
     });
     if (!track || cards.length <= 4) return;
     let index = 0;
