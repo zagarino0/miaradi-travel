@@ -501,8 +501,7 @@
     window.scrollTo(0, lightboxScrollY);
   }
 
-  // Apply layout directly when the modal opens. This prevents stale or conflicting
-  // stylesheet rules from shrinking the photo and preserves a true 20px inset.
+  // Ancrer la lightbox à la fenêtre et empêcher le défilement de déplacer le modal.
   function enforceLightboxLayout() {
     if (!lightbox || !lightboxImage) return;
     const set = (element, property, value) => {
@@ -510,12 +509,12 @@
     };
     const figure = lightbox.querySelector(".gallery-lightbox-figure");
     [
-      [lightbox, "position", "fixed"], [lightbox, "left", "50%"], [lightbox, "top", "50%"],
-      [lightbox, "right", "auto"], [lightbox, "bottom", "auto"], [lightbox, "transform", "translate(-50%, -50%)"],
-      [lightbox, "width", "min(88vw, 1600px)"], [lightbox, "height", "min(88vh, 1000px)"],
-      [lightbox, "max-width", "calc(100vw - 24px)"], [lightbox, "max-height", "calc(100dvh - 24px)"],
+      [lightbox, "position", "fixed"], [lightbox, "inset", "0"], [lightbox, "left", "0"], [lightbox, "top", "0"],
+      [lightbox, "right", "0"], [lightbox, "bottom", "0"], [lightbox, "transform", "none"],
+      [lightbox, "width", "100vw"], [lightbox, "height", "100dvh"],
+      [lightbox, "max-width", "none"], [lightbox, "max-height", "none"],
       [lightbox, "margin", "0"], [lightbox, "padding", "0"], [lightbox, "box-sizing", "border-box"],
-      [lightbox, "overflow", "hidden"], [lightbox, "background", "#fff"],
+      [lightbox, "overflow", "hidden"], [lightbox, "overscroll-behavior", "none"], [lightbox, "background", "rgba(15, 14, 13, .96)"],
       [figure, "position", "absolute"], [figure, "inset", "20px"], [figure, "width", "auto"],
       [figure, "height", "auto"], [figure, "max-width", "none"], [figure, "max-height", "none"],
       [figure, "min-width", "0"], [figure, "min-height", "0"], [figure, "margin", "0"],
@@ -525,7 +524,7 @@
       [lightboxImage, "height", "100%"], [lightboxImage, "max-width", "none"],
       [lightboxImage, "max-height", "none"], [lightboxImage, "min-width", "0"],
       [lightboxImage, "min-height", "0"], [lightboxImage, "margin", "0"],
-      [lightboxImage, "padding", "0"], [lightboxImage, "object-fit", "cover"],
+      [lightboxImage, "padding", "0"], [lightboxImage, "object-fit", "contain"],
       [lightboxImage, "object-position", "center center"]
     ].forEach(([element, property, value]) => set(element, property, value));
   }
