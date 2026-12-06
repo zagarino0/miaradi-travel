@@ -652,6 +652,8 @@
       const galleryUrl = 'galerie.html?circuit='+encodeURIComponent(slug || c.id);
       const region = normal(c.region) || 'Madagascar';
       const theme = normal(c.theme) || 'Découverte';
+      const rawPeriod = c.period ?? c.travelPeriod ?? c.bestPeriod ?? c.recommendedPeriod ?? c.season ?? '';
+      const period = (Array.isArray(rawPeriod) ? rawPeriod : [rawPeriod]).map(value => normal(value)).filter(Boolean).join(', ') || 'Période à définir';
       const mapLocations = locationsForCircuit(c);
       const mapLabel = mapLocations.map(location => location.name).join(', ') || region;
       return '<article class="catalogue-card" data-circuit-map-card>'+
@@ -659,7 +661,7 @@
           '<a class="catalogue-card-image" href="'+galleryUrl+'" aria-label="Voir les photos de '+escapeHtml(title)+'">'+(image?'<img src="'+escapeHtml(image)+'" alt="'+escapeHtml(title)+'" loading="lazy" decoding="async" onerror="this.classList.add(\'image-unavailable\')">':'')+'<span class="catalogue-card-region">'+escapeHtml(region)+'</span></a>'+
           '<div class="catalogue-card-mini-map" aria-label="Carte indicative du circuit : '+escapeHtml(mapLabel)+'" data-mini-map data-map-locations="'+escapeHtml(JSON.stringify(mapLocations))+'"></div>'+
         '</div>'+
-        '<div class="catalogue-card-body"><h2>'+escapeHtml(title)+'</h2><p>'+escapeHtml(normal(c.summary) || 'Un itinéraire pour découvrir les paysages, la culture et les rencontres de Madagascar.')+'</p><div class="catalogue-facts"><span>'+icon('pin')+escapeHtml(region)+'</span><span>'+icon('theme')+escapeHtml(theme)+'</span><span>'+icon('calendar')+escapeHtml(durationLabel(c.duration))+'</span></div><div class="catalogue-card-actions"><a href="'+galleryUrl+'">Voir les photos ↗</a><a class="catalogue-detail" href="'+detailUrl+'">Découvrir le circuit '+icon('arrow')+'</a></div></div></article>';
+        '<div class="catalogue-card-body"><h2>'+escapeHtml(title)+'</h2><p>'+escapeHtml(normal(c.summary) || 'Un itinéraire pour découvrir les paysages, la culture et les rencontres de Madagascar.')+'</p><div class="catalogue-facts"><span>'+icon('calendar')+escapeHtml(durationLabel(c.duration))+'</span><span>'+icon('calendar')+escapeHtml(period)+'</span><span>'+icon('pin')+escapeHtml(region)+'</span><span>'+icon('theme')+escapeHtml(theme)+'</span></div><div class="catalogue-card-actions"><a href="'+galleryUrl+'">Voir les photos ↗</a><a class="catalogue-detail" href="'+detailUrl+'">Découvrir le circuit '+icon('arrow')+'</a></div></div></article>';
     }).join('');
     initCardMiniMaps(grid);
 
