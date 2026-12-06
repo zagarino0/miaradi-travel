@@ -84,8 +84,10 @@ body.gallery-page dialog.gallery-masonry-lightbox[open] {
   overscroll-behavior: none !important;
   border: 0 !important;
   border-radius: 0 !important;
-  background: rgba(15, 13, 12, .94) !important;
-  color: #fff !important;
+  background: rgba(255, 255, 255, .80) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  backdrop-filter: blur(18px) !important;
+  color: #222 !important;
 }
 body.gallery-page dialog.gallery-masonry-lightbox[open] figure {
   grid-column: 2 !important;
@@ -102,15 +104,15 @@ body.gallery-page dialog.gallery-masonry-lightbox[open] img {
 }
 body.gallery-page dialog.gallery-masonry-lightbox[open] figcaption,
 body.gallery-page dialog.gallery-masonry-lightbox[open] figcaption span {
-  color: rgba(255,255,255,.9) !important;
+  color: rgba(30,30,30,.9) !important;
 }
 body.gallery-page dialog.gallery-masonry-lightbox[open] .gallery-lightbox-close {
   position: fixed !important;
   top: 16px !important;
   right: 16px !important;
-  color: #fff !important;
-  background: rgba(255,255,255,.12) !important;
-  border-color: rgba(255,255,255,.45) !important;
+  color: #222 !important;
+  background: rgba(255,255,255,.78) !important;
+  border-color: rgba(30,30,30,.24) !important;
 }
 body.gallery-page dialog.gallery-masonry-lightbox[open] .gallery-lightbox-nav {
   position: relative !important;
@@ -119,7 +121,9 @@ body.gallery-page dialog.gallery-masonry-lightbox[open] .gallery-lightbox-nav {
   border-color: rgba(255,255,255,.45) !important;
 }
 body.gallery-page dialog.gallery-masonry-lightbox[open]::backdrop {
-  background: rgba(15,13,12,.94) !important;
+  background: rgba(255,255,255,.80) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  backdrop-filter: blur(18px) !important;
 }
 @media (max-width: 600px) {
   body.gallery-page dialog.gallery-masonry-lightbox[open] {
