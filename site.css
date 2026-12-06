@@ -10072,3 +10072,96 @@ body:has(main#main > section.about-page-hero) .about-story-photo img{display:blo
 .about-team-content .about-team-cta:hover {
   gap: 16px;
 }
+
+
+/* Notre engagement — récits illustrés, photos éditoriales et texte lisible. */
+body:has(main#main > section.about-page-hero) .about-collaboration.about-collaboration {
+  align-items: start;
+}
+body:has(main#main > section.about-page-hero) .about-engagement-stories {
+  display: grid;
+  gap: clamp(24px, 3.2vw, 42px);
+}
+body:has(main#main > section.about-page-hero) .about-engagement-story {
+  display: grid;
+  grid-template-columns: minmax(120px, .72fr) minmax(0, 1.28fr);
+  gap: clamp(16px, 2.2vw, 28px);
+  align-items: center;
+  min-width: 0;
+}
+body:has(main#main > section.about-page-hero) .about-engagement-story-reverse {
+  grid-template-columns: minmax(0, 1.28fr) minmax(120px, .72fr);
+}
+body:has(main#main > section.about-page-hero) .about-engagement-story-reverse .about-engagement-image {
+  order: 2;
+}
+body:has(main#main > section.about-page-hero) .about-engagement-image {
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #e9dfd5;
+}
+body:has(main#main > section.about-page-hero) .about-engagement-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+body:has(main#main > section.about-page-hero) .about-engagement-story:hover .about-engagement-image img {
+  transform: scale(1.035);
+}
+body:has(main#main > section.about-page-hero) .about-engagement-index {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--red);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+body:has(main#main > section.about-page-hero) .about-engagement-text p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: clamp(.88rem, .98vw, .98rem);
+  line-height: 1.8;
+}
+body:has(main#main > section.about-page-hero) .about-engagement-text p.about-strong {
+  color: var(--ink);
+  font-size: clamp(.98rem, 1.1vw, 1.08rem);
+  line-height: 1.7;
+}
+body:has(main#main > section.about-page-hero) .about-engagement-text p:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 760px) {
+  body:has(main#main > section.about-page-hero) .about-engagement-stories {
+    gap: 28px;
+  }
+  body:has(main#main > section.about-page-hero) .about-engagement-story,
+  body:has(main#main > section.about-page-hero) .about-engagement-story-reverse {
+    grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+    gap: 15px;
+  }
+  body:has(main#main > section.about-page-hero) .about-engagement-story-reverse .about-engagement-image {
+    order: 0;
+  }
+  body:has(main#main > section.about-page-hero) .about-engagement-image {
+    aspect-ratio: 3 / 4;
+  }
+  body:has(main#main > section.about-page-hero) .about-engagement-index {
+    font-size: 8px;
+    letter-spacing: .08em;
+  }
+}
+@media (max-width: 480px) {
+  body:has(main#main > section.about-page-hero) .about-engagement-story,
+  body:has(main#main > section.about-page-hero) .about-engagement-story-reverse {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  body:has(main#main > section.about-page-hero) .about-engagement-image {
+    aspect-ratio: 16 / 9;
+  }
+}
