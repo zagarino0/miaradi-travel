@@ -641,6 +641,6 @@ body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open]
 /* Fond de la modale : blanc translucide à 10 % d'opacité. */
 body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open] {
   background: rgba(255, 255, 255, 0.10) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(5px) !important;
+  backdrop-filter: blur(5px) !important;
 }
