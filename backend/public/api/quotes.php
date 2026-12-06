@@ -17,8 +17,12 @@ $date = $input['departureDate'] ?? null;
 $returnDate = $input['returnDate'] ?? null;
 $count = $input['travelerCount'] ?? null;
 $circuitId = $input['circuitId'] ?? null;
+$phone = api_clean_text($input['phone'] ?? null, 40, true);
 $consent = $input['privacyConsent'] ?? false;
 
+if ($phone === '' || preg_match('/^[+0-9().\\s-]{7,40}$/', $phone) !== 1 || preg_match('/[0-9]{7,}/', $phone) !== 1) {
+    api_json(['error' => ['code' => 'invalid_phone', 'message' => 'Please provide a valid phone or WhatsApp number.']], 422);
+}
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     api_json(['error' => ['code' => 'invalid_email', 'message' => 'Please provide a valid email address.']], 422);
 }
@@ -65,13 +69,14 @@ try {
 
     $statement = $pdo->prepare(
         'INSERT INTO miaradi_quote_requests
-            (full_name, email, desired_departure_date, desired_return_date, traveler_count, circuit_id, message, preferred_language, status, privacy_consent_at)
+            (full_name, email, phone, desired_departure_date, desired_return_date, traveler_count, circuit_id, message, preferred_language, status, privacy_consent_at)
          VALUES
-            (:full_name, :email, :departure_date, :return_date, :traveler_count, :circuit_id, :message, :language, :status, UTC_TIMESTAMP())'
+            (:full_name, :email, :phone, :departure_date, :return_date, :traveler_count, :circuit_id, :message, :language, :status, UTC_TIMESTAMP())'
     );
     $statement->execute([
         'full_name' => $name,
         'email' => $email,
+        'phone' => $phone,
         'departure_date' => $date,
         'return_date' => $returnDate,
         'traveler_count' => $count,
@@ -95,7 +100,7 @@ try {
     $mailFrom = app_env('MAIL_FROM');
     if ($mailTo && filter_var($mailTo, FILTER_VALIDATE_EMAIL) && $mailFrom && filter_var($mailFrom, FILTER_VALIDATE_EMAIL)) {
         $subject = ($language === 'en' ? 'New MIARADI travel quote request #' : 'Nouvelle demande de devis MIARADI n°') . $quoteId;
-        $body = "Request #{$quoteId}\nName: {$name}\nEmail: {$email}\nDeparture: " . ($date ?? 'not specified') .
+        $body = "Request #{$quoteId}\nName: {$name}\nEmail: {$email}\nPhone / WhatsApp: {$phone}\nDeparture: " . ($date ?? 'not specified') .
             "\nReturn: " . ($returnDate ?? 'not specified') .
             "\nTravellers: " . ($count === null ? 'not specified' : (string) $count) . "\nCircuit ID: " .
             ($circuitId === null ? 'tailor-made' : (string) $circuitId) . "\n\nMessage:\n{$message}";
