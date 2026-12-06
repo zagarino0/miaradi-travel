@@ -355,6 +355,38 @@ body.page-circuits-phares .featured-card{scroll-snap-align:unset!important}
 @media(max-width:600px){
   body.page-circuits-phares .featured-circuits-track{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
 }
+
+/* Modal de demande de devis avec circuit présélectionné */
+.quote-modal[hidden]{display:none!important}
+.quote-modal{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:rgba(18,27,42,.68);backdrop-filter:blur(5px);overflow-y:auto}
+.quote-modal-dialog{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);width:min(100%,980px);max-height:min(92vh,850px);overflow:auto;border-radius:22px;background:#fff;box-shadow:0 24px 90px #10182755}
+.quote-modal-form-panel{padding:clamp(22px,4vw,42px)}
+.quote-modal-close{position:absolute;right:14px;top:14px;z-index:2;width:40px;height:40px;border:1px solid #eaded7;border-radius:50%;background:#fff;color:#922d20;font-size:24px;cursor:pointer}
+.quote-modal-eyebrow{margin:0 0 8px;color:#922d20;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.quote-modal-title{margin:0 45px 8px 0;color:#172238;font-size:clamp(25px,3vw,34px);line-height:1.12;letter-spacing:-.04em}
+.quote-modal-intro{margin:0 0 22px;color:#647087;font-size:13px;line-height:1.6}
+.quote-modal-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.quote-modal-field{display:grid;gap:6px;min-width:0}
+.quote-modal-field.full{grid-column:1/-1}
+.quote-modal-field label{color:#344054;font-size:12px;font-weight:700}
+.quote-modal-field input,.quote-modal-field textarea,.quote-modal-field select{box-sizing:border-box;width:100%;min-height:44px;border:1px solid #ddd6d1;border-radius:9px;padding:10px 12px;background:#fff;color:#172238;font:inherit;font-size:13px}
+.quote-modal-field textarea{min-height:90px;resize:vertical}
+.quote-modal-field input:focus,.quote-modal-field textarea:focus,.quote-modal-field select:focus{outline:3px solid #922d2020;border-color:#922d20}
+.quote-modal-consent{grid-column:1/-1;display:flex;align-items:flex-start;gap:9px;color:#647087;font-size:11px;line-height:1.55}
+.quote-modal-consent input{margin-top:3px;flex:0 0 auto}
+.quote-modal-submit{grid-column:1/-1;display:flex;flex-direction:column;gap:10px}
+.quote-modal-submit button{width:100%;min-height:48px;border:0;border-radius:999px;background:#922d20;color:#fff;font-weight:800;cursor:pointer}
+.quote-modal-submit button:disabled{opacity:.65;cursor:wait}
+.quote-modal-status{margin:0;color:#647087;font-size:12px;line-height:1.5}
+.quote-modal-status[data-state="success"]{color:#246b46}.quote-modal-status[data-state="error"]{color:#a32e24}
+.quote-modal-editorial{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:440px;padding:32px;color:#fff;background:#172238}
+.quote-modal-editorial:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,25,43,.88),rgba(15,25,43,.06) 80%),url("assets/images/circuits/majunga.jpg") center/cover no-repeat}
+.quote-modal-editorial>*{position:relative}
+.quote-modal-editorial .quote-modal-eyebrow{color:#f4c3b7}
+.quote-modal-editorial h3{margin:0 0 12px;font-family:var(--serif);font-size:clamp(26px,3vw,38px);line-height:1.1;font-weight:400}
+.quote-modal-editorial p:last-child{margin:0;color:#ffffffdc;font-size:13px;line-height:1.7}
+body.quote-modal-open{overflow:hidden}
+@media(max-width:700px){.quote-modal{padding:10px;align-items:start}.quote-modal-dialog{grid-template-columns:1fr;max-height:calc(100dvh - 20px);border-radius:16px}.quote-modal-editorial{min-height:190px;grid-row:1;padding:22px}.quote-modal-form-panel{padding:24px 18px}.quote-modal-close{position:fixed;right:20px;top:20px}.quote-modal-fields{grid-template-columns:1fr}.quote-modal-field.full,.quote-modal-consent,.quote-modal-submit{grid-column:1}}
 </style>
 
 <link rel="stylesheet" href="navbar.css?v=20261203-navbar-click-fix">
@@ -399,4 +431,32 @@ body.page-circuits-phares .featured-card{scroll-snap-align:unset!important}
     </div>
   </footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+
+  <div class="quote-modal" id="circuit-quote-modal" hidden aria-hidden="true">
+    <div class="quote-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="circuit-quote-title">
+      <button class="quote-modal-close" type="button" data-quote-close aria-label="Fermer la demande de devis">×</button>
+      <div class="quote-modal-form-panel">
+        <p class="quote-modal-eyebrow">Préparons votre séjour</p>
+        <h2 class="quote-modal-title" id="circuit-quote-title">Demander un devis</h2>
+        <p class="quote-modal-intro">Le circuit choisi est déjà renseigné. Complétez les informations pour nous permettre de préparer votre voyage.</p>
+        <form id="circuit-quote-form">
+          <input type="hidden" name="circuitId" id="quote-circuit-id">
+          <div class="quote-modal-fields">
+            <div class="quote-modal-field full"><label for="quote-circuit-name">Circuit choisi</label><input id="quote-circuit-name" name="circuitName" readonly required></div>
+            <div class="quote-modal-field"><label for="quote-full-name">Nom complet *</label><input id="quote-full-name" name="fullName" autocomplete="name" maxlength="180" required placeholder="Votre nom"></div>
+            <div class="quote-modal-field"><label for="quote-email">Adresse e-mail *</label><input id="quote-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="vous@exemple.com"></div>
+            <div class="quote-modal-field full"><label for="quote-phone">Téléphone ou WhatsApp *</label><input id="quote-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required pattern="[+0-9(). -]{7,40}" placeholder="+261 …"></div>
+            <div class="quote-modal-field"><label for="quote-departure">Date de départ</label><input id="quote-departure" name="departureDate" type="date"></div>
+            <div class="quote-modal-field"><label for="quote-return">Date de retour</label><input id="quote-return" name="returnDate" type="date"></div>
+            <div class="quote-modal-field full"><label for="quote-travelers">Nombre de voyageurs</label><select id="quote-travelers" name="travelerCount"><option value="">À définir</option><option value="1">1 voyageur</option><option value="2">2 voyageurs</option><option value="3">3 voyageurs</option><option value="4">4 voyageurs</option><option value="5">5 voyageurs</option><option value="6">6 voyageurs</option><option value="7">7 voyageurs</option><option value="8">8 voyageurs</option><option value="9">9 voyageurs</option><option value="10">10 voyageurs</option><option value="11">11 voyageurs ou plus</option></select></div>
+            <div class="quote-modal-field full"><label for="quote-wishes">Souhaits particuliers</label><textarea id="quote-wishes" name="message" maxlength="5000" placeholder="Vos envies, les étapes souhaitées, votre budget indicatif…"></textarea></div>
+            <label class="quote-modal-consent"><input type="checkbox" name="privacyConsent" required><span>J’accepte que mes informations soient utilisées pour traiter ma demande, conformément à la <a href="backend/public/politique-confidentialite.php" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>.</span></label>
+            <div class="quote-modal-submit"><button type="submit">Envoyer ma demande de devis ↗</button><p class="quote-modal-status" id="quote-modal-status" role="status" aria-live="polite"></p></div>
+          </div>
+        </form>
+      </div>
+      <aside class="quote-modal-editorial"><p class="quote-modal-eyebrow">MIARADI-TRAVEL · MADAGASCAR</p><h3>Un voyage qui vous ressemble.</h3><p>Partagez-nous votre projet. Notre équipe vous accompagnera dans la préparation de votre séjour à Madagascar.</p></aside>
+    </div>
+  </div>
+
 </body></html>
