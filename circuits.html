@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#FBF8F5">
 <title>Nos circuits phares — MIARADI-TRAVEL</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261206-reference-layout">
+<link rel="stylesheet" href="site.css?v=20261206-top3-photo-bg">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="icon" type="image/png" href="assets/miaradi-logo.png">
 <script src="https://unpkg.com/lucide@latest" defer></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script><script src="icons.js" defer></script><script src="floating-contact.js?v=20261203-touch-expand-25s" defer></script><script src="footer-partners.js" defer></script><script src="public-site-settings.js?v=20261201-language-fix" defer></script><script src="circuits-page.js?v=20261203-carousel-timing-fix" defer></script>
@@ -336,28 +336,27 @@ body.page-circuits-phares .featured-circuits-track:focus-visible {
 }
 
 
-/* Circuits phares : retour au rendu large de référence, trois cartes fixes et fond panoramique. */
-body.page-circuits-phares main#main{background:#f8f5f2!important}
-body.page-circuits-phares main#main::before{content:none!important;display:none!important}
-body.page-circuits-phares .circuits-phares-hero{display:none!important}
-body.page-circuits-phares .catalogue-main{
-  padding:30px 0 80px!important;
-  background:linear-gradient(rgba(250,247,243,.46),rgba(250,247,243,.54)),url("assets/images/circuits/majunga.jpg") center center/cover fixed no-repeat!important;
+/* Circuits phares : trois cartes fixes sur une photographie panoramique de Madagascar. */
+body.page-circuits-phares main#main{
+  background-color:#f8f5f2!important;
 }
-body.page-circuits-phares .catalogue-main>.container{width:min(100% - 48px,1460px)!important;max-width:1460px!important;margin-inline:auto!important}
-body.page-circuits-phares .catalogue-layout{display:block!important;width:100%!important}
-body.page-circuits-phares .catalogue-results{width:100%!important;max-width:none!important}
-body.page-circuits-phares .catalogue-tools{display:none!important}
-body.page-circuits-phares .featured-circuits{width:100%!important;margin:0!important;padding:8px 0 20px!important;border:0!important}
-body.page-circuits-phares .featured-circuits-heading{margin-bottom:20px!important}
-body.page-circuits-phares .featured-circuits-heading h2{font-size:clamp(30px,3vw,42px)!important}
+body.page-circuits-phares main#main::before{
+  content:none!important;
+  display:none!important;
+}
+body.page-circuits-phares .catalogue-main{
+  background-color:#f8f5f2!important;
+  background-image:linear-gradient(rgba(250,247,243,.70),rgba(250,247,243,.76)),url("assets/images/circuits/majunga.jpg")!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-attachment:fixed!important;
+  background-repeat:no-repeat!important;
+}
 body.page-circuits-phares .featured-circuits-track{
   display:grid!important;
-  width:100%!important;
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
   grid-auto-columns:auto!important;
   grid-auto-flow:row!important;
-  align-items:stretch!important;
   gap:18px!important;
   overflow:visible!important;
   padding:2px 2px 12px!important;
@@ -365,19 +364,12 @@ body.page-circuits-phares .featured-circuits-track{
   scroll-behavior:auto!important;
 }
 body.page-circuits-phares .featured-circuits-controls{display:none!important}
-body.page-circuits-phares .featured-card{height:100%!important;min-width:0!important}
-body.page-circuits-phares .featured-card-image{aspect-ratio:1.45/1!important;flex:none!important}
-body.page-circuits-phares .featured-card-body{flex:1 1 auto!important;min-height:0!important}
-body.page-circuits-phares .featured-card-mini-map{display:none!important}
 body.page-circuits-phares .featured-card-count{display:flex;align-items:center;gap:7px;color:#922d20;font-size:12px;font-weight:750;margin:0 0 4px}
 @media(max-width:760px){
- body.page-circuits-phares .catalogue-main{background-attachment:scroll!important}
- body.page-circuits-phares .catalogue-main>.container{width:min(100% - 28px,1460px)!important}
- body.page-circuits-phares .featured-circuits-track{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+  body.page-circuits-phares .featured-circuits-track{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
 }
 @media(max-width:520px){
- body.page-circuits-phares .featured-circuits-track{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
- body.page-circuits-phares .featured-circuits-heading{align-items:flex-start!important;flex-direction:column!important}
+  body.page-circuits-phares .featured-circuits-track{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
 }
 
 </style>
