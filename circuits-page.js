@@ -497,6 +497,8 @@
       const mapLocations = locationsForCircuit(c);
       const mapLabel = mapLocations.map(location => location.name).join(', ') || region;
       const duration = durationLabel(c.duration);
+      const rawTravelPeriod = c.period ?? c.travelPeriod ?? c.bestPeriod ?? c.recommendedPeriod ?? c.season ?? '';
+      const travelPeriod = (Array.isArray(rawTravelPeriod) ? rawTravelPeriod : [rawTravelPeriod]).map(value => String(value || '').trim()).filter(Boolean).join(', ') || 'Période à définir';
       const quoteLabel = 'Demander un devis';
       return '<article class="featured-card circuit-card" data-circuit-map-card>'+
         '<a class="circuit-image-link featured-card-image" href="'+galleryUrl+'" aria-label="Voir la galerie : '+featuredEscape(title)+'">'+
@@ -506,7 +508,7 @@
         '<div class="featured-card-body circuit-overlay">'+
           '<span class="circuit-status">'+icon('clock')+'Sur demande</span>'+
           '<h3>'+featuredEscape(title)+'</h3>'+
-          '<div class="featured-card-meta circuit-meta"><span>'+icon('calendar')+featuredEscape(duration)+'</span><span>'+icon('pin')+featuredEscape(region)+'</span><span>'+icon('theme')+featuredEscape(theme)+'</span></div>'+
+          '<div class="featured-card-meta circuit-meta"><span>'+icon('calendar')+featuredEscape(duration)+'</span><span>'+icon('pin')+featuredEscape(region)+'</span><span>'+icon('calendar')+featuredEscape(travelPeriod)+'</span><span>'+icon('theme')+featuredEscape(theme)+'</span></div>'+
           '<div class="circuit-card-actions">'+
             '<a class="circuit-link circuit-discover-link" href="'+detailUrl+'">Découvrir le circuit <span class="discover-arrow">'+icon('arrow')+'</span></a>'+
             '<a class="button button-quote circuit-link" href="#contact" data-circuit="'+featuredEscape(c.id)+'"><span class="quote-plane">➤</span>'+quoteLabel+'</a>'+
