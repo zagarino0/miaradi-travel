@@ -80,6 +80,7 @@ CREATE TABLE IF NOT EXISTS miaradi_quote_requests (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     full_name VARCHAR(180) COLLATE utf8mb4_unicode_ci NOT NULL,
     email VARCHAR(254) COLLATE utf8mb4_unicode_ci NOT NULL,
+    phone VARCHAR(40) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
     desired_departure_date DATE DEFAULT NULL,
     desired_return_date DATE DEFAULT NULL,
     traveler_count SMALLINT UNSIGNED DEFAULT NULL,
