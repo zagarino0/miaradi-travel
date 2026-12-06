@@ -1430,3 +1430,43 @@ document.addEventListener("DOMContentLoaded", () => {
     start();
   });
 });
+
+
+/* Galerie équipe : avance d’une carte toutes les 4 secondes si plus de 4 membres. */
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("[data-team-gallery]").forEach((gallery) => {
+    const track = gallery.querySelector("[data-team-gallery-track]");
+    const cards = Array.from(track?.querySelectorAll(".about-team-photo") || []);
+    if (!track || cards.length <= 4) return;
+    let index = 0;
+    let mode = 0;
+    let timer;
+    const visibleCount = () => window.matchMedia("(max-width: 560px)").matches ? 1
+      : window.matchMedia("(max-width: 900px)").matches ? 2 : 4;
+    const render = () => {
+      const first = cards[index];
+      track.style.transform = "translateX(-" + first.offsetLeft + "px)";
+      gallery.dataset.mode = mode % 2 ? "editorial" : "uniform";
+    };
+    const stop = () => { if (timer) window.clearInterval(timer); timer = null; };
+    const start = () => {
+      stop();
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        timer = window.setInterval(() => {
+          if (document.hidden) return;
+          index = (index + 1) % (cards.length - visibleCount() + 1);
+          mode += 1;
+          render();
+        }, 4000);
+      }
+    };
+    gallery.addEventListener("mouseenter", stop);
+    gallery.addEventListener("mouseleave", start);
+    gallery.addEventListener("focusin", stop);
+    gallery.addEventListener("focusout", start);
+    window.addEventListener("resize", render);
+    document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+    render();
+    start();
+  });
+});
