@@ -508,7 +508,7 @@
         '<div class="featured-card-body circuit-overlay">'+
           '<span class="circuit-status">'+icon('clock')+'Sur demande</span>'+
           '<h3>'+featuredEscape(title)+'</h3>'+
-          '<div class="featured-card-meta circuit-meta"><span>'+icon('calendar')+featuredEscape(duration)+'</span><span>'+icon('pin')+featuredEscape(region)+'</span><span>'+icon('calendar')+featuredEscape(travelPeriod)+'</span><span>'+icon('theme')+featuredEscape(theme)+'</span></div>'+
+          '<div class="featured-card-meta circuit-meta"><span>'+icon('calendar')+featuredEscape(duration)+'</span><span>'+icon('calendar')+featuredEscape(travelPeriod)+'</span><span>'+icon('pin')+featuredEscape(region)+'</span><span>'+icon('theme')+featuredEscape(theme)+'</span></div>'+
           '<div class="circuit-card-actions">'+
             '<a class="circuit-link circuit-discover-link" href="'+detailUrl+'">Découvrir le circuit <span class="discover-arrow">'+icon('arrow')+'</span></a>'+
             '<a class="button button-quote circuit-link" href="#contact" data-circuit="'+featuredEscape(c.id)+'"><span class="quote-plane">➤</span>'+quoteLabel+'</a>'+
