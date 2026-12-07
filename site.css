@@ -10165,3 +10165,24 @@ body:has(main#main > section.about-page-hero) .about-story-photo img{display:blo
   .about-engagement-icon { margin-bottom: 20px; }
   .about-engagement-step::before { margin-bottom: 20px; }
 }
+
+
+/* Restaurer les icônes rondes de la section « Notre engagement ». */
+.about-engagement-reference .about-engagement-icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin: 0 0 24px;
+  border: 1px solid rgba(34, 29, 25, .18);
+  border-radius: 50%;
+  color: #171f34;
+  background: rgba(255, 255, 255, .45);
+}
+.about-engagement-reference .about-engagement-icon svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+  stroke-width: 1.6;
+}
