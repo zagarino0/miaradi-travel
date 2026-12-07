@@ -7,7 +7,7 @@
   <meta name="description" content="Découvrez l’histoire de MIARADI, notre philosophie du voyage partagé et notre réseau local à Madagascar." data-about-meta="metaDescription">
   <meta name="theme-color" content="#FBF8F5">
   <title data-about-meta="metaTitle">À propos de MIARADI — Voyageons ensemble</title>
-  <link rel="stylesheet" href="site.css?v=20261207-engagement-compact-v5">
+  <link rel="stylesheet" href="site.css?v=20261206-remove-local-network-proof-v1">
   <script src="https://unpkg.com/lucide@latest" defer></script><script src="icons.js" defer></script>
   <script src="script.js?v=20261206-team-cards-v2" defer></script>
   <script src="circuit-pages.js" defer></script>
@@ -178,7 +178,7 @@
     </div>
   </footer>
 <script>
-(async()=>{try{const response=await fetch('backend/public/api/about-settings.php',{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)return;const payload=await response.json();const data=payload.data||{};document.querySelectorAll('[data-about-key]').forEach(node=>{const key=node.dataset.aboutKey;if(typeof data[key]==='string')node.textContent=data[key];});document.querySelectorAll('[data-about-image]').forEach(img=>{const key=img.dataset.aboutImage;const altKey=img.dataset.aboutAlt;if(typeof data[key]==='string'&&data[key]){try{const mediaUrl=new URL(data[key],document.baseURI);mediaUrl.pathname=mediaUrl.pathname.replace(/^\/miaradi-test\//,'/');img.src=mediaUrl.href;}catch(_){img.src=data[key];}}if(typeof data[altKey]==='string')img.alt=data[altKey];});document.querySelectorAll('[data-about-href]').forEach(node=>{const key=node.dataset.aboutHref;if(typeof data[key]==='string'&&data[key])node.href=data[key];});document.querySelectorAll('[data-about-meta]').forEach(node=>{const key=node.dataset.aboutMeta;if(typeof data[key]==='string'){if(node.tagName==='META')node.content=data[key];else node.textContent=data[key];}});}catch(error){console.warn('Le contenu À propos n’a pas pu être actualisé.',error);}})();
+(async()=>{try{const response=await fetch('backend/public/api/about-settings.php',{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)return;const payload=await response.json();const data=payload.data||{};document.querySelectorAll('[data-about-key]').forEach(node=>{const key=node.dataset.aboutKey;if(typeof data[key]==='string')node.textContent=data[key];});document.querySelectorAll('[data-about-image]').forEach(img=>{const key=img.dataset.aboutImage;const altKey=img.dataset.aboutAlt;if(typeof data[key]==='string'&&data[key]){try{const mediaUrl=new URL(data[key],document.baseURI);mediaUrl.pathname=mediaUrl.pathname.replace(/^\\/miaradi-test\\//,'/');img.src=mediaUrl.href;}catch(_){img.src=data[key];}}if(typeof data[altKey]==='string')img.alt=data[altKey];});document.querySelectorAll('[data-about-href]').forEach(node=>{const key=node.dataset.aboutHref;if(typeof data[key]==='string'&&data[key])node.href=data[key];});document.querySelectorAll('[data-about-meta]').forEach(node=>{const key=node.dataset.aboutMeta;if(typeof data[key]==='string'){if(node.tagName==='META')node.content=data[key];else node.textContent=data[key];}});}catch(error){console.warn('Le contenu À propos n’a pas pu être actualisé.',error);}})();
 </script>
 <script>const footerYear = document.getElementById("year"); if (footerYear) footerYear.textContent = new Date().getFullYear();</script>
 </body></html>
