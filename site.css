@@ -10433,3 +10433,62 @@ body:has(main#main > section.about-page-hero) .about-team-gallery-track {
     font-size: 8px;
   }
 }
+
+
+/* Aligner uniformément les quatre cartes de l'équipe, notamment sur mobile. */
+body:has(main#main > section.about-page-hero) .about-team-gallery-track {
+  align-items: stretch;
+}
+body:has(main#main > section.about-page-hero) .about-team-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: 100%;
+  min-width: 0;
+  text-align: center;
+  box-sizing: border-box;
+}
+body:has(main#main > section.about-page-hero) .about-team-card .about-team-portrait {
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+}
+body:has(main#main > section.about-page-hero) .about-team-card .about-team-role {
+  min-height: 2.5em;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: center;
+  margin: 8px 0 4px;
+}
+body:has(main#main > section.about-page-hero) .about-team-card h4 {
+  min-height: 2.4em;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: center;
+  margin: 0 0 6px;
+  width: 100%;
+}
+body:has(main#main > section.about-page-hero) .about-team-card .about-team-bio {
+  text-align: center;
+  width: 100%;
+  margin-top: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+@media (max-width: 600px) {
+  body:has(main#main > section.about-page-hero) .about-team-card .about-team-role {
+    min-height: 3.75em;
+    margin-top: 6px;
+  }
+  body:has(main#main > section.about-page-hero) .about-team-card h4 {
+    min-height: 3.6em;
+    margin-bottom: 5px;
+  }
+  body:has(main#main > section.about-page-hero) .about-team-card .about-team-bio {
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+  }
+}
