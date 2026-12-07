@@ -10300,3 +10300,36 @@ body:has(main#main > section.about-page-hero) .tourism-vision-heading > p:last-c
     white-space: normal;
   }
 }
+
+
+/* Image de l'allée des baobabs : largeur fluide et responsive sur tous les écrans. */
+body:has(main#main > section.about-page-hero) .tourism-vision-inner {
+  display: block !important;
+  width: min(100% - 40px, 1320px) !important;
+  max-width: 1320px !important;
+  margin-inline: auto !important;
+}
+body:has(main#main > section.about-page-hero) .tourism-vision-image {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+body:has(main#main > section.about-page-hero) .tourism-vision-image img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+@media (max-width: 640px) {
+  body:has(main#main > section.about-page-hero) .tourism-vision-inner {
+    width: calc(100% - 28px) !important;
+  }
+  body:has(main#main > section.about-page-hero) .tourism-vision-image img {
+    aspect-ratio: 4 / 3 !important;
+  }
+}
