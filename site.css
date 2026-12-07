@@ -10375,3 +10375,61 @@ body:has(main#main > section.about-page-hero) .about-team-gallery-track {
     will-change: auto;
   }
 }
+
+
+/* Mobile : conserver les quatre cartes visibles et rendre leurs textes proportionnés. */
+@media (max-width: 600px) {
+  body:has(main#main > section.about-page-hero) .about-team-gallery-wrap {
+    padding-inline: 12px;
+  }
+  body:has(main#main > section.about-page-hero) .about-team-gallery-track {
+    grid-auto-columns: calc((100% - 24px) / 4) !important;
+    gap: 8px;
+  }
+  body:has(main#main > section.about-page-hero) .about-team-card {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  body:has(main#main > section.about-page-hero) .about-team-card .about-team-portrait {
+    margin-bottom: 8px;
+  }
+  body:has(main#main > section.about-page-hero) .about-team-card .about-team-role {
+    margin: 0 0 5px;
+    font-size: clamp(7px, 2.1vw, 9px);
+    line-height: 1.25;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+  body:has(main#main > section.about-page-hero) .about-team-card h4 {
+    margin: 0 0 5px;
+    font-size: clamp(8px, 2.5vw, 10px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  body:has(main#main > section.about-page-hero) .about-team-card .about-team-bio {
+    margin: 0;
+    font-size: clamp(7px, 2vw, 9px);
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+    overflow: hidden;
+  }
+}
+@media (max-width: 380px) {
+  body:has(main#main > section.about-page-hero) .about-team-gallery-wrap {
+    padding-inline: 8px;
+  }
+  body:has(main#main > section.about-page-hero) .about-team-gallery-track {
+    grid-auto-columns: calc((100% - 18px) / 4) !important;
+    gap: 6px;
+  }
+  body:has(main#main > section.about-page-hero) .about-team-card .about-team-role,
+  body:has(main#main > section.about-page-hero) .about-team-card .about-team-bio {
+    font-size: 7px;
+  }
+  body:has(main#main > section.about-page-hero) .about-team-card h4 {
+    font-size: 8px;
+  }
+}
