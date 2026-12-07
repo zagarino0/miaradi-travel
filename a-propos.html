@@ -160,14 +160,15 @@
 </script>
 
 <script>
+<script>
 (() => {
   const gallery = document.querySelector('[data-team-gallery]');
   const track = gallery && gallery.querySelector('[data-team-gallery-track]');
   if (!gallery || !track || track.dataset.sliderInitialized === 'true') return;
   track.dataset.sliderInitialized = 'true';
 
-  const originalCards = Array.from(track.querySelectorAll('.about-team-card'));
-  if (originalCards.length < 4) return;
+  const cards = Array.from(track.querySelectorAll('.about-team-card'));
+  if (cards.length < 4) return;
 
   gallery.classList.add('is-sliding');
   let index = 0;
@@ -175,18 +176,19 @@
   let resizeTimer = null;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Clone the first card so the leftward carousel can loop without a visible jump.
-  const firstClone = originalCards[0].cloneNode(true);
-  firstClone.setAttribute('aria-hidden', 'true');
-  firstClone.querySelectorAll('a, button, input, select, textarea, [tabindex]').forEach(el => el.setAttribute('tabindex', '-1'));
-  track.appendChild(firstClone);
+  // Duplicate four cards so the loop can restart with the same visible composition.
+  cards.slice(0, 4).forEach(card => {
+    const clone = card.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.querySelectorAll('a, button, input, select, textarea, [tabindex]').forEach(el => el.setAttribute('tabindex', '-1'));
+    track.appendChild(clone);
+  });
 
   const stepSize = () => {
     const card = track.querySelector('.about-team-card');
     if (!card) return 0;
-    const trackStyle = getComputedStyle(track);
-    const gap = parseFloat(trackStyle.columnGap || trackStyle.gap) || 0;
-    return card.getBoundingClientRect().width + gap;
+    const style = getComputedStyle(track);
+    return card.getBoundingClientRect().width + (parseFloat(style.columnGap || style.gap) || 0);
   };
 
   const move = () => {
@@ -194,7 +196,7 @@
     index += 1;
     track.style.transition = 'transform .7s cubic-bezier(.22,.7,.2,1)';
     track.style.transform = 'translate3d(' + (-stepSize() * index) + 'px,0,0)';
-    if (index === originalCards.length) {
+    if (index === cards.length) {
       window.setTimeout(() => {
         track.style.transition = 'none';
         track.style.transform = 'translate3d(0,0,0)';
@@ -205,7 +207,7 @@
 
   const start = () => {
     if (timer) window.clearInterval(timer);
-    if (!reducedMotion.matches && originalCards.length >= 4) timer = window.setInterval(move, 3600);
+    if (!reducedMotion.matches) timer = window.setInterval(move, 3600);
   };
   const stop = () => {
     if (timer) window.clearInterval(timer);
@@ -216,7 +218,7 @@
   gallery.addEventListener('mouseleave', start);
   gallery.addEventListener('focusin', stop);
   gallery.addEventListener('focusout', start);
-  reducedMotion.addEventListener?.('change', start);
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', start);
   window.addEventListener('resize', () => {
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
