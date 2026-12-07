@@ -10325,3 +10325,29 @@ body:has(main#main > section.about-page-hero) .about-story-photo img{display:blo
   .about-engagement-reference .about-engagement-icon { margin-bottom: 20px; }
   .about-engagement-reference .about-engagement-step::before { margin-bottom: 20px; }
 }
+
+
+/* Override prioritaire du layout historique .container.about-collaboration :
+   l'introduction doit être au-dessus des trois engagements. */
+.container.about-collaboration.about-engagement-reference {
+  display: block !important;
+  grid-template-columns: none !important;
+  align-items: initial !important;
+  column-gap: normal !important;
+}
+.container.about-collaboration.about-engagement-reference > .about-engagement-intro {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto clamp(42px, 5vw, 66px);
+  text-align: center;
+}
+.container.about-collaboration.about-engagement-reference > .about-engagement-steps {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 760px) {
+  .container.about-collaboration.about-engagement-reference > .about-engagement-steps {
+    grid-template-columns: 1fr;
+  }
+}
