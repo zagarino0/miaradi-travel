@@ -10365,15 +10365,9 @@ body:has(main#main > section.about-page-hero) .about-team-portrait img {
   object-fit: cover;
   object-position: center;
 }
-@media (max-width: 900px) {
-  body:has(main#main > section.about-page-hero) .about-team-gallery-track {
-    grid-auto-columns: calc((100% - 14px) / 2);
-  }
-}
-@media (max-width: 560px) {
-  body:has(main#main > section.about-page-hero) .about-team-gallery-track {
-    grid-auto-columns: 78%;
-  }
+/* Garder exactement quatre cartes visibles sur ordinateur, tablette et mobile. */
+body:has(main#main > section.about-page-hero) .about-team-gallery-track {
+  grid-auto-columns: calc((100% - 42px) / 4) !important;
 }
 @media (prefers-reduced-motion: reduce) {
   body:has(main#main > section.about-page-hero) .about-team-gallery-track {
