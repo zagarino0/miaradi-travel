@@ -10241,10 +10241,10 @@ body:has(main#main > section.about-page-hero) .about-story-photo img{display:blo
   height: 22px;
   stroke-width: 1.6;
 }
-@media (max-width: 1000px) {
+@media (max-width: 760px) {
   .about-engagement-reference {
     grid-template-columns: 1fr;
-    gap: 42px;
+    gap: 36px;
   }
   .about-engagement-reference .about-engagement-intro {
     max-width: 760px;
