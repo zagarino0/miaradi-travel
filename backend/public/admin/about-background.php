@@ -20,7 +20,7 @@ require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
     <p class="muted">Modifiez l’image d’arrière-plan de la grande section blanche encadrée en rouge sur la page « À propos ». Le texte et le bouton restent au premier plan.</p>
     <form id="background-form">
       <label class="field" for="background-image">URL de l’image ou chemin du fichier
-        <input id="background-image" name="image" type="url" inputmode="url" placeholder="https://… ou images/mon-image.webp" maxlength="1500">
+        <input id="background-image" name="image" type="text" inputmode="url" placeholder="https://… ou images/mon-image.webp" maxlength="1500">
         <span class="hint">Collez une URL HTTPS publique ou un chemin de fichier situé dans images/, assets/ ou uploads/. Laissez vide pour supprimer l’image de fond.</span>
       </label>
       <div class="preview" id="preview"><blockquote>MIARADI, c’est notre façon de voyager : découvrir Madagascar autrement, ensemble et pleinement.</blockquote></div>
