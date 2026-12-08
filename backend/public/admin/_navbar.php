@@ -256,7 +256,7 @@ header.miaradi-admin-navbar .miaradi-admin-menu-icon {
   // Barre de typographie commune aux formulaires des pages du site.
   // La page À propos possède déjà son propre système de styles sauvegardés.
   const initTextToolbars = () => {
-    if (/(^|\\/)about-content\\.php$/.test(window.location.pathname)) return;
+    if (window.location.pathname.endsWith('/about-content.php')) return;
     const fields = document.querySelectorAll('form input:not([type]), form input[type="text"], form input[type="email"], form input[type="url"], form input[type="search"], form textarea');
     fields.forEach((field) => {
       if (field.disabled || field.readOnly || field.closest('[data-no-format-toolbar]')) return;
