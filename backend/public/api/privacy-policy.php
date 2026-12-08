@@ -41,6 +41,7 @@ if ($method === 'GET') {
             $policy['is_published'] = (bool) $policy['is_published'];
         }
 
+        $policy['textStyles'] = '{}';
         $styleStmt = database_connection()->prepare("SELECT content_json FROM miaradi_page_content WHERE content_key = 'privacy_policy_text_styles' LIMIT 1");
         $styleStmt->execute();
         $storedStyles = $styleStmt->fetchColumn();
