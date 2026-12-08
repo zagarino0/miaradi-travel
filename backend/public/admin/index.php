@@ -781,6 +781,7 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
         <button class="active" data-tab="circuits"><span class="nav-icon">▦</span> Catalogue des circuits</button>
         <a href="circuit-pages.php"><span class="nav-icon">▤</span> Pages détaillées des circuits</a>
         <a href="gallery.php"><span class="nav-icon">▧</span> Galerie médias</a>
+        <a href="about-background.php"><span class="nav-icon">▧</span> Fond de la page À propos</a>
       </nav>
     </div></div>
 <div class="topnav-group" data-topnav-group="1"><button type="button" class="topnav-trigger" aria-expanded="false"><span>Demandes clients</span><span class="topnav-chevron" aria-hidden="true">⌄</span></button><div class="topnav-dropdown">
