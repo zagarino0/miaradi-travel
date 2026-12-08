@@ -23,7 +23,7 @@ api_require_admin();
 api_method('PUT');
 api_require_csrf();
 $input = api_read_json();
-$imageKeys = ['heroImage', 'visionImage', 'sofiaImage'];
+$imageKeys = ['heroImage', 'storyImage', 'team1Image', 'team2Image', 'team3Image', 'team4Image', 'team5Image', 'visionImage', 'sofiaImage'];
 
 try {
     // Les champs absents ne sont pas réinitialisés : on fusionne avec le contenu existant.
