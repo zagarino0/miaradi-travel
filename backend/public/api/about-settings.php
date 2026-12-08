@@ -37,11 +37,11 @@ try {
 
     foreach ($input as $key => $rawValue) {
         if (!array_key_exists($key, $defaults)) continue;
+        $value = is_string($rawValue) ? trim($rawValue) : (string) $defaults[$key];
         $styleOptions = ['styleBodyFont'=>['Inter','Arial','Georgia','system-ui','Verdana'],'styleHeadingFont'=>['Inter','Arial','Georgia','system-ui','Verdana'],'styleBodySize'=>['13','14','15','16','17','18','20'],'styleHeadingSize'=>['36','40','44','48','52','56','60','64','68'],'styleTextAlign'=>['left','center','justify'],'styleLineHeight'=>['1.4','1.5','1.6','1.7','1.8','1.9','2'],'styleAccentItalic'=>['true','false']];
         if (isset($styleOptions[$key]) && !in_array($value, $styleOptions[$key], true)) api_json(['error'=>['message'=>'Valeur de mise en forme invalide pour '.$key.'.']], 422);
         if (in_array($key, ['styleBodyColor','styleHeadingColor','styleAccentColor'], true) && !preg_match('/^#[0-9a-fA-F]{6}$/', $value)) api_json(['error'=>['message'=>'Couleur invalide pour '.$key.'.']], 422);
         $max = str_ends_with($key, 'Alt') ? 250 : (in_array($key, $imageKeys, true) ? 1000 : 2000);
-        $value = is_string($rawValue) ? trim($rawValue) : (string) $defaults[$key];
         if (mb_strlen($value, 'UTF-8') > $max) {
             api_json(['error' => ['code' => 'field_too_long', 'message' => 'Un champ dépasse la longueur autorisée : '.$key]], 422);
         }
