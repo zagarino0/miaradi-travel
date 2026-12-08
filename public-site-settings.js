@@ -12,6 +12,12 @@
     .then(response => { if (!response.ok) throw new Error("Settings unavailable"); return response.json(); })
     .then(payload => {
       const s = payload.settings || {};
+      const closing = document.querySelector(".about-closing");
+      if (closing && typeof s.about_closing_background_image === "string" && s.about_closing_background_image.trim()) {
+        const imageUrl = s.about_closing_background_image.trim().replace(/["\\\\\n\r]/g, "");
+        closing.style.backgroundImage = "linear-gradient(rgba(251,248,245,.84), rgba(251,248,245,.84)), url(\"" + imageUrl + "\")";
+        closing.classList.add("has-custom-background");
+      }
       document.querySelectorAll("[data-site-setting]").forEach(el => {
         const key = el.dataset.siteSetting;
         if (typeof s[key] === "string" && s[key]) el.textContent = s[key];
