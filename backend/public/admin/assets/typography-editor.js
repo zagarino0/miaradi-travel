@@ -113,7 +113,7 @@
     function buildToolbar(field) {
       if (!field.name || SKIP_NAMES.has(field.name) || SKIP_TYPES.has((field.type || '').toLowerCase()) ||
           field.tagName === 'SELECT' || field.dataset.typoToolbar === 'ready' ||
-          field.disabled || field.readOnly || field.closest('[data-no-typography]')) return null;
+          field.readOnly || field.closest('[data-no-typography]')) return null;
 
       const wrapper = field.closest('.field,.form-field,.form-group,label') || field.parentElement;
       if (!wrapper || wrapper.querySelector('.miaradi-typo-toolbar')) return null;
