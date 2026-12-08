@@ -37,6 +37,7 @@ textarea{min-height:340px;resize:vertical;line-height:1.65}.hint{font-size:12px;
 <h1>Politique de confidentialité</h1>
 <p class="intro">Rédigez et gérez le texte présenté aux visiteurs lorsqu’ils cliquent sur « Politique de confidentialité » dans le formulaire de demande de devis. Vous pouvez enregistrer un brouillon sans le rendre public.</p>
 <form class="card" id="policy-form">
+<input type="hidden" name="textStyles" value="{}">
 <div class="grid">
 <div class="field"><label for="title_fr">Titre (FR)</label><input id="title_fr" name="title_fr" type="text" maxlength="220" required value="Politique de confidentialité"></div>
 <div class="field"><label for="title_en">Title (EN)</label><input id="title_en" name="title_en" type="text" maxlength="220" required value="Privacy policy"></div>
@@ -48,6 +49,7 @@ textarea{min-height:340px;resize:vertical;line-height:1.65}.hint{font-size:12px;
 <div class="preview"><p class="kicker">APERÇU FRANÇAIS</p><h2 id="preview-title">Politique de confidentialité</h2><div class="preview-copy" id="preview-copy"></div></div>
 </form>
 </main>
+<script src="assets/typography-editor.js"></script>
 <script>
 const csrf = <?=json_encode($csrf, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?>;
 const form=document.getElementById('policy-form'), statusNode=document.getElementById('status'), saveButton=document.getElementById('save');
@@ -59,7 +61,7 @@ async function api(method='GET',data=null){
 }
 function preview(){document.getElementById('preview-title').textContent=form.elements.title_fr.value;document.getElementById('preview-copy').textContent=form.elements.content_fr.value}
 fields.forEach(name=>form.elements[name].addEventListener('input',preview));
-(async()=>{try{const p=(await api()).data;fields.forEach(name=>{form.elements[name].value=p[name]||''});form.elements.is_published.checked=Boolean(p.is_published);preview();statusNode.textContent=p.updated_at?'Dernière mise à jour : '+p.updated_at:'Nouveau paramètre — migration à vérifier';}catch(e){statusNode.textContent=e.message;statusNode.className='status error'}})();
-form.addEventListener('submit',async event=>{event.preventDefault();saveButton.disabled=true;statusNode.className='status';statusNode.textContent='Enregistrement…';const data={};fields.forEach(name=>data[name]=form.elements[name].value);data.is_published=form.elements.is_published.checked;try{const p=(await api('POST',data)).data;statusNode.className='status success';statusNode.textContent='Politique enregistrée'+(p.is_published?' et publiée.': ' en brouillon.');}catch(e){statusNode.className='status error';statusNode.textContent=e.message}finally{saveButton.disabled=false}});
+(async()=>{try{const p=(await api()).data;fields.forEach(name=>{form.elements[name].value=p[name]||''});form.elements.textStyles.value=p.textStyles||'{}';form.elements.is_published.checked=Boolean(p.is_published);window.MIARADITypographyEditor.mount(form,{storageField:'textStyles',onChange:()=>{saveButton.disabled=false;statusNode.textContent='Typographie modifiée — enregistrez pour appliquer.';}});preview();statusNode.textContent=p.updated_at?'Dernière mise à jour : '+p.updated_at:'Nouveau paramètre — migration à vérifier';}catch(e){statusNode.textContent=e.message;statusNode.className='status error'}})();
+form.addEventListener('submit',async event=>{event.preventDefault();saveButton.disabled=true;statusNode.className='status';statusNode.textContent='Enregistrement…';const data={};fields.forEach(name=>data[name]=form.elements[name].value);data.textStyles=form.elements.textStyles.value;data.is_published=form.elements.is_published.checked;try{const p=(await api('POST',data)).data;statusNode.className='status success';statusNode.textContent='Politique enregistrée'+(p.is_published?' et publiée.': ' en brouillon.');}catch(e){statusNode.className='status error';statusNode.textContent=e.message}finally{saveButton.disabled=false}});
 </script>
 </body></html>
