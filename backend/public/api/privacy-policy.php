@@ -21,6 +21,7 @@ function privacy_policy_defaults(): array
         'content_en' => '',
         'is_published' => false,
         'updated_at' => null,
+        'textStyles' => '{}',
     ];
 }
 
@@ -38,6 +39,18 @@ if ($method === 'GET') {
         } else {
             $policy['id'] = (int) $policy['id'];
             $policy['is_published'] = (bool) $policy['is_published'];
+        }
+
+        $styleStmt = database_connection()->prepare("SELECT content_json FROM miaradi_page_content WHERE content_key = 'privacy_policy_text_styles' LIMIT 1");
+        $styleStmt->execute();
+        $storedStyles = $styleStmt->fetchColumn();
+        if (is_string($storedStyles) && $storedStyles !== '') {
+            $decodedStyles = json_decode($storedStyles, true);
+            if (is_array($decodedStyles) && isset($decodedStyles['textStyles']) && is_string($decodedStyles['textStyles']) && is_array(json_decode($decodedStyles['textStyles'], true))) {
+                $policy['textStyles'] = $decodedStyles['textStyles'];
+            }
+        } else {
+            $policy['textStyles'] = '{}';
         }
 
         $isAdmin = !empty($_SESSION['admin_id']) && !empty($_SESSION['admin_email']);
@@ -66,6 +79,18 @@ $titleEn = api_clean_text($input['title_en'] ?? null, 220, true);
 $contentFr = api_clean_text($input['content_fr'] ?? null, 30000, true);
 $contentEn = api_clean_text($input['content_en'] ?? null, 30000, true);
 $isPublished = $input['is_published'] ?? false;
+$textStyles = $input['textStyles'] ?? null;
+if ($textStyles !== null) {
+    if (!is_string($textStyles) || mb_strlen($textStyles, 'UTF-8') > 20000 || !is_array(json_decode($textStyles, true))) {
+        privacy_policy_json(['error' => ['code' => 'invalid_text_styles', 'message' => 'Les réglages de typographie sont invalides.']], 422);
+    }
+} else {
+    $styleStmt = database_connection()->prepare("SELECT content_json FROM miaradi_page_content WHERE content_key = 'privacy_policy_text_styles' LIMIT 1");
+    $styleStmt->execute();
+    $storedStyles = $styleStmt->fetchColumn();
+    $storedData = is_string($storedStyles) ? json_decode($storedStyles, true) : [];
+    $textStyles = is_array($storedData) && is_string($storedData['textStyles'] ?? null) ? $storedData['textStyles'] : '{}';
+}
 
 if (!is_bool($isPublished)) {
     privacy_policy_json(['error' => ['code' => 'invalid_publication_status', 'message' => 'Le statut de publication est invalide.']], 422);
@@ -87,8 +112,11 @@ try {
         'content_en' => $contentEn,
         'is_published' => $isPublished ? 1 : 0,
     ]);
+    $styleStmt = $pdo->prepare("INSERT INTO miaradi_page_content (content_key, content_json) VALUES ('privacy_policy_text_styles', :content) ON DUPLICATE KEY UPDATE content_json = VALUES(content_json)");
+    $styleStmt->execute(['content' => json_encode(['textStyles' => $textStyles], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)]);
     $stmt = $pdo->query('SELECT id, title_fr, title_en, content_fr, content_en, is_published, updated_at FROM miaradi_privacy_policy WHERE id = 1');
     $policy = $stmt->fetch();
+    $policy['textStyles'] = $textStyles;
     $policy['id'] = (int) $policy['id'];
     $policy['is_published'] = (bool) $policy['is_published'];
     privacy_policy_json(['data' => $policy, 'message' => 'Politique de confidentialité enregistrée.']);
