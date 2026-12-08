@@ -10492,3 +10492,34 @@ body:has(main#main > section.about-page-hero) .about-team-card .about-team-bio {
     line-clamp: 5;
   }
 }
+
+
+/* Fond personnalisable depuis l'administration pour la citation de clôture de la page À propos. */
+.about-closing {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--paper, #FBF8F5);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: background-image .2s ease;
+}
+.about-closing.has-custom-background {
+  padding: clamp(44px, 7vw, 90px) clamp(18px, 4vw, 48px);
+}
+.about-closing.has-custom-background > * {
+  position: relative;
+  z-index: 1;
+}
+.about-closing.has-custom-background .about-closing-mark,
+.about-closing.has-custom-background > p,
+.about-closing.has-custom-background > a {
+  text-shadow: 0 1px 8px rgba(251,248,245,.25);
+}
+@media (max-width: 600px) {
+  .about-closing.has-custom-background {
+    padding: 42px 18px;
+  }
+}
