@@ -42,7 +42,7 @@ function field_label(string $key, array $labels): string {
 <?php endforeach; ?>
 <div class="sticky"><button class="button" id="save" type="submit">Enregistrer les modifications</button><span class="status" id="status" role="status" aria-live="polite">Chargement du contenu…</span></div>
 </form></main>
-<script src="assets/typography-editor.js" defer></script>
+<script src="assets/typography-editor.js"></script>
 <script>
 const form=document.getElementById('about-form');
 const csrf=<?=json_encode($csrf,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?>;
