@@ -20,6 +20,19 @@ function circuit_pages_text(mixed $value, int $max, bool $required = false): ?st
     if (mb_strlen($value) > $max) circuit_pages_json(['error'=>['code'=>'field_too_long','message'=>'Un texte dépasse la longueur autorisée.']],422);
     return $value === '' ? null : $value;
 }
+function circuit_pages_style_key(int $id): string { return 'circuit_page_typography_' . $id; }
+function circuit_pages_get_styles(PDO $pdo, int $id): string {
+    $stmt = $pdo->prepare('SELECT content_json FROM miaradi_page_content WHERE content_key = ? LIMIT 1');
+    $stmt->execute([circuit_pages_style_key($id)]);
+    $stored = $stmt->fetchColumn();
+    $decoded = is_string($stored) ? json_decode($stored, true) : [];
+    $styles = is_array($decoded) && is_string($decoded['textStyles'] ?? null) ? $decoded['textStyles'] : '{}';
+    return is_array(json_decode($styles, true)) ? $styles : '{}';
+}
+function circuit_pages_save_styles(PDO $pdo, int $id, string $styles): void {
+    $stmt = $pdo->prepare('INSERT INTO miaradi_page_content (content_key, content_json) VALUES (?, ?) ON DUPLICATE KEY UPDATE content_json = VALUES(content_json)');
+    $stmt->execute([circuit_pages_style_key($id), json_encode(['textStyles' => $styles], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)]);
+}
 $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 if ($method === 'GET') {
     try {
@@ -34,6 +47,7 @@ if ($method === 'GET') {
             $row['is_published'] = (bool)$row['is_published'];
             $decoded = json_decode((string)$row['itinerary_json'], true);
             $row['days'] = is_array($decoded) ? $decoded : [];
+            $row['textStyles'] = circuit_pages_get_styles(database_connection(), (int)$row['id']);
             unset($row['itinerary_json']);
         }
         unset($row);
@@ -64,10 +78,13 @@ try {
         $id=filter_var($_GET['id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
         if (!$id) circuit_pages_json(['error'=>['code'=>'invalid_id','message'=>'Identifiant de page invalide.']],422);
         $st=$pdo->prepare('DELETE FROM miaradi_circuit_pages WHERE id=?'); $st->execute([$id]);
+        $styleDelete=$pdo->prepare('DELETE FROM miaradi_page_content WHERE content_key=?'); $styleDelete->execute([circuit_pages_style_key((int)$id)]);
         if (!$st->rowCount()) circuit_pages_json(['error'=>['code'=>'not_found','message'=>'Page introuvable.']],404);
         circuit_pages_json(['data'=>['deleted'=>true]]);
     }
     $input=api_read_json();
+    $textStyles=$input['textStyles']??'{}';
+    if (!is_string($textStyles) || mb_strlen($textStyles,'UTF-8')>20000 || !is_array(json_decode($textStyles,true))) circuit_pages_json(['error'=>['code'=>'invalid_text_styles','message'=>'Les réglages de typographie sont invalides.']],422);
     $id=null;
     if ($method==='PATCH') {
         $id=filter_var($input['id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
@@ -118,6 +135,7 @@ try {
             $st=$pdo->prepare('INSERT INTO miaradi_circuit_pages (circuit_id,hero_title_fr,hero_title_en,intro_fr,intro_en,hero_image,itinerary_json,is_published) VALUES (?,?,?,?,?,?,?,?)');
             $st->execute([$circuitId,$heroFr,$heroEn,$introFr,$introEn,$heroImage,json_encode($cleanDays,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),$published?1:0]);
             $newId=(int)$pdo->lastInsertId();
+            circuit_pages_save_styles($pdo, $newId, $textStyles);
             $syncCircuit=$pdo->prepare("UPDATE miaradi_circuits SET
                 title_fr=COALESCE(?,title_fr),
                 summary_fr=COALESCE(?,summary_fr),
@@ -138,6 +156,7 @@ try {
     try {
         $st=$pdo->prepare('UPDATE miaradi_circuit_pages SET circuit_id=?,hero_title_fr=?,hero_title_en=?,intro_fr=?,intro_en=?,hero_image=?,itinerary_json=?,is_published=? WHERE id=?');
         $st->execute([$circuitId,$heroFr,$heroEn,$introFr,$introEn,$heroImage,json_encode($cleanDays,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),$published?1:0,$id]);
+        circuit_pages_save_styles($pdo, (int)$id, $textStyles);
         $syncCircuit=$pdo->prepare("UPDATE miaradi_circuits SET
             title_fr=COALESCE(?,title_fr),
             summary_fr=COALESCE(?,summary_fr),
