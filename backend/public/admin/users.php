@@ -136,32 +136,37 @@ td button{min-height:34px;padding:7px 10px;font-size:11px}
 #team-partners-panel .team-member-card[hidden]{display:none!important}
 @media(max-width:640px){#team-partners-panel .team-toolbar{align-items:stretch;flex-direction:column}#team-partners-panel .team-toolbar button{width:100%}}
 
-/* Affichage des membres sous forme de liste éditable, inspirée du tableau des comptes */
-#team-partners-panel .team-member-grid{display:flex;flex-direction:column;gap:0;margin-top:18px;border:1px solid var(--user-line);border-radius:12px;overflow:hidden;background:#fff}
-#team-partners-panel .team-member-card{display:grid;grid-template-columns:120px repeat(4,minmax(0,1fr));grid-template-areas:"heading heading heading heading heading" "photo role name bio bio" "photo alt alt upload upload";gap:12px 16px;align-items:start;padding:18px 20px;border:0;border-bottom:1px solid var(--user-line);border-radius:0;background:#fff}
+/* Liste des membres : lignes compactes, avatar à gauche et champs alignés comme le tableau des comptes */
+#team-partners-panel .team-member-grid{display:flex;flex-direction:column;gap:0;margin-top:18px;border:1px solid var(--user-line);border-radius:10px;overflow:hidden;background:#fff}
+#team-partners-panel .team-member-card{counter-increment:team-member;display:grid;grid-template-columns:54px minmax(115px,1fr) minmax(115px,1fr) minmax(180px,1.8fr) minmax(130px,1.1fr) minmax(170px,1.3fr) 82px;grid-template-areas:"heading heading heading heading heading heading heading" "photo role name bio alt upload remove";gap:10px;align-items:center;min-width:0;padding:14px 15px;border:0;border-bottom:1px solid #f0ebe7;border-radius:0;background:#fff;transition:background .15s}
 #team-partners-panel .team-member-card:last-child{border-bottom:0}
-#team-partners-panel .team-card-heading{grid-area:heading;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding-bottom:12px;border-bottom:1px solid #f0ebe7}
-#team-partners-panel .team-card-heading h3{font-size:13px;margin:0}
-#team-partners-panel .team-member-card > img{grid-area:photo;width:120px;height:120px;object-fit:cover;margin:0;border:1px solid var(--user-line);border-radius:10px;background:#f7f4f1}
+#team-partners-panel .team-member-card:hover{background:#fdfcfb}
+#team-partners-panel .team-card-heading{grid-area:heading;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 2px;padding:0 0 10px;border-bottom:1px solid #f0ebe7}
+#team-partners-panel .team-card-heading h3{display:flex;align-items:center;gap:8px;margin:0;font-size:12px;font-weight:800;letter-spacing:0}
+#team-partners-panel .team-card-heading h3:before{content:counter(team-member);display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:var(--user-soft);color:var(--user-accent);font-size:11px}
+#team-partners-panel .team-member-card > img{grid-area:photo;display:block;width:42px;height:42px;object-fit:cover;margin:0;border:1px solid var(--user-line);border-radius:50%;background:#f7f4f1;color:transparent;font-size:0}
+#team-partners-panel .team-member-card > label{min-width:0;margin:0;font-size:10px;line-height:1.35}
 #team-partners-panel .team-member-card > label:nth-of-type(1){grid-area:role}
 #team-partners-panel .team-member-card > label:nth-of-type(2){grid-area:name}
 #team-partners-panel .team-member-card > label:nth-of-type(3){grid-area:bio}
 #team-partners-panel .team-member-card > label:nth-of-type(4){grid-area:alt}
 #team-partners-panel .team-member-card > label:nth-of-type(5){grid-area:upload}
-#team-partners-panel .team-member-card label{min-width:0;margin:0;font-size:11px}
-#team-partners-panel .team-member-card input:not([type=file]),#team-partners-panel .team-member-card textarea{min-height:38px;padding:8px 10px;font-size:12px}
-#team-partners-panel .team-member-card textarea{min-height:76px}
-#team-partners-panel .team-member-card input[type=file]{font-size:11px;min-width:0}
-#team-partners-panel .team-member-card small{font-size:10px}
-#team-partners-panel .team-remove-member{min-height:32px}
-@media(max-width:980px){
- #team-partners-panel .team-member-card{grid-template-columns:100px repeat(2,minmax(0,1fr));grid-template-areas:"heading heading heading" "photo role name" "photo bio bio" "alt alt upload"}
- #team-partners-panel .team-member-card > img{width:100px;height:100px}
+#team-partners-panel .team-member-card > label input:not([type=file]),#team-partners-panel .team-member-card > label textarea{min-height:34px;margin-top:5px;padding:7px 8px;font-size:11px;line-height:1.35;border-radius:6px}
+#team-partners-panel .team-member-card > label textarea{height:54px;min-height:54px;resize:vertical}
+#team-partners-panel .team-member-card > label input[type=file]{min-height:32px;margin-top:5px;padding:5px;font-size:10px;border-radius:6px}
+#team-partners-panel .team-member-card small{font-size:9px;line-height:1.4;margin-top:4px}
+#team-partners-panel .team-remove-member{grid-area:remove;align-self:center;min-height:30px;padding:6px 8px;border:1px solid #e5e5ec;border-radius:6px;background:#fff;color:#555565;font-size:10px;white-space:nowrap}
+#team-partners-panel .team-remove-member:hover{background:#fff1ef;color:var(--user-accent);border-color:#edc9c1}
+@media(max-width:1200px){
+ #team-partners-panel .team-member-card{grid-template-columns:48px repeat(2,minmax(0,1fr)) 80px;grid-template-areas:"heading heading heading heading" "photo role name remove" "photo bio bio remove" "alt alt upload upload";gap:10px 12px}
+ #team-partners-panel .team-member-card > img{width:40px;height:40px}
 }
-@media(max-width:640px){
- #team-partners-panel .team-member-card{grid-template-columns:78px minmax(0,1fr);grid-template-areas:"heading heading" "photo role" "photo name" "bio bio" "alt alt" "upload upload";gap:12px;padding:15px}
- #team-partners-panel .team-member-card > img{width:78px;height:78px}
- #team-partners-panel .team-member-card textarea{min-height:68px}
+@media(max-width:700px){
+ #team-partners-panel .team-member-card{grid-template-columns:44px minmax(0,1fr) 78px;grid-template-areas:"heading heading heading" "photo role remove" "photo name remove" "bio bio bio" "alt alt alt" "upload upload upload";gap:11px;padding:13px}
+ #team-partners-panel .team-member-card > img{width:38px;height:38px}
+ #team-partners-panel .team-member-card > label textarea{height:66px;min-height:66px}
+ #team-partners-panel .team-toolbar{align-items:stretch;flex-direction:column}
+ #team-partners-panel .team-toolbar button{width:100%}
 }
 
 </style>
