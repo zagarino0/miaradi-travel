@@ -2,7 +2,96 @@
 declare(strict_types=1);
 require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
 ?><!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Utilisateurs — MIARADI-TRAVEL</title>
-<style>:root{--red:#922D20;--paper:#FBF8F5;--ink:#28201d;--muted:#756861;--line:#ded5ce}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}.wrap{max-width:1100px;margin:40px auto;padding:0 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}h1{font-size:32px;margin:0}p{color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;margin:22px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}label{display:block;font-weight:650;font-size:13px}input,select{width:100%;padding:12px;margin-top:6px;border:1px solid var(--line);border-radius:7px;font:inherit}button,.btn{background:var(--red);color:white;border:0;border-radius:7px;padding:12px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}button.secondary{background:white;color:var(--red);border:1px solid var(--red)}.msg{min-height:22px;color:var(--red)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted)}.pill{display:inline-block;border-radius:20px;padding:3px 9px;background:#f4e9e4;color:var(--red);font-size:12px}@media(max-width:600px){.wrap{margin:24px auto}.panel{padding:16px}h1{font-size:26px}}</style></head><body>
+<style>:root{--red:#922D20;--paper:#FBF8F5;--ink:#28201d;--muted:#756861;--line:#ded5ce}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}.wrap{max-width:1100px;margin:40px auto;padding:0 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}h1{font-size:32px;margin:0}p{color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;margin:22px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}label{display:block;font-weight:650;font-size:13px}input,select{width:100%;padding:12px;margin-top:6px;border:1px solid var(--line);border-radius:7px;font:inherit}button,.btn{background:var(--red);color:white;border:0;border-radius:7px;padding:12px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}button.secondary{background:white;color:var(--red);border:1px solid var(--red)}.msg{min-height:22px;color:var(--red)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted)}.pill{display:inline-block;border-radius:20px;padding:3px 9px;background:#f4e9e4;color:var(--red);font-size:12px}@media(max-width:600px){.wrap{margin:24px auto}.panel{padding:16px}h1{font-size:26px}}</style>
+<style id="users-page-design-v2">
+:root{
+ --user-accent:#922f22;--user-accent-dark:#74251b;--user-ink:#282421;
+ --user-muted:#756e68;--user-line:#e9e2dc;--user-paper:#f7f5f2;
+ --user-surface:#fff;--user-soft:#fbf4ef;--user-shadow:0 8px 28px rgba(47,35,28,.055);
+}
+html{scroll-behavior:smooth}
+body{background:var(--user-paper);color:var(--user-ink);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.55}
+.wrap{width:min(1320px,100% - 48px);max-width:1320px;margin:34px auto 72px;padding:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:6px 2px 24px;margin-bottom:26px;border-bottom:1px solid var(--user-line)}
+.top>div{max-width:760px}
+.top h1{font-size:clamp(27px,3vw,36px);font-weight:800;letter-spacing:-.045em;line-height:1.15;margin:0 0 9px}
+.top p{font-size:14px;line-height:1.7;margin:0;color:var(--user-muted)}
+.top:before{content:"ESPACE ADMINISTRATEUR  /  ÉQUIPE";display:block;position:absolute;transform:translateY(-43px);font-size:10px;letter-spacing:.16em;font-weight:800;color:var(--user-accent)}
+.btn,button{font-family:inherit;font-size:12px;line-height:1.3;transition:background .16s,border-color .16s,transform .16s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 17px;border-radius:9px;white-space:nowrap}
+button{min-height:40px;padding:10px 15px;border-radius:9px}
+.btn:hover,button:not(.secondary):hover{background:var(--user-accent-dark);transform:translateY(-1px)}
+button.secondary{background:#fff;color:var(--user-ink);border:1px solid var(--user-line)}
+button.secondary:hover{background:var(--user-soft);border-color:#d9b8ad;color:var(--user-accent)}
+.panel{position:relative;margin:0 0 22px;padding:26px 28px;background:var(--user-surface);border:1px solid var(--user-line);border-radius:16px;box-shadow:var(--user-shadow)}
+.panel h2{display:flex;align-items:center;gap:10px;margin:0 0 7px;font-size:19px;font-weight:780;letter-spacing:-.025em;line-height:1.35}
+.panel h2:before{content:"";display:block;width:4px;height:23px;flex:0 0 4px;border-radius:5px;background:var(--user-accent)}
+.panel>p{margin:0 0 20px;color:var(--user-muted);font-size:12px;line-height:1.7}
+#message{margin:12px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 18px}
+#create .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+label{display:block;min-width:0;color:#514942;font-size:12px;font-weight:700;line-height:1.45}
+input,select,#team-partners-panel textarea{display:block;width:100%;min-width:0;min-height:43px;padding:10px 12px;margin-top:7px;border:1px solid #ded8d2;border-radius:9px;background:#fff;color:var(--user-ink);font:500 13px/1.45 inherit;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,#team-partners-panel textarea:focus{border-color:#b85d4d;box-shadow:0 0 0 3px rgba(146,47,34,.09)}
+input[type=file]{min-height:42px;padding:8px;background:#fff;font-size:12px}
+#create>p{margin:13px 0 16px;font-size:11px}
+.tablewrap{overflow:auto;border:1px solid var(--user-line);border-radius:11px;background:#fff}
+table{width:100%;min-width:760px;border-collapse:separate;border-spacing:0}
+th,td{text-align:left;padding:14px 15px;border-bottom:1px solid #f0ebe7;vertical-align:middle}
+th{background:#faf8f6;color:#7c736c;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+td{font-size:12px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#fdfbf9}
+td select{min-width:145px;min-height:36px;margin:0;padding:7px 9px;font-size:12px}
+td button{min-height:34px;padding:7px 10px;font-size:11px}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:5px 10px;background:#eaf5ed;color:#26713c;font-size:11px;font-weight:750;white-space:nowrap}
+#team-partners-panel{padding:0;overflow:hidden}
+#team-partners-panel>h2{margin:0;padding:25px 28px 0}
+#team-partners-panel>p{margin:0;padding:6px 28px 20px;border-bottom:1px solid var(--user-line)}
+#team-content-form{padding:24px 28px 28px}
+#team-content-form>.grid:first-child{grid-template-columns:repeat(3,minmax(0,1fr));padding:20px;background:#faf8f6;border:1px solid #f0eae5;border-radius:12px}
+#team-content-form>.grid:nth-child(2){grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px!important}
+#team-partners-panel textarea{min-height:112px;resize:vertical}
+#team-partners-panel .team-member-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+#team-partners-panel .team-member-card{display:flex;flex-direction:column;gap:0;min-width:0;padding:18px;background:#fff;border:1px solid var(--user-line);border-radius:13px;transition:border-color .18s,box-shadow .18s}
+#team-partners-panel .team-member-card:focus-within{border-color:#d6a69b;box-shadow:0 4px 18px rgba(80,43,32,.05)}
+#team-partners-panel .team-member-card h3{display:flex;align-items:center;gap:10px;margin:0 0 15px;font-size:14px;font-weight:800}
+#team-partners-panel .team-member-card h3:before{content:attr(data-number);display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:var(--user-soft);color:var(--user-accent)}
+#team-partners-panel .team-member-card img{display:block;width:100%;height:200px;object-fit:contain;background:#f4f1ee;border:1px solid #f0eae5;border-radius:9px;margin:0 0 17px;color:var(--user-muted);font-size:12px}
+#team-partners-panel .team-member-card label{margin:0 0 13px}
+#team-partners-panel .team-member-card label:last-of-type{margin-bottom:0}
+#team-partners-panel .team-member-card textarea{min-height:86px}
+#team-partners-panel small{display:block;color:var(--user-muted);font-size:11px;font-weight:450;margin-top:6px}
+#team-partners-panel .team-actions{position:sticky;bottom:12px;z-index:4;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:26px -10px -10px;padding:13px 15px;background:rgba(255,255,255,.96);border:1px solid var(--user-line);border-radius:12px;box-shadow:0 8px 24px rgba(40,32,27,.08);backdrop-filter:blur(10px)}
+#team-partners-panel .team-actions .msg{margin:0;font-size:12px}
+#team-save:disabled{opacity:.6;cursor:wait}
+@media(max-width:980px){
+ .wrap{width:calc(100% - 32px);margin-top:28px}
+ .panel{padding:22px}
+ #create .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #team-content-form>.grid:first-child{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #team-content-form>.grid:nth-child(2){grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ .wrap{width:calc(100% - 22px);margin:23px auto 48px}
+ .top{align-items:flex-start;flex-direction:column;gap:16px;padding-bottom:20px}
+ .top:before{position:static;transform:none;order:-1;margin-bottom:-12px}
+ .top h1{font-size:28px}
+ .top .btn{width:100%}
+ .panel{padding:18px;margin-bottom:15px;border-radius:13px}
+ .panel h2{font-size:17px}
+ #create .grid,.grid,#team-content-form>.grid:first-child,#team-content-form>.grid:nth-child(2),#team-partners-panel .team-member-grid{grid-template-columns:1fr}
+ #team-partners-panel>h2{padding:20px 18px 0}
+ #team-partners-panel>p{padding:6px 18px 17px}
+ #team-content-form{padding:17px 14px 20px}
+ #team-content-form>.grid:first-child{padding:15px}
+ #team-partners-panel .team-member-card{padding:14px}
+ #team-partners-panel .team-member-card img{height:180px}
+ #team-partners-panel .team-actions{position:static;margin:20px 0 0;padding:12px}
+ #team-partners-panel .team-actions button{width:100%}
+}
+</style>
+</head><body>
 <?php require_once __DIR__ . '/_navbar.php'; ?><main class="wrap">
 <div class="top"><div><h1>Gestion des utilisateurs</h1><p>Créez des comptes et gérez les niveaux d’accès de l’équipe MIARADI.</p></div><a class="btn" href="index.php">Retour au tableau de bord</a></div>
 <section class="panel"><h2>Ajouter un utilisateur</h2><form id="create"><div class="grid"><label>Nom complet<input name="display_name" required maxlength="180" autocomplete="name"></label><label>E-mail professionnel<input name="email" type="email" required maxlength="254" autocomplete="email"></label><label>Mot de passe temporaire (12 caractères minimum)<input name="password" type="password" required minlength="12" maxlength="72" autocomplete="new-password"></label><label>Rôle<select name="role"><option value="manager">Gestionnaire</option><option value="editor">Éditeur</option><option value="super_admin">Super administrateur</option></select></label></div><p>Transmettez le mot de passe temporaire de manière sécurisée et demandez à l’utilisateur de le modifier après sa première connexion.</p><button type="submit">Créer le compte</button></form><p id="message" class="msg" role="status"></p></section>
