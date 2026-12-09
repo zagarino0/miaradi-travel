@@ -7,6 +7,42 @@ require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
 <div class="top"><div><h1>Gestion des utilisateurs</h1><p>Créez des comptes et gérez les niveaux d’accès de l’équipe MIARADI.</p></div><a class="btn" href="index.php">Retour au tableau de bord</a></div>
 <section class="panel"><h2>Ajouter un utilisateur</h2><form id="create"><div class="grid"><label>Nom complet<input name="display_name" required maxlength="180" autocomplete="name"></label><label>E-mail professionnel<input name="email" type="email" required maxlength="254" autocomplete="email"></label><label>Mot de passe temporaire (12 caractères minimum)<input name="password" type="password" required minlength="12" maxlength="72" autocomplete="new-password"></label><label>Rôle<select name="role"><option value="manager">Gestionnaire</option><option value="editor">Éditeur</option><option value="super_admin">Super administrateur</option></select></label></div><p>Transmettez le mot de passe temporaire de manière sécurisée et demandez à l’utilisateur de le modifier après sa première connexion.</p><button type="submit">Créer le compte</button></form><p id="message" class="msg" role="status"></p></section>
 <section class="panel"><h2>Comptes existants</h2><div class="tablewrap"><table><thead><tr><th>Utilisateur</th><th>E-mail</th><th>Rôle</th><th>Statut</th><th>Dernière connexion</th><th>Actions</th></tr></thead><tbody id="users"><tr><td colspan="6">Chargement…</td></tr></tbody></table></div></section>
+
+<section class="panel" id="team-partners-panel">
+  <h2>Équipe et partenaires du site</h2>
+  <p>Gérez ici les textes, les cinq profils et leurs photos affichés sur la page publique « À propos ». Ces informations sont distinctes des comptes de connexion administrateur.</p>
+  <form id="team-content-form">
+    <div class="grid">
+      <label>Petit titre<input data-team-field="teamEyebrow" maxlength="200"></label>
+      <label>Titre principal<input data-team-field="teamTitle" maxlength="200"></label>
+      <label>Accent du titre<input data-team-field="teamAccent" maxlength="200"></label>
+      <label>Nombre de personnes dans l’équipe<input data-team-field="teamSize" maxlength="20"></label>
+      <label>Libellé de l’équipe<input data-team-field="teamSizeLabel" maxlength="200"></label>
+      <label>Nombre de partenaires<input data-team-field="partnerCount" maxlength="20"></label>
+      <label>Libellé des partenaires<input data-team-field="partnerCountLabel" maxlength="200"></label>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <label>Paragraphe 1<textarea data-team-field="teamP1" rows="4" maxlength="2000"></textarea></label>
+      <label>Paragraphe 2<textarea data-team-field="teamP2" rows="4" maxlength="2000"></textarea></label>
+      <label>Paragraphe 3<textarea data-team-field="teamP3" rows="4" maxlength="2000"></textarea></label>
+    </div>
+    <div class="team-member-grid">
+      <article class="team-member-card"><h3>Membre 1</h3><img data-team-preview="team1Image" alt="" src=""><label>Fonction<input data-team-field="team1Role" maxlength="200"></label><label>Nom<input data-team-field="team1Name" maxlength="200"></label><label>Description<textarea data-team-field="team1Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team1ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team1Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team1Image"></article><article class="team-member-card"><h3>Membre 2</h3><img data-team-preview="team2Image" alt="" src=""><label>Fonction<input data-team-field="team2Role" maxlength="200"></label><label>Nom<input data-team-field="team2Name" maxlength="200"></label><label>Description<textarea data-team-field="team2Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team2ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team2Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team2Image"></article><article class="team-member-card"><h3>Membre 3</h3><img data-team-preview="team3Image" alt="" src=""><label>Fonction<input data-team-field="team3Role" maxlength="200"></label><label>Nom<input data-team-field="team3Name" maxlength="200"></label><label>Description<textarea data-team-field="team3Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team3ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team3Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team3Image"></article><article class="team-member-card"><h3>Membre 4</h3><img data-team-preview="team4Image" alt="" src=""><label>Fonction<input data-team-field="team4Role" maxlength="200"></label><label>Nom<input data-team-field="team4Name" maxlength="200"></label><label>Description<textarea data-team-field="team4Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team4ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team4Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team4Image"></article><article class="team-member-card"><h3>Membre 5</h3><img data-team-preview="team5Image" alt="" src=""><label>Fonction<input data-team-field="team5Role" maxlength="200"></label><label>Nom<input data-team-field="team5Name" maxlength="200"></label><label>Description<textarea data-team-field="team5Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team5ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team5Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team5Image"></article>
+    </div>
+    <div class="team-actions"><button type="submit" id="team-save">Enregistrer l’équipe et les partenaires</button><span id="team-message" class="msg" role="status" aria-live="polite">Chargement du contenu…</span></div>
+  </form>
+</section>
+<style>
+#team-partners-panel .team-member-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+#team-partners-panel .team-member-card{min-width:0;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fff}
+#team-partners-panel .team-member-card h3{margin:0 0 12px}
+#team-partners-panel .team-member-card img{display:block;width:100%;height:180px;object-fit:cover;background:#f1eeeb;border-radius:8px;margin-bottom:14px}
+#team-partners-panel .team-member-card label{margin:10px 0}
+#team-partners-panel textarea{width:100%;padding:12px;margin-top:6px;border:1px solid var(--line);border-radius:7px;font:inherit;resize:vertical}
+#team-partners-panel small{display:block;color:var(--muted);font-weight:400;margin-top:5px}
+#team-partners-panel .team-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:700px){#team-partners-panel .team-member-grid{grid-template-columns:1fr}}
+</style>
 </main><script>
 (()=>{let csrf='';const $=s=>document.querySelector(s);const labels={super_admin:'Super administrateur',manager:'Gestionnaire',editor:'Éditeur'};
 async function request(method='GET',body){const r=await fetch('../api/admin/session.php',{credentials:'same-origin'});const s=await r.json();if(!s.data?.authenticated){location.href='login.php';throw new Error('Connexion requise.')}csrf=s.data.csrfToken;
@@ -14,7 +50,89 @@ const res=await fetch('../api/admin/users.php',{method,credentials:'same-origin'
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 async function load(){try{const d=await request();$('#users').innerHTML=d.users.map(u=>'<tr><td>'+esc(u.display_name)+'</td><td>'+esc(u.email)+'</td><td><select data-role="'+u.id+'">'+Object.entries(labels).map(([v,l])=>'<option value="'+v+'" '+(u.role===v?'selected':'')+'>'+l+'</option>').join('')+'</select></td><td><span class="pill">'+(Number(u.is_active)===1?'Actif':'Désactivé')+'</span></td><td>'+esc(u.last_login_at||'Jamais')+'</td><td><button class="secondary" data-save="'+u.id+'">Enregistrer</button> <button data-active="'+u.id+'" data-enabled="'+(Number(u.is_active)===1?'1':'0')+'">'+(Number(u.is_active)===1?'Désactiver':'Réactiver')+'</button></td></tr>').join('')||'<tr><td colspan="6">Aucun utilisateur.</td></tr>';document.querySelectorAll('[data-save]').forEach(b=>b.onclick=async()=>{try{await request('PATCH',{id:Number(b.dataset.save),role:$('[data-role="'+b.dataset.save+'"]').value});$('#message').textContent='Rôle mis à jour.';await load()}catch(e){$('#message').textContent=e.message}});document.querySelectorAll('[data-active]').forEach(b=>b.onclick=async()=>{try{await request('PATCH',{id:Number(b.dataset.active),is_active:b.dataset.enabled!=='1'});$('#message').textContent='Statut mis à jour.';await load()}catch(e){$('#message').textContent=e.message}});}catch(e){$('#message').textContent=e.message;}}
 $('#create').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const body=Object.fromEntries(f.entries());try{await request('POST',body);e.currentTarget.reset();$('#message').textContent='Compte créé avec succès.';await load()}catch(err){$('#message').textContent=err.message}});load();})();
-</script></body></html>
+</script>
+<script>
+(()=> {
+  const form=document.getElementById('team-content-form');
+  if(!form)return;
+  const message=document.getElementById('team-message');
+  const save=document.getElementById('team-save');
+  const fields=[...form.querySelectorAll('[data-team-field]')];
+  const dirty=new Set();
+  const uploads=new Map();
+  let csrf='';
+  const fieldMap=Object.fromEntries(fields.map(el=>[el.dataset.teamField,el]));
+  function imageUrl(path){
+    if(!path)return '';
+    path=String(path).trim().replace(/^\.\//,'');
+    if(/^https?:\/\//i.test(path)||path.startsWith('data:')||path.startsWith('/'))return path;
+    const marker='backend/public/uploads/';
+    const index=path.indexOf(marker);
+    if(index>=0)return '../uploads/'+path.slice(index+marker.length);
+    if(path.startsWith('images/'))return '../../../'+path;
+    if(path.startsWith('assets/'))return '../../../'+path;
+    return path;
+  }
+  async function session(){
+    const r=await fetch('../api/admin/session.php',{credentials:'same-origin',headers:{Accept:'application/json'}});
+    const d=await r.json();
+    if(!r.ok||!d.data?.authenticated){location.href='login.php';throw new Error('Connexion requise.');}
+    csrf=d.data.csrfToken;
+  }
+  async function load(){
+    try{
+      await session();
+      const r=await fetch('../api/about-settings.php',{credentials:'same-origin',headers:{Accept:'application/json'}});
+      const d=await r.json();
+      if(!r.ok)throw new Error(d.error?.message||'Impossible de charger les informations de l’équipe.');
+      fields.forEach(el=>{el.value=d.data?.[el.dataset.teamField]??'';});
+      form.querySelectorAll('[data-team-preview]').forEach(img=>{
+        const key=img.dataset.teamPreview;
+        img.src=imageUrl(fieldMap[key]?.value);
+        img.alt=fieldMap[key.replace('Image','ImageAlt')]?.value||'';
+      });
+      message.textContent='Informations chargées.';
+    }catch(e){message.textContent=e.message;}
+  }
+  fields.forEach(el=>el.addEventListener('input',()=>dirty.add(el.dataset.teamField)));
+  form.querySelectorAll('[data-team-upload]').forEach(input=>input.addEventListener('change',()=>{
+    const file=input.files?.[0];if(!file)return;
+    const slot=input.dataset.teamUpload;
+    const task=(async()=>{
+      try{
+        if(file.size>8*1024*1024)throw new Error('L’image doit peser 8 Mo maximum.');
+        message.textContent='Téléversement de la photo…';
+        const body=new FormData();body.append('slot',slot);body.append('image',file);
+        const r=await fetch('../api/page-content-image.php',{method:'POST',credentials:'same-origin',headers:{Accept:'application/json','X-CSRF-Token':csrf},body});
+        const d=await r.json();
+        if(!r.ok)throw new Error(d.error?.message||'Échec du téléversement.');
+        fieldMap[slot].value=d.data.path;dirty.add(slot);
+        const img=form.querySelector('[data-team-preview="'+slot+'"]');img.src=imageUrl(d.data.path);
+        message.textContent='Photo téléversée. Enregistrez pour appliquer le changement.';
+      }catch(e){message.textContent=e.message;throw e;}
+      finally{uploads.delete(slot);}
+    })();
+    uploads.set(slot,task);task.catch(()=>{});
+  }));
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!dirty.size&&!uploads.size){message.textContent='Aucune modification détectée.';return;}
+    save.disabled=true;
+    try{
+      if(uploads.size)await Promise.all([...uploads.values()]);
+      if(!dirty.size){message.textContent='Aucune modification à enregistrer.';return;}
+      const payload=Object.fromEntries([...dirty].map(key=>[key,fieldMap[key]?.value??'']));
+      const r=await fetch('../api/about-settings.php',{method:'PUT',credentials:'same-origin',headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify(payload)});
+      const d=await r.json();
+      if(!r.ok)throw new Error(d.error?.message||'Impossible d’enregistrer les informations.');
+      dirty.clear();message.textContent='Équipe et partenaires enregistrés.';
+    }catch(e){message.textContent=e.message;}
+    finally{save.disabled=false;}
+  });
+  load();
+})();
+</script>
+</body></html>
 
 
 
