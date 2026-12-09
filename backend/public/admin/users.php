@@ -135,6 +135,35 @@ td button{min-height:34px;padding:7px 10px;font-size:11px}
 #team-partners-panel .team-remove-member{min-height:32px;padding:7px 10px;font-size:11px;color:#922f22;border-color:#ead4ce}
 #team-partners-panel .team-member-card[hidden]{display:none!important}
 @media(max-width:640px){#team-partners-panel .team-toolbar{align-items:stretch;flex-direction:column}#team-partners-panel .team-toolbar button{width:100%}}
+
+/* Affichage des membres sous forme de liste éditable, inspirée du tableau des comptes */
+#team-partners-panel .team-member-grid{display:flex;flex-direction:column;gap:0;margin-top:18px;border:1px solid var(--user-line);border-radius:12px;overflow:hidden;background:#fff}
+#team-partners-panel .team-member-card{display:grid;grid-template-columns:120px repeat(4,minmax(0,1fr));grid-template-areas:"heading heading heading heading heading" "photo role name bio bio" "photo alt alt upload upload";gap:12px 16px;align-items:start;padding:18px 20px;border:0;border-bottom:1px solid var(--user-line);border-radius:0;background:#fff}
+#team-partners-panel .team-member-card:last-child{border-bottom:0}
+#team-partners-panel .team-card-heading{grid-area:heading;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding-bottom:12px;border-bottom:1px solid #f0ebe7}
+#team-partners-panel .team-card-heading h3{font-size:13px;margin:0}
+#team-partners-panel .team-member-card > img{grid-area:photo;width:120px;height:120px;object-fit:cover;margin:0;border:1px solid var(--user-line);border-radius:10px;background:#f7f4f1}
+#team-partners-panel .team-member-card > label:nth-of-type(1){grid-area:role}
+#team-partners-panel .team-member-card > label:nth-of-type(2){grid-area:name}
+#team-partners-panel .team-member-card > label:nth-of-type(3){grid-area:bio}
+#team-partners-panel .team-member-card > label:nth-of-type(4){grid-area:alt}
+#team-partners-panel .team-member-card > label:nth-of-type(5){grid-area:upload}
+#team-partners-panel .team-member-card label{min-width:0;margin:0;font-size:11px}
+#team-partners-panel .team-member-card input:not([type=file]),#team-partners-panel .team-member-card textarea{min-height:38px;padding:8px 10px;font-size:12px}
+#team-partners-panel .team-member-card textarea{min-height:76px}
+#team-partners-panel .team-member-card input[type=file]{font-size:11px;min-width:0}
+#team-partners-panel .team-member-card small{font-size:10px}
+#team-partners-panel .team-remove-member{min-height:32px}
+@media(max-width:980px){
+ #team-partners-panel .team-member-card{grid-template-columns:100px repeat(2,minmax(0,1fr));grid-template-areas:"heading heading heading" "photo role name" "photo bio bio" "alt alt upload"}
+ #team-partners-panel .team-member-card > img{width:100px;height:100px}
+}
+@media(max-width:640px){
+ #team-partners-panel .team-member-card{grid-template-columns:78px minmax(0,1fr);grid-template-areas:"heading heading" "photo role" "photo name" "bio bio" "alt alt" "upload upload";gap:12px;padding:15px}
+ #team-partners-panel .team-member-card > img{width:78px;height:78px}
+ #team-partners-panel .team-member-card textarea{min-height:68px}
+}
+
 </style>
 </main><script>
 (()=>{let csrf='';const $=s=>document.querySelector(s);const labels={super_admin:'Super administrateur',manager:'Gestionnaire',editor:'Éditeur'};
