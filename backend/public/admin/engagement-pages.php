@@ -19,22 +19,22 @@ fieldset{border:1px solid var(--line);border-radius:14px;background:#fff;padding
 <main><h1>Modifier les pages des engagements</h1><p class="intro">Modifiez les textes des trois pages accessibles depuis les cartes de la page d’accueil. Les changements sont enregistrés dans le contenu du site et affichés sur les pages publiques.</p>
 <form id="engagement-form">
 <fieldset><legend>Tourisme responsable</legend>
-<div class="field"><label for="responsibleTitle">Titre de la page</label><input id="responsibleTitle" name="responsibleTitle" maxlength="200" required></div>
-<div class="field"><label for="responsibleIntro">Texte d’introduction</label><textarea id="responsibleIntro" name="responsibleIntro" maxlength="2000" required></textarea></div>
-<div class="field"><label for="responsibleText1">Texte — bloc 1</label><textarea id="responsibleText1" name="responsibleText1" maxlength="2000" required></textarea></div>
-<div class="field"><label for="responsibleText2">Texte — bloc 2</label><textarea id="responsibleText2" name="responsibleText2" maxlength="2000" required></textarea></div>
+<div class="field"><label for="responsibleTitle">Titre de la page</label><input id="responsibleTitle" name="responsibleTitle" data-typography maxlength="200" required></div>
+<div class="field"><label for="responsibleIntro">Texte d’introduction</label><textarea id="responsibleIntro" name="responsibleIntro" data-typography maxlength="2000" required></textarea></div>
+<div class="field"><label for="responsibleText1">Texte — bloc 1</label><textarea id="responsibleText1" name="responsibleText1" data-typography maxlength="2000" required></textarea></div>
+<div class="field"><label for="responsibleText2">Texte — bloc 2</label><textarea id="responsibleText2" name="responsibleText2" data-typography maxlength="2000" required></textarea></div>
 </fieldset>
 <fieldset><legend>Accompagnement dédié</legend>
-<div class="field"><label for="supportTitle">Titre de la page</label><input id="supportTitle" name="supportTitle" maxlength="200" required></div>
-<div class="field"><label for="supportIntro">Texte d’introduction</label><textarea id="supportIntro" name="supportIntro" maxlength="2000" required></textarea></div>
-<div class="field"><label for="supportText1">Texte — bloc 1</label><textarea id="supportText1" name="supportText1" maxlength="2000" required></textarea></div>
-<div class="field"><label for="supportText2">Texte — bloc 2</label><textarea id="supportText2" name="supportText2" maxlength="2000" required></textarea></div>
+<div class="field"><label for="supportTitle">Titre de la page</label><input id="supportTitle" name="supportTitle" data-typography maxlength="200" required></div>
+<div class="field"><label for="supportIntro">Texte d’introduction</label><textarea id="supportIntro" name="supportIntro" data-typography maxlength="2000" required></textarea></div>
+<div class="field"><label for="supportText1">Texte — bloc 1</label><textarea id="supportText1" name="supportText1" data-typography maxlength="2000" required></textarea></div>
+<div class="field"><label for="supportText2">Texte — bloc 2</label><textarea id="supportText2" name="supportText2" data-typography maxlength="2000" required></textarea></div>
 </fieldset>
 <fieldset><legend>Voyage sur mesure</legend>
-<div class="field"><label for="customTitle">Titre de la page</label><input id="customTitle" name="customTitle" maxlength="200" required></div>
-<div class="field"><label for="customIntro">Texte d’introduction</label><textarea id="customIntro" name="customIntro" maxlength="2000" required></textarea></div>
-<div class="field"><label for="customText1">Texte — bloc 1</label><textarea id="customText1" name="customText1" maxlength="2000" required></textarea></div>
-<div class="field"><label for="customText2">Texte — bloc 2</label><textarea id="customText2" name="customText2" maxlength="2000" required></textarea></div>
+<div class="field"><label for="customTitle">Titre de la page</label><input id="customTitle" name="customTitle" data-typography maxlength="200" required></div>
+<div class="field"><label for="customIntro">Texte d’introduction</label><textarea id="customIntro" name="customIntro" data-typography maxlength="2000" required></textarea></div>
+<div class="field"><label for="customText1">Texte — bloc 1</label><textarea id="customText1" name="customText1" data-typography maxlength="2000" required></textarea></div>
+<div class="field"><label for="customText2">Texte — bloc 2</label><textarea id="customText2" name="customText2" data-typography maxlength="2000" required></textarea></div>
 </fieldset>
 <div class="actions"><button class="save" id="save" type="submit" disabled>Enregistrer les textes</button><span id="status" role="status" aria-live="polite">Chargement des textes…</span></div>
 </form></main>
