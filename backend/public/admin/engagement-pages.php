@@ -18,7 +18,6 @@ fieldset{border:1px solid var(--line);border-radius:14px;background:#fff;padding
 <header><strong>MIARADI-TRAVEL · Pages éditoriales</strong><a href="index.php">← Retour à l’administration</a></header>
 <main><h1>Modifier les pages des engagements</h1><p class="intro">Modifiez les textes des trois pages accessibles depuis les cartes de la page d’accueil. Les changements sont enregistrés dans le contenu du site et affichés sur les pages publiques.</p>
 <form id="engagement-form">
-<input type="hidden" name="textStyles" value="{}">
 <fieldset><legend>Tourisme responsable</legend>
 <div class="field"><label for="responsibleTitle">Titre de la page</label><input id="responsibleTitle" name="responsibleTitle" maxlength="200" required></div>
 <div class="field"><label for="responsibleIntro">Texte d’introduction</label><textarea id="responsibleIntro" name="responsibleIntro" maxlength="2000" required></textarea></div>
@@ -39,7 +38,6 @@ fieldset{border:1px solid var(--line);border-radius:14px;background:#fff;padding
 </fieldset>
 <div class="actions"><button class="save" id="save" type="submit" disabled>Enregistrer les textes</button><span id="status" role="status" aria-live="polite">Chargement des textes…</span></div>
 </form></main>
-<script src="assets/typography-editor.js?v=2.0.0"></script>
 <script>
 const form=document.getElementById('engagement-form');
 const saveButton=document.getElementById('save');
@@ -48,7 +46,7 @@ const csrf=<?=json_encode($csrf,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX
 const keys=['responsibleTitle','responsibleIntro','responsibleText1','responsibleText2','supportTitle','supportIntro','supportText1','supportText2','customTitle','customIntro','customText1','customText2'];
 const dirty=new Set();
 async function api(method='GET',data=null){const response=await fetch('../api/homepage-settings.php',{method,credentials:'same-origin',headers:{Accept:'application/json',...(data?{'Content-Type':'application/json','X-CSRF-Token':csrf}:{})},body:data?JSON.stringify(data):undefined});const raw=await response.text();let payload;try{payload=JSON.parse(raw)}catch{throw new Error('Réponse invalide du serveur. Vérifiez les journaux PHP.')}if(!response.ok)throw new Error(payload.error?.message||'Impossible de traiter la demande.');return payload;}
-(async()=>{try{const payload=await api();for(const key of keys){const field=form.elements[key];if(field)field.value=payload.data?.[key]||'';}form.elements.textStyles.value=payload.data?.textStyles||'{}';window.MIARADITypographyEditor.mount(form,{storageField:'textStyles',onChange:()=>{dirty.add('textStyles');saveButton.disabled=false;statusNode.textContent=dirty.size+' champ(s) modifié(s), non enregistré(s).';}});statusNode.textContent='Textes chargés. Vous pouvez modifier les champs.';}catch(error){statusNode.textContent=error.message;}})();
+(async()=>{try{const payload=await api();for(const key of keys){const field=form.elements[key];if(field)field.value=payload.data?.[key]||'';}statusNode.textContent='Textes chargés. Vous pouvez modifier les champs.';}catch(error){statusNode.textContent=error.message;}})();
 for(const key of keys){const field=form.elements[key];field.addEventListener('input',()=>{dirty.add(key);saveButton.disabled=false;statusNode.textContent=dirty.size+' champ(s) modifié(s), non enregistré(s).';});}
 form.addEventListener('submit',async event=>{event.preventDefault();if(!dirty.size)return;saveButton.disabled=true;statusNode.textContent='Enregistrement…';const data=Object.fromEntries([...dirty].map(key=>[key,form.elements[key].value]));try{await api('PUT',data);dirty.clear();statusNode.textContent='Modifications enregistrées. Les pages publiques afficheront les nouveaux textes.';}catch(error){statusNode.textContent=error.message;saveButton.disabled=false;}});
 </script></body></html>
