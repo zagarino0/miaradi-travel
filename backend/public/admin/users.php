@@ -112,7 +112,7 @@ td button{min-height:34px;padding:7px 10px;font-size:11px}
       <label>Paragraphe 3<textarea data-team-field="teamP3" rows="4" maxlength="2000"></textarea></label>
     </div>
     <div class="team-toolbar"><p>Gérez les membres un par un. Vous pouvez retirer un profil puis ajouter un nouveau membre à sa place.</p><button type="button" class="secondary" id="team-add-member">+ Ajouter un membre</button></div><div class="team-member-grid">
-      <article class="team-member-card" data-member-card="1"><div class="team-card-heading"><h3>Membre 1</h3><button type="button" class="team-remove-member secondary" data-remove-member="1">Supprimer</button></div><img data-team-preview="team1Image" alt="" src=""><label>Fonction<input data-team-field="team1Role" maxlength="200"></label><label>Nom<input data-team-field="team1Name" maxlength="200"></label><label>Description<textarea data-team-field="team1Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team1ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team1Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team1Image"></article><article class="team-member-card" data-member-card="2"><div class="team-card-heading"><h3>Membre 2</h3><button type="button" class="team-remove-member secondary" data-remove-member="2">Supprimer</button></div><img data-team-preview="team2Image" alt="" src=""><label>Fonction<input data-team-field="team2Role" maxlength="200"></label><label>Nom<input data-team-field="team2Name" maxlength="200"></label><label>Description<textarea data-team-field="team2Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team2ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team2Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team2Image"></article><article class="team-member-card" data-member-card="3"><div class="team-card-heading"><h3>Membre 3</h3><button type="button" class="team-remove-member secondary" data-remove-member="3">Supprimer</button></div><img data-team-preview="team3Image" alt="" src=""><label>Fonction<input data-team-field="team3Role" maxlength="200"></label><label>Nom<input data-team-field="team3Name" maxlength="200"></label><label>Description<textarea data-team-field="team3Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team3ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team3Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team3Image"></article><article class="team-member-card" data-member-card="4"><div class="team-card-heading"><h3>Membre 4</h3><button type="button" class="team-remove-member secondary" data-remove-member="4">Supprimer</button></div><img data-team-preview="team4Image" alt="" src=""><label>Fonction<input data-team-field="team4Role" maxlength="200"></label><label>Nom<input data-team-field="team4Name" maxlength="200"></label><label>Description<textarea data-team-field="team4Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team4ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team4Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team4Image"></article><article class="team-member-card" data-member-card="5"><div class="team-card-heading"><h3>Membre 5</h3><button type="button" class="team-remove-member secondary" data-remove-member="5">Supprimer</button></div><img data-team-preview="team5Image" alt="" src=""><label>Fonction<input data-team-field="team5Role" maxlength="200"></label><label>Nom<input data-team-field="team5Name" maxlength="200"></label><label>Description<textarea data-team-field="team5Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team5ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team5Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team5Image"></article>
+      <article class="team-member-card" data-member-card="1"><div class="team-card-heading"><h3>Membre 1</h3><div class="team-row-actions"><button type="button" class="team-edit-member secondary" data-edit-member="1" aria-expanded="false">Modifier</button><button type="button" class="team-remove-member secondary" data-remove-member="1">Supprimer</button></div></div><img data-team-preview="team1Image" alt="" src=""><div class="team-member-summary" aria-live="polite"><strong data-member-name>Nom du membre</strong><span data-member-role>Fonction</span><p data-member-bio></p></div><label>Fonction<input data-team-field="team1Role" maxlength="200"></label><label>Nom<input data-team-field="team1Name" maxlength="200"></label><label>Description<textarea data-team-field="team1Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team1ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team1Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team1Image"></article><article class="team-member-card" data-member-card="2"><div class="team-card-heading"><h3>Membre 2</h3><div class="team-row-actions"><button type="button" class="team-edit-member secondary" data-edit-member="2" aria-expanded="false">Modifier</button><button type="button" class="team-remove-member secondary" data-remove-member="2">Supprimer</button></div></div><img data-team-preview="team2Image" alt="" src=""><div class="team-member-summary" aria-live="polite"><strong data-member-name>Nom du membre</strong><span data-member-role>Fonction</span><p data-member-bio></p></div><label>Fonction<input data-team-field="team2Role" maxlength="200"></label><label>Nom<input data-team-field="team2Name" maxlength="200"></label><label>Description<textarea data-team-field="team2Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team2ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team2Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team2Image"></article><article class="team-member-card" data-member-card="3"><div class="team-card-heading"><h3>Membre 3</h3><div class="team-row-actions"><button type="button" class="team-edit-member secondary" data-edit-member="3" aria-expanded="false">Modifier</button><button type="button" class="team-remove-member secondary" data-remove-member="3">Supprimer</button></div></div><img data-team-preview="team3Image" alt="" src=""><div class="team-member-summary" aria-live="polite"><strong data-member-name>Nom du membre</strong><span data-member-role>Fonction</span><p data-member-bio></p></div><label>Fonction<input data-team-field="team3Role" maxlength="200"></label><label>Nom<input data-team-field="team3Name" maxlength="200"></label><label>Description<textarea data-team-field="team3Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team3ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team3Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team3Image"></article><article class="team-member-card" data-member-card="4"><div class="team-card-heading"><h3>Membre 4</h3><div class="team-row-actions"><button type="button" class="team-edit-member secondary" data-edit-member="4" aria-expanded="false">Modifier</button><button type="button" class="team-remove-member secondary" data-remove-member="4">Supprimer</button></div></div><img data-team-preview="team4Image" alt="" src=""><div class="team-member-summary" aria-live="polite"><strong data-member-name>Nom du membre</strong><span data-member-role>Fonction</span><p data-member-bio></p></div><label>Fonction<input data-team-field="team4Role" maxlength="200"></label><label>Nom<input data-team-field="team4Name" maxlength="200"></label><label>Description<textarea data-team-field="team4Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team4ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team4Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team4Image"></article><article class="team-member-card" data-member-card="5"><div class="team-card-heading"><h3>Membre 5</h3><div class="team-row-actions"><button type="button" class="team-edit-member secondary" data-edit-member="5" aria-expanded="false">Modifier</button><button type="button" class="team-remove-member secondary" data-remove-member="5">Supprimer</button></div></div><img data-team-preview="team5Image" alt="" src=""><div class="team-member-summary" aria-live="polite"><strong data-member-name>Nom du membre</strong><span data-member-role>Fonction</span><p data-member-bio></p></div><label>Fonction<input data-team-field="team5Role" maxlength="200"></label><label>Nom<input data-team-field="team5Name" maxlength="200"></label><label>Description<textarea data-team-field="team5Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team5ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team5Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team5Image"></article>
     </div>
     <div class="team-actions"><button type="submit" id="team-save">Enregistrer l’équipe et les partenaires</button><span id="team-message" class="msg" role="status" aria-live="polite">Chargement du contenu…</span></div>
   </form>
@@ -136,35 +136,47 @@ td button{min-height:34px;padding:7px 10px;font-size:11px}
 #team-partners-panel .team-member-card[hidden]{display:none!important}
 @media(max-width:640px){#team-partners-panel .team-toolbar{align-items:stretch;flex-direction:column}#team-partners-panel .team-toolbar button{width:100%}}
 
-/* Liste des membres : lignes compactes, avatar à gauche et champs alignés comme le tableau des comptes */
-#team-partners-panel .team-member-grid{display:flex;flex-direction:column;gap:0;margin-top:18px;border:1px solid var(--user-line);border-radius:10px;overflow:hidden;background:#fff}
-#team-partners-panel .team-member-card{counter-increment:team-member;display:grid;grid-template-columns:54px minmax(115px,1fr) minmax(115px,1fr) minmax(180px,1.8fr) minmax(130px,1.1fr) minmax(170px,1.3fr) 82px;grid-template-areas:"heading heading heading heading heading heading heading" "photo role name bio alt upload remove";gap:10px;align-items:center;min-width:0;padding:14px 15px;border:0;border-bottom:1px solid #f0ebe7;border-radius:0;background:#fff;transition:background .15s}
+/* Membres en liste : avatar, identité visible et actions à droite */
+#team-partners-panel .team-member-grid{counter-reset:team-member;display:flex;flex-direction:column;gap:0;margin-top:18px;border:1px solid var(--user-line);border-radius:10px;overflow:hidden;background:#fff}
+#team-partners-panel .team-member-card{counter-increment:team-member;display:grid;grid-template-columns:58px minmax(0,1fr) auto;grid-template-areas:"heading heading actions" "photo summary actions" "editor editor editor";gap:8px 14px;align-items:center;min-width:0;padding:13px 16px;border:0;border-bottom:1px solid #eee9e5;border-radius:0;background:#fff}
 #team-partners-panel .team-member-card:last-child{border-bottom:0}
 #team-partners-panel .team-member-card:hover{background:#fdfcfb}
-#team-partners-panel .team-card-heading{grid-area:heading;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 2px;padding:0 0 10px;border-bottom:1px solid #f0ebe7}
-#team-partners-panel .team-card-heading h3{display:flex;align-items:center;gap:8px;margin:0;font-size:12px;font-weight:800;letter-spacing:0}
-#team-partners-panel .team-card-heading h3:before{content:counter(team-member);display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:var(--user-soft);color:var(--user-accent);font-size:11px}
-#team-partners-panel .team-member-card > img{grid-area:photo;display:block;width:42px;height:42px;object-fit:cover;margin:0;border:1px solid var(--user-line);border-radius:50%;background:#f7f4f1;color:transparent;font-size:0}
-#team-partners-panel .team-member-card > label{min-width:0;margin:0;font-size:10px;line-height:1.35}
-#team-partners-panel .team-member-card > label:nth-of-type(1){grid-area:role}
-#team-partners-panel .team-member-card > label:nth-of-type(2){grid-area:name}
-#team-partners-panel .team-member-card > label:nth-of-type(3){grid-area:bio}
-#team-partners-panel .team-member-card > label:nth-of-type(4){grid-area:alt}
-#team-partners-panel .team-member-card > label:nth-of-type(5){grid-area:upload}
-#team-partners-panel .team-member-card > label input:not([type=file]),#team-partners-panel .team-member-card > label textarea{min-height:34px;margin-top:5px;padding:7px 8px;font-size:11px;line-height:1.35;border-radius:6px}
-#team-partners-panel .team-member-card > label textarea{height:54px;min-height:54px;resize:vertical}
-#team-partners-panel .team-member-card > label input[type=file]{min-height:32px;margin-top:5px;padding:5px;font-size:10px;border-radius:6px}
+#team-partners-panel .team-card-heading{display:contents}
+#team-partners-panel .team-card-heading h3{grid-area:heading;display:flex;align-items:center;gap:8px;margin:0;font-size:12px;font-weight:800}
+#team-partners-panel .team-card-heading h3:before{content:counter(team-member);display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--user-soft);color:var(--user-accent);font-size:11px}
+#team-partners-panel .team-row-actions{grid-area:actions;display:flex;align-items:center;justify-content:flex-end;gap:7px}
+#team-partners-panel .team-row-actions button{min-height:30px;padding:6px 10px;border:1px solid #e5e5ec;border-radius:6px;background:#fff;color:#555565;font-size:10px;white-space:nowrap}
+#team-partners-panel .team-row-actions .team-remove-member{color:#922f22;border-color:#ead4ce}
+#team-partners-panel .team-row-actions button:hover{background:#fff1ef;color:var(--user-accent);border-color:#edc9c1}
+#team-partners-panel .team-member-card>img{grid-area:photo;display:block;width:48px;height:48px;object-fit:cover;margin:0;border:1px solid var(--user-line);border-radius:50%;background:#f7f4f1;color:transparent;font-size:0}
+#team-partners-panel .team-member-summary{grid-area:summary;min-width:0;display:flex;flex-direction:column;gap:2px}
+#team-partners-panel .team-member-summary strong{color:var(--user-ink);font-size:13px;font-weight:750;overflow-wrap:anywhere}
+#team-partners-panel .team-member-summary span{color:var(--user-muted);font-size:11px}
+#team-partners-panel .team-member-summary p{margin:3px 0 0;color:var(--user-muted);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+#team-partners-panel .team-member-card>label{display:none;min-width:0;margin:0;font-size:11px;line-height:1.4}
+#team-partners-panel .team-member-card.is-editing{grid-template-columns:58px minmax(0,1fr) auto;grid-template-areas:"heading heading actions" "photo summary summary" "editor editor editor";align-items:start}
+#team-partners-panel .team-member-card.is-editing>label{display:block;grid-column:span 1}
+#team-partners-panel .team-member-card.is-editing>label:nth-of-type(1){grid-column:1}
+#team-partners-panel .team-member-card.is-editing>label:nth-of-type(2){grid-column:2}
+#team-partners-panel .team-member-card.is-editing>label:nth-of-type(3){grid-column:1 / -1}
+#team-partners-panel .team-member-card.is-editing>label:nth-of-type(4){grid-column:1 / 2}
+#team-partners-panel .team-member-card.is-editing>label:nth-of-type(5){grid-column:2 / -1}
+#team-partners-panel .team-member-card>label input:not([type=file]),#team-partners-panel .team-member-card>label textarea{min-height:35px;margin-top:5px;padding:7px 9px;font-size:11px;line-height:1.4;border-radius:6px}
+#team-partners-panel .team-member-card>label textarea{height:70px;min-height:70px;resize:vertical}
+#team-partners-panel .team-member-card>label input[type=file]{min-height:32px;margin-top:5px;padding:5px;font-size:10px;border-radius:6px}
 #team-partners-panel .team-member-card small{font-size:9px;line-height:1.4;margin-top:4px}
-#team-partners-panel .team-remove-member{grid-area:remove;align-self:center;min-height:30px;padding:6px 8px;border:1px solid #e5e5ec;border-radius:6px;background:#fff;color:#555565;font-size:10px;white-space:nowrap}
-#team-partners-panel .team-remove-member:hover{background:#fff1ef;color:var(--user-accent);border-color:#edc9c1}
-@media(max-width:1200px){
- #team-partners-panel .team-member-card{grid-template-columns:48px repeat(2,minmax(0,1fr)) 80px;grid-template-areas:"heading heading heading heading" "photo role name remove" "photo bio bio remove" "alt alt upload upload";gap:10px 12px}
- #team-partners-panel .team-member-card > img{width:40px;height:40px}
+#team-partners-panel .team-member-card[hidden]{display:none!important}
+@media(max-width:900px){
+ #team-partners-panel .team-member-card{grid-template-columns:52px minmax(0,1fr) auto;gap:8px 10px;padding:12px}
+ #team-partners-panel .team-member-card>img{width:44px;height:44px}
+ #team-partners-panel .team-member-card.is-editing>label:nth-of-type(1),#team-partners-panel .team-member-card.is-editing>label:nth-of-type(2){grid-column:1 / -1}
+ #team-partners-panel .team-member-card.is-editing>label:nth-of-type(4),#team-partners-panel .team-member-card.is-editing>label:nth-of-type(5){grid-column:1 / -1}
 }
-@media(max-width:700px){
- #team-partners-panel .team-member-card{grid-template-columns:44px minmax(0,1fr) 78px;grid-template-areas:"heading heading heading" "photo role remove" "photo name remove" "bio bio bio" "alt alt alt" "upload upload upload";gap:11px;padding:13px}
- #team-partners-panel .team-member-card > img{width:38px;height:38px}
- #team-partners-panel .team-member-card > label textarea{height:66px;min-height:66px}
+@media(max-width:560px){
+ #team-partners-panel .team-card-heading h3{font-size:11px}
+ #team-partners-panel .team-row-actions{gap:5px}
+ #team-partners-panel .team-row-actions button{padding:6px 7px;font-size:10px}
+ #team-partners-panel .team-member-summary p{font-size:10px}
  #team-partners-panel .team-toolbar{align-items:stretch;flex-direction:column}
  #team-partners-panel .team-toolbar button{width:100%}
 }
@@ -225,11 +237,31 @@ $('#create').addEventListener('submit',async e=>{e.preventDefault();const f=new 
 
   const memberCards=[...form.querySelectorAll('[data-member-card]')];
   const addMemberButton=document.getElementById('team-add-member');
+  function refreshMemberSummary(card){
+    const get=name=>card.querySelector('[data-team-field="'+name+'"]')?.value.trim()||'';
+    const id=card.dataset.memberCard;
+    const name=card.querySelector('[data-member-name]');
+    const role=card.querySelector('[data-member-role]');
+    const bio=card.querySelector('[data-member-bio]');
+    if(name)name.textContent=get('team'+id+'Name')||'Nom du membre';
+    if(role)role.textContent=get('team'+id+'Role')||'Fonction non renseignée';
+    if(bio)bio.textContent=get('team'+id+'Bio');
+    const edit=card.querySelector('[data-edit-member]');
+    if(edit){edit.textContent=card.classList.contains('is-editing')?'Terminer':'Modifier';edit.setAttribute('aria-expanded',card.classList.contains('is-editing')?'true':'false');}
+  }
+  form.querySelectorAll('[data-edit-member]').forEach(button=>button.addEventListener('click',()=>{
+    const card=button.closest('[data-member-card]');
+    if(!card)return;
+    card.classList.toggle('is-editing');
+    refreshMemberSummary(card);
+    if(card.classList.contains('is-editing'))card.querySelector('[data-team-field^="team"][data-team-field$="Name"]')?.focus();
+  }));
   function memberHasContent(card){
     return [...card.querySelectorAll('[data-team-field]')].some(el=>el.value.trim()!=='');
   }
   function syncMemberCards(){
     memberCards.forEach(card=>{
+      refreshMemberSummary(card);
       const active=memberHasContent(card);
       card.hidden=!active;
       const remove=card.querySelector('[data-remove-member]');
@@ -245,6 +277,8 @@ $('#create').addEventListener('submit',async e=>{e.preventDefault();const f=new 
     card.hidden=false;
     const first=card.querySelector('input:not([type=file]):not([type=hidden])');
     if(first)first.focus();
+    card.classList.add('is-editing');
+    refreshMemberSummary(card);
     addMemberButton.disabled=true;
     message.textContent='Renseignez le nouveau profil puis enregistrez.';
   });
