@@ -39,7 +39,7 @@ fieldset{border:1px solid var(--line);border-radius:14px;background:#fff;padding
 </fieldset>
 <div class="actions"><button class="save" id="save" type="submit" disabled>Enregistrer les textes</button><span id="status" role="status" aria-live="polite">Chargement des textes…</span></div>
 </form></main>
-<script src="assets/typography-editor.js"></script>
+<script src="assets/typography-editor.js?v=2.0.0"></script>
 <script>
 const form=document.getElementById('engagement-form');
 const saveButton=document.getElementById('save');
