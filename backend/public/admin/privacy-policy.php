@@ -49,7 +49,7 @@ textarea{min-height:340px;resize:vertical;line-height:1.65}.hint{font-size:12px;
 <div class="preview"><p class="kicker">APERÇU FRANÇAIS</p><h2 id="preview-title">Politique de confidentialité</h2><div class="preview-copy" id="preview-copy"></div></div>
 </form>
 </main>
-<script src="assets/typography-editor.js"></script>
+<script src="assets/typography-editor.js?v=2.0.0"></script>
 <script>
 const csrf = <?=json_encode($csrf, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?>;
 const form=document.getElementById('policy-form'), statusNode=document.getElementById('status'), saveButton=document.getElementById('save');
