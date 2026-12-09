@@ -38,10 +38,10 @@ textarea{min-height:340px;resize:vertical;line-height:1.65}.hint{font-size:12px;
 <p class="intro">Rédigez et gérez le texte présenté aux visiteurs lorsqu’ils cliquent sur « Politique de confidentialité » dans le formulaire de demande de devis. Vous pouvez enregistrer un brouillon sans le rendre public.</p>
 <form class="card" id="policy-form">
 <div class="grid">
-<div class="field"><label for="title_fr">Titre (FR)</label><input id="title_fr" name="title_fr" type="text" maxlength="220" required value="Politique de confidentialité"></div>
-<div class="field"><label for="title_en">Title (EN)</label><input id="title_en" name="title_en" type="text" maxlength="220" required value="Privacy policy"></div>
-<div class="field"><label for="content_fr">Contenu de la politique (FR)</label><textarea id="content_fr" name="content_fr" maxlength="30000" required placeholder="Décrivez les données collectées, leur usage, leur durée de conservation et les droits des personnes."></textarea><p class="hint">Texte brut : les paragraphes sont conservés à l’affichage.</p></div>
-<div class="field"><label for="content_en">Policy content (EN)</label><textarea id="content_en" name="content_en" maxlength="30000" required placeholder="Explain the data collected, how it is used, retention and individual rights."></textarea><p class="hint">Plain text; paragraph breaks are preserved.</p></div>
+<div class="field"><label for="title_fr">Titre (FR)</label><input id="title_fr" name="title_fr" data-typography type="text" maxlength="220" required value="Politique de confidentialité"></div>
+<div class="field"><label for="title_en">Title (EN)</label><input id="title_en" name="title_en" data-typography type="text" maxlength="220" required value="Privacy policy"></div>
+<div class="field"><label for="content_fr">Contenu de la politique (FR)</label><textarea id="content_fr" name="content_fr" data-typography maxlength="30000" required placeholder="Décrivez les données collectées, leur usage, leur durée de conservation et les droits des personnes."></textarea><p class="hint">Texte brut : les paragraphes sont conservés à l’affichage.</p></div>
+<div class="field"><label for="content_en">Policy content (EN)</label><textarea id="content_en" name="content_en" data-typography maxlength="30000" required placeholder="Explain the data collected, how it is used, retention and individual rights."></textarea><p class="hint">Plain text; paragraph breaks are preserved.</p></div>
 </div>
 <label class="publish"><input type="checkbox" id="is_published" name="is_published"><span><strong>Publier la politique sur le site</strong>Lorsqu’elle est publiée, la page devient accessible aux visiteurs. Vérifiez le contenu et les coordonnées avant publication.</span></label>
 <div class="actions"><button class="button" id="save" type="submit">Enregistrer les modifications</button><span class="status" id="status" role="status" aria-live="polite">Chargement…</span></div>
