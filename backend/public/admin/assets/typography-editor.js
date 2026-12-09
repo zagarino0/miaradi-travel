@@ -71,15 +71,15 @@
     wrap.append(toolbar, field, hidden);
 
     let style = initial;
-    const update = () => {
+    const update = (emitChange = false) => {
       style = clampStyle(style);
-      field.style.fontFamily = style.fontFamily + ', system-ui, sans-serif';
-      field.style.fontSize = style.fontSize + 'px';
-      field.style.color = style.color;
-      field.style.textAlign = style.align;
-      field.style.fontWeight = style.bold ? '700' : '';
-      field.style.fontStyle = style.italic ? 'italic' : '';
-      field.style.textDecoration = style.underline ? 'underline' : '';
+      field.style.setProperty('font-family', style.fontFamily + ', system-ui, sans-serif', 'important');
+      field.style.setProperty('font-size', style.fontSize + 'px', 'important');
+      field.style.setProperty('color', style.color, 'important');
+      field.style.setProperty('text-align', style.align, 'important');
+      field.style.setProperty('font-weight', style.bold ? '700' : '500', 'important');
+      field.style.setProperty('font-style', style.italic ? 'italic' : 'normal', 'important');
+      field.style.setProperty('text-decoration', style.underline ? 'underline' : 'none', 'important');
       hidden.value = JSON.stringify(style);
       field.dataset.typographyStyle = hidden.value;
       toolbar.querySelectorAll('[data-typo-control]').forEach(control => {
@@ -91,7 +91,7 @@
           control.classList.toggle('is-active', Boolean(style[key]));
         }
       });
-      options.onChange?.(style, field);
+      if (emitChange) { field.dispatchEvent(new Event('input', { bubbles: true })); options.onChange?.(style, field); }
     };
     const addSelect = (key, label, items) => {
       const select = document.createElement('select');
@@ -103,7 +103,7 @@
         option.value = value; option.textContent = text; select.append(option);
       });
       select.value = style[key];
-      select.addEventListener('change', () => { style[key] = select.value; update(); });
+      select.addEventListener('change', () => { style[key] = select.value; update(true); });
       toolbar.append(select);
     };
     addSelect('fontFamily', 'Police', FONTS);
@@ -112,11 +112,11 @@
     color.type = 'color'; color.dataset.typoControl = 'color';
     color.setAttribute('aria-label', 'Couleur du texte'); color.title = 'Couleur du texte';
     color.value = style.color;
-    color.addEventListener('input', () => { style.color = color.value; update(); });
+    color.addEventListener('input', () => { style.color = color.value; update(true); });
     toolbar.append(color);
-    toolbar.append(makeButton('B', 'Gras', style.bold, () => { style.bold = !style.bold; update(); }));
-    toolbar.append(makeButton('I', 'Italique', style.italic, () => { style.italic = !style.italic; update(); }));
-    toolbar.append(makeButton('U', 'Souligné', style.underline, () => { style.underline = !style.underline; update(); }));
+    toolbar.append(makeButton('B', 'Gras', style.bold, () => { style.bold = !style.bold; update(true); }));
+    toolbar.append(makeButton('I', 'Italique', style.italic, () => { style.italic = !style.italic; update(true); }));
+    toolbar.append(makeButton('U', 'Souligné', style.underline, () => { style.underline = !style.underline; update(true); }));
     addSelect('align', 'Alignement', [['left','Gauche'],['center','Centré'],['right','Droite'],['justify','Justifié']]);
     update();
 
