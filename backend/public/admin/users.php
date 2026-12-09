@@ -105,18 +105,14 @@ td button{min-height:34px;padding:7px 10px;font-size:11px}
       <label>Petit titre<input data-team-field="teamEyebrow" maxlength="200"></label>
       <label>Titre principal<input data-team-field="teamTitle" maxlength="200"></label>
       <label>Accent du titre<input data-team-field="teamAccent" maxlength="200"></label>
-      <label>Nombre de personnes dans l’équipe<input data-team-field="teamSize" maxlength="20"></label>
-      <label>Libellé de l’équipe<input data-team-field="teamSizeLabel" maxlength="200"></label>
-      <label>Nombre de partenaires<input data-team-field="partnerCount" maxlength="20"></label>
-      <label>Libellé des partenaires<input data-team-field="partnerCountLabel" maxlength="200"></label>
     </div>
     <div class="grid" style="margin-top:14px">
       <label>Paragraphe 1<textarea data-team-field="teamP1" rows="4" maxlength="2000"></textarea></label>
       <label>Paragraphe 2<textarea data-team-field="teamP2" rows="4" maxlength="2000"></textarea></label>
       <label>Paragraphe 3<textarea data-team-field="teamP3" rows="4" maxlength="2000"></textarea></label>
     </div>
-    <div class="team-member-grid">
-      <article class="team-member-card"><h3>Membre 1</h3><img data-team-preview="team1Image" alt="" src=""><label>Fonction<input data-team-field="team1Role" maxlength="200"></label><label>Nom<input data-team-field="team1Name" maxlength="200"></label><label>Description<textarea data-team-field="team1Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team1ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team1Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team1Image"></article><article class="team-member-card"><h3>Membre 2</h3><img data-team-preview="team2Image" alt="" src=""><label>Fonction<input data-team-field="team2Role" maxlength="200"></label><label>Nom<input data-team-field="team2Name" maxlength="200"></label><label>Description<textarea data-team-field="team2Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team2ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team2Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team2Image"></article><article class="team-member-card"><h3>Membre 3</h3><img data-team-preview="team3Image" alt="" src=""><label>Fonction<input data-team-field="team3Role" maxlength="200"></label><label>Nom<input data-team-field="team3Name" maxlength="200"></label><label>Description<textarea data-team-field="team3Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team3ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team3Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team3Image"></article><article class="team-member-card"><h3>Membre 4</h3><img data-team-preview="team4Image" alt="" src=""><label>Fonction<input data-team-field="team4Role" maxlength="200"></label><label>Nom<input data-team-field="team4Name" maxlength="200"></label><label>Description<textarea data-team-field="team4Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team4ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team4Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team4Image"></article><article class="team-member-card"><h3>Membre 5</h3><img data-team-preview="team5Image" alt="" src=""><label>Fonction<input data-team-field="team5Role" maxlength="200"></label><label>Nom<input data-team-field="team5Name" maxlength="200"></label><label>Description<textarea data-team-field="team5Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team5ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team5Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team5Image"></article>
+    <div class="team-toolbar"><p>Gérez les membres un par un. Vous pouvez retirer un profil puis ajouter un nouveau membre à sa place.</p><button type="button" class="secondary" id="team-add-member">+ Ajouter un membre</button></div><div class="team-member-grid">
+      <article class="team-member-card" data-member-card="1"><div class="team-card-heading"><h3>Membre 1</h3><button type="button" class="team-remove-member secondary" data-remove-member="1">Supprimer</button></div><img data-team-preview="team1Image" alt="" src=""><label>Fonction<input data-team-field="team1Role" maxlength="200"></label><label>Nom<input data-team-field="team1Name" maxlength="200"></label><label>Description<textarea data-team-field="team1Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team1ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team1Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team1Image"></article><article class="team-member-card" data-member-card="2"><div class="team-card-heading"><h3>Membre 2</h3><button type="button" class="team-remove-member secondary" data-remove-member="2">Supprimer</button></div><img data-team-preview="team2Image" alt="" src=""><label>Fonction<input data-team-field="team2Role" maxlength="200"></label><label>Nom<input data-team-field="team2Name" maxlength="200"></label><label>Description<textarea data-team-field="team2Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team2ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team2Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team2Image"></article><article class="team-member-card" data-member-card="3"><div class="team-card-heading"><h3>Membre 3</h3><button type="button" class="team-remove-member secondary" data-remove-member="3">Supprimer</button></div><img data-team-preview="team3Image" alt="" src=""><label>Fonction<input data-team-field="team3Role" maxlength="200"></label><label>Nom<input data-team-field="team3Name" maxlength="200"></label><label>Description<textarea data-team-field="team3Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team3ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team3Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team3Image"></article><article class="team-member-card" data-member-card="4"><div class="team-card-heading"><h3>Membre 4</h3><button type="button" class="team-remove-member secondary" data-remove-member="4">Supprimer</button></div><img data-team-preview="team4Image" alt="" src=""><label>Fonction<input data-team-field="team4Role" maxlength="200"></label><label>Nom<input data-team-field="team4Name" maxlength="200"></label><label>Description<textarea data-team-field="team4Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team4ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team4Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team4Image"></article><article class="team-member-card" data-member-card="5"><div class="team-card-heading"><h3>Membre 5</h3><button type="button" class="team-remove-member secondary" data-remove-member="5">Supprimer</button></div><img data-team-preview="team5Image" alt="" src=""><label>Fonction<input data-team-field="team5Role" maxlength="200"></label><label>Nom<input data-team-field="team5Name" maxlength="200"></label><label>Description<textarea data-team-field="team5Bio" rows="3" maxlength="2000"></textarea></label><label>Texte alternatif de la photo<input data-team-field="team5ImageAlt" maxlength="250"></label><label>Remplacer la photo<input type="file" data-team-upload="team5Image" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP — 8 Mo maximum.</small></label><input type="hidden" data-team-field="team5Image"></article>
     </div>
     <div class="team-actions"><button type="submit" id="team-save">Enregistrer l’équipe et les partenaires</button><span id="team-message" class="msg" role="status" aria-live="polite">Chargement du contenu…</span></div>
   </form>
@@ -131,6 +127,14 @@ td button{min-height:34px;padding:7px 10px;font-size:11px}
 #team-partners-panel small{display:block;color:var(--muted);font-weight:400;margin-top:5px}
 #team-partners-panel .team-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
 @media(max-width:700px){#team-partners-panel .team-member-grid{grid-template-columns:1fr}}
+
+#team-partners-panel .team-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:20px 0 0}
+#team-partners-panel .team-toolbar p{margin:0;color:var(--user-muted);font-size:12px}
+#team-partners-panel .team-card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+#team-partners-panel .team-card-heading h3{margin:0}
+#team-partners-panel .team-remove-member{min-height:32px;padding:7px 10px;font-size:11px;color:#922f22;border-color:#ead4ce}
+#team-partners-panel .team-member-card[hidden]{display:none!important}
+@media(max-width:640px){#team-partners-panel .team-toolbar{align-items:stretch;flex-direction:column}#team-partners-panel .team-toolbar button{width:100%}}
 </style>
 </main><script>
 (()=>{let csrf='';const $=s=>document.querySelector(s);const labels={super_admin:'Super administrateur',manager:'Gestionnaire',editor:'Éditeur'};
@@ -175,6 +179,7 @@ $('#create').addEventListener('submit',async e=>{e.preventDefault();const f=new 
       const d=await r.json();
       if(!r.ok)throw new Error(d.error?.message||'Impossible de charger les informations de l’équipe.');
       fields.forEach(el=>{el.value=d.data?.[el.dataset.teamField]??'';});
+      syncMemberCards();
       form.querySelectorAll('[data-team-preview]').forEach(img=>{
         const key=img.dataset.teamPreview;
         img.src=imageUrl(fieldMap[key]?.value);
@@ -183,7 +188,52 @@ $('#create').addEventListener('submit',async e=>{e.preventDefault();const f=new 
       message.textContent='Informations chargées.';
     }catch(e){message.textContent=e.message;}
   }
-  fields.forEach(el=>el.addEventListener('input',()=>dirty.add(el.dataset.teamField)));
+
+  const memberCards=[...form.querySelectorAll('[data-member-card]')];
+  const addMemberButton=document.getElementById('team-add-member');
+  function memberHasContent(card){
+    return [...card.querySelectorAll('[data-team-field]')].some(el=>el.value.trim()!=='');
+  }
+  function syncMemberCards(){
+    memberCards.forEach(card=>{
+      const active=memberHasContent(card);
+      card.hidden=!active;
+      const remove=card.querySelector('[data-remove-member]');
+      if(remove)remove.disabled=!active;
+    });
+    const available=memberCards.some(card=>card.hidden);
+    addMemberButton.disabled=!available;
+    addMemberButton.textContent=available?'+ Ajouter un membre':'Limite de 5 membres atteinte';
+  }
+  addMemberButton.addEventListener('click',()=>{
+    const card=memberCards.find(item=>item.hidden);
+    if(!card)return;
+    card.hidden=false;
+    const first=card.querySelector('input:not([type=file]):not([type=hidden])');
+    if(first)first.focus();
+    addMemberButton.disabled=true;
+    message.textContent='Renseignez le nouveau profil puis enregistrez.';
+  });
+  form.querySelectorAll('[data-remove-member]').forEach(button=>button.addEventListener('click',()=>{
+    const card=button.closest('[data-member-card]');
+    if(!card||!memberHasContent(card))return;
+    if(!confirm('Supprimer ce membre de la page publique ?'))return;
+    card.querySelectorAll('[data-team-field]').forEach(el=>{
+      el.value='';
+      dirty.add(el.dataset.teamField);
+    });
+    const image=card.querySelector('[data-team-preview]');
+    if(image)image.removeAttribute('src');
+    const file=card.querySelector('input[type=file]');
+    if(file)file.value='';
+    syncMemberCards();
+    message.textContent='Membre retiré. Enregistrez pour appliquer la modification.';
+  }));
+  fields.forEach(el=>el.addEventListener('input',()=>{
+    dirty.add(el.dataset.teamField);
+    if(el.closest('[data-member-card]'))syncMemberCards();
+  }));
+
   form.querySelectorAll('[data-team-upload]').forEach(input=>input.addEventListener('change',()=>{
     const file=input.files?.[0];if(!file)return;
     const slot=input.dataset.teamUpload;
