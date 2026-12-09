@@ -241,6 +241,7 @@ header.miaradi-admin-navbar .miaradi-admin-menu-icon {
   </nav>
   <div class="miaradi-admin-nav-right"><a href="../index.php" target="_blank" rel="noopener"><span class="miaradi-admin-menu-icon" aria-hidden="true">↗</span>Voir le site</a></div>
 </header>
+<script src="assets/typography-editor.js?v=1.0.0" defer></script>
 <script>
 (() => {
   const nav = document.querySelector('.miaradi-admin-navbar');
