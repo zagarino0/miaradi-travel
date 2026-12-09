@@ -153,24 +153,23 @@ td button{min-height:34px;padding:7px 10px;font-size:11px}
 #team-partners-panel .team-member-summary strong{color:var(--user-ink);font-size:13px;font-weight:750;overflow-wrap:anywhere}
 #team-partners-panel .team-member-summary span{color:var(--user-muted);font-size:11px}
 #team-partners-panel .team-member-summary p{margin:3px 0 0;color:var(--user-muted);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
-#team-partners-panel .team-member-editor{grid-area:editor;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;min-width:0;padding-top:10px;border-top:1px solid #f0ebe7}\n#team-partners-panel .team-member-card.is-editing .team-member-editor{display:grid}\n#team-partners-panel .team-member-editor>label{display:block;min-width:0;margin:0;font-size:11px;line-height:1.4}
+#team-partners-panel .team-member-editor{grid-area:editor;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;min-width:0;padding-top:10px;border-top:1px solid #f0ebe7}
+#team-partners-panel .team-member-card.is-editing .team-member-editor{display:grid}
+#team-partners-panel .team-member-editor>label{display:block;min-width:0;margin:0;font-size:11px;line-height:1.4}
 #team-partners-panel .team-member-card.is-editing{grid-template-columns:58px minmax(0,1fr) auto;grid-template-areas:"heading heading actions" "photo summary summary" "editor editor editor";align-items:start}
-#team-partners-panel .team-member-card.is-editing>label{display:block;grid-column:span 1}
-#team-partners-panel .team-member-card.is-editing>label:nth-of-type(1){grid-column:1}
-#team-partners-panel .team-member-card.is-editing>label:nth-of-type(2){grid-column:2}
-#team-partners-panel .team-member-card.is-editing>label:nth-of-type(3){grid-column:1 / -1}
-#team-partners-panel .team-member-card.is-editing>label:nth-of-type(4){grid-column:1 / 2}
-#team-partners-panel .team-member-card.is-editing>label:nth-of-type(5){grid-column:2 / -1}
-#team-partners-panel .team-member-card>label input:not([type=file]),#team-partners-panel .team-member-card>label textarea{min-height:35px;margin-top:5px;padding:7px 9px;font-size:11px;line-height:1.4;border-radius:6px}
-#team-partners-panel .team-member-card>label textarea{height:70px;min-height:70px;resize:vertical}
-#team-partners-panel .team-member-card>label input[type=file]{min-height:32px;margin-top:5px;padding:5px;font-size:10px;border-radius:6px}
+#team-partners-panel .team-member-editor>label:nth-of-type(3){grid-column:1 / -1}
+#team-partners-panel .team-member-editor>label:nth-of-type(4){grid-column:1}
+#team-partners-panel .team-member-editor>label:nth-of-type(5){grid-column:2}
+#team-partners-panel .team-member-editor>label input:not([type=file]),#team-partners-panel .team-member-editor>label textarea{min-height:35px;margin-top:5px;padding:7px 9px;font-size:11px;line-height:1.4;border-radius:6px}
+#team-partners-panel .team-member-editor>label textarea{height:70px;min-height:70px;resize:vertical}
+#team-partners-panel .team-member-editor>label input[type=file]{min-height:32px;margin-top:5px;padding:5px;font-size:10px;border-radius:6px}
 #team-partners-panel .team-member-card small{font-size:9px;line-height:1.4;margin-top:4px}
 #team-partners-panel .team-member-card[hidden]{display:none!important}
 @media(max-width:900px){
  #team-partners-panel .team-member-card{grid-template-columns:52px minmax(0,1fr) auto;gap:8px 10px;padding:12px}
  #team-partners-panel .team-member-card>img{width:44px;height:44px}
- #team-partners-panel .team-member-card.is-editing>label:nth-of-type(1),#team-partners-panel .team-member-card.is-editing>label:nth-of-type(2){grid-column:1 / -1}
- #team-partners-panel .team-member-card.is-editing>label:nth-of-type(4),#team-partners-panel .team-member-card.is-editing>label:nth-of-type(5){grid-column:1 / -1}
+ #team-partners-panel .team-member-editor{grid-template-columns:1fr}
+ #team-partners-panel .team-member-editor>label{grid-column:1 / -1!important}
 }
 @media(max-width:560px){
  #team-partners-panel .team-card-heading h3{font-size:11px}
