@@ -43,7 +43,7 @@ $geoRegions = $geoRegistry['regions'] ?? [];
 <p class="help">La publication rend la page accessible via le lien de prévisualisation public. Vérifiez les textes et les images avant de publier.</p>
 <div class="toolbar form-actions"><button class="btn" type="submit" id="save">Enregistrer la page</button><button class="btn secondary" type="button" id="reset">Annuler</button><button class="btn secondary hidden" type="button" id="delete">Supprimer</button></div><div class="notice" id="notice" role="status" aria-live="polite"></div><a id="preview" class="preview-link hidden" target="_blank" rel="noopener">↗ Ouvrir la page publique</a>
 </form></section></div></main>
-<script src="assets/typography-editor.js"></script>
+<script src="assets/typography-editor.js?v=2.0.0"></script>
 <script>
 (() => {
 'use strict';
