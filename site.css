@@ -10536,7 +10536,7 @@ body:has(main#main > section.about-page-hero) .about-team-gallery:not(:has(.abou
   display: none !important;
 }
 
-/* Ordinateur : rapprocher les quatre cartes au centre, sans les étaler sur toute la largeur. */
+/* Carrousel équipe : le viewport reste limité à quatre cartes. */
 body:has(main#main > section.about-page-hero) .about-team-gallery {
   display: block !important;
   width: 100% !important;
@@ -10547,13 +10547,18 @@ body:has(main#main > section.about-page-hero) .about-team-gallery {
 body:has(main#main > section.about-page-hero) .about-team-gallery-track {
   display: grid !important;
   grid-auto-flow: column !important;
-  grid-auto-columns: 180px !important;
   grid-template-columns: none !important;
+  grid-auto-columns: 180px !important;
   justify-content: start !important;
   gap: 18px !important;
-  width: 100% !important;
-  max-width: 100% !important;
+  width: max-content !important;
+  max-width: none !important;
   overflow: visible !important;
+}
+body:has(main#main > section.about-page-hero) .about-team-card {
+  width: 180px !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
 }
 body:has(main#main > section.about-page-hero) .about-team-card .about-team-portrait {
   width: min(100%, 140px) !important;
@@ -10578,17 +10583,30 @@ body:has(main#main > section.about-page-hero) .about-team-card .about-team-bio {
   word-break: normal;
   hyphens: auto;
 }
+body:has(main#main > section.about-page-hero) .about-team-gallery[data-carousel-disabled="true"] .about-team-gallery-track {
+  width: 100% !important;
+  max-width: 100% !important;
+  justify-content: center !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+}
 @media (max-width: 900px) {
   body:has(main#main > section.about-page-hero) .about-team-gallery-track {
     grid-auto-columns: calc((100% - 48px) / 4) !important;
-    justify-content: start;
-    gap: 16px;
+    gap: 16px !important;
+  }
+  body:has(main#main > section.about-page-hero) .about-team-card {
+    width: auto !important;
   }
 }
 @media (max-width: 600px) {
   body:has(main#main > section.about-page-hero) .about-team-gallery-track {
     grid-auto-columns: calc((100% - 18px) / 4) !important;
-    gap: 6px;
+    gap: 6px !important;
+  }
+  body:has(main#main > section.about-page-hero) .about-team-gallery-wrap {
+    padding-inline: 12px;
   }
   body:has(main#main > section.about-page-hero) .about-team-card {
     min-width: 0;
@@ -10628,4 +10646,3 @@ body:has(main#main > section.about-page-hero) .about-team-card .about-team-bio {
     overflow: hidden;
   }
 }
-
