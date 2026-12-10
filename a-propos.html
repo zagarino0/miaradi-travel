@@ -168,8 +168,8 @@
     const track = gallery && gallery.querySelector('[data-team-gallery-track]');
     if (!gallery || !track) return;
     initialized = true;
+
     const allCards = Array.from(track.querySelectorAll('.about-team-card'));
-    // Compter uniquement les profils réellement renseignés, pas les cartes vides du gabarit.
     const cards = allCards.filter(card => {
       const name = card.querySelector('[data-about-key$="Name"]');
       return !card.hidden && name && name.textContent.trim() !== '';
@@ -177,49 +177,88 @@
     allCards.filter(card => !cards.includes(card)).forEach(card => card.remove());
     if (!cards.length) { gallery.hidden = true; return; }
 
-    // En dessous de 5 profils renseignés, neutraliser complètement tout déplacement.
+    // Remove any leftovers from a previous initialization.
+    track.querySelectorAll('.about-team-card[aria-hidden="true"]').forEach(card => card.remove());
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const setLayout = () => {
+      const isSmall = window.matchMedia('(max-width: 900px)').matches;
+      track.style.display = 'grid';
+      track.style.gridAutoFlow = 'column';
+      track.style.gridTemplateColumns = 'none';
+      track.style.gridAutoColumns = isSmall ? 'calc((100% - 48px) / 4)' : '180px';
+      track.style.gap = isSmall ? '16px' : '18px';
+      track.style.justifyContent = isSmall ? 'start' : 'start';
+      track.style.width = 'max-content';
+      track.style.maxWidth = 'none';
+      gallery.style.overflow = 'hidden';
+      gallery.style.width = '100%';
+      gallery.style.maxWidth = '100%';
+    };
+
+    // 1–4 profiles: static, no duplicates and no movement.
     if (cards.length < 5) {
       gallery.classList.remove('is-sliding');
       gallery.dataset.carouselDisabled = 'true';
-      track.style.animation = 'none';
-      track.style.transition = 'none';
+      setLayout();
+      track.style.width = '100%';
+      track.style.maxWidth = '100%';
       track.style.transform = 'none';
+      track.style.transition = 'none';
+      track.style.animation = 'none';
+      track.style.justifyContent = window.matchMedia('(max-width: 900px)').matches ? 'start' : 'center';
       return;
     }
+
+    // 5+ profiles: move left while the viewport exposes exactly four cards.
     delete gallery.dataset.carouselDisabled;
     gallery.classList.add('is-sliding');
-    let index = 0, timer = null, resizeTimer = null;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    cards.slice(0, Math.min(4, cards.length)).forEach(card => {
+    setLayout();
+    const clones = cards.slice(0, 4).map(card => {
       const clone = card.cloneNode(true);
       clone.setAttribute('aria-hidden', 'true');
       clone.querySelectorAll('a,button,input,select,textarea,[tabindex]').forEach(el => el.setAttribute('tabindex', '-1'));
       track.appendChild(clone);
+      return clone;
     });
+    let index = 0, timer = null, resizeTimer = null, resetTimer = null;
     const stepSize = () => {
-      const card = track.querySelector('.about-team-card');
-      if (!card) return 0;
-      const style = getComputedStyle(track);
-      return card.getBoundingClientRect().width + (parseFloat(style.columnGap || style.gap) || 0);
+      const card = cards[0];
+      return card ? card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0) : 0;
+    };
+    const stop = () => {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+      if (resetTimer) window.clearTimeout(resetTimer);
+      resetTimer = null;
     };
     const move = () => {
       if (reducedMotion.matches) return;
       index += 1;
       track.style.transition = 'transform .7s cubic-bezier(.22,.7,.2,1)';
       track.style.transform = 'translate3d(' + (-stepSize() * index) + 'px,0,0)';
-      if (index === cards.length) window.setTimeout(() => {
-        track.style.transition = 'none'; track.style.transform = 'translate3d(0,0,0)'; index = 0;
-      }, 730);
+      if (index === cards.length) {
+        resetTimer = window.setTimeout(() => {
+          track.style.transition = 'none';
+          track.style.transform = 'translate3d(0,0,0)';
+          index = 0;
+        }, 730);
+      }
     };
-    const start = () => { if (timer) window.clearInterval(timer); if (!reducedMotion.matches) timer = window.setInterval(move, 3600); };
-    const stop = () => { if (timer) window.clearInterval(timer); timer = null; };
-    gallery.addEventListener('mouseenter', stop); gallery.addEventListener('mouseleave', start);
-    gallery.addEventListener('focusin', stop); gallery.addEventListener('focusout', start);
+    const start = () => {
+      stop();
+      if (!reducedMotion.matches) timer = window.setInterval(move, 3600);
+    };
+    gallery.addEventListener('mouseenter', stop);
+    gallery.addEventListener('mouseleave', start);
+    gallery.addEventListener('focusin', stop);
+    gallery.addEventListener('focusout', start);
     if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', start);
     window.addEventListener('resize', () => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
-        track.style.transition = 'none'; track.style.transform = 'translate3d(' + (-stepSize() * index) + 'px,0,0)';
+        setLayout();
+        track.style.transition = 'none';
+        track.style.transform = 'translate3d(' + (-stepSize() * index) + 'px,0,0)';
       }, 120);
     });
     start();
