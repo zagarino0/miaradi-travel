@@ -34,7 +34,7 @@ api_require_admin();
 api_method('PUT');
 api_require_csrf();
 $input = api_read_json();
-$imageKeys = ['heroImage', 'storyImage', 'team1Image', 'team2Image', 'team3Image', 'team4Image', 'team5Image', 'visionImage', 'sofiaImage'];
+$imageKeys = ['heroImage', 'storyImage', 'visionImage', 'sofiaImage'];
 
 try {
     // Les champs absents ne sont pas réinitialisés : on fusionne avec le contenu existant.
@@ -46,18 +46,19 @@ try {
     $data = array_merge($defaults, $saved);
 
     foreach ($input as $key => $rawValue) {
-        if (!array_key_exists($key, $defaults)) continue;
+        if (!array_key_exists($key, $defaults) && !preg_match('/^team[1-9][0-9]*(?:Name|Role|Bio|Image|ImageAlt)$/', (string) $key)) continue;
         $value = is_string($rawValue) ? trim($rawValue) : (string) $defaults[$key];
         $styleOptions = ['styleBodyFont'=>['Inter','Arial','Georgia','system-ui','Verdana'],'styleHeadingFont'=>['Inter','Arial','Georgia','system-ui','Verdana'],'styleBodySize'=>['13','14','15','16','17','18','20'],'styleHeadingSize'=>['36','40','44','48','52','56','60','64','68'],'styleTextAlign'=>['left','center','justify'],'styleLineHeight'=>['1.4','1.5','1.6','1.7','1.8','1.9','2'],'styleAccentItalic'=>['true','false']];
         if (isset($styleOptions[$key]) && !in_array($value, $styleOptions[$key], true)) api_json(['error'=>['message'=>'Valeur de mise en forme invalide pour '.$key.'.']], 422);
         if (in_array($key, ['styleBodyColor','styleHeadingColor','styleAccentColor'], true) && !preg_match('/^#[0-9a-fA-F]{6}$/', $value)) api_json(['error'=>['message'=>'Couleur invalide pour '.$key.'.']], 422);
-        $max = ($key === 'faqExtraItems') ? 600000 : (in_array($key, ['textStyles'], true) ? 20000 : (str_ends_with($key, 'Alt') ? 250 : (in_array($key, $imageKeys, true) ? 1000 : 2000)));
+        $isTeamImage = preg_match('/^team[1-9][0-9]*Image$/', (string) $key) === 1;
+        $max = ($key === 'faqExtraItems') ? 600000 : (in_array($key, ['textStyles'], true) ? 20000 : (str_ends_with($key, 'Alt') ? 250 : (($isTeamImage || in_array($key, $imageKeys, true)) ? 1000 : 2000)));
         if ($key === 'textStyles') { $decodedStyles = json_decode($value, true); if (!is_array($decodedStyles)) api_json(['error'=>['message'=>'Les réglages de mise en forme sont invalides.']], 422); }
         if ($key === 'faqExtraItems') { $items = json_decode($value, true); if (!is_array($items) || count($items) > 100) api_json(['error'=>['message'=>'La liste des questions supplémentaires est invalide (100 maximum).']], 422); foreach ($items as &$item) { if (!is_array($item) || !isset($item['question'], $item['answer']) || !is_string($item['question']) || !is_string($item['answer']) || mb_strlen($item['question'], 'UTF-8') > 500 || mb_strlen($item['answer'], 'UTF-8') > 5000) api_json(['error'=>['message'=>'Chaque question doit avoir un intitulé (500 caractères max.) et une réponse (5000 caractères max.).']], 422); $published = $item['published'] ?? true; $item['published'] = !in_array($published, [false, 0, '0', 'false', 'off', 'no'], true); } unset($item); $value = json_encode($items, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR); }
         if (mb_strlen($value, 'UTF-8') > $max) {
             api_json(['error' => ['code' => 'field_too_long', 'message' => 'Un champ dépasse la longueur autorisée : '.$key]], 422);
         }
-        if (in_array($key, $imageKeys, true) && $value !== '' && !preg_match('~^(https?://|assets/|backend/public/uploads/)~i', $value)) {
+        if ((in_array($key, $imageKeys, true) || $isTeamImage) && $value !== '' && !preg_match('~^(https?://|assets/|backend/public/uploads/)~i', $value)) {
             api_json(['error' => ['code' => 'invalid_image_path', 'message' => 'Chemin d’image invalide : '.$key]], 422);
         }
         if (preg_match('/^faqPublished(?:[1-9]|1[0-2])$/', $key)) $value = in_array(strtolower($value), ['false','0','off','no'], true) ? 'false' : 'true';
