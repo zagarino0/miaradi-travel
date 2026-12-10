@@ -10553,8 +10553,9 @@ body:has(main#main > section.about-page-hero) .about-team-card .about-team-portr
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center;
+  object-fit: cover;
+  object-position: center 28%;
+  border-radius: 50%;
 }
 @media (max-width: 900px) {
   body:has(main#main > section.about-page-hero) .about-team-gallery-track {
