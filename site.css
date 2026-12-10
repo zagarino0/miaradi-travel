@@ -10536,11 +10536,12 @@ body:has(main#main > section.about-page-hero) .about-team-gallery:not(:has(.abou
   display: none !important;
 }
 
-/* Carrousel équipe : le viewport reste limité à quatre cartes. */
+/* Carrousel équipe : fenêtre de quatre cartes, centrée sur ordinateur. */
 body:has(main#main > section.about-page-hero) .about-team-gallery {
   display: block !important;
-  width: 100% !important;
+  width: 774px !important;
   max-width: 100% !important;
+  margin-inline: auto !important;
   overflow: hidden !important;
   position: relative;
 }
@@ -10592,6 +10593,9 @@ body:has(main#main > section.about-page-hero) .about-team-gallery[data-carousel-
   transition: none !important;
 }
 @media (max-width: 900px) {
+  body:has(main#main > section.about-page-hero) .about-team-gallery {
+    width: 100% !important;
+  }
   body:has(main#main > section.about-page-hero) .about-team-gallery-track {
     grid-auto-columns: calc((100% - 48px) / 4) !important;
     gap: 16px !important;
