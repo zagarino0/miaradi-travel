@@ -224,6 +224,7 @@ header.miaradi-admin-navbar .miaradi-admin-menu-icon {
           <span class="miaradi-nav-section">Contenu du site</span>
           <a href="content.php">Page d’accueil</a>
           <a href="about-content.php">Page À propos</a>
+          <a href="faq-content.php">Page FAQ</a>
           <a href="engagement-pages.php">Pages des engagements</a>
           <a href="footer-partners.php">Partenaires du pied de page</a>
           <a href="privacy-policy.php">Politique de confidentialité</a>
