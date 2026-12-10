@@ -10535,3 +10535,16 @@ body:has(main#main > section.about-page-hero) .about-team-gallery:not(:has(.abou
 body:has(main#main > section.about-page-hero) .about-team-gallery:not(:has(.about-team-card:nth-child(5))) .about-team-card[aria-hidden="true"] {
   display: none !important;
 }
+
+/* Réduire les portraits ronds de l'équipe tout en conservant leur centrage. */
+body:has(main#main > section.about-page-hero) .about-team-card .about-team-portrait {
+  width: min(100%, 140px) !important;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+}
+@media (max-width: 600px) {
+  body:has(main#main > section.about-page-hero) .about-team-card .about-team-portrait {
+    width: min(100%, 88px) !important;
+  }
+}
+
