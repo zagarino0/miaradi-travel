@@ -10650,3 +10650,19 @@ body:has(main#main > section.about-page-hero) .about-team-gallery[data-carousel-
     overflow: hidden;
   }
 }
+
+/* Page À propos : son hero utilise une image unique, pas le slideshow global. */
+body:has(main#main > section.about-page-hero) .about-page-hero > .hero-image {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  animation: none !important;
+  z-index: 0 !important;
+}
+body:has(main#main > section.about-page-hero) .about-page-hero > .hero-shade {
+  z-index: 1 !important;
+}
+body:has(main#main > section.about-page-hero) .about-page-hero > .hero-content {
+  z-index: 2 !important;
+}
+
