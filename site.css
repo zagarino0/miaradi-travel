@@ -10536,11 +10536,11 @@ body:has(main#main > section.about-page-hero) .about-team-gallery:not(:has(.abou
   display: none !important;
 }
 
-/* Le carrousel affiche toujours quatre profils simultanément. */
+/* Quatre profils visibles, avec des espacements resserrés sur ordinateur. */
 body:has(main#main > section.about-page-hero) .about-team-gallery-track {
-  grid-auto-columns: calc((100% - 72px) / 4) !important;
+  grid-auto-columns: calc((100% - 48px) / 4) !important;
   justify-content: start;
-  gap: 24px;
+  gap: 16px;
 }
 body:has(main#main > section.about-page-hero) .about-team-card .about-team-portrait {
   width: min(100%, 140px) !important;
@@ -10557,19 +10557,61 @@ body:has(main#main > section.about-page-hero) .about-team-card .about-team-portr
   object-position: center 28%;
   border-radius: 50%;
 }
+body:has(main#main > section.about-page-hero) .about-team-card h4,
+body:has(main#main > section.about-page-hero) .about-team-card .about-team-role,
+body:has(main#main > section.about-page-hero) .about-team-card .about-team-bio {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: auto;
+}
 @media (max-width: 900px) {
   body:has(main#main > section.about-page-hero) .about-team-gallery-track {
-    grid-auto-columns: calc((100% - 72px) / 4) !important;
-    gap: 24px;
+    grid-auto-columns: calc((100% - 48px) / 4) !important;
+    gap: 16px;
   }
 }
 @media (max-width: 600px) {
   body:has(main#main > section.about-page-hero) .about-team-gallery-track {
-    grid-auto-columns: calc((100% - 24px) / 4) !important;
-    gap: 8px;
+    grid-auto-columns: calc((100% - 18px) / 4) !important;
+    gap: 6px;
+  }
+  body:has(main#main > section.about-page-hero) .about-team-card {
+    min-width: 0;
+    padding-inline: 1px;
   }
   body:has(main#main > section.about-page-hero) .about-team-card .about-team-portrait {
-    width: min(100%, 88px) !important;
+    width: 100% !important;
+    max-width: 88px;
+    margin-bottom: 7px;
+  }
+  body:has(main#main > section.about-page-hero) .about-team-card .about-team-role {
+    min-height: 0;
+    display: block;
+    margin: 0 0 5px;
+    font-size: clamp(7px, 2.15vw, 9px) !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0;
+    text-align: center;
+  }
+  body:has(main#main > section.about-page-hero) .about-team-card h4 {
+    min-height: 0;
+    display: block;
+    margin: 0 0 5px;
+    font-size: clamp(8px, 2.45vw, 10px) !important;
+    line-height: 1.25 !important;
+    text-align: center;
+  }
+  body:has(main#main > section.about-page-hero) .about-team-card .about-team-bio {
+    margin: 0;
+    font-size: clamp(7px, 1.95vw, 8px) !important;
+    line-height: 1.35 !important;
+    text-align: center;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
   }
 }
 
