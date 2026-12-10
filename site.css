@@ -10537,10 +10537,23 @@ body:has(main#main > section.about-page-hero) .about-team-gallery:not(:has(.abou
 }
 
 /* Ordinateur : rapprocher les quatre cartes au centre, sans les étaler sur toute la largeur. */
+body:has(main#main > section.about-page-hero) .about-team-gallery {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  position: relative;
+}
 body:has(main#main > section.about-page-hero) .about-team-gallery-track {
+  display: grid !important;
+  grid-auto-flow: column !important;
   grid-auto-columns: 180px !important;
-  justify-content: center;
-  gap: 24px;
+  grid-template-columns: none !important;
+  justify-content: start !important;
+  gap: 18px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: visible !important;
 }
 body:has(main#main > section.about-page-hero) .about-team-card .about-team-portrait {
   width: min(100%, 140px) !important;
