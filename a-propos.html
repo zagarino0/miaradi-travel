@@ -172,7 +172,9 @@
     const cards = allCards.filter(card => !card.hidden);
     allCards.filter(card => card.hidden).forEach(card => card.remove());
     if (!cards.length) { gallery.hidden = true; return; }
-    if (cards.length < 2) { gallery.classList.remove('is-sliding'); return; }
+    // Le carrousel reste fixe lorsqu’il y a moins de 5 membres.
+    // L’animation ne s’active qu’à partir de 5 profils visibles.
+    if (cards.length < 5) { gallery.classList.remove('is-sliding'); return; }
     gallery.classList.add('is-sliding');
     let index = 0, timer = null, resizeTimer = null;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
