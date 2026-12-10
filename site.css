@@ -10536,10 +10536,10 @@ body:has(main#main > section.about-page-hero) .about-team-gallery:not(:has(.abou
   display: none !important;
 }
 
-/* Portraits compacts et rapprochés, sans modifier leur diamètre actuel. */
+/* Le carrousel affiche toujours quatre profils simultanément. */
 body:has(main#main > section.about-page-hero) .about-team-gallery-track {
-  grid-auto-columns: 180px !important;
-  justify-content: center;
+  grid-auto-columns: calc((100% - 72px) / 4) !important;
+  justify-content: start;
   gap: 24px;
 }
 body:has(main#main > section.about-page-hero) .about-team-card .about-team-portrait {
