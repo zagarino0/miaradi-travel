@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once dirname(__DIR__, 3) . '/src/http.php';
 header('Cache-Control: no-store');
-api_method('GET','POST','PATCH');
+api_method('GET','POST','PATCH','DELETE');
 $admin = api_require_role('super_admin');
 $pdo = database_connection();
 $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
@@ -32,10 +32,38 @@ if ($method === 'POST') {
   }
 }
 $id=filter_var($input['id']??null,FILTER_VALIDATE_INT);
-if (!$id || $id===(int)$admin['id']) api_json(['error'=>['code'=>'invalid_user','message'=>'Compte invalide. Vous ne pouvez pas modifier votre propre compte ici.']],422);
+if (!$id || $id===(int)$admin['id']) api_json(['error'=>['code'=>'invalid_user','message'=>'Compte invalide. Vous ne pouvez pas modifier ou supprimer votre propre compte ici.']],422);
 $target=$pdo->prepare('SELECT id, role, is_active FROM miaradi_admin_users WHERE id=:id');
 $target->execute(['id'=>$id]); $row=$target->fetch();
 if (!$row) api_json(['error'=>['code'=>'not_found','message'=>'Compte introuvable.']],404);
+
+if ($method === 'DELETE') {
+  if ($row['role']==='super_admin' && (int)$row['is_active']===1) {
+    $count=(int)$pdo->query("SELECT COUNT(*) FROM miaradi_admin_users WHERE role='super_admin' AND is_active=1")->fetchColumn();
+    if ($count<=1) api_json(['error'=>['code'=>'last_super_admin','message'=>'Conservez au moins un super administrateur actif.']],409);
+  }
+  $stmt=$pdo->prepare('DELETE FROM miaradi_admin_users WHERE id=:id');
+  $stmt->execute(['id'=>$id]);
+  api_json(['data'=>['deleted'=>true]]);
+}
+
+if (array_key_exists('display_name',$input)) {
+  $name=trim((string)$input['display_name']);
+  if ($name==='' || mb_strlen($name)>180) api_json(['error'=>['code'=>'invalid_name','message'=>'Nom complet obligatoire (180 caractères maximum).']],422);
+  $stmt=$pdo->prepare('UPDATE miaradi_admin_users SET display_name=:name WHERE id=:id');
+  $stmt->execute(['name'=>$name,'id'=>$id]);
+}
+if (array_key_exists('email',$input)) {
+  $email=strtolower(trim((string)$input['email']));
+  if (!filter_var($email,FILTER_VALIDATE_EMAIL) || strlen($email)>254) api_json(['error'=>['code'=>'invalid_email','message'=>'Adresse e-mail invalide.']],422);
+  try {
+    $stmt=$pdo->prepare('UPDATE miaradi_admin_users SET email=:email WHERE id=:id');
+    $stmt->execute(['email'=>$email,'id'=>$id]);
+  } catch (PDOException $e) {
+    if ($e->getCode()==='23000') api_json(['error'=>['code'=>'email_exists','message'=>'Cette adresse e-mail est déjà utilisée.']],409);
+    throw $e;
+  }
+}
 if (array_key_exists('role',$input)) {
   if (!in_array($input['role'],['super_admin','manager','editor'],true)) api_json(['error'=>['code'=>'invalid_role','message'=>'Rôle invalide.']],422);
   if ($row['role']==='super_admin' && $input['role']!=='super_admin') {
@@ -46,7 +74,7 @@ if (array_key_exists('role',$input)) {
   $stmt->execute(['role'=>$input['role'],'id'=>$id]);
 }
 if (array_key_exists('is_active',$input)) {
-  $active=(bool)$input['is_active'];
+  $active=filter_var($input['is_active'],FILTER_VALIDATE_BOOLEAN);
   if (!$active && $row['role']==='super_admin') {
     $count=(int)$pdo->query("SELECT COUNT(*) FROM miaradi_admin_users WHERE role='super_admin' AND is_active=1")->fetchColumn();
     if ($count<=1) api_json(['error'=>['code'=>'last_super_admin','message'=>'Conservez au moins un super administrateur actif.']],409);
