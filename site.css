@@ -10536,13 +10536,37 @@ body:has(main#main > section.about-page-hero) .about-team-gallery:not(:has(.abou
   display: none !important;
 }
 
-/* Réduire les portraits ronds de l'équipe tout en conservant leur centrage. */
+/* Portraits compacts et rapprochés, sans modifier leur diamètre actuel. */
+body:has(main#main > section.about-page-hero) .about-team-gallery-track {
+  grid-auto-columns: 180px !important;
+  justify-content: center;
+  gap: 24px;
+}
 body:has(main#main > section.about-page-hero) .about-team-card .about-team-portrait {
   width: min(100%, 140px) !important;
   aspect-ratio: 1 / 1;
   margin-inline: auto;
+  border-radius: 50%;
+  overflow: hidden;
+}
+body:has(main#main > section.about-page-hero) .about-team-card .about-team-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 900px) {
+  body:has(main#main > section.about-page-hero) .about-team-gallery-track {
+    grid-auto-columns: calc((100% - 72px) / 4) !important;
+    gap: 24px;
+  }
 }
 @media (max-width: 600px) {
+  body:has(main#main > section.about-page-hero) .about-team-gallery-track {
+    grid-auto-columns: calc((100% - 24px) / 4) !important;
+    gap: 8px;
+  }
   body:has(main#main > section.about-page-hero) .about-team-card .about-team-portrait {
     width: min(100%, 88px) !important;
   }
