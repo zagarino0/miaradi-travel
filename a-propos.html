@@ -169,12 +169,24 @@
     if (!gallery || !track) return;
     initialized = true;
     const allCards = Array.from(track.querySelectorAll('.about-team-card'));
-    const cards = allCards.filter(card => !card.hidden);
-    allCards.filter(card => card.hidden).forEach(card => card.remove());
+    // Compter uniquement les profils réellement renseignés, pas les cartes vides du gabarit.
+    const cards = allCards.filter(card => {
+      const name = card.querySelector('[data-about-key$="Name"]');
+      return !card.hidden && name && name.textContent.trim() !== '';
+    });
+    allCards.filter(card => !cards.includes(card)).forEach(card => card.remove());
     if (!cards.length) { gallery.hidden = true; return; }
-    // Le carrousel reste fixe lorsqu’il y a moins de 5 membres.
-    // L’animation ne s’active qu’à partir de 5 profils visibles.
-    if (cards.length < 5) { gallery.classList.remove('is-sliding'); return; }
+
+    // En dessous de 5 profils renseignés, neutraliser complètement tout déplacement.
+    if (cards.length < 5) {
+      gallery.classList.remove('is-sliding');
+      gallery.dataset.carouselDisabled = 'true';
+      track.style.animation = 'none';
+      track.style.transition = 'none';
+      track.style.transform = 'none';
+      return;
+    }
+    delete gallery.dataset.carouselDisabled;
     gallery.classList.add('is-sliding');
     let index = 0, timer = null, resizeTimer = null;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
