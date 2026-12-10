@@ -53,13 +53,14 @@ try {
         if (in_array($key, ['styleBodyColor','styleHeadingColor','styleAccentColor'], true) && !preg_match('/^#[0-9a-fA-F]{6}$/', $value)) api_json(['error'=>['message'=>'Couleur invalide pour '.$key.'.']], 422);
         $max = ($key === 'faqExtraItems') ? 600000 : (in_array($key, ['textStyles'], true) ? 20000 : (str_ends_with($key, 'Alt') ? 250 : (in_array($key, $imageKeys, true) ? 1000 : 2000)));
         if ($key === 'textStyles') { $decodedStyles = json_decode($value, true); if (!is_array($decodedStyles)) api_json(['error'=>['message'=>'Les réglages de mise en forme sont invalides.']], 422); }
-        if ($key === 'faqExtraItems') { $items = json_decode($value, true); if (!is_array($items) || count($items) > 100) api_json(['error'=>['message'=>'La liste des questions supplémentaires est invalide (100 maximum).']], 422); foreach ($items as $item) { if (!is_array($item) || !isset($item['question'], $item['answer']) || !is_string($item['question']) || !is_string($item['answer']) || mb_strlen($item['question'], 'UTF-8') > 500 || mb_strlen($item['answer'], 'UTF-8') > 5000) api_json(['error'=>['message'=>'Chaque question doit avoir un intitulé (500 caractères max.) et une réponse (5000 caractères max.).']], 422); } }
+        if ($key === 'faqExtraItems') { $items = json_decode($value, true); if (!is_array($items) || count($items) > 100) api_json(['error'=>['message'=>'La liste des questions supplémentaires est invalide (100 maximum).']], 422); foreach ($items as &$item) { if (!is_array($item) || !isset($item['question'], $item['answer']) || !is_string($item['question']) || !is_string($item['answer']) || mb_strlen($item['question'], 'UTF-8') > 500 || mb_strlen($item['answer'], 'UTF-8') > 5000) api_json(['error'=>['message'=>'Chaque question doit avoir un intitulé (500 caractères max.) et une réponse (5000 caractères max.).']], 422); $published = $item['published'] ?? true; $item['published'] = !in_array($published, [false, 0, '0', 'false', 'off', 'no'], true); } unset($item); $value = json_encode($items, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR); }
         if (mb_strlen($value, 'UTF-8') > $max) {
             api_json(['error' => ['code' => 'field_too_long', 'message' => 'Un champ dépasse la longueur autorisée : '.$key]], 422);
         }
         if (in_array($key, $imageKeys, true) && $value !== '' && !preg_match('~^(https?://|assets/|backend/public/uploads/)~i', $value)) {
             api_json(['error' => ['code' => 'invalid_image_path', 'message' => 'Chemin d’image invalide : '.$key]], 422);
         }
+        if (preg_match('/^faqPublished(?:[1-9]|1[0-2])$/', $key)) $value = in_array(strtolower($value), ['false','0','off','no'], true) ? 'false' : 'true';
         $data[$key] = $value;
     }
     if (!$input) {
