@@ -28,7 +28,40 @@ $longFields = ['faqIntro','faq1A','faq2A','faq3A','faq4A','faq5A','faq6A','faq7A
 ?>
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gestion de la FAQ — MIARADI</title>
 <style>
-:root{--ink:#172238;--red:#922d20;--muted:#64748b;--line:#e8ded8}*{box-sizing:border-box}body{margin:0;background:#f6f3f0;color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,sans-serif}.shell{max-width:1440px;margin:auto;padding:36px 28px 100px}.top{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--red);text-transform:uppercase}h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:8px 0}h2{font-size:24px;line-height:1.2;margin:0 0 10px}.muted,.instructions,.status,.helper{color:var(--muted)}.muted{max-width:780px}.top a{color:var(--red);text-decoration:none}.notice,.panel{background:#fff;border:1px solid var(--line);border-radius:16px}.notice{padding:14px 18px;margin:20px 0}.panel{margin:18px 0;overflow:hidden;box-shadow:0 8px 30px #17223808}.panel-copy{padding:28px}.instructions{margin:0 0 22px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:700}.field.wide{grid-column:1/-1}input,textarea{width:100%;border:1px solid #d8cec8;border-radius:9px;padding:12px 13px;background:#fff;color:var(--ink);font:inherit;font-weight:500;min-width:0}textarea{min-height:95px;resize:vertical}.sticky{position:fixed;bottom:0;left:0;right:0;background:#fffffff2;border-top:1px solid var(--line);backdrop-filter:blur(12px);padding:14px max(24px,calc((100vw - 1384px)/2));display:flex;align-items:center;gap:18px;z-index:10}.button{border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:750;padding:13px 22px;cursor:pointer}.button:disabled{opacity:.6;cursor:wait}@media(max-width:850px){.shell{padding:22px 14px 110px}.top{align-items:start;flex-direction:column}.panel-copy{padding:18px}.fields{grid-template-columns:1fr}.field.wide{grid-column:auto}.sticky{padding:12px 14px;align-items:flex-start;flex-direction:column;gap:6px}}
+:root{color-scheme:light;--ink:#202a3b;--red:#922d20;--red-dark:#762319;--muted:#6d7786;--line:#e7ddd5;--paper:#fbf8f5;--soft:#f4eee8;--focus:rgba(146,45,32,.16)}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f7;color:var(--ink);font:15px/1.65 "DM Sans",Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.shell{max-width:1320px;margin:auto;padding:38px 30px 120px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:26px;padding:8px 2px}
+.top>div{max-width:850px}.eyebrow{font-size:10px;letter-spacing:.16em;font-weight:800;color:var(--red);text-transform:uppercase}
+h1{font-size:clamp(30px,3.5vw,44px);line-height:1.08;letter-spacing:-.045em;margin:8px 0 12px}
+h2{font-size:clamp(21px,2vw,26px);letter-spacing:-.025em;line-height:1.2;margin:5px 0 10px}
+.muted,.instructions,.status,.helper{color:var(--muted)}.muted{max-width:760px;margin:0}
+.top a{display:inline-flex;align-items:center;gap:8px;color:var(--red);font-weight:750;text-decoration:none;white-space:nowrap;padding:10px 0;border-bottom:1px solid #d8b7ae}
+.notice{padding:16px 20px;margin:22px 0;background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;color:#586273}
+.panel{margin:20px 0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(32,42,59,.045)}
+.panel-copy{padding:clamp(22px,3vw,34px)}
+.panel-copy>.eyebrow{margin-bottom:7px}.instructions{margin:0 0 24px;font-size:13px;line-height:1.75;max-width:850px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0;font-size:12px;font-weight:750;color:#354052}
+.field.wide{grid-column:1/-1}
+input,textarea{width:100%;border:1px solid #d8dce2;border-radius:10px;padding:12px 14px;background:#fff;color:var(--ink);font:500 14px/1.55 inherit;min-width:0;transition:border-color .18s,box-shadow .18s}
+input{min-height:44px}textarea{min-height:108px;resize:vertical}
+input:hover,textarea:hover{border-color:#b9a49a}
+input:focus,textarea:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 3px var(--focus)}
+#extra-items{align-items:stretch;gap:14px}
+#extra-items>.field.wide{padding:20px;background:#fcfaf8;border:1px solid #e7ddd5!important;border-radius:14px!important;gap:13px!important}
+#extra-items>.field.wide>strong{font-size:13px;color:var(--red);padding-bottom:10px;border-bottom:1px solid #eadfd8}
+#extra-items .field{gap:7px}
+#extra-items textarea{min-height:94px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:750;font-size:13px;padding:12px 21px;min-height:44px;cursor:pointer;transition:background .18s,transform .18s}
+.button:hover{background:var(--red-dark);transform:translateY(-1px)}
+.button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.button:disabled{opacity:.6;cursor:wait;transform:none}
+#add-question{margin-top:20px!important}
+.sticky{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);border-top:1px solid var(--line);backdrop-filter:blur(14px);padding:14px max(30px,calc((100vw - 1260px)/2));display:flex;align-items:center;gap:18px;z-index:10;box-shadow:0 -8px 24px rgba(32,42,59,.04)}
+.status{font-size:13px}.sticky .button{flex-shrink:0}
+@media(max-width:760px){.shell{padding:24px 14px 130px}.top{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:20px}.top a{white-space:normal}.panel{margin:14px 0;border-radius:14px}.panel-copy{padding:20px 16px}.fields{grid-template-columns:1fr;gap:15px}.field.wide{grid-column:auto}#extra-items>.field.wide{padding:15px}.notice{padding:14px 15px}.sticky{padding:12px 14px;align-items:stretch;flex-direction:column;gap:5px}.sticky .button{width:100%}.status{font-size:12px}}
 </style></head><body>
 <?php require_once __DIR__ . '/_navbar.php'; ?>
 <main class="shell"><header class="top"><div><div class="eyebrow">Administration MIARADI · Pages du site</div><h1>Gestion de la FAQ</h1><p class="muted">Modifiez ici l’introduction, les 12 questions et leurs réponses affichées sur la page publique FAQ. Les numéros et la mise en page restent automatiques.</p></div><a href="index.php">← Retour au tableau de bord</a></header>
