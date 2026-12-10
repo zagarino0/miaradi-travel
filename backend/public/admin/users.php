@@ -185,11 +185,11 @@ $('#create').addEventListener('submit',async e=>{e.preventDefault();const f=new 
   if(!form)return;
   const message=document.getElementById('team-message');
   const save=document.getElementById('team-save');
-  const fields=[...form.querySelectorAll('[data-team-field]')];
+  let fields=[...form.querySelectorAll('[data-team-field]')];
   const dirty=new Set();
   const uploads=new Map();
   let csrf='';
-  const fieldMap=Object.fromEntries(fields.map(el=>[el.dataset.teamField,el]));
+  let fieldMap=Object.fromEntries(fields.map(el=>[el.dataset.teamField,el]));
   function imageUrl(path){
     if(!path)return '';
     path=String(path).trim().replace(/^\.\//,'');
@@ -213,6 +213,10 @@ $('#create').addEventListener('submit',async e=>{e.preventDefault();const f=new 
       const r=await fetch('../api/about-settings.php',{credentials:'same-origin',headers:{Accept:'application/json'}});
       const d=await r.json();
       if(!r.ok)throw new Error(d.error?.message||'Impossible de charger les informations de l’équipe.');
+      const existingIds=Object.keys(d.data||{}).map(key=>/^team(\\d+)(?:Name|Role|Bio|Image|ImageAlt)$/.exec(key)).filter(Boolean).map(match=>Number(match[1]));
+      const highest=Math.max(5,...existingIds);
+      while(memberCards.length<highest)makeMemberCard(memberCards.length+1);
+      refreshFields();
       fields.forEach(el=>{el.value=d.data?.[el.dataset.teamField]??'';});
       syncMemberCards();
       form.querySelectorAll('[data-team-preview]').forEach(img=>{
@@ -224,74 +228,63 @@ $('#create').addEventListener('submit',async e=>{e.preventDefault();const f=new 
     }catch(e){message.textContent=e.message;}
   }
 
-  const memberCards=[...form.querySelectorAll('[data-member-card]')];
+  let memberCards=[...form.querySelectorAll('[data-member-card]')];
   const addMemberButton=document.getElementById('team-add-member');
+  const grid=form.querySelector('.team-member-grid');
+  function refreshFields(){fields=[...form.querySelectorAll('[data-team-field]')];fieldMap=Object.fromEntries(fields.map(el=>[el.dataset.teamField,el]));memberCards=[...form.querySelectorAll('[data-member-card]')];}
   function refreshMemberSummary(card){
-    const get=name=>card.querySelector('[data-team-field="'+name+'"]')?.value.trim()||'';
-    const id=card.dataset.memberCard;
-    const name=card.querySelector('[data-member-name]');
-    const role=card.querySelector('[data-member-role]');
-    const bio=card.querySelector('[data-member-bio]');
-    if(name)name.textContent=get('team'+id+'Name')||'Nom du membre';
-    if(role)role.textContent=get('team'+id+'Role')||'Fonction non renseignée';
-    if(bio)bio.textContent=get('team'+id+'Bio');
+    const get=suffix=>card.querySelector('[data-team-field="team'+card.dataset.memberCard+suffix+'"]')?.value.trim()||'';
+    const name=card.querySelector('[data-member-name]'),role=card.querySelector('[data-member-role]'),bio=card.querySelector('[data-member-bio]');
+    if(name)name.textContent=get('Name')||'Nom du membre';
+    if(role)role.textContent=get('Role')||'Fonction non renseignée';
+    if(bio)bio.textContent=get('Bio');
     const edit=card.querySelector('[data-edit-member]');
     if(edit){edit.textContent=card.classList.contains('is-editing')?'Terminer':'Modifier';edit.setAttribute('aria-expanded',card.classList.contains('is-editing')?'true':'false');}
+    const heading=card.querySelector('.team-card-heading h3');if(heading)heading.textContent='Membre '+card.dataset.memberCard;
   }
-  form.querySelectorAll('[data-edit-member]').forEach(button=>button.addEventListener('click',()=>{
-    const card=button.closest('[data-member-card]');
-    if(!card)return;
-    card.classList.toggle('is-editing');
-    refreshMemberSummary(card);
-    if(card.classList.contains('is-editing'))card.querySelector('[data-team-field^="team"][data-team-field$="Name"]')?.focus();
-  }));
-  function memberHasContent(card){
-    return [...card.querySelectorAll('[data-team-field]')].some(el=>el.value.trim()!=='');
-  }
+  function memberHasContent(card){return [...card.querySelectorAll('[data-team-field]')].some(el=>el.value.trim()!=='');}
   function syncMemberCards(){
-    memberCards.forEach(card=>{
-      refreshMemberSummary(card);
-      const active=memberHasContent(card);
-      card.hidden=!active;
-      const remove=card.querySelector('[data-remove-member]');
-      if(remove)remove.disabled=!active;
-    });
-    const available=memberCards.some(card=>card.hidden);
-    addMemberButton.disabled=!available;
+    refreshFields();
+    memberCards.forEach(card=>{refreshMemberSummary(card);const active=memberHasContent(card);card.hidden=!active;const remove=card.querySelector('[data-remove-member]');if(remove)remove.disabled=!active;});
+    addMemberButton.disabled=false;
     addMemberButton.textContent='+ Ajouter un membre';
   }
+  function makeMemberCard(id){
+    const source=memberCards[memberCards.length-1];
+    const card=source.cloneNode(true);
+    card.dataset.memberCard=String(id);card.hidden=true;card.classList.remove('is-editing');
+    card.querySelectorAll('[data-team-field]').forEach(el=>{el.dataset.teamField=el.dataset.teamField.replace(/^team\\d+/, 'team'+id);el.value='';});
+    card.querySelectorAll('[data-team-upload]').forEach(el=>{el.dataset.teamUpload=el.dataset.teamUpload.replace(/^team\\d+/, 'team'+id);el.value='';});
+    card.querySelectorAll('[data-team-preview]').forEach(img=>{img.dataset.teamPreview=img.dataset.teamPreview.replace(/^team\\d+/, 'team'+id);img.removeAttribute('src');img.alt='';});
+    card.querySelectorAll('[data-edit-member]').forEach(el=>{el.dataset.editMember=String(id);el.setAttribute('aria-expanded','false');el.textContent='Modifier';});
+    card.querySelectorAll('[data-remove-member]').forEach(el=>{el.dataset.removeMember=String(id);el.disabled=true;});
+    const heading=card.querySelector('.team-card-heading h3');if(heading)heading.textContent='Membre '+id;
+    card.querySelectorAll('[data-member-name]').forEach(el=>el.textContent='Nom du membre');
+    card.querySelectorAll('[data-member-role]').forEach(el=>el.textContent='Fonction non renseignée');
+    card.querySelectorAll('[data-member-bio]').forEach(el=>el.textContent='');
+    grid.appendChild(card);refreshFields();return card;
+  }
+  form.addEventListener('click',e=>{
+    const edit=e.target.closest('[data-edit-member]');
+    if(edit){const card=edit.closest('[data-member-card]');if(!card)return;card.classList.toggle('is-editing');refreshMemberSummary(card);if(card.classList.contains('is-editing'))card.querySelector('[data-team-field$="Name"]')?.focus();return;}
+    const removeButton=e.target.closest('[data-remove-member]');
+    if(removeButton){const card=removeButton.closest('[data-member-card]');if(!card||!memberHasContent(card))return;if(!confirm('Supprimer ce membre de la page publique ?'))return;
+      card.querySelectorAll('[data-team-field]').forEach(el=>{el.value='';dirty.add(el.dataset.teamField);});
+      const img=card.querySelector('[data-team-preview]');if(img)img.removeAttribute('src');
+      const file=card.querySelector('input[type=file]');if(file)file.value='';
+      syncMemberCards();message.textContent='Membre retiré. Enregistrez pour appliquer la modification.';
+    }
+  });
   addMemberButton.addEventListener('click',()=>{
-    const card=memberCards.find(item=>item.hidden);
-    if(!card)return;
-    card.hidden=false;
-    const first=card.querySelector('input:not([type=file]):not([type=hidden])');
-    if(first)first.focus();
-    card.classList.add('is-editing');
-    refreshMemberSummary(card);
-    addMemberButton.disabled=true;
+    refreshFields();
+    let card=memberCards.find(item=>item.hidden);
+    if(!card){const max=memberCards.reduce((n,item)=>Math.max(n,Number(item.dataset.memberCard)||0),0);card=makeMemberCard(max+1);}
+    card.hidden=false;card.classList.add('is-editing');refreshMemberSummary(card);
+    card.querySelector('[data-team-field$="Name"]')?.focus();
     message.textContent='Renseignez le nouveau profil puis enregistrez.';
   });
-  form.querySelectorAll('[data-remove-member]').forEach(button=>button.addEventListener('click',()=>{
-    const card=button.closest('[data-member-card]');
-    if(!card||!memberHasContent(card))return;
-    if(!confirm('Supprimer ce membre de la page publique ?'))return;
-    card.querySelectorAll('[data-team-field]').forEach(el=>{
-      el.value='';
-      dirty.add(el.dataset.teamField);
-    });
-    const image=card.querySelector('[data-team-preview]');
-    if(image)image.removeAttribute('src');
-    const file=card.querySelector('input[type=file]');
-    if(file)file.value='';
-    syncMemberCards();
-    message.textContent='Membre retiré. Enregistrez pour appliquer la modification.';
-  }));
-  fields.forEach(el=>el.addEventListener('input',()=>{
-    dirty.add(el.dataset.teamField);
-    if(el.closest('[data-member-card]'))syncMemberCards();
-  }));
-
-  form.querySelectorAll('[data-team-upload]').forEach(input=>input.addEventListener('change',()=>{
+  form.addEventListener('input',e=>{const el=e.target.closest('[data-team-field]');if(!el)return;dirty.add(el.dataset.teamField);if(el.closest('[data-member-card]'))syncMemberCards();});
+  form.addEventListener('change',e=>{const input=e.target.closest('[data-team-upload]');if(!input)return;
     const file=input.files?.[0];if(!file)return;
     const slot=input.dataset.teamUpload;
     const task=(async()=>{
@@ -309,7 +302,7 @@ $('#create').addEventListener('submit',async e=>{e.preventDefault();const f=new 
       finally{uploads.delete(slot);}
     })();
     uploads.set(slot,task);task.catch(()=>{});
-  }));
+  });
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     if(!dirty.size&&!uploads.size){message.textContent='Aucune modification détectée.';return;}
