@@ -10523,3 +10523,15 @@ body:has(main#main > section.about-page-hero) .about-team-card .about-team-bio {
     padding: 42px 18px;
   }
 }
+
+/* GARDE-FOU MIARADI : pas de déplacement du carrousel avec moins de cinq profils. */
+body:has(main#main > section.about-page-hero) .about-team-gallery:not(:has(.about-team-card:nth-child(5))) .about-team-gallery-track {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  translate: none !important;
+  will-change: auto !important;
+}
+body:has(main#main > section.about-page-hero) .about-team-gallery:not(:has(.about-team-card:nth-child(5))) .about-team-card[aria-hidden="true"] {
+  display: none !important;
+}
