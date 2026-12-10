@@ -983,7 +983,6 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch(e) { console.warn("[MIARADI] Circuit list unavailable",e); }
   };
   const openQuoteModal=async(circuitHint="")=>{
-    if(!quoteForm)return;
     if(!quoteDialog){
       quoteDialog=document.createElement("dialog");quoteDialog.className="quote-dialog quote-dialog-editorial";quoteDialog.setAttribute("aria-labelledby","quote-dialog-title");
       const panel=document.createElement("div");panel.className="quote-dialog-panel";
@@ -1062,8 +1061,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }catch(error){quoteModalStatus.textContent=error.message||w.error;quoteModalStatus.classList.add("is-error");}
     finally{submit.disabled=false;submit.textContent=w.submit;}
   });
-  document.querySelectorAll(".nav-cta,.hero-quote,a[href='#contact'],a[href*='openQuote=1'],.circuit-detail-quote,[data-open-quote]").forEach(trigger=>trigger.addEventListener("click",event=>{if(!quoteForm)return;event.preventDefault();openQuoteModal(trigger.dataset.circuit||new URLSearchParams(window.location.search).get("circuit")||"");}));
-  if(quoteForm&&new URLSearchParams(window.location.search).get("openQuote")==="1"){openQuoteModal();window.history.replaceState({},"",window.location.pathname+window.location.hash);}
+  document.querySelectorAll(".nav-cta,.hero-quote,a[href='#contact'],a[href*='openQuote=1'],.circuit-detail-quote,[data-open-quote]").forEach(trigger=>trigger.addEventListener("click",event=>{event.preventDefault();openQuoteModal(trigger.dataset.circuit||new URLSearchParams(window.location.search).get("circuit")||"");}));
+  if(new URLSearchParams(window.location.search).get("openQuote")==="1"){openQuoteModal();window.history.replaceState({},"",window.location.pathname+window.location.hash);}
   const homepageFinder = document.getElementById("homepage-finder");
   homepageFinder?.addEventListener("submit", (event) => {
     event.preventDefault();
