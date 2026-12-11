@@ -216,6 +216,7 @@ header.miaradi-admin-navbar .miaradi-admin-menu-icon {
         <div class="miaradi-admin-dropdown">
           <a href="index.php?tab=quotes">Demandes de devis</a>
           <a href="index.php?tab=quotes">Suivi des demandes</a>
+          <a href="testimonials.php">Avis clients</a>
         </div>
       </li>
       <li class="miaradi-admin-menu-item">
