@@ -354,10 +354,17 @@
           privacyConsent: values.get('privacyConsent') === 'on'
         };
         try {
-          const response = await fetch('backend/public/api/quotes.php', {
+          const isReview = mode === 'review';
+          const endpoint = isReview
+            ? 'backend/public/api/testimonial-submit.php'
+            : 'backend/public/api/quotes.php';
+          const requestPayload = isReview
+            ? { ...payload, message: String(values.get('message') || '').trim(), rating: Number(values.get('rating')) }
+            : payload;
+          const response = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(payload)
+            body: JSON.stringify(requestPayload)
           });
           const result = await response.json().catch(() => ({}));
           if (!response.ok) {
@@ -369,7 +376,7 @@
             ? 'Merci ' + payload.fullName + ', votre avis a bien été transmis pour vérification' + (reference ? ' (référence #' + reference + ')' : '') + '. Il ne sera publié qu’après validation.'
             : 'Merci ' + payload.fullName + ', votre demande a bien été enregistrée' + (reference ? ' (référence #' + reference + ')' : '') + '. L’équipe MIARADI pourra revenir vers vous.', 'success');
           form.reset();
-          setMode('quote');
+          setMode('contact');
         } catch (error) {
           setStatus(error.message || 'Une erreur est survenue. Veuillez réessayer plus tard.', 'error');
         } finally {
