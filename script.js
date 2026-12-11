@@ -1392,43 +1392,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 // Carrousel des avis clients : 3 cartes sur ordinateur, 2 sur tablette, 1 sur mobile.
-document.addEventListener("DOMContentLoaded", () => {
+function initMiaradiTestimonialsCarousel() {
   document.querySelectorAll("[data-testimonials-carousel]").forEach((carousel) => {
+    if (carousel.__miaradiTimer) window.clearInterval(carousel.__miaradiTimer);
     const track = carousel.querySelector("[data-testimonials-track]");
     const cards = Array.from(track?.querySelectorAll(".testimonial-card") || []);
     const previous = carousel.querySelector("[data-testimonials-prev]");
     const next = carousel.querySelector("[data-testimonials-next]");
-    if (!track || cards.length < 2) return;
+    if (!track || !cards.length) return;
     let page = 0;
-    let timer = null;
     const pageSize = () => window.matchMedia("(max-width: 600px)").matches ? 1
       : window.matchMedia("(max-width: 900px)").matches ? 2 : 3;
-    const pageCount = () => Math.ceil(cards.length / pageSize());
+    const pageCount = () => Math.max(1, Math.ceil(cards.length / pageSize()));
     const show = (target) => {
       const size = pageSize();
       page = (target + pageCount()) % pageCount();
       const firstCard = cards[Math.min(page * size, cards.length - 1)];
       track.style.transform = "translateX(-" + (firstCard.offsetLeft - cards[0].offsetLeft) + "px)";
     };
-    const stop = () => { if (timer) window.clearInterval(timer); timer = null; };
+    const stop = () => { if (carousel.__miaradiTimer) window.clearInterval(carousel.__miaradiTimer); carousel.__miaradiTimer = null; };
     const start = () => {
       stop();
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        timer = window.setInterval(() => { if (!document.hidden) show(page + 1); }, 4000);
+      if (cards.length > pageSize() && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        carousel.__miaradiTimer = window.setInterval(() => { if (!document.hidden) show(page + 1); }, 4000);
       }
     };
-    previous?.addEventListener("click", () => { show(page - 1); start(); });
-    next?.addEventListener("click", () => { show(page + 1); start(); });
-    carousel.addEventListener("mouseenter", stop);
-    carousel.addEventListener("mouseleave", start);
-    carousel.addEventListener("focusin", stop);
-    carousel.addEventListener("focusout", start);
-    document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else start(); });
-    window.addEventListener("resize", () => show(page));
+    if (previous) previous.hidden = cards.length <= pageSize();
+    if (next) next.hidden = cards.length <= pageSize();
+    if (previous) previous.onclick = () => { show(page - 1); start(); };
+    if (next) next.onclick = () => { show(page + 1); start(); };
+    carousel.onmouseenter = stop;
+    carousel.onmouseleave = start;
+    carousel.onfocusin = stop;
+    carousel.onfocusout = start;
+    window.addEventListener("resize", () => show(page), {passive:true});
     show(0);
     start();
   });
-});
+}
+document.addEventListener("DOMContentLoaded", initMiaradiTestimonialsCarousel);
+document.addEventListener("miaradi:testimonials-updated", initMiaradiTestimonialsCarousel);
 
 
 /* La galerie d’équipe est pilotée uniquement par son initialiseur dans a-propos.html,
