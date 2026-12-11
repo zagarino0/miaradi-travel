@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once dirname(__DIR__, 2) . '/src/http.php';
+require_once dirname(__DIR__, 2) . '/src/notifications.php';
 
 api_method('POST');
 
@@ -87,30 +88,16 @@ try {
     ]);
 
     $quoteId = (int) $pdo->lastInsertId();
-    $mailTo = app_env('MAIL_TO');
-    // Prefer the recipient configured in the administration page; keep MAIL_TO as a safe fallback.
-    try {
-        $settingsMail = $pdo->query("SELECT setting_value FROM miaradi_site_settings WHERE setting_key = 'quote_email' LIMIT 1")->fetchColumn();
-        if (is_string($settingsMail) && filter_var($settingsMail, FILTER_VALIDATE_EMAIL)) {
-            $mailTo = $settingsMail;
-        }
-    } catch (Throwable $settingsException) {
-        // Older installations may not have migration 021 yet; environment configuration remains available.
-    }
-    $mailFrom = app_env('MAIL_FROM');
-    if ($mailTo && filter_var($mailTo, FILTER_VALIDATE_EMAIL) && $mailFrom && filter_var($mailFrom, FILTER_VALIDATE_EMAIL)) {
-        $subject = ($language === 'en' ? 'New MIARADI travel quote request #' : 'Nouvelle demande de devis MIARADI n°') . $quoteId;
-        $body = "Request #{$quoteId}\nName: {$name}\nEmail: {$email}\nPhone / WhatsApp: {$phone}\nDeparture: " . ($date ?? 'not specified') .
-            "\nReturn: " . ($returnDate ?? 'not specified') .
-            "\nTravellers: " . ($count === null ? 'not specified' : (string) $count) . "\nCircuit ID: " .
-            ($circuitId === null ? 'tailor-made' : (string) $circuitId) . "\n\nMessage:\n{$message}";
-        $headers = "From: {$mailFrom}\r\nReply-To: {$email}\r\nContent-Type: text/plain; charset=UTF-8";
-        if (!mail($mailTo, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers)) {
-            error_log('[miaradi-api] Quote notification email failed for request #' . $quoteId);
-        }
-    } else {
-        error_log('[miaradi-api] Quote request #' . $quoteId . ' stored; email settings are not configured.');
-    }
+    $circuitLabel = $circuitId === null ? 'Sur mesure' : 'Circuit #' . $circuitId;
+    miaradi_notify_admin(
+        'demande de devis',
+        $quoteId,
+        'Nouvelle demande de devis MIARADI n°' . $quoteId,
+        "Nom : {$name}\nE-mail : {$email}\nTéléphone / WhatsApp : {$phone}\nCircuit : {$circuitLabel}\nDépart : " . ($date ?? 'Non précisé') .
+        "\nRetour : " . ($returnDate ?? 'Non précisé') .
+        "\nVoyageurs : " . ($count === null ? 'Non précisé' : (string) $count) . "\n\nMessage :\n{$message}",
+        $email
+    );
 
     api_json(['data' => ['id' => $quoteId, 'status' => 'received'], 'message' => 'Your request has been received.'], 201);
 } catch (Throwable $exception) {
