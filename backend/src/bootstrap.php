@@ -30,7 +30,8 @@ function app_env(string $name, ?string $default = null): ?string
         return $value;
     }
 
-   $configFile = dirname(__DIR__, 2) . '/miaradi-local-config.php';
+    // Local OVH configuration is stored beside this bootstrap file.
+    $configFile = __DIR__ . '/miaradi-local-config.php';
 
     if (is_file($configFile)) {
         $config = require $configFile;
