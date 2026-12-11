@@ -1391,7 +1391,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// Carrousel des avis clients : 3 cartes sur ordinateur, 2 sur tablette, 1 sur mobile.
+// Carrousel des avis clients : le nombre de cartes visibles s'adapte au nombre d'avis publiés.
 function initMiaradiTestimonialsCarousel() {
   document.querySelectorAll("[data-testimonials-carousel]").forEach((carousel) => {
     if (carousel.__miaradiTimer) window.clearInterval(carousel.__miaradiTimer);
@@ -1404,9 +1404,21 @@ function initMiaradiTestimonialsCarousel() {
     const pageSize = () => window.matchMedia("(max-width: 600px)").matches ? 1
       : window.matchMedia("(max-width: 900px)").matches ? 2 : 3;
     const pageCount = () => Math.max(1, Math.ceil(cards.length / pageSize()));
+    const updateLayout = () => {
+      const shortList = cards.length <= pageSize();
+      track.classList.toggle("is-short-list", shortList);
+      track.style.transform = shortList ? "translateX(0)" : "";
+      if (previous) previous.hidden = shortList;
+      if (next) next.hidden = shortList;
+    };
     const show = (target) => {
+      updateLayout();
       const size = pageSize();
       page = (target + pageCount()) % pageCount();
+      if (cards.length <= size) {
+        track.style.transform = "translateX(0)";
+        return;
+      }
       const firstCard = cards[Math.min(page * size, cards.length - 1)];
       track.style.transform = "translateX(-" + (firstCard.offsetLeft - cards[0].offsetLeft) + "px)";
     };
@@ -1417,15 +1429,15 @@ function initMiaradiTestimonialsCarousel() {
         carousel.__miaradiTimer = window.setInterval(() => { if (!document.hidden) show(page + 1); }, 4000);
       }
     };
-    if (previous) previous.hidden = cards.length <= pageSize();
-    if (next) next.hidden = cards.length <= pageSize();
     if (previous) previous.onclick = () => { show(page - 1); start(); };
     if (next) next.onclick = () => { show(page + 1); start(); };
     carousel.onmouseenter = stop;
     carousel.onmouseleave = start;
     carousel.onfocusin = stop;
     carousel.onfocusout = start;
-    window.addEventListener("resize", () => show(page), {passive:true});
+    if (carousel.__miaradiResize) window.removeEventListener("resize", carousel.__miaradiResize);
+    carousel.__miaradiResize = () => { show(page); start(); };
+    window.addEventListener("resize", carousel.__miaradiResize, {passive:true});
     show(0);
     start();
   });
