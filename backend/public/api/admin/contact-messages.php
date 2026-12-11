@@ -47,6 +47,22 @@ try {
         if (!in_array($status,['new','read','replied','archived'],true)) api_json(['error'=>['message'=>'Statut invalide.']],422);
         $s=$pdo->prepare('UPDATE miaradi_contact_messages SET status=? WHERE id=?');
         $s->execute([$status,$id]);
+    } elseif ($action==='reply') {
+        $reply=trim((string)($input['reply']??''));
+        if ($reply==='' || mb_strlen($reply)>10000) api_json(['error'=>['message'=>'La réponse est obligatoire et limitée à 10 000 caractères.']],422);
+        $lookup=$pdo->prepare('SELECT full_name,email FROM miaradi_contact_messages WHERE id=?');
+        $lookup->execute([$id]);
+        $contact=$lookup->fetch(PDO::FETCH_ASSOC);
+        if (!$contact) api_json(['error'=>['message'=>'Message introuvable.']],404);
+        $recipient=(string)$contact['email'];
+        $subject='Réponse à votre message — MIARADI-TRAVEL';
+        $from=(string)(getenv('MIARADI_CONTACT_FROM') ?: getenv('MAIL_FROM') ?: '');
+        if ($from==='' || !filter_var($from,FILTER_VALIDATE_EMAIL)) api_json(['error'=>['message'=>'Le service d’envoi d’e-mails n’est pas configuré. Configurez MIARADI_CONTACT_FROM.']],503);
+        $headers=['MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','From: MIARADI-TRAVEL <'.$from.'>','Reply-To: '.$from];
+        $body="Bonjour ".(string)$contact['full_name'].",\n\n".$reply."\n\nCordialement,\nL’équipe MIARADI-TRAVEL";
+        if (!mail($recipient,'=?UTF-8?B?'.base64_encode($subject).'?=',$body,implode("\r\n",$headers))) api_json(['error'=>['message'=>'L’envoi de l’e-mail a échoué. Vérifiez la configuration du serveur de messagerie.']],503);
+        $s=$pdo->prepare("UPDATE miaradi_contact_messages SET status='replied' WHERE id=?");
+        $s->execute([$id]);
     } elseif ($action==='delete') {
         $s=$pdo->prepare('DELETE FROM miaradi_contact_messages WHERE id=?');
         $s->execute([$id]);
