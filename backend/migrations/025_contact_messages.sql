@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS miaradi_contact_messages (
   KEY idx_contact_messages_status_created (status, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Database-backed rate-limit buckets used by public contact, review and quote APIs.
+-- Shared database-backed rate limiting for public forms.
 CREATE TABLE IF NOT EXISTS miaradi_api_rate_limits (
   bucket_key CHAR(64) NOT NULL,
   scope VARCHAR(80) NOT NULL,
