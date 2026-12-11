@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once dirname(__DIR__, 2) . '/src/http.php';
+require_once dirname(__DIR__, 2) . '/src/notifications.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -41,8 +42,10 @@ try {
          VALUES (:name, :email, :message, \'new\', UTC_TIMESTAMP())'
     );
     $statement->execute(['name' => $name, 'email' => $email, 'message' => $message]);
+    $id = (int) $pdo->lastInsertId();
+    miaradi_notify_admin('message de contact', $id, 'Nouveau message de contact MIARADI #' . $id, "Nom : {$name}\nE-mail : {$email}\n\nMessage :\n{$message}", $email);
     api_json([
-        'data' => ['id' => (int) $pdo->lastInsertId(), 'status' => 'received'],
+        'data' => ['id' => $id, 'status' => 'received'],
         'message' => 'Votre message a bien été transmis.'
     ], 201);
 } catch (Throwable $exception) {
