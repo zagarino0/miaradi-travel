@@ -42,6 +42,8 @@ try {
     }
     $id=(int)($_POST['id']??0);
     $name=api_clean_text($_POST['author_name']??null,160,true);
+    $email=api_clean_text($_POST['author_email']??null,254);
+    if($email!=='' && !filter_var($email,FILTER_VALIDATE_EMAIL)) api_json(['error'=>['code'=>'invalid_email','message'=>'L’adresse e-mail du voyageur est invalide.']],422);
     $role=api_clean_text($_POST['author_role']??null,160);
     $review=api_clean_text($_POST['review_text']??null,3000,true);
     $rating=filter_var($_POST['rating']??5,FILTER_VALIDATE_INT);
@@ -64,9 +66,9 @@ try {
       $photo='uploads/testimonials/'.$filename;
     }
     if($id>0){
-      $pdo->prepare('UPDATE miaradi_testimonials SET author_name=?,author_role=?,review_text=?,rating=?,photo_path=?,is_published=?,sort_order=? WHERE id=?')->execute([$name,$role,$review,$rating,$photo,$published,$order,$id]);
+      $pdo->prepare('UPDATE miaradi_testimonials SET author_name=?,author_email=?,author_role=?,review_text=?,rating=?,photo_path=?,is_published=?,sort_order=? WHERE id=?')->execute([$name,$email!==''?$email:null,$role,$review,$rating,$photo,$published,$order,$id]);
     }else{
-      $pdo->prepare('INSERT INTO miaradi_testimonials(author_name,author_role,review_text,rating,photo_path,is_published,sort_order) VALUES(?,?,?,?,?,?,?)')->execute([$name,$role,$review,$rating,$photo,$published,$order]);$id=(int)$pdo->lastInsertId();
+      $pdo->prepare('INSERT INTO miaradi_testimonials(author_name,author_email,author_role,review_text,rating,photo_path,is_published,sort_order) VALUES(?,?,?,?,?,?,?,?)')->execute([$name,$email!==''?$email:null,$role,$review,$rating,$photo,$published,$order]);$id=(int)$pdo->lastInsertId();
     }
     $s=$pdo->prepare('SELECT id,author_name,author_email,author_role,review_text,rating,photo_path,is_published,sort_order,created_at,updated_at FROM miaradi_testimonials WHERE id=?');$s->execute([$id]);
     api_json(['data'=>testimonial_payload($s->fetch(),$publicBase)]);
