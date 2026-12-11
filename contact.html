@@ -357,7 +357,7 @@
           const isReview = mode === 'review';
           const endpoint = isReview
             ? 'backend/public/api/testimonial-submit.php'
-            : 'backend/public/api/quotes.php';
+            : 'backend/public/api/admin/contact-messages.php';
           const requestPayload = isReview
             ? { ...payload, message: String(values.get('message') || '').trim(), rating: Number(values.get('rating')) }
             : payload;
