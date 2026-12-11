@@ -4,7 +4,12 @@ require_once dirname(__DIR__, 3) . '/src/http.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
-$pdo = database_connection();
+try {
+    $pdo = database_connection();
+} catch (Throwable $e) {
+    error_log('[miaradi-api] Contact messages database connection failed: '.$e->getMessage());
+    api_json(['error'=>['code'=>'messages_unavailable','message'=>'Connexion à la base de données impossible. Vérifiez la configuration du serveur.']],503);
+}
 
 if ($method === 'POST' && empty($_SESSION['admin_id'])) {
     $input = json_decode((string)file_get_contents('php://input'), true);
@@ -56,7 +61,7 @@ try {
         if (!$contact) api_json(['error'=>['message'=>'Message introuvable.']],404);
         $recipient=(string)$contact['email'];
         $subject='Réponse à votre message — MIARADI-TRAVEL';
-        $from=(string)(getenv('MIARADI_CONTACT_FROM') ?: getenv('MAIL_FROM') ?: '');
+        $from=(string)(app_env('MIARADI_CONTACT_FROM') ?: app_env('MAIL_FROM') ?: '');
         if ($from==='' || !filter_var($from,FILTER_VALIDATE_EMAIL)) api_json(['error'=>['message'=>'Le service d’envoi d’e-mails n’est pas configuré. Configurez MIARADI_CONTACT_FROM.']],503);
         $headers=['MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','From: MIARADI-TRAVEL <'.$from.'>','Reply-To: '.$from];
         $body="Bonjour ".(string)$contact['full_name'].",\n\n".$reply."\n\nCordialement,\nL’équipe MIARADI-TRAVEL";
