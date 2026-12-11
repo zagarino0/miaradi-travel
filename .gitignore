@@ -20,3 +20,6 @@ Thumbs.db
 
 # Local database credentials
 /miaradi-local-config.php
+
+# OVH local database credentials (never commit secrets)
+/backend/src/miaradi-local-config.php
