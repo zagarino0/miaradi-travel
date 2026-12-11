@@ -20,7 +20,7 @@ function testimonial_payload(array $row, string $base): array {
 }
 if ($method === 'GET') {
     try {
-        $rows = $pdo->query('SELECT id,author_name,author_role,review_text,rating,photo_path,is_published,sort_order,created_at,updated_at FROM miaradi_testimonials ORDER BY sort_order ASC,id DESC')->fetchAll();
+        $rows = $pdo->query('SELECT id,author_name,author_email,author_role,review_text,rating,photo_path,is_published,sort_order,created_at,updated_at FROM miaradi_testimonials ORDER BY sort_order ASC,id DESC')->fetchAll();
         api_json(['data'=>array_map(fn($row)=>testimonial_payload($row,$publicBase),$rows)]);
     } catch (Throwable $e) {
         error_log('[miaradi-api] Testimonials read failed: '.$e->getMessage());
@@ -68,7 +68,7 @@ try {
     }else{
       $pdo->prepare('INSERT INTO miaradi_testimonials(author_name,author_role,review_text,rating,photo_path,is_published,sort_order) VALUES(?,?,?,?,?,?,?)')->execute([$name,$role,$review,$rating,$photo,$published,$order]);$id=(int)$pdo->lastInsertId();
     }
-    $s=$pdo->prepare('SELECT id,author_name,author_role,review_text,rating,photo_path,is_published,sort_order,created_at,updated_at FROM miaradi_testimonials WHERE id=?');$s->execute([$id]);
+    $s=$pdo->prepare('SELECT id,author_name,author_email,author_role,review_text,rating,photo_path,is_published,sort_order,created_at,updated_at FROM miaradi_testimonials WHERE id=?');$s->execute([$id]);
     api_json(['data'=>testimonial_payload($s->fetch(),$publicBase)]);
 } catch (Throwable $e) {
     error_log('[miaradi-api] Testimonials save failed: '.$e->getMessage());
