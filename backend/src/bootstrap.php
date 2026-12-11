@@ -40,8 +40,7 @@ function app_env(string $name, ?string $default = null): ?string
         }
     }
 
-    // OVH production/test setup can keep mail and API credentials out of the
-    // repository while retaining the existing DB config file in the site root.
+    // Some deployments keep the site-wide private config at the root of the web space.
     $privateConfig = dirname(__DIR__, 3) . '/miaradi-local-config.php';
     if (is_file($privateConfig)) {
         $config = require $privateConfig;
