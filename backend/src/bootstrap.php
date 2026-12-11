@@ -40,15 +40,6 @@ function app_env(string $name, ?string $default = null): ?string
         }
     }
 
-    // Some deployments keep the site-wide private config at the root of the web space.
-    $privateConfig = dirname(__DIR__, 3) . '/miaradi-local-config.php';
-    if (is_file($privateConfig)) {
-        $config = require $privateConfig;
-        if (is_array($config) && array_key_exists($name, $config)) {
-            return (string) $config[$name];
-        }
-    }
-
     return $default;
 }
 
