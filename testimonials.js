@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const payload = await response.json();
     if (!response.ok) throw new Error("Impossible de charger les avis.");
     const reviews = payload?.data?.testimonials || [];
+    track.dataset.reviewCount = String(reviews.length);
     if (!reviews.length) {
       track.innerHTML = '<article class="testimonial-card"><div class="testimonial-stars">★★★★★</div><blockquote>Aucun avis client publié pour le moment. Revenez bientôt découvrir les expériences de nos voyageurs.</blockquote><div class="testimonial-author"><span class="testimonial-avatar" aria-hidden="true">M</span><div><strong>MIARADI-TRAVEL</strong><span>Vos expériences comptent</span></div></div></article>';
       if (score) score.textContent = "—";
