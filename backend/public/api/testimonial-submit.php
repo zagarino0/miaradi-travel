@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once dirname(__DIR__, 2) . '/src/http.php';
+require_once dirname(__DIR__, 2) . '/src/notifications.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 api_method('POST');
@@ -21,6 +22,7 @@ try {
   $stmt = $pdo->prepare('INSERT INTO miaradi_testimonials (author_name, author_email, author_role, review_text, rating, is_published, sort_order) VALUES (?, ?, ?, ?, ?, 0, 0)');
   $stmt->execute([$name, $email, 'Avis en attente de validation', $review, $rating]);
   $id = (int)$pdo->lastInsertId();
+  miaradi_notify_admin('avis client', $id, 'Nouvel avis client MIARADI #' . $id, "Voyageur : {$name}\nE-mail : {$email}\nNote : {$rating}/5\n\nAvis :\n{$review}", $email);
   api_json(['data'=>['id'=>$id,'status'=>'pending'],'message'=>'Votre avis a été transmis pour vérification.'],201);
 } catch (Throwable $e) {
   error_log('[miaradi-api] Public testimonial submission failed: '.$e->getMessage());
