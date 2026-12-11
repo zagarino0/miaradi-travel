@@ -10756,3 +10756,14 @@ body:has(main#main > .faq-page-hero) .faq-answer ul { padding-left: 20px; }
   body:has(main#main > .faq-page-hero) .faq-toggle { width: 22px; height: 22px; }
   body:has(main#main > .faq-page-hero) .faq-answer { padding: 0 8px 20px 36px; font-size: 13px; line-height: 1.8; }
 }
+
+
+/* Témoignages : centrer et dimensionner les listes qui tiennent sur une seule page. */
+.testimonials-track.is-short-list{justify-content:center}
+.testimonials-track.is-short-list[data-review-count="1"] .testimonial-card{flex:0 1 min(100%,650px);max-width:650px}
+.testimonials-track.is-short-list[data-review-count="2"] .testimonial-card{flex:0 1 calc((100% - 32px)/2);max-width:520px}
+.testimonials-arrow[hidden]{display:none!important}
+@media(max-width:600px){
+  .testimonials-track.is-short-list[data-review-count="1"] .testimonial-card,
+  .testimonials-track.is-short-list[data-review-count="2"] .testimonial-card{flex-basis:100%;max-width:100%}
+}
