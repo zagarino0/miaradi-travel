@@ -41,41 +41,59 @@ function miaradi_notify_admin(string $kind, int $id, string $subject, string $bo
         error_log("[miaradi-notifications] Email not configured for {$kind} #{$id}");
     }
 
-    // WhatsApp notifications are sent through the Brevo transactional WhatsApp API.
-    // Configure BREVO_API_KEY, BREVO_WHATSAPP_SENDER_NUMBER and
-    // BREVO_WHATSAPP_TEMPLATE_ID in the private local configuration.
-    $apiKey = app_env('BREVO_API_KEY');
-    $senderNumber = preg_replace('/[^0-9]/', '', app_env('BREVO_WHATSAPP_SENDER_NUMBER', '') ?: '') ?: '';
-    $templateId = filter_var(app_env('BREVO_WHATSAPP_TEMPLATE_ID'), FILTER_VALIDATE_INT);
+    // WhatsApp Cloud API (Meta). Best-effort only: never interrupt database persistence or email.
+    // Required private config: META_WHATSAPP_ACCESS_TOKEN, META_WHATSAPP_PHONE_NUMBER_ID,
+    // META_WHATSAPP_TEMPLATE_NAME, META_WHATSAPP_TEMPLATE_LANGUAGE; optional META_GRAPH_API_VERSION.
+    $accessToken = trim(app_env('META_WHATSAPP_ACCESS_TOKEN', '') ?: '');
+    $phoneNumberId = trim(app_env('META_WHATSAPP_PHONE_NUMBER_ID', '') ?: '');
+    $templateName = trim(app_env('META_WHATSAPP_TEMPLATE_NAME', '') ?: '');
+    $templateLanguage = trim(app_env('META_WHATSAPP_TEMPLATE_LANGUAGE', 'fr') ?: 'fr');
+    $graphVersion = trim(app_env('META_GRAPH_API_VERSION', 'v27.0') ?: 'v27.0');
     $recipient = miaradi_notification_whatsapp_recipient();
-    if (!$apiKey || !$senderNumber || !$templateId || !$recipient || !function_exists('curl_init')) {
-        error_log("[miaradi-notifications] Brevo WhatsApp not configured (API key, sender number, approved template ID or recipient missing); {$kind} #{$id} remains stored.");
+
+    if (
+        $accessToken === '' ||
+        $phoneNumberId === '' ||
+        $templateName === '' ||
+        $templateLanguage === '' ||
+        !preg_match('/^v[0-9]+\\.[0-9]+$/', $graphVersion) ||
+        !preg_match('/^[0-9]+$/', $phoneNumberId) ||
+        !$recipient ||
+        !function_exists('curl_init')
+    ) {
+        error_log("[miaradi-notifications] Meta WhatsApp Cloud API not configured (token, phone number ID, approved template, language, recipient or cURL missing); {$kind} #{$id} remains stored.");
         return;
     }
 
-    // Brevo requires a template for the first transactional WhatsApp message.
-    // Use a simple approved template without variables; the admin can open the
-    // back office to read the full request details.
+    // Use an approved template so admin alerts can be sent outside the 24-hour service window.
+    // Configure a template with no variables for this initial integration.
     $payload = json_encode([
-        'contactNumbers' => [$recipient],
-        'senderNumber' => $senderNumber,
-        'templateId' => $templateId,
+        'messaging_product' => 'whatsapp',
+        'recipient_type' => 'individual',
+        'to' => $recipient,
+        'type' => 'template',
+        'template' => [
+            'name' => $templateName,
+            'language' => ['code' => $templateLanguage],
+        ],
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
     if (!is_string($payload)) {
-        error_log("[miaradi-notifications] Could not encode Brevo WhatsApp payload for {$kind} #{$id}");
+        error_log("[miaradi-notifications] Could not encode Meta WhatsApp payload for {$kind} #{$id}");
         return;
     }
 
-    $ch = curl_init('https://api.brevo.com/v3/whatsapp/sendMessage');
+    $url = "https://graph.facebook.com/{$graphVersion}/{$phoneNumberId}/messages";
+    $ch = curl_init($url);
     curl_setopt_array($ch, [
         CURLOPT_POST => true,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_CONNECTTIMEOUT => 5,
         CURLOPT_TIMEOUT => 15,
         CURLOPT_HTTPHEADER => [
-            'accept: application/json',
-            'api-key: ' . $apiKey,
-            'content-type: application/json',
+            'Authorization: Bearer ' . $accessToken,
+            'Content-Type: application/json',
+            'Accept: application/json',
         ],
         CURLOPT_POSTFIELDS => $payload,
     ]);
@@ -85,10 +103,10 @@ function miaradi_notify_admin(string $kind, int $id, string $subject, string $bo
     curl_close($ch);
 
     if ($response === false || $status < 200 || $status >= 300) {
-        // Keep response details out of public responses; log them for diagnosis.
-        $responseSummary = is_string($response) ? mb_substr($response, 0, 500) : '';
-        error_log("[miaradi-notifications] Brevo WhatsApp failed for {$kind} #{$id}; HTTP {$status}; cURL: {$error}; response: {$responseSummary}");
+        // Never expose the provider response to public visitors; retain a short server-side diagnostic.
+        $responseSummary = is_string($response) ? substr($response, 0, 500) : '';
+        error_log("[miaradi-notifications] Meta WhatsApp failed for {$kind} #{$id}; HTTP {$status}; cURL: {$error}; response: {$responseSummary}");
     } else {
-        error_log("[miaradi-notifications] Brevo WhatsApp request accepted for {$kind} #{$id}; HTTP {$status}");
+        error_log("[miaradi-notifications] Meta WhatsApp request accepted for {$kind} #{$id}; HTTP {$status}");
     }
 }
