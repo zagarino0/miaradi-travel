@@ -41,29 +41,54 @@ function miaradi_notify_admin(string $kind, int $id, string $subject, string $bo
         error_log("[miaradi-notifications] Email not configured for {$kind} #{$id}");
     }
 
-    // WhatsApp is currently sent through Meta's WhatsApp Cloud API.
-    // The destination number is editable in Admin > Paramètres du site > WhatsApp.
-    $token = app_env('WHATSAPP_CLOUD_API_TOKEN');
-    $phoneNumberId = app_env('WHATSAPP_CLOUD_PHONE_NUMBER_ID');
+    // WhatsApp notifications are sent through the Brevo transactional WhatsApp API.
+    // Configure BREVO_API_KEY, BREVO_WHATSAPP_SENDER_NUMBER and
+    // BREVO_WHATSAPP_TEMPLATE_ID in the private local configuration.
+    $apiKey = app_env('BREVO_API_KEY');
+    $senderNumber = preg_replace('/[^0-9]/', '', app_env('BREVO_WHATSAPP_SENDER_NUMBER', '') ?: '') ?: '';
+    $templateId = filter_var(app_env('BREVO_WHATSAPP_TEMPLATE_ID'), FILTER_VALIDATE_INT);
     $recipient = miaradi_notification_whatsapp_recipient();
-    if (!$token || !$phoneNumberId || !$recipient || !function_exists('curl_init')) {
-        error_log("[miaradi-notifications] WhatsApp not configured; {$kind} #{$id} remains stored.");
+    if (!$apiKey || !$senderNumber || !$templateId || !$recipient || !function_exists('curl_init')) {
+        error_log("[miaradi-notifications] Brevo WhatsApp not configured (API key, sender number, approved template ID or recipient missing); {$kind} #{$id} remains stored.");
         return;
     }
-    $version = app_env('WHATSAPP_CLOUD_API_VERSION', 'v21.0') ?: 'v21.0';
+
+    // Brevo requires a template for the first transactional WhatsApp message.
+    // Use a simple approved template without variables; the admin can open the
+    // back office to read the full request details.
     $payload = json_encode([
-        'messaging_product' => 'whatsapp', 'to' => $recipient, 'type' => 'text',
-        'text' => ['preview_url' => false, 'body' => mb_substr($subject . "\n\n" . $body, 0, 3500)],
+        'contactNumbers' => [$recipient],
+        'senderNumber' => $senderNumber,
+        'templateId' => $templateId,
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-    if (!is_string($payload)) return;
-    $ch = curl_init('https://graph.facebook.com/' . rawurlencode($version) . '/' . rawurlencode($phoneNumberId) . '/messages');
+    if (!is_string($payload)) {
+        error_log("[miaradi-notifications] Could not encode Brevo WhatsApp payload for {$kind} #{$id}");
+        return;
+    }
+
+    $ch = curl_init('https://api.brevo.com/v3/whatsapp/sendMessage');
     curl_setopt_array($ch, [
-        CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 10,
-        CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $token, 'Content-Type: application/json'],
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_TIMEOUT => 15,
+        CURLOPT_HTTPHEADER => [
+            'accept: application/json',
+            'api-key: ' . $apiKey,
+            'content-type: application/json',
+        ],
         CURLOPT_POSTFIELDS => $payload,
     ]);
-    $response = curl_exec($ch); $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE); $error = curl_error($ch); curl_close($ch);
+    $response = curl_exec($ch);
+    $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $error = curl_error($ch);
+    curl_close($ch);
+
     if ($response === false || $status < 200 || $status >= 300) {
-        error_log("[miaradi-notifications] WhatsApp delivery failed for {$kind} #{$id}; HTTP {$status}; {$error}");
+        // Keep response details out of public responses; log them for diagnosis.
+        $responseSummary = is_string($response) ? mb_substr($response, 0, 500) : '';
+        error_log("[miaradi-notifications] Brevo WhatsApp failed for {$kind} #{$id}; HTTP {$status}; cURL: {$error}; response: {$responseSummary}");
+    } else {
+        error_log("[miaradi-notifications] Brevo WhatsApp request accepted for {$kind} #{$id}; HTTP {$status}");
     }
 }
