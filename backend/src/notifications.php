@@ -2,6 +2,30 @@
 declare(strict_types=1);
 require_once __DIR__ . '/bootstrap.php';
 
+/** Resolve the notification WhatsApp destination from admin settings, with local config as fallback. */
+function miaradi_notification_whatsapp_recipient(): string
+{
+    try {
+        $pdo = database_connection();
+        $stmt = $pdo->prepare('SELECT setting_value FROM miaradi_site_settings WHERE setting_key = :key LIMIT 1');
+        $stmt->execute(['key' => 'whatsapp']);
+        $configured = $stmt->fetchColumn();
+        if (is_string($configured) && trim($configured) !== '') {
+            $digits = preg_replace('/[^0-9]/', '', $configured) ?: '';
+            if (strlen($digits) >= 8 && strlen($digits) <= 15) {
+                return $digits;
+            }
+            error_log('[miaradi-notifications] Invalid WhatsApp number in admin site settings; using local configuration fallback.');
+        }
+    } catch (Throwable $exception) {
+        // Keep notifications best-effort if settings have not been migrated or the database is unavailable.
+        error_log('[miaradi-notifications] Could not read admin WhatsApp setting: ' . $exception->getMessage());
+    }
+
+    $fallback = preg_replace('/[^0-9]/', '', app_env('MIARADI_NOTIFY_WHATSAPP', '261345740491') ?: '261345740491') ?: '';
+    return (strlen($fallback) >= 8 && strlen($fallback) <= 15) ? $fallback : '';
+}
+
 /** Best-effort alerts; database persistence must not depend on external providers. */
 function miaradi_notify_admin(string $kind, int $id, string $subject, string $body, string $replyTo = ''): void
 {
@@ -17,9 +41,11 @@ function miaradi_notify_admin(string $kind, int $id, string $subject, string $bo
         error_log("[miaradi-notifications] Email not configured for {$kind} #{$id}");
     }
 
+    // WhatsApp is currently sent through Meta's WhatsApp Cloud API.
+    // The destination number is editable in Admin > Paramètres du site > WhatsApp.
     $token = app_env('WHATSAPP_CLOUD_API_TOKEN');
     $phoneNumberId = app_env('WHATSAPP_CLOUD_PHONE_NUMBER_ID');
-    $recipient = preg_replace('/[^0-9]/', '', app_env('MIARADI_NOTIFY_WHATSAPP', '261345740491') ?: '261345740491');
+    $recipient = miaradi_notification_whatsapp_recipient();
     if (!$token || !$phoneNumberId || !$recipient || !function_exists('curl_init')) {
         error_log("[miaradi-notifications] WhatsApp not configured; {$kind} #{$id} remains stored.");
         return;
