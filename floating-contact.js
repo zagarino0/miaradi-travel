@@ -73,9 +73,7 @@
     const contactUrl = onHomePage ? "#contact" : "contact.html#contact-form";
     const button = document.createElement("a");
     button.className = "miaradi-floating-contact";
-    button.href = isConfigured
-      ? "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(MESSAGE)
-      : contactUrl;
+    button.href = contactUrl;
     button.setAttribute("aria-label", isConfigured
       ? "Contacter MIARADI-TRAVEL sur WhatsApp"
       : "Contacter MIARADI-TRAVEL via le formulaire de contact");
@@ -86,6 +84,22 @@
       <span>Contactez-nous</span>
     `;
     document.body.append(button);
+
+    // Le bouton flottant ouvre le conseiller IA du site. Aucun message WhatsApp n'est envoyé.
+    button.setAttribute("aria-label", "Ouvrir le conseiller virtuel MIARADI-TRAVEL");
+    const chatbotScript = document.createElement("script");
+    chatbotScript.src = "chatbot-widget.js?v=20261220";
+    chatbotScript.defer = true;
+    document.body.append(chatbotScript);
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      const openChat = () => window.MiaradiChatbot?.open();
+      if (window.MiaradiChatbot) {
+        openChat();
+      } else {
+        chatbotScript.addEventListener("load", openChat, { once: true });
+      }
+    });
 
     // Sur mobile et tablette, un premier toucher révèle le même libellé que le survol web.
     // Le toucher suivant ouvre WhatsApp ; un toucher à l'extérieur replie le bouton.
