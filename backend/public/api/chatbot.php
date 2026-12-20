@@ -13,6 +13,9 @@ $visitorKey = strtolower(trim((string) ($input['visitorKey'] ?? '')));
 if ($message === '' || mb_strlen($message) > 2000) {
     api_json(['error' => ['code' => 'invalid_message', 'message' => 'Le message doit contenir entre 1 et 2000 caractères.']], 422);
 }
+if (($input['consent'] ?? false) !== true) {
+    api_json(['error' => ['code' => 'consent_required', 'message' => 'Votre accord est nécessaire pour enregistrer la conversation.']], 422);
+}
 if (!preg_match('/^[a-f0-9]{64}$/', $visitorKey)) {
     api_json(['error' => ['code' => 'invalid_visitor_key', 'message' => 'Identifiant de conversation invalide.']], 422);
 }
@@ -32,11 +35,13 @@ try {
     $conversationStmt->execute(['visitor_key' => $visitorKey]);
     $conversationId = $conversationStmt->fetchColumn();
     if (!$conversationId) {
-        $create = $pdo->prepare("INSERT INTO miaradi_chatbot_conversations (channel, visitor_key) VALUES ('web', :visitor_key)");
+        $create = $pdo->prepare("INSERT INTO miaradi_chatbot_conversations (channel, visitor_key, consent_at) VALUES ('web', :visitor_key, UTC_TIMESTAMP())");
         $create->execute(['visitor_key' => $visitorKey]);
         $conversationId = (int) $pdo->lastInsertId();
     } else {
         $conversationId = (int) $conversationId;
+        $consentUpdate = $pdo->prepare('UPDATE miaradi_chatbot_conversations SET consent_at = COALESCE(consent_at, UTC_TIMESTAMP()) WHERE id = :id');
+        $consentUpdate->execute(['id' => $conversationId]);
     }
 
     $insertUser = $pdo->prepare("INSERT INTO miaradi_chatbot_messages (conversation_id, role, content) VALUES (:conversation_id, 'user', :content)");
