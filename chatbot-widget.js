@@ -42,6 +42,19 @@
     </div>
     <div class="miaradi-chat-messages" aria-live="polite" hidden></div>
     <div class="miaradi-chat-status" aria-live="polite" hidden></div>
+    <details class="miaradi-chat-lead">
+      <summary>Préparer une demande de devis (facultatif)</summary>
+      <form class="miaradi-chat-lead-fields">
+        <input name="name" autocomplete="name" maxlength="180" placeholder="Nom complet" aria-label="Nom complet">
+        <input name="email" type="email" autocomplete="email" maxlength="254" placeholder="Adresse e-mail" aria-label="Adresse e-mail">
+        <input name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Téléphone" aria-label="Téléphone">
+        <select name="circuitId" aria-label="Circuit souhaité"><option value="">Circuit souhaité</option></select>
+        <input name="departureDate" type="date" aria-label="Date de départ">
+        <input name="returnDate" type="date" aria-label="Date de retour">
+        <input name="travelerCount" type="number" min="1" max="100" step="1" placeholder="Nombre de voyageurs" aria-label="Nombre de voyageurs">
+        <button type="submit">Transmettre mes informations</button>
+      </form>
+    </details>
     <form class="miaradi-chat-compose" hidden><textarea rows="1" maxlength="2000" aria-label="Votre message" placeholder="Écrivez votre question…"></textarea><button type="submit">Envoyer</button></form>
   `;
   document.body.append(panel);
@@ -52,6 +65,8 @@
   const messages = panel.querySelector(".miaradi-chat-messages");
   const status = panel.querySelector(".miaradi-chat-status");
   const form = panel.querySelector(".miaradi-chat-compose");
+  const leadPanel = panel.querySelector(".miaradi-chat-lead");
+  const leadForm = panel.querySelector(".miaradi-chat-lead-fields");
   const textarea = form.querySelector("textarea");
   const sendButton = form.querySelector("button");
   let consented = false;
