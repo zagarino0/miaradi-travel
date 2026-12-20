@@ -1,0 +1,126 @@
+(() => {
+  "use strict";
+  if (window.MiaradiChatbot) return;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .miaradi-chat-panel{position:fixed;z-index:1300;right:22px;bottom:88px;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 120px));display:none;flex-direction:column;background:#fff;color:#211d1a;border:1px solid #e8e0d8;border-radius:18px;box-shadow:0 18px 55px rgba(33,29,26,.24);overflow:hidden;font:14px/1.45 "DM Sans",Arial,sans-serif}
+    .miaradi-chat-panel.is-open{display:flex}
+    .miaradi-chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#922D20;color:#fff;padding:16px 18px}
+    .miaradi-chat-head strong{font-size:15px}.miaradi-chat-head small{display:block;opacity:.85;font-size:12px;margin-top:3px}
+    .miaradi-chat-close{border:0;background:transparent;color:#fff;font-size:25px;cursor:pointer;padding:2px 7px}
+    .miaradi-chat-consent{padding:18px;display:flex;flex-direction:column;gap:12px}
+    .miaradi-chat-consent p{margin:0;color:#5f5852}
+    .miaradi-chat-consent label{display:flex;gap:9px;align-items:flex-start;font-size:12px}
+    .miaradi-chat-consent button,.miaradi-chat-send{border:0;border-radius:10px;background:#922D20;color:white;font-weight:700;padding:11px 14px;cursor:pointer}
+    .miaradi-chat-consent button:disabled{opacity:.45;cursor:not-allowed}
+    .miaradi-chat-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#faf8f6}
+    .miaradi-chat-bubble{max-width:88%;padding:10px 12px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+    .miaradi-chat-bubble.user{align-self:flex-end;background:#922D20;color:#fff;border-bottom-right-radius:4px}
+    .miaradi-chat-bubble.assistant{align-self:flex-start;background:#fff;border:1px solid #ece5df;border-bottom-left-radius:4px}
+    .miaradi-chat-compose{display:flex;gap:8px;padding:12px;border-top:1px solid #eee6df}
+    .miaradi-chat-compose textarea{flex:1;min-width:0;resize:none;max-height:100px;border:1px solid #d8cec5;border-radius:10px;padding:10px;font:inherit}
+    .miaradi-chat-compose button{border:0;border-radius:10px;background:#922D20;color:#fff;padding:0 14px;font-weight:700}
+    .miaradi-chat-compose button:disabled{opacity:.5}
+    .miaradi-chat-status{font-size:12px;color:#746b64;padding:0 14px 9px}
+    @media(max-width:520px){.miaradi-chat-panel{right:14px;bottom:76px;height:min(650px,calc(100dvh - 100px))}}
+  `;
+  document.head.append(style);
+
+  const panel = document.createElement("section");
+  panel.className = "miaradi-chat-panel";
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-label", "Conseiller virtuel MIARADI-TRAVEL");
+  panel.setAttribute("aria-modal", "false");
+  panel.innerHTML = `
+    <header class="miaradi-chat-head"><div><strong>Conseiller MIARADI</strong><small>Informations sur nos voyages à Madagascar</small></div><button type="button" class="miaradi-chat-close" aria-label="Fermer le chat">×</button></header>
+    <div class="miaradi-chat-consent">
+      <p>Je peux vous renseigner sur les circuits et vous aider à préparer une demande de devis. Pour conserver l’historique de la conversation, vos messages seront enregistrés par MIARADI-TRAVEL et transmis au service d’IA pour générer les réponses. N’envoyez pas d’informations sensibles.</p>
+      <label><input type="checkbox" class="miaradi-chat-consent-check"><span>J’accepte l’enregistrement de cette conversation pour le suivi de ma demande.</span></label>
+      <button type="button" class="miaradi-chat-start" disabled>Commencer la conversation</button>
+      <small>Vous pouvez aussi utiliser le <a href="contact.html#contact-form">formulaire de contact</a>.</small>
+    </div>
+    <div class="miaradi-chat-messages" aria-live="polite" hidden></div>
+    <div class="miaradi-chat-status" aria-live="polite" hidden></div>
+    <form class="miaradi-chat-compose" hidden><textarea rows="1" maxlength="2000" aria-label="Votre message" placeholder="Écrivez votre question…"></textarea><button type="submit">Envoyer</button></form>
+  `;
+  document.body.append(panel);
+
+  const consentView = panel.querySelector(".miaradi-chat-consent");
+  const consentCheck = panel.querySelector(".miaradi-chat-consent-check");
+  const startButton = panel.querySelector(".miaradi-chat-start");
+  const messages = panel.querySelector(".miaradi-chat-messages");
+  const status = panel.querySelector(".miaradi-chat-status");
+  const form = panel.querySelector(".miaradi-chat-compose");
+  const textarea = form.querySelector("textarea");
+  const sendButton = form.querySelector("button");
+  let consented = false;
+  let visitorKey = "";
+  try {
+    visitorKey = sessionStorage.getItem("miaradi-chat-visitor") || "";
+    if (!/^[a-f0-9]{64}$/.test(visitorKey)) {
+      const bytes = new Uint8Array(32);
+      crypto.getRandomValues(bytes);
+      visitorKey = [...bytes].map(b => b.toString(16).padStart(2, "0")).join("");
+      sessionStorage.setItem("miaradi-chat-visitor", visitorKey);
+    }
+  } catch (_) {
+    const bytes = new Uint8Array(32);
+    crypto.getRandomValues(bytes);
+    visitorKey = [...bytes].map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  const addMessage = (text, role) => {
+    const bubble = document.createElement("div");
+    bubble.className = "miaradi-chat-bubble " + role;
+    bubble.textContent = text;
+    messages.append(bubble);
+    messages.scrollTop = messages.scrollHeight;
+  };
+  const setStatus = (text) => { status.textContent = text; status.hidden = !text; };
+
+  consentCheck.addEventListener("change", () => { startButton.disabled = !consentCheck.checked; });
+  startButton.addEventListener("click", () => {
+    if (!consentCheck.checked) return;
+    consented = true;
+    consentView.hidden = true;
+    messages.hidden = false;
+    status.hidden = false;
+    form.hidden = false;
+    addMessage("Bonjour, je suis le conseiller virtuel de MIARADI-TRAVEL. Quelle information recherchez-vous sur nos circuits à Madagascar ?", "assistant");
+    textarea.focus();
+  });
+  panel.querySelector(".miaradi-chat-close").addEventListener("click", () => panel.classList.remove("is-open"));
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = textarea.value.trim();
+    if (!message || !consented || sendButton.disabled) return;
+    addMessage(message, "user");
+    textarea.value = "";
+    sendButton.disabled = true;
+    setStatus("Le conseiller prépare une réponse…");
+    try {
+      const response = await fetch("backend/public/api/chatbot.php", {
+        method: "POST",
+        headers: {"Content-Type":"application/json","Accept":"application/json"},
+        body: JSON.stringify({message, visitorKey, consent: true})
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data?.error?.message || "Le service est momentanément indisponible.");
+      addMessage(data.reply, "assistant");
+      setStatus("");
+    } catch (error) {
+      setStatus(error.message || "Impossible d’envoyer le message. Réessayez.");
+    } finally {
+      sendButton.disabled = false;
+      textarea.focus();
+    }
+  });
+  window.MiaradiChatbot = {
+    open() {
+      panel.classList.add("is-open");
+      if (!consented) consentCheck.focus(); else textarea.focus();
+    },
+    close() { panel.classList.remove("is-open"); }
+  };
+})();
