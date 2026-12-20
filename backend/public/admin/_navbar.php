@@ -218,6 +218,7 @@ header.miaradi-admin-navbar .miaradi-admin-menu-icon {
           <a href="index.php?tab=quotes">Suivi des demandes</a>
           <a href="testimonials.php">Avis clients</a>
           <a href="contact-messages.php">Messages de contact</a>
+          <a href="chatbot-conversations.php">Conversations IA &amp; prospects</a>
         </div>
       </li>
       <li class="miaradi-admin-menu-item">
