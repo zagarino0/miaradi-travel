@@ -22,7 +22,7 @@
     .miaradi-chat-compose textarea{flex:1;min-width:0;resize:none;max-height:100px;border:1px solid #d8cec5;border-radius:10px;padding:10px;font:inherit}
     .miaradi-chat-compose button{border:0;border-radius:10px;background:#922D20;color:#fff;padding:0 14px;font-weight:700}
     .miaradi-chat-compose button:disabled{opacity:.5}
-    .miaradi-chat-status{font-size:12px;color:#746b64;padding:0 14px 9px}
+    .miaradi-chat-status{font-size:12px;color:#746b64;padding:0 14px 9px}\n    .miaradi-chat-lead{padding:10px 12px;border-top:1px solid #eee6df;background:#fff}\n    .miaradi-chat-lead summary{cursor:pointer;font-weight:700;color:#922D20}\n    .miaradi-chat-lead-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}\n    .miaradi-chat-lead-fields input,.miaradi-chat-lead-fields select{width:100%;min-width:0;border:1px solid #d8cec5;border-radius:8px;padding:9px;font:inherit}\n    .miaradi-chat-lead-fields button{grid-column:1/-1;border:0;border-radius:8px;background:#922D20;color:#fff;padding:10px;font-weight:700}\n    @media(max-width:420px){.miaradi-chat-lead-fields{grid-template-columns:1fr}}
     @media(max-width:520px){.miaradi-chat-panel{right:14px;bottom:76px;height:min(650px,calc(100dvh - 100px))}}
   `;
   document.head.append(style);
@@ -91,6 +91,28 @@
     textarea.focus();
   });
   panel.querySelector(".miaradi-chat-close").addEventListener("click", () => panel.classList.remove("is-open"));
+  leadForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!consented) return;
+    const values = new FormData(leadForm);
+    const payload = {visitorKey, consent:true};
+    for (const field of ["name","email","phone","departureDate","returnDate","travelerCount","circuitId"]) {
+      const value = String(values.get(field) || "").trim();
+      if (value) payload[field] = field === "travelerCount" || field === "circuitId" ? Number(value) : value;
+    }
+    const submit = leadForm.querySelector("button");
+    submit.disabled = true;
+    setStatus("Transmission de vos informations…");
+    try {
+      const response = await fetch("backend/public/api/chatbot-lead.php", {method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});
+      const data = await response.json().catch(()=>({}));
+      if (!response.ok) throw new Error(data?.error?.message || "Impossible de transmettre vos informations.");
+      setStatus(data.message || "Vos informations ont été transmises.");
+    } catch(error) {
+      setStatus(error.message || "Une erreur est survenue.");
+    } finally { submit.disabled = false; }
+  });
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const message = textarea.value.trim();
