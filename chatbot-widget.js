@@ -87,6 +87,8 @@
     messages.hidden = false;
     status.hidden = false;
     form.hidden = false;
+    leadPanel.hidden = false;
+    fetch("backend/public/api/circuits.php?lang=fr", {headers:{Accept:"application/json"}}).then(r => r.ok ? r.json() : null).then(data => { const select = leadForm.elements.circuitId; (data?.data || []).forEach(item => { const option = document.createElement("option"); option.value = String(item.id); option.textContent = item.title; select.append(option); }); }).catch(() => {});
     addMessage("Bonjour, je suis le conseiller virtuel de MIARADI-TRAVEL. Quelle information recherchez-vous sur nos circuits à Madagascar ?", "assistant");
     textarea.focus();
   });
