@@ -101,39 +101,6 @@
       }
     });
 
-    // Sur mobile et tablette, un premier toucher révèle le même libellé que le survol web.
-    // Le toucher suivant ouvre WhatsApp ; un toucher à l'extérieur replie le bouton.
-    const touchExpandQuery = window.matchMedia('(max-width: 1024px)');
-    if (touchExpandQuery.matches) {
-      let collapseTimer = null;
-      const collapseButton = () => {
-        button.classList.remove("miaradi-contact-expanded");
-        if (collapseTimer !== null) {
-          window.clearTimeout(collapseTimer);
-          collapseTimer = null;
-        }
-      };
-
-      button.addEventListener("click", (event) => {
-        if (!button.classList.contains("miaradi-contact-expanded")) {
-          // Premier toucher : afficher le libellé pendant 2,5 secondes.
-          // Si l'utilisateur ne retouche pas le bouton, il se replie tout seul.
-          event.preventDefault();
-          button.classList.add("miaradi-contact-expanded");
-          if (collapseTimer !== null) window.clearTimeout(collapseTimer);
-          collapseTimer = window.setTimeout(collapseButton, 2500);
-        } else {
-          // Deuxième toucher avant la fin du délai : laisser le lien ouvrir WhatsApp.
-          if (collapseTimer !== null) window.clearTimeout(collapseTimer);
-          collapseTimer = null;
-        }
-      });
-
-      document.addEventListener("click", (event) => {
-        if (!button.contains(event.target)) collapseButton();
-      });
-    }
-
     // Sur l'accueil, masquer WhatsApp tant que le hero est visible, sur desktop et mobile.
     if (onHomePage) {
       const hero = document.querySelector(".hero");
