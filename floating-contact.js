@@ -87,7 +87,7 @@
     // Le bouton flottant ouvre le conseiller IA du site. Aucun message WhatsApp n'est envoyé.
     button.setAttribute("aria-label", "Ouvrir le conseiller virtuel MIARADI-TRAVEL");
     const chatbotScript = document.createElement("script");
-    chatbotScript.src = "chatbot-widget.js?v=20261224";
+    chatbotScript.src = "chatbot-widget.js?v=20261223b";
     chatbotScript.defer = true;
     document.body.append(chatbotScript);
     button.addEventListener("click", (event) => {
