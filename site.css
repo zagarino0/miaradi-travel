@@ -10767,3 +10767,8 @@ body:has(main#main > .faq-page-hero) .faq-answer ul { padding-left: 20px; }
   .testimonials-track.is-short-list[data-review-count="1"] .testimonial-card,
   .testimonials-track.is-short-list[data-review-count="2"] .testimonial-card{flex-basis:100%;max-width:100%}
 }
+
+
+/* MIARADI map attribution: compact, without the Leaflet flag */
+.leaflet-container .leaflet-control-attribution{font-size:7px!important;line-height:1.25!important;padding:1px 4px!important;background:rgba(255,255,255,.82)!important;border-radius:3px!important;box-shadow:none!important}
+.leaflet-container .leaflet-control-attribution img,.leaflet-container .leaflet-control-attribution svg{display:none!important}
