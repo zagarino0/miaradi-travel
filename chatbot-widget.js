@@ -11,7 +11,7 @@
     .miaradi-chat-close{border:0;background:transparent;color:#fff;font-size:25px;cursor:pointer;padding:2px 7px}
     .miaradi-chat-consent{padding:18px;display:flex;flex-direction:column;gap:12px}
     .miaradi-chat-consent p{margin:0;color:#5f5852}
-    .miaradi-chat-consent label{display:flex;gap:9px;align-items:flex-start;font-size:12px}
+    .miaradi-chat-consent label{display:flex;gap:9px;align-items:flex-start;font-size:12px}\n    .miaradi-chat-lead-consent{grid-column:1/-1;display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#5f5852}\n    .miaradi-chat-lead-consent input{width:auto;flex:0 0 auto;margin-top:3px}
     .miaradi-chat-consent button,.miaradi-chat-send{border:0;border-radius:10px;background:#922D20;color:white;font-weight:700;padding:11px 14px;cursor:pointer}
     .miaradi-chat-consent button:disabled{opacity:.45;cursor:not-allowed}
     .miaradi-chat-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#faf8f6}
@@ -35,9 +35,8 @@
   panel.innerHTML = `
     <header class="miaradi-chat-head"><div><strong>Conseiller MIARADI</strong><small>Informations sur nos voyages à Madagascar</small></div><button type="button" class="miaradi-chat-close" aria-label="Fermer le chat">×</button></header>
     <div class="miaradi-chat-consent">
-      <p>Posez vos questions sur nos circuits à Madagascar. Si vous acceptez, vos messages seront enregistrés par MIARADI-TRAVEL et transmis à notre service d’IA pour préparer les réponses. N’envoyez pas d’informations sensibles.</p>
-      <label><input type="checkbox" class="miaradi-chat-consent-check"><span>J’accepte l’enregistrement de cette conversation pour le suivi de ma demande.</span></label>
-      <button type="button" class="miaradi-chat-start" disabled>Commencer la conversation</button>
+      <p>Posez vos questions sur nos circuits à Madagascar. Vos messages servent à répondre à vos questions et ne sont pas enregistrés dans l’historique MIARADI-TRAVEL. N’envoyez pas d’informations sensibles.</p>
+      <button type="button" class="miaradi-chat-start">Commencer la conversation</button>
       <small>Vous pouvez aussi utiliser le <a href="contact.html#contact-form">formulaire de contact</a>.</small>
     </div>
     <div class="miaradi-chat-messages" aria-live="polite" hidden></div>
@@ -52,7 +51,8 @@
         <input name="departureDate" type="date" aria-label="Date de départ">
         <input name="returnDate" type="date" aria-label="Date de retour">
         <input name="travelerCount" type="number" min="1" max="100" step="1" placeholder="Nombre de voyageurs" aria-label="Nombre de voyageurs">
-        <button type="submit">Transmettre mes informations</button>
+        <label class="miaradi-chat-lead-consent"><input name="leadConsent" type="checkbox" required><span>J’accepte la transmission et l’enregistrement de ces informations par MIARADI-TRAVEL pour traiter ma demande de devis.</span></label>
+        <button type="submit">Transmettre ma demande de devis</button>
       </form>
     </details>
     <form class="miaradi-chat-compose" hidden><textarea rows="1" maxlength="2000" aria-label="Votre message" placeholder="Écrivez votre question…"></textarea><button type="submit">Envoyer</button></form>
@@ -60,7 +60,6 @@
   document.body.append(panel);
 
   const consentView = panel.querySelector(".miaradi-chat-consent");
-  const consentCheck = panel.querySelector(".miaradi-chat-consent-check");
   const startButton = panel.querySelector(".miaradi-chat-start");
   const messages = panel.querySelector(".miaradi-chat-messages");
   const status = panel.querySelector(".miaradi-chat-status");
@@ -69,7 +68,9 @@
   const leadForm = panel.querySelector(".miaradi-chat-lead-fields");
   const textarea = form.querySelector("textarea");
   const sendButton = form.querySelector("button");
-  let consented = false;
+  let chatStarted = false;
+  const chatHistory = [];
+  let circuitsLoaded = false;
   let visitorKey = "";
   try {
     visitorKey = sessionStorage.getItem("miaradi-chat-visitor") || "";
@@ -94,23 +95,25 @@
   };
   const setStatus = (text) => { status.textContent = text; status.hidden = !text; };
 
-  consentCheck.addEventListener("change", () => { startButton.disabled = !consentCheck.checked; });
+  const loadCircuits = () => {
+    if (circuitsLoaded) return;
+    circuitsLoaded = true;
+    fetch("backend/public/api/circuits.php?lang=fr", {headers:{Accept:"application/json"}}).then(r => r.ok ? r.json() : null).then(data => { const select = leadForm.elements.circuitId; (data?.data || []).forEach(item => { const option = document.createElement("option"); option.value = String(item.id); option.textContent = item.title; select.append(option); }); }).catch(() => { circuitsLoaded = false; });
+  };
+  const showQuoteForm = () => { leadPanel.hidden = false; leadPanel.open = true; loadCircuits(); };
+  const isQuoteRequest = (text) => /\b(devis|demande de prix|prix personnalisé|tarif personnalisé|quote|quotation|estimate|réserver|réservation|booking|mangataka devis)\b/i.test(text);
   startButton.addEventListener("click", () => {
-    if (!consentCheck.checked) return;
-    consented = true;
+    chatStarted = true;
     consentView.hidden = true;
     messages.hidden = false;
-    status.hidden = false;
     form.hidden = false;
-    leadPanel.hidden = false;
-    fetch("backend/public/api/circuits.php?lang=fr", {headers:{Accept:"application/json"}}).then(r => r.ok ? r.json() : null).then(data => { const select = leadForm.elements.circuitId; (data?.data || []).forEach(item => { const option = document.createElement("option"); option.value = String(item.id); option.textContent = item.title; select.append(option); }); }).catch(() => {});
     addMessage("Bonjour, je suis le conseiller virtuel de MIARADI-TRAVEL. Quelle information recherchez-vous sur nos circuits à Madagascar ?", "assistant");
     textarea.focus();
   });
   panel.querySelector(".miaradi-chat-close").addEventListener("click", () => panel.classList.remove("is-open"));
   leadForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!consented) return;
+    if (!chatStarted || !leadForm.elements.leadConsent.checked) return;
     const values = new FormData(leadForm);
     const payload = {visitorKey, consent:true};
     for (const field of ["name","email","phone","departureDate","returnDate","travelerCount","circuitId"]) {
@@ -133,8 +136,9 @@
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const message = textarea.value.trim();
-    if (!message || !consented || sendButton.disabled) return;
+    if (!message || !chatStarted || sendButton.disabled) return;
     addMessage(message, "user");
+    chatHistory.push({role:"user", content:message});
     textarea.value = "";
     sendButton.disabled = true;
     setStatus("Le conseiller prépare une réponse…");
@@ -142,11 +146,13 @@
       const response = await fetch("backend/public/api/chatbot.php", {
         method: "POST",
         headers: {"Content-Type":"application/json","Accept":"application/json"},
-        body: JSON.stringify({message, visitorKey, consent: true})
+        body: JSON.stringify({message, visitorKey, history:chatHistory})
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data?.error?.message || "Le service est momentanément indisponible.");
       addMessage(data.reply, "assistant");
+      chatHistory.push({role:"assistant", content:data.reply});
+      if (data.showQuoteForm || isQuoteRequest(message) || isQuoteRequest(data.reply)) showQuoteForm();
       setStatus("");
     } catch (error) {
       setStatus(error.message || "Impossible d’envoyer le message. Réessayez.");
@@ -158,7 +164,7 @@
   window.MiaradiChatbot = {
     open() {
       panel.classList.add("is-open");
-      if (!consented) consentCheck.focus(); else textarea.focus();
+      if (!chatStarted) startButton.focus(); else textarea.focus();
     },
     close() { panel.classList.remove("is-open"); }
   };
