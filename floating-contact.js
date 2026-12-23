@@ -70,10 +70,9 @@
     const isConfigured = /^\d{8,15}$/.test(WHATSAPP_NUMBER);
     const onHomePage = /(?:^|\/)index\.html$/.test(window.location.pathname) ||
       window.location.pathname.endsWith("/");
-    const contactUrl = onHomePage ? "#contact" : "contact.html#contact-form";
-    const button = document.createElement("a");
+    const button = document.createElement("button");
+    button.type = "button";
     button.className = "miaradi-floating-contact";
-    button.href = contactUrl;
     button.setAttribute("aria-label", isConfigured
       ? "Contacter MIARADI-TRAVEL sur WhatsApp"
       : "Contacter MIARADI-TRAVEL via le formulaire de contact");
