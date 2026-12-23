@@ -13,9 +13,6 @@ $visitorKey = strtolower(trim((string) ($input['visitorKey'] ?? '')));
 if ($message === '' || mb_strlen($message) > 2000) {
     api_json(['error' => ['code' => 'invalid_message', 'message' => 'Le message doit contenir entre 1 et 2000 caractères.']], 422);
 }
-if (($input['consent'] ?? false) !== true) {
-    api_json(['error' => ['code' => 'consent_required', 'message' => 'Votre accord est nécessaire pour enregistrer la conversation.']], 422);
-}
 if (!preg_match('/^[a-f0-9]{64}$/', $visitorKey)) {
     api_json(['error' => ['code' => 'invalid_visitor_key', 'message' => 'Identifiant de conversation invalide.']], 422);
 }
@@ -31,31 +28,30 @@ try {
     $pdo = database_connection();
     api_enforce_rate_limit($pdo, 'chatbot-message', [(string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown'), $visitorKey], 20, 3600, 3600);
 
-    $conversationStmt = $pdo->prepare('SELECT id FROM miaradi_chatbot_conversations WHERE visitor_key = :visitor_key LIMIT 1');
-    $conversationStmt->execute(['visitor_key' => $visitorKey]);
-    $conversationId = $conversationStmt->fetchColumn();
-    if (!$conversationId) {
-        $create = $pdo->prepare("INSERT INTO miaradi_chatbot_conversations (channel, visitor_key, consent_at) VALUES ('web', :visitor_key, UTC_TIMESTAMP())");
-        $create->execute(['visitor_key' => $visitorKey]);
-        $conversationId = (int) $pdo->lastInsertId();
-    } else {
-        $conversationId = (int) $conversationId;
-        $consentUpdate = $pdo->prepare('UPDATE miaradi_chatbot_conversations SET consent_at = COALESCE(consent_at, UTC_TIMESTAMP()) WHERE id = :id');
-        $consentUpdate->execute(['id' => $conversationId]);
+    // L'historique reste temporaire dans le navigateur; aucun message n'est enregistré ici.
+    $historyInput = $input['history'] ?? [];
+    if (!is_array($historyInput)) {
+        api_json(['error' => ['code' => 'invalid_history', 'message' => 'Historique de conversation invalide.']], 422);
     }
-
-    $insertUser = $pdo->prepare("INSERT INTO miaradi_chatbot_messages (conversation_id, role, content) VALUES (:conversation_id, 'user', :content)");
-    $insertUser->execute(['conversation_id' => $conversationId, 'content' => $message]);
-
-    $historyStmt = $pdo->prepare("SELECT role, content FROM miaradi_chatbot_messages WHERE conversation_id = :conversation_id AND role IN ('user','assistant') ORDER BY id DESC LIMIT 12");
-    $historyStmt->execute(['conversation_id' => $conversationId]);
-    $history = array_reverse($historyStmt->fetchAll());
+    $history = [];
+    foreach (array_slice($historyInput, -12) as $item) {
+        if (!is_array($item) || !in_array(($item['role'] ?? ''), ['user', 'assistant'], true) || !is_string($item['content'] ?? null)) {
+            continue;
+        }
+        $content = trim($item['content']);
+        if ($content !== '' && mb_strlen($content) <= 2000) {
+            $history[] = ['role' => $item['role'], 'content' => $content];
+        }
+    }
+    if (!$history || ($history[count($history) - 1]['role'] ?? '') !== 'user') {
+        $history[] = ['role' => 'user', 'content' => $message];
+    }
 
     $circuitsStmt = $pdo->query("SELECT title_fr, title_en, summary_fr, summary_en, region, theme, duration_min, duration_max, duration_nights FROM miaradi_circuits WHERE is_published = 1 ORDER BY sort_order ASC, id ASC LIMIT 50");
     $circuits = $circuitsStmt->fetchAll();
     $circuitContext = json_encode($circuits, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?: '[]';
 
-    $system = "Tu es l'assistant de MIARADI-TRAVEL, agence de voyages à Madagascar. Réponds dans la langue du visiteur (français, anglais ou malgache si possible), clairement et poliment. Utilise uniquement les informations de circuits ci-dessous. N'invente jamais de prix, disponibilité, durée ou prestation; si une information manque, dis-le et propose un devis personnalisé ou un conseiller. Tu peux collecter progressivement nom, téléphone, dates, nombre de voyageurs et circuit souhaité, mais demande uniquement ce qui est utile à l'étape courante. Ne prétends pas avoir enregistré une réservation: il s'agit d'une demande de renseignement/devis. Circuits publiés (données JSON): " . $circuitContext;
+    $system = "Tu es l'assistant de MIARADI-TRAVEL, agence de voyages à Madagascar. Réponds dans la langue du visiteur (français, anglais ou malgache si possible), clairement et poliment. Utilise uniquement les informations de circuits ci-dessous. N'invente jamais de prix, disponibilité, durée ou prestation. Réponds aux questions générales sans demander de coordonnées. Si le visiteur demande explicitement un devis, un prix personnalisé ou souhaite réserver/organiser un voyage, explique que le formulaire de demande de devis va s'ouvrir et invite-le à le remplir; ne demande pas ses coordonnées directement dans le chat. Ne prétends pas avoir enregistré une réservation. Circuits publiés (données JSON): " . $circuitContext;
 
     $payload = [
         'model' => trim((string) app_env('OPENAI_MODEL', 'gpt-4.1-mini')),
@@ -94,9 +90,9 @@ try {
     if ($answer === '') {
         api_json(['error' => ['code' => 'empty_ai_response', 'message' => 'Je n’ai pas pu formuler une réponse. Réessayez.']], 502);
     }
-    $insertAssistant = $pdo->prepare("INSERT INTO miaradi_chatbot_messages (conversation_id, role, content) VALUES (:conversation_id, 'assistant', :content)");
-    $insertAssistant->execute(['conversation_id' => $conversationId, 'content' => $answer]);
-    echo json_encode(['reply' => $answer, 'conversationId' => $conversationId], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+    $lastUserMessage = mb_strtolower($message);
+    $showQuoteForm = (bool) preg_match('/\b(devis|demande de prix|prix personnalisé|tarif personnalisé|quote|quotation|estimate|réserver|réservation|booking|mangataka devis)\b/u', $lastUserMessage);
+    echo json_encode(['reply' => $answer, 'showQuoteForm' => $showQuoteForm], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
 } catch (Throwable $exception) {
     error_log('[miaradi-chatbot] ' . $exception->getMessage());
     api_json(['error' => ['code' => 'chatbot_error', 'message' => 'Le service est momentanément indisponible.']], 500);
