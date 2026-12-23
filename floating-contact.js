@@ -26,6 +26,10 @@
       box-shadow: 0 10px 28px rgba(33,29,26,.22);
       font: 700 13px/1.2 "DM Sans", Arial, sans-serif;
       text-decoration: none;
+      white-space: nowrap;
+      overflow: visible;
+      box-sizing: border-box;
+      letter-spacing: 0;
       transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
     }
     .miaradi-floating-contact.miaradi-home-contact-hidden {
@@ -44,6 +48,7 @@
       outline-offset: 4px;
     }
     .miaradi-floating-contact svg { width: 22px; height: 22px; flex: 0 0 22px; }
+    .miaradi-floating-contact span { display: inline-block; flex: 0 0 auto; white-space: nowrap; overflow: visible; padding-right: 2px; }
     @media (max-width: 520px) {
       .miaradi-floating-contact {
         right: max(14px, env(safe-area-inset-right));
@@ -87,7 +92,7 @@
     // Le bouton flottant ouvre le conseiller IA du site. Aucun message WhatsApp n'est envoyé.
     button.setAttribute("aria-label", "Ouvrir le conseiller virtuel MIARADI-TRAVEL");
     const chatbotScript = document.createElement("script");
-    chatbotScript.src = "chatbot-widget.js?v=20261223b";
+    chatbotScript.src = "chatbot-widget.js?v=20261223c";
     chatbotScript.defer = true;
     document.body.append(chatbotScript);
     button.addEventListener("click", (event) => {
