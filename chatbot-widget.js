@@ -35,7 +35,7 @@
   panel.innerHTML = `
     <header class="miaradi-chat-head"><div><strong>Conseiller MIARADI</strong><small>Informations sur nos voyages à Madagascar</small></div><button type="button" class="miaradi-chat-close" aria-label="Fermer le chat">×</button></header>
     <div class="miaradi-chat-consent">
-      <p>Je peux vous renseigner sur les circuits et vous aider à préparer une demande de devis. Pour conserver l’historique de la conversation, vos messages seront enregistrés par MIARADI-TRAVEL et transmis au service d’IA pour générer les réponses. N’envoyez pas d’informations sensibles.</p>
+      <p>Posez vos questions sur nos circuits à Madagascar. Si vous acceptez, vos messages seront enregistrés par MIARADI-TRAVEL et transmis à notre service d’IA pour préparer les réponses. N’envoyez pas d’informations sensibles.</p>
       <label><input type="checkbox" class="miaradi-chat-consent-check"><span>J’accepte l’enregistrement de cette conversation pour le suivi de ma demande.</span></label>
       <button type="button" class="miaradi-chat-start" disabled>Commencer la conversation</button>
       <small>Vous pouvez aussi utiliser le <a href="contact.html#contact-form">formulaire de contact</a>.</small>
