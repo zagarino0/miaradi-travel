@@ -42,7 +42,7 @@
     </div>
     <div class="miaradi-chat-messages" aria-live="polite" hidden></div>
     <div class="miaradi-chat-status" aria-live="polite" hidden></div>
-    <details class="miaradi-chat-lead">
+    <details class="miaradi-chat-lead" hidden>
       <summary>Préparer une demande de devis (facultatif)</summary>
       <form class="miaradi-chat-lead-fields">
         <input name="name" autocomplete="name" maxlength="180" placeholder="Nom complet" aria-label="Nom complet">
