@@ -215,7 +215,7 @@ header.miaradi-admin-navbar .miaradi-admin-menu-icon {
         <button class="miaradi-admin-menu-trigger" type="button"><span class="miaradi-admin-menu-icon" aria-hidden="true">✉</span>Demandes clients</button>
         <div class="miaradi-admin-dropdown">
           <a href="index.php?tab=quotes">Demandes de devis</a>
-          <a href="index.php?tab=quotes">Suivi des demandes</a>
+          <a href="quote-tracking.php">Suivi des demandes</a>
           <a href="testimonials.php">Avis clients</a>
           <a href="contact-messages.php">Messages de contact</a>
           <a href="chatbot-conversations.php">Conversations IA &amp; prospects</a>
