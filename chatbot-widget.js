@@ -4,7 +4,8 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    .miaradi-chat-panel{position:fixed;z-index:1300;right:22px;bottom:88px;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 120px));display:none;flex-direction:column;background:#fff;color:#211d1a;border:1px solid #e8e0d8;border-radius:18px;box-shadow:0 18px 55px rgba(33,29,26,.24);overflow:hidden;font:14px/1.45 "DM Sans",Arial,sans-serif}
+    .miaradi-chat-panel{position:fixed;z-index:1300;right:22px;bottom:88px;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 120px));display:none;flex-direction:column;background:#fff;color:#211d1a;border:1px solid #e8e0d8;border-radius:18px;box-shadow:0 18px 55px rgba(33,29,26,.24);overflow:hidden;font:14px/1.45 "DM Sans",Arial,sans-serif;box-sizing:border-box}
+    .miaradi-chat-panel *{box-sizing:border-box}
     .miaradi-chat-panel.is-open{display:flex}
     .miaradi-chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#922D20;color:#fff;padding:16px 18px}
     .miaradi-chat-head strong{font-size:15px}.miaradi-chat-head small{display:block;opacity:.85;font-size:12px;margin-top:3px}
@@ -14,7 +15,7 @@
     .miaradi-chat-bubble.user{align-self:flex-end;background:#922D20;color:#fff;border-bottom-right-radius:4px}
     .miaradi-chat-bubble.assistant{align-self:flex-start;background:#fff;border:1px solid #ece5df;border-bottom-left-radius:4px}
     .miaradi-chat-compose{display:flex;gap:8px;padding:12px;border-top:1px solid #eee6df}
-    .miaradi-chat-compose textarea{flex:1;min-width:0;resize:none;max-height:100px;border:1px solid #d8cec5;border-radius:10px;padding:10px;font:inherit}
+    .miaradi-chat-compose textarea{flex:1;min-width:0;resize:none;max-height:24dvh;font-size:16px;border:1px solid #d8cec5;border-radius:10px;padding:10px;font:inherit}
     .miaradi-chat-compose button{border:0;border-radius:10px;background:#922D20;color:#fff;padding:0 14px;font-weight:700}
     .miaradi-chat-compose button:disabled{opacity:.5}
     .miaradi-chat-status{font-size:12px;color:#746b64;padding:0 14px 9px}\n    .miaradi-chat-lead{padding:10px 12px;border-top:1px solid #eee6df;background:#fff}\n    .miaradi-chat-lead summary{cursor:pointer;font-weight:700;color:#922D20}\n    .miaradi-chat-lead-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}\n    .miaradi-chat-lead-fields input,.miaradi-chat-lead-fields select{width:100%;min-width:0;border:1px solid #d8cec5;border-radius:8px;padding:9px;font:inherit}\n    .miaradi-chat-lead-fields button{grid-column:1/-1;border:0;border-radius:8px;background:#922D20;color:#fff;padding:10px;font-weight:700}\n    @media(max-width:420px){.miaradi-chat-lead-fields{grid-template-columns:1fr}}
@@ -142,10 +143,32 @@
       textarea.focus();
     }
   });
+  const fitMobileKeyboard = () => {
+    if (!panel.classList.contains("is-open") || !window.visualViewport || window.innerWidth > 520) return;
+    const viewport = window.visualViewport;
+    if (viewport.height < window.innerHeight - 100) {
+      panel.style.top = Math.max(6, viewport.offsetTop + 6) + "px";
+      panel.style.bottom = "auto";
+      panel.style.height = Math.max(220, viewport.height - 12) + "px";
+      panel.style.maxHeight = "none";
+    } else {
+      panel.style.top = "";
+      panel.style.bottom = "76px";
+      panel.style.height = "";
+      panel.style.maxHeight = "";
+    }
+  };
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", fitMobileKeyboard);
+    window.visualViewport.addEventListener("scroll", fitMobileKeyboard);
+  }
+  window.addEventListener("orientationchange", () => setTimeout(fitMobileKeyboard, 150));
+  window.addEventListener("resize", fitMobileKeyboard);
   window.MiaradiChatbot = {
     open() {
       panel.classList.add("is-open");
-      textarea.focus();
+      fitMobileKeyboard();
+      setTimeout(() => { textarea.focus({preventScroll:true}); fitMobileKeyboard(); }, 80);
     },
     close() { panel.classList.remove("is-open"); }
   };
