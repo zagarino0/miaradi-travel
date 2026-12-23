@@ -17,6 +17,7 @@ if ($method === 'GET') {
                     q.preferred_language, q.status, q.privacy_consent_at, q.created_at
              FROM miaradi_quote_requests q
              LEFT JOIN miaradi_circuits c ON c.id = q.circuit_id
+             WHERE q.message IS NULL OR q.message NOT LIKE 'AVIS CLIENT À VÉRIFIER%'
              ORDER BY q.created_at DESC, q.id DESC LIMIT 200'
         );
         $rows = $stmt->fetchAll();
