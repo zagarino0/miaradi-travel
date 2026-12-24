@@ -17,6 +17,21 @@ require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
 @media(max-width:650px){.list-panel{padding:13px}.detail.modal-open{width:calc(100vw - 16px);max-height:calc(100vh - 24px);top:12px;transform:translateX(-50%);padding:14px}.detail-head{align-items:flex-start}.detail-actions{width:100%}.modal-close{margin-left:auto}.status-group-head{padding:12px}}
 @media(max-width:900px){.inbox-toolbar{align-items:stretch;flex-direction:column}.search{flex:1 1 auto;width:100%;min-width:0;margin:0}.filters{order:1}.search{order:2}.toolbar-actions{flex-wrap:wrap}}@media(max-width:650px){.trash-dialog{padding:14px}.trash-dialog-head{flex-direction:column}.trash-dialog-head .modal-close{align-self:flex-end}.heading-actions{width:100%;justify-content:stretch}.heading-actions button{flex:1}.page{padding:22px 12px 40px}.heading{align-items:flex-start;flex-direction:column}.heading .btn{width:100%}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{min-height:106px;padding:14px 10px 13px 54px;border-radius:12px}.stat-icon{left:10px;top:14px;width:34px;height:34px}.stat-value{font-size:25px}.stat-label{font-size:10px}.stat-note{font-size:9px}.list-panel,.detail{padding:13px}.quote-list{max-height:360px}.quote-top{display:block}.date{display:block;margin-top:3px}.details-grid{grid-template-columns:1fr}.detail-item.wide{grid-column:auto}.detail-head{flex-direction:column}.detail-actions{justify-items:start}.status-select{max-width:100%;width:100%}.detail-actions .btn{width:100%}.client h2{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Modal detail: keep the client identity and actions visible while the content scrolls. */
+.detail.modal-open{scrollbar-width:none;-ms-overflow-style:none}
+.detail.modal-open::-webkit-scrollbar{width:0;height:0;display:none}
+.detail.modal-open .detail-head{position:sticky;top:-20px;z-index:5;background:#fff;margin:-20px 0 0;padding:16px 0 14px;box-shadow:0 1px 0 var(--line);gap:14px}
+.detail.modal-open .client{flex:1 1 220px;align-items:center}
+.detail.modal-open .detail-actions{flex:0 1 auto;display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.detail.modal-open .status-select{max-width:190px}
+.detail.modal-open .modal-close{flex:0 0 auto}
+@media(max-width:760px){
+ .detail.modal-open .detail-head{top:-14px;margin:-14px 0 0;padding:12px 0;flex-wrap:wrap}
+ .detail.modal-open .client{flex:1 1 100%}
+ .detail.modal-open .detail-actions{flex:1 1 auto;justify-content:flex-start}
+ .detail.modal-open .modal-close{margin-left:auto}
+}
 </style>
 </head>
 <body>
