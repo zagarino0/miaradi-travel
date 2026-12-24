@@ -114,7 +114,7 @@ require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
       $('#stat-new').textContent=counts.new;
       $('#stat-replied').textContent=counts.replied;
       $('#list-count').textContent=counts.total+' demande'+(counts.total===1?'':'s');
-      $('#trash-count').textContent='…';
+      try{const trashResult=await request('admin/quotes.php?view=trash');$('#trash-count').textContent=Array.isArray(trashResult.data)?trashResult.data.length:'—';}catch(_trashError){$('#trash-count').textContent='!';}
       $('#count-all').textContent=counts.total;
       $('#count-new').textContent=counts.new;
       $('#count-progress').textContent=counts.in_progress;
