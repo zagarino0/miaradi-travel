@@ -83,9 +83,18 @@ if ($method === 'GET') {
             $select[] = 'NULL AS circuit_title_en';
         }
 
-        $where = isset($quoteColumns['message'])
-            ? " WHERE q.message IS NULL OR q.message NOT LIKE 'AVIS CLIENT À VÉRIFIER%'"
-            : '';
+        $isTrash = (string) ($_GET['view'] ?? '') === 'trash';
+        $whereParts = [];
+        if (isset($quoteColumns['message'])) {
+            $whereParts[] = "(q.message IS NULL OR q.message NOT LIKE 'AVIS CLIENT À VÉRIFIER%')";
+        }
+        if (isset($quoteColumns['deleted_at'])) {
+            $whereParts[] = $isTrash ? 'q.deleted_at IS NOT NULL' : 'q.deleted_at IS NULL';
+            $select[] = isset($quoteColumns['deleted_at']) ? 'q.deleted_at AS deleted_at' : 'NULL AS deleted_at';
+        } elseif ($isTrash) {
+            api_json(['error' => ['code' => 'trash_not_configured', 'message' => 'La corbeille nécessite la migration 027_quote_requests_trash.sql.']], 503);
+        }
+        $where = $whereParts ? ' WHERE ' . implode(' AND ', $whereParts) : '';
         $stmt = $pdo->query(
             'SELECT ' . implode(', ', $select) .
             ' FROM miaradi_quote_requests q' . $join .
@@ -114,25 +123,42 @@ if (!in_array($method, ['PATCH', 'DELETE'], true)) {
 api_require_csrf();
 $input = api_read_json();
 if ($method === 'DELETE') {
-    $deleteId = filter_var($input['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-    if (!$deleteId) {
-        api_json(['error' => ['code' => 'validation_error', 'message' => 'Quote ID is invalid.']], 422);
-    }
+    $action = (string) ($input['action'] ?? 'trash');
     try {
         $pdo = database_connection();
         $quoteColumns = quotes_table_columns($pdo, 'miaradi_quote_requests');
-        if (!isset($quoteColumns['id'])) {
-            throw new RuntimeException('miaradi_quote_requests is missing id column.');
+        if (!isset($quoteColumns['id'], $quoteColumns['deleted_at'])) {
+            api_json(['error' => ['code' => 'trash_not_configured', 'message' => 'La corbeille nécessite la migration 027_quote_requests_trash.sql.']], 503);
         }
-        $delete = $pdo->prepare('DELETE FROM miaradi_quote_requests WHERE id = :id');
-        $delete->execute(['id' => $deleteId]);
-        if ($delete->rowCount() < 1) {
-            api_json(['error' => ['code' => 'not_found', 'message' => 'Quote request not found.']], 404);
+        if ($action === 'empty_trash') {
+            $stmt = $pdo->prepare('DELETE FROM miaradi_quote_requests WHERE deleted_at IS NOT NULL');
+            $stmt->execute();
+            api_json(['data' => ['emptied' => true, 'deleted_count' => $stmt->rowCount()]]);
         }
-        api_json(['data' => ['id' => (int) $deleteId, 'deleted' => true]]);
+        $id = filter_var($input['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if (!$id) {
+            api_json(['error' => ['code' => 'validation_error', 'message' => 'Quote ID is invalid.']], 422);
+        }
+        if ($action === 'restore') {
+            $stmt = $pdo->prepare('UPDATE miaradi_quote_requests SET deleted_at = NULL WHERE id = :id AND deleted_at IS NOT NULL');
+            $stmt->execute(['id' => $id]);
+            if ($stmt->rowCount() < 1) {
+                api_json(['error' => ['code' => 'not_found', 'message' => 'Demande introuvable dans la corbeille.']], 404);
+            }
+            api_json(['data' => ['id' => (int) $id, 'restored' => true]]);
+        }
+        if ($action !== 'trash') {
+            api_json(['error' => ['code' => 'validation_error', 'message' => 'Action de corbeille invalide.']], 422);
+        }
+        $stmt = $pdo->prepare('UPDATE miaradi_quote_requests SET deleted_at = CURRENT_TIMESTAMP WHERE id = :id AND deleted_at IS NULL');
+        $stmt->execute(['id' => $id]);
+        if ($stmt->rowCount() < 1) {
+            api_json(['error' => ['code' => 'not_found', 'message' => 'Demande introuvable ou déjà supprimée.']], 404);
+        }
+        api_json(['data' => ['id' => (int) $id, 'trashed' => true]]);
     } catch (Throwable $exception) {
-        error_log('[miaradi-api] Admin quote delete failed: ' . $exception->getMessage());
-        api_json(['error' => ['code' => 'quote_delete_failed', 'message' => 'La demande ne peut pas être supprimée. Vérifiez les dépendances en base et les journaux serveur.']], 503);
+        error_log('[miaradi-api] Admin quote trash action failed: ' . $exception->getMessage());
+        api_json(['error' => ['code' => 'quote_trash_failed', 'message' => 'Impossible de modifier la corbeille. Vérifiez les journaux serveur.']], 503);
     }
 }
 $id = filter_var($input['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
