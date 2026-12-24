@@ -14,6 +14,17 @@ main{max-width:1600px;margin:0 auto;padding:32px clamp(14px,3vw,42px) 60px}.head
 @media(max-width:1100px){.pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.head{position:sticky;top:112px;z-index:45;padding:14px 12px 10px;margin:0 -12px;background:#f7f6fb}.summary{top:218px;z-index:44;margin:0 -12px;padding:8px 12px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{top:425px;margin:0 -12px 14px;padding:8px 12px 12px;background:#f7f6fb}.stage-head{top:490px}main{padding:22px 12px 40px}.head{align-items:stretch;flex-direction:column;gap:14px}.actions{width:100%}.actions .button{flex:1}.summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0}.metric{min-height:100px;padding:14px 10px 13px 53px;border-radius:12px}.metric:before{left:10px;top:14px;width:32px;height:32px;border-radius:10px}.metric strong{font-size:25px}.metric span{font-size:10px}.pipeline{grid-template-columns:1fr;gap:12px}.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.toolbar input{grid-column:1/-1;max-width:none;width:100%}.toolbar select{width:100%;min-width:0}.stage-list{min-height:0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Correctif sticky : éviter que l'en-tête, les statistiques et les filtres masquent les cartes. */
+.head,.summary,.toolbar{position:relative;top:auto;z-index:auto}
+.head{padding-top:14px}
+.summary{margin-top:0}
+.toolbar{margin-top:0}
+.stage-head{position:sticky;top:64px;z-index:20;background:#fbfaff}
+@media(max-width:650px){
+  .head,.summary,.toolbar{position:relative;top:auto;z-index:auto}
+  .stage-head{position:sticky;top:64px;z-index:20}
+}
 </style>
 </head>
 <body>
