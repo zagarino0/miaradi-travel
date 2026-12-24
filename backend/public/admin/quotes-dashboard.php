@@ -156,7 +156,9 @@ require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
   }
   $('#refresh').addEventListener('click',load);
   $('#search').addEventListener('input',renderList);
-  function setFilter(filter){activeFilter=filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));document.querySelectorAll('[data-stat-filter]').forEach(card=>card.setAttribute('aria-pressed',String(card.dataset.statFilter===filter)));renderList();}\n  document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>setFilter(button.dataset.filter)));\n  document.querySelectorAll('[data-stat-filter]').forEach(card=>{card.addEventListener('click',()=>setFilter(card.dataset.statFilter));card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();setFilter(card.dataset.statFilter);}});});
+  function setFilter(filter){activeFilter=filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));document.querySelectorAll('[data-stat-filter]').forEach(card=>card.setAttribute('aria-pressed',String(card.dataset.statFilter===filter)));renderList();}
+  document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>setFilter(button.dataset.filter)));
+  document.querySelectorAll('[data-stat-filter]').forEach(card=>{card.addEventListener('click',()=>setFilter(card.dataset.statFilter));card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();setFilter(card.dataset.statFilter);}});});
   start();
 })();
 </script>
