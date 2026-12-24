@@ -21,7 +21,7 @@ main{max-width:1600px;margin:0 auto;padding:32px clamp(14px,3vw,42px) 60px}.head
 <main>
   <div class="head">
     <div><div class="muted">SERVICE CLIENTÈLE · PILOTAGE</div><h1>Suivi des demandes</h1><p class="muted">Visualisez l’avancement des demandes de devis par étape, repérez les dossiers en attente et priorisez les relances.</p></div>
-    <div class="actions"><a class="button" href="quotes-dashboard.php" style="text-decoration:none">Ouvrir la boîte de réception</a><button class="button primary" id="refresh">Actualiser</button></div>
+    <div class="actions"><button class="button primary" id="refresh">Actualiser</button></div>
   </div>
   <div class="summary">
     <div class="metric"><span>À traiter</span><strong id="m-new">—</strong></div>
