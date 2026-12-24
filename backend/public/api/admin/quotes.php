@@ -106,13 +106,35 @@ if ($method === 'GET') {
     }
 }
 
-if ($method !== 'PATCH') {
-    header('Allow: GET, PATCH');
+if (!in_array($method, ['PATCH', 'DELETE'], true)) {
+    header('Allow: GET, PATCH, DELETE');
     api_json(['error' => ['code' => 'method_not_allowed', 'message' => 'HTTP method not allowed.']], 405);
 }
 
 api_require_csrf();
 $input = api_read_json();
+if ($method === 'DELETE') {
+    $deleteId = filter_var($input['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    if (!$deleteId) {
+        api_json(['error' => ['code' => 'validation_error', 'message' => 'Quote ID is invalid.']], 422);
+    }
+    try {
+        $pdo = database_connection();
+        $quoteColumns = quotes_table_columns($pdo, 'miaradi_quote_requests');
+        if (!isset($quoteColumns['id'])) {
+            throw new RuntimeException('miaradi_quote_requests is missing id column.');
+        }
+        $delete = $pdo->prepare('DELETE FROM miaradi_quote_requests WHERE id = :id');
+        $delete->execute(['id' => $deleteId]);
+        if ($delete->rowCount() < 1) {
+            api_json(['error' => ['code' => 'not_found', 'message' => 'Quote request not found.']], 404);
+        }
+        api_json(['data' => ['id' => (int) $deleteId, 'deleted' => true]]);
+    } catch (Throwable $exception) {
+        error_log('[miaradi-api] Admin quote delete failed: ' . $exception->getMessage());
+        api_json(['error' => ['code' => 'quote_delete_failed', 'message' => 'La demande ne peut pas être supprimée. Vérifiez les dépendances en base et les journaux serveur.']], 503);
+    }
+}
 $id = filter_var($input['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 $status = $input['status'] ?? null;
 $allowed = ['new', 'in_progress', 'replied', 'closed', 'spam'];
