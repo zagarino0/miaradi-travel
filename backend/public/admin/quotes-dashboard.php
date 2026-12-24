@@ -85,15 +85,23 @@ require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
     try{
       const result=await request('admin/quotes.php');
       requests=Array.isArray(result.data)?result.data:[];
-      $('#stat-total').textContent=requests.length;
-      $('#stat-pending').textContent=requests.filter(q=>['new','in_progress'].includes(q.status)).length;
-      $('#stat-new').textContent=requests.filter(q=>q.status==='new').length;
-      $('#stat-replied').textContent=requests.filter(q=>q.status==='replied').length;
-      $('#list-count').textContent=requests.length+' demande'+(requests.length===1?'':'s');
-      $('#count-all').textContent=requests.length;
-      $('#count-new').textContent=requests.filter(q=>q.status==='new').length;
-      $('#count-progress').textContent=requests.filter(q=>q.status==='in_progress').length;
-      $('#count-replied').textContent=requests.filter(q=>q.status==='replied').length;
+      // One canonical status tally feeds both dashboard cards and inbox counters.
+      const counts = requests.reduce((acc, q) => {
+        const status = labels[q.status] ? q.status : 'new';
+        acc[status] = (acc[status] || 0) + 1;
+        acc.total += 1;
+        return acc;
+      }, {total:0,new:0,in_progress:0,replied:0,closed:0,spam:0});
+      const pending = counts.new + counts.in_progress;
+      $('#stat-total').textContent=counts.total;
+      $('#stat-pending').textContent=pending;
+      $('#stat-new').textContent=counts.new;
+      $('#stat-replied').textContent=counts.replied;
+      $('#list-count').textContent=counts.total+' demande'+(counts.total===1?'':'s');
+      $('#count-all').textContent=counts.total;
+      $('#count-new').textContent=counts.new;
+      $('#count-progress').textContent=counts.in_progress;
+      $('#count-replied').textContent=counts.replied;
       renderList();
       if(selected){const updated=requests.find(q=>Number(q.id)===Number(selected.id));if(updated){selected=updated;if(!$('#detail').hidden)renderDetail(updated)}else{selected=null;renderEmpty()}}
       notice('');
