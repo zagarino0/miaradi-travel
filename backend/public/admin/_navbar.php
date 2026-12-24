@@ -10,7 +10,7 @@ declare(strict_types=1);
   .miaradi-admin-navbar{position:sticky;top:0;z-index:10000;display:grid;grid-template-columns:minmax(120px,1fr) auto minmax(120px,1fr);align-items:center;gap:16px;width:100%;min-height:68px;padding:10px clamp(14px,2.5vw,36px);box-sizing:border-box;background:rgba(255,255,255,.97);border-bottom:1px solid var(--miaradi-nav-line);backdrop-filter:blur(12px);font:600 12px/1.2 Inter,"Segoe UI",system-ui,sans-serif;color:var(--miaradi-nav-ink)}
   .miaradi-admin-navbar *{box-sizing:border-box}
   .miaradi-admin-brand{display:inline-flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;white-space:nowrap}
-  .miaradi-admin-brand img{display:block;width:40px;height:40px;object-fit:contain;border-radius:9px;background:#fff}
+  .miaradi-admin-brand img{display:block;width:58px;height:40px;object-fit:contain;object-position:left center;border-radius:0;background:transparent;flex:0 0 auto}
   .miaradi-admin-brand-label{display:flex;flex-direction:column;gap:3px;letter-spacing:.08em;font-weight:850}
   .miaradi-admin-brand-label small{color:var(--miaradi-nav-muted);font-size:9px;letter-spacing:.14em}
   .miaradi-admin-menu{display:flex;align-items:center;justify-content:center;gap:clamp(2px,.4vw,7px);min-width:0;margin:0;padding:0;list-style:none}
@@ -212,7 +212,7 @@ header.miaradi-admin-navbar .miaradi-admin-menu-icon {
             </div>
       </li>
       <li class="miaradi-admin-menu-item">
-        <button class="miaradi-admin-menu-trigger" type="button"><span class="miaradi-admin-menu-icon" aria-hidden="true">✉</span>Demandes clients</button>
+        <button class="miaradi-admin-menu-trigger" type="button"><span class="miaradi-admin-menu-icon" aria-hidden="true">✉</span>Client</button>
         <div class="miaradi-admin-dropdown">
           <a href="quotes-dashboard.php">Demandes de devis</a>
           <a href="quote-tracking.php">Suivi des demandes</a>
@@ -243,7 +243,7 @@ header.miaradi-admin-navbar .miaradi-admin-menu-icon {
       </li>
     </ul>
   </nav>
-  <div class="miaradi-admin-nav-right"><a href="../index.php" target="_blank" rel="noopener"><span class="miaradi-admin-menu-icon" aria-hidden="true">↗</span>Voir le site</a></div>
+  <div class="miaradi-admin-nav-right"><a href="../../../index.html" target="_blank" rel="noopener" aria-label="Ouvrir le site public MIARADI dans un nouvel onglet"><span class="miaradi-admin-menu-icon" aria-hidden="true">↗</span>Voir le site</a></div>
 </header>
 <script>
 (() => {
