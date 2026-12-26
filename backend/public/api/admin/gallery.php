@@ -43,8 +43,92 @@ if ($method === 'GET') {
     try {
         $pdo = database_connection();
         $rows = $pdo->query('SELECT g.*, c.slug AS circuit_slug, c.title_fr AS circuit_title_fr FROM miaradi_gallery_items g LEFT JOIN miaradi_circuits c ON c.id = g.circuit_id ORDER BY g.sort_order ASC, g.id DESC')->fetchAll();
-        foreach ($rows as &$row) { $row['id']=(int)$row['id']; $row['circuit_id']=$row['circuit_id'] === null ? null : (int)$row['circuit_id']; $row['is_published']=(bool)$row['is_published']; $row['is_hero']=(bool)$row['is_hero']; $row['sort_order']=(int)$row['sort_order']; }
+        foreach ($rows as &$row) {
+            $row['id']=(int)$row['id'];
+            $row['circuit_id']=$row['circuit_id'] === null ? null : (int)$row['circuit_id'];
+            $row['is_published']=(bool)$row['is_published'];
+            $row['is_hero']=(bool)$row['is_hero'];
+            $row['sort_order']=(int)$row['sort_order'];
+            $row['is_managed'] = true;
+        }
         unset($row);
+
+        // Show published circuit imagery in the admin library without copying it
+        // into miaradi_gallery_items. Derived records are read-only in the UI.
+        $derivedSeen = [];
+        $addDerived = static function (array $item) use (&$rows, &$derivedSeen): void {
+            $path = trim((string)($item['file_path'] ?? ''));
+            if ($path === '') return;
+            $key = (string)($item['circuit_id'] ?? '') . '|' . strtolower(rtrim($path, '/'));
+            if (isset($derivedSeen[$key])) return;
+            $derivedSeen[$key] = true;
+            $rows[] = [
+                'id' => 'derived-' . substr(hash('sha256', $key), 0, 20),
+                'circuit_id' => isset($item['circuit_id']) ? (int)$item['circuit_id'] : null,
+                'circuit_slug' => $item['circuit_slug'] ?? null,
+                'circuit_title_fr' => $item['circuit_title_fr'] ?? null,
+                'region' => $item['region'] ?? null,
+                'media_type' => 'image',
+                'source_type' => $item['source_type'] ?? 'circuit-cover',
+                'title_fr' => trim((string)($item['title_fr'] ?? '')) ?: 'Image de circuit',
+                'title_en' => $item['title_en'] ?? null,
+                'description_fr' => $item['description_fr'] ?? null,
+                'description_en' => $item['description_en'] ?? null,
+                'alt_text' => $item['alt_text'] ?? ($item['title_fr'] ?? ''),
+                'file_path' => $path,
+                'external_url' => null,
+                'thumbnail_path' => $item['thumbnail_path'] ?? $path,
+                'is_published' => true,
+                'is_hero' => !empty($item['is_hero']),
+                'sort_order' => (int)($item['sort_order'] ?? 0),
+                'updated_at' => $item['updated_at'] ?? null,
+                'is_managed' => false,
+            ];
+        };
+
+        $derivedSql = "SELECT c.id AS circuit_id, c.slug AS circuit_slug, c.title_fr AS circuit_title_fr,
+                              c.title_en AS circuit_title_en, c.region, c.image_path,
+                              p.hero_image, p.itinerary_json, p.updated_at
+                       FROM miaradi_circuits c
+                       LEFT JOIN miaradi_circuit_pages p ON p.circuit_id = c.id AND p.is_published = 1
+                       WHERE c.is_published = 1
+                       ORDER BY c.sort_order ASC, c.id ASC";
+        foreach ($pdo->query($derivedSql)->fetchAll() as $circuit) {
+            $title = trim((string)($circuit['circuit_title_fr'] ?? '')) ?: 'Image de circuit';
+            $cover = trim((string)($circuit['hero_image'] ?? '')) ?: trim((string)($circuit['image_path'] ?? ''));
+            if ($cover !== '') {
+                $addDerived([
+                    'circuit_id' => $circuit['circuit_id'], 'circuit_slug' => $circuit['circuit_slug'],
+                    'circuit_title_fr' => $title, 'title_fr' => $title, 'region' => $circuit['region'],
+                    'file_path' => $cover, 'source_type' => 'circuit-cover', 'is_hero' => true,
+                    'updated_at' => $circuit['updated_at'] ?? null,
+                ]);
+            }
+            $itinerary = json_decode((string)($circuit['itinerary_json'] ?? ''), true);
+            foreach (is_array($itinerary) ? $itinerary : [] as $dayIndex => $day) {
+                if (!is_array($day)) continue;
+                $dayTitle = trim((string)($day['title'] ?? $day['title_fr'] ?? $day['name'] ?? ($title . ' — étape ' . ($dayIndex + 1))));
+                $mediaList = $day['images'] ?? $day['media'] ?? [];
+                if (!is_array($mediaList)) continue;
+                foreach ($mediaList as $mediaIndex => $media) {
+                    if (is_string($media)) $media = ['url' => $media];
+                    if (!is_array($media)) continue;
+                    $path = $media['url'] ?? $media['src'] ?? $media['path'] ?? $media['file_path'] ?? '';
+                    $mediaType = strtolower((string)($media['type'] ?? $media['media_type'] ?? 'image'));
+                    if ($mediaType !== 'image') continue;
+                    $mediaTitle = trim((string)($media['title'] ?? $media['alt'] ?? $dayTitle));
+                    $addDerived([
+                        'circuit_id' => $circuit['circuit_id'], 'circuit_slug' => $circuit['circuit_slug'],
+                        'circuit_title_fr' => $title, 'title_fr' => $mediaTitle ?: $dayTitle,
+                        'region' => $circuit['region'], 'file_path' => $path,
+                        'thumbnail_path' => $media['thumbnail'] ?? $media['thumbnail_url'] ?? $path,
+                        'source_type' => 'itinerary', 'is_hero' => false,
+                        'alt_text' => $media['alt'] ?? $mediaTitle,
+                        'updated_at' => $circuit['updated_at'] ?? null,
+                    ]);
+                }
+            }
+        }
         $circuits = $pdo->query('SELECT id, slug, title_fr, title_en, is_published FROM miaradi_circuits ORDER BY sort_order ASC, id ASC')->fetchAll();
         foreach ($circuits as &$circuit) { $circuit['id']=(int)$circuit['id']; $circuit['is_published']=(bool)$circuit['is_published']; }
         unset($circuit);
