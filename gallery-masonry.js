@@ -86,7 +86,8 @@
           const type = String(item.type || item.media_type || "image").toLowerCase();
           const isVideo = type === "video";
           const source = item.url || item.file_path || "";
-          const thumbnail = item.thumbnail || item.thumbnail_url || (isVideo ? "" : source);
+          const thumbnailCandidate = item.thumbnail || item.thumbnail_url || (isVideo ? "" : source);
+          const thumbnail = isVideo && thumbnailCandidate && imageUrl(thumbnailCandidate) === imageUrl(source) ? "" : thumbnailCandidate;
           return {
             id: item.id,
             type: isVideo ? "video" : "image",
