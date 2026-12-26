@@ -26,8 +26,8 @@ require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
 .quote-bulk-toolbar{display:flex;align-items:center;gap:5px;min-height:48px;margin:12px 0 8px;padding:7px 9px;border:1px solid #eceaf2;border-radius:9px;background:#fff}
 .quote-bulk-toolbar .quote-select-all{display:flex;align-items:center;gap:7px;padding:0 10px 0 2px;margin-right:5px;border-right:1px solid #eceaf2;color:#5d5968}
 .quote-bulk-toolbar input[type=checkbox],.quote-row-select{width:16px;height:16px;accent-color:#685acb;cursor:pointer;flex-shrink:0}
-.quote-toolbar-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:36px;height:36px;padding:0 12px;border:1px solid #ead0cc;border-radius:9px;background:#fff;color:#922d20;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
-.quote-toolbar-button:hover:not(:disabled){background:#fff1ef;border-color:#d9a8a0;color:#7d2117}
+.quote-toolbar-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:36px;height:36px;padding:0 12px;border:0;border-radius:0;background:transparent;color:#922d20;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:none}
+.quote-toolbar-button:hover:not(:disabled){background:transparent;border-color:transparent;color:#7d2117;text-decoration:underline}
 .quote-toolbar-button:disabled{opacity:.35;cursor:not-allowed}
 .quote-toolbar-button svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .quote-list-row{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:5px}
