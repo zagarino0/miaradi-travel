@@ -1438,7 +1438,6 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
   });
   $('#quote-bulk-trash').addEventListener('click', openQuoteTrash);
   $('#quote-trash-close').addEventListener('click', closeQuoteTrash);
-  $('#quote-trash-close-bottom').addEventListener('click', closeQuoteTrash);
   $('#quote-trash-modal').addEventListener('click', event => {
     if (event.target === $('#quote-trash-modal')) closeQuoteTrash();
   });
