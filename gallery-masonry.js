@@ -82,24 +82,28 @@
         throw new Error(payload.error?.message || "L’API de la galerie est momentanément indisponible.");
       }
       data = (Array.isArray(payload.data) ? payload.data : [])
-        .filter(item => String(item.type || item.media_type || "image").toLowerCase() === "image")
         .map((item, index) => {
-          const source = item.url || item.thumbnail || item.file_path || "";
+          const type = String(item.type || item.media_type || "image").toLowerCase();
+          const isVideo = type === "video";
+          const source = item.url || item.file_path || "";
+          const thumbnail = item.thumbnail || item.thumbnail_url || (isVideo ? "" : source);
           return {
             id: item.id,
+            type: isVideo ? "video" : "image",
             title: item.title || item.alt || "Madagascar en images",
             region: item.region || item.circuit?.title || "Madagascar",
             category: categoryFor(item),
             image: imageUrl(source),
+            thumbnail: imageUrl(thumbnail),
             ratio: [1.12, 1.2, .91, 1.12, 1.3, 1.03, 1.16, 1.02, 1.12, 1.18, 1.05, 1.12][index % 12],
-            alt: item.alt || item.title || "Photo de Madagascar",
+            alt: item.alt || item.title || (isVideo ? "Vidéo de Madagascar" : "Photo de Madagascar"),
             description: item.description || ""
           };
         })
         .filter(item => item.image);
       empty.textContent = data.length
-        ? "Aucune photo ne correspond à votre recherche."
-        : "Aucune photo publiée n’est disponible dans la galerie pour le moment.";
+        ? "Aucun média ne correspond à votre recherche."
+        : "Aucun média publié n’est disponible dans la galerie pour le moment.";
       render();
     } catch (error) {
       data = [];
@@ -189,22 +193,38 @@
       tile.type = "button";
       tile.className = "gallery-tile";
       tile.style.setProperty("--tile-ratio", String(photo.ratio));
-      tile.setAttribute("aria-label", "Agrandir : " + photo.title);
-      const img = document.createElement("img");
-      img.src = imageUrl(photo.image);
-      img.alt = photo.alt;
-      img.loading = index < 8 ? "eager" : "lazy";
-      img.decoding = "async";
-      img.addEventListener("error", () => {
-        // Retirer uniquement la photo indisponible : reconstruire toute la mosaïque
-        // pendant le défilement provoque des sauts de mise en page et de scroll.
-        data = data.filter(item => item !== photo);
-        visiblePhotos = visiblePhotos.filter(item => item !== photo);
-        tile.remove();
-        empty.hidden = visiblePhotos.length > 0;
-        page.querySelector("#gallery-masonry-grid").hidden = visiblePhotos.length === 0;
-        count.textContent = visiblePhotos.length + (visiblePhotos.length > 1 ? " photos affichées" : " photo affichée");
-      }, { once: true });
+      tile.setAttribute("aria-label", photo.type === "video" ? "Lire la vidéo : " + photo.title : "Agrandir : " + photo.title);
+      if (photo.type === "video" && !photo.thumbnail) {
+        const poster = document.createElement("span");
+        poster.className = "gallery-video-placeholder";
+        poster.textContent = "▶ Vidéo";
+        tile.append(poster);
+      } else {
+        const img = document.createElement("img");
+        img.src = imageUrl(photo.type === "video" ? photo.thumbnail : photo.image);
+        img.alt = photo.alt;
+        img.loading = index < 8 ? "eager" : "lazy";
+        img.decoding = "async";
+        img.addEventListener("error", () => {
+          if (photo.type === "video") { img.remove(); return; }
+          // Retirer uniquement la photo indisponible : reconstruire toute la mosaïque
+          // pendant le défilement provoque des sauts de mise en page et de scroll.
+          data = data.filter(item => item !== photo);
+          visiblePhotos = visiblePhotos.filter(item => item !== photo);
+          tile.remove();
+          empty.hidden = visiblePhotos.length > 0;
+          page.querySelector("#gallery-masonry-grid").hidden = visiblePhotos.length === 0;
+          count.textContent = visiblePhotos.length + (visiblePhotos.length > 1 ? " médias affichés" : " média affiché");
+        }, { once: true });
+        tile.append(img);
+      }
+      if (photo.type === "video") {
+        const play = document.createElement("span");
+        play.className = "gallery-video-play";
+        play.setAttribute("aria-hidden", "true");
+        play.textContent = "▶";
+        tile.append(play);
+      }
       const caption = document.createElement("span");
       caption.className = "gallery-tile-caption";
       const heading = document.createElement("strong");
@@ -212,13 +232,19 @@
       const location = document.createElement("small");
       location.textContent = photo.region;
       caption.append(heading, location);
-      tile.append(img, caption);
-      tile.addEventListener("click", () => openPhoto(photo));
+      tile.append(caption);
+      tile.addEventListener("click", () => {
+        if (photo.type === "video") {
+          window.location.href = "galerie.html?media=video";
+          return;
+        }
+        openPhoto(photo);
+      });
       columns[index % columns.length].append(tile);
     });
     empty.hidden = visiblePhotos.length > 0;
     page.querySelector("#gallery-masonry-grid").hidden = visiblePhotos.length === 0;
-    count.textContent = visiblePhotos.length + (visiblePhotos.length > 1 ? " photos affichées" : " photo affichée");
+    count.textContent = visiblePhotos.length + (visiblePhotos.length > 1 ? " médias affichés" : " média affiché");
   }
   filters.forEach(filter => filter.addEventListener("click", () => {
     activeFilter = filter.dataset.filter;
