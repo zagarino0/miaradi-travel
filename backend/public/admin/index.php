@@ -3114,6 +3114,25 @@ html body #quotes-panel .crm-list-panel .quote-filter-tabs button.active span {
   background: #ffffff !important;
   color: #4e438e !important;
 }
+
+/* Nettoyage visuel admin : hiérarchie simple, cartes légères et moins d'encadrements. */
+body{background:#f7f7f9;color:#242833}
+.content{max-width:1540px;padding-top:26px}
+.page-heading{padding-bottom:16px;border-bottom:1px solid #e7e7eb;margin-bottom:20px}
+.kpi-grid{gap:14px;margin-bottom:22px}
+.kpi{background:#fff!important;color:#242833!important;border:1px solid #e8e8ed!important;border-radius:12px!important;box-shadow:none!important;min-height:108px}
+.kpi-label{color:#5f6470!important;opacity:1!important}
+.kpi-value{color:#202431!important}
+.kpi-note{color:#747986!important;opacity:1!important}
+.panel{background:transparent;border:0;border-radius:0;box-shadow:none;padding:18px 0;margin-top:18px}
+.panel h2,.panel h3{color:#242833}
+.circuits-workspace{background:#fff;border:1px solid #e8e8ed;border-radius:12px;box-shadow:none;padding:18px}
+.circuit-card{border:1px solid #e8e8ed!important;border-radius:10px!important;box-shadow:none!important;overflow:hidden}
+.circuit-card-body{padding:14px!important}
+.circuit-card-footer{border-top:1px solid #eeeef2!important}
+.button,.button.secondary{box-shadow:none}
+@media(max-width:760px){.content{padding:20px 16px 40px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.circuits-workspace{padding:12px}}
+
 </style>
 
 </body>
