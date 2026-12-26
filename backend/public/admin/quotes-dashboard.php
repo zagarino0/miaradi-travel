@@ -20,7 +20,7 @@ require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
 .quote-trash-dialog-body{padding:18px 22px;overflow:auto;min-height:130px}.quote-trash-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.quote-trash-search{display:flex;align-items:center;gap:9px;max-width:520px;flex:1;padding:10px 12px;border:1px solid #e5e2ed;border-radius:9px;background:#fbfaff}.quote-trash-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:12px}
 .quote-trash-table{width:100%;min-width:620px;border:1px solid #eceaf2;border-radius:10px;overflow:hidden;border-collapse:separate;border-spacing:0}.quote-trash-table th{position:static;background:#f8f7fb;padding:11px 12px!important;font-size:10px!important}.quote-trash-table td{padding:12px!important;font-size:12px;border-bottom:1px solid #efedf3!important}.quote-trash-table tr:last-child td{border-bottom:0!important}
 .quote-trash-actions{display:flex;gap:6px;justify-content:flex-end;white-space:nowrap}.quote-trash-actions button{padding:7px 9px;border:1px solid #e5e2ed;border-radius:7px;background:#fff;color:#514b60;font-size:11px;font-weight:650}.quote-trash-actions button:hover{background:#f4f1ff;border-color:#d7d0f8;color:#685acb}
-.quote-trash-dialog-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px;border-top:1px solid #efedf3;background:#fcfbfe}.quote-trash-empty{padding:34px 12px;text-align:center;color:#817b8d;font-size:13px}
+.quote-trash-dialog-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px;border-top:1px solid #efedf3;background:#fcfbfe}.quote-trash-foot-actions{display:flex;align-items:center;gap:8px}.quote-trash-empty-button{border:1px solid #a52f20!important;background:#a52f20!important;color:#fff!important}.quote-trash-empty-button:hover:not(:disabled){background:#842619!important;border-color:#842619!important}.quote-trash-empty-button:disabled{opacity:.55;cursor:not-allowed}.quote-trash-empty{padding:34px 12px;text-align:center;color:#817b8d;font-size:13px}
 @media(max-width:600px){.quote-trash-modal{padding:10px}.quote-trash-dialog{max-height:92vh;border-radius:12px}.quote-trash-dialog-head{padding:17px}.quote-trash-dialog-body{padding:12px}.quote-trash-tools{align-items:stretch;flex-direction:column}.quote-trash-dialog-foot{padding:12px;flex-wrap:wrap}}
 /* Barre d’actions groupées inspirée de Gmail : aucune corbeille dans chaque ligne. */
 .quote-bulk-toolbar{display:flex;align-items:center;gap:5px;min-height:48px;margin:12px 0 8px;padding:7px 9px;border:1px solid #eceaf2;border-radius:9px;background:#fff}
@@ -938,7 +938,7 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
           <div class="table-wrap" style="margin-top:0"><table class="quote-trash-table"><thead><tr><th>Client</th><th>Voyage / Demande</th><th>Date de suppression</th><th>Action</th></tr></thead><tbody id="quote-trash-list"><tr><td colspan="4">Chargement de la corbeille…</td></tr></tbody></table></div>
           <p class="notice" id="quote-trash-notice" role="status"></p>
         </div>
-        <footer class="quote-trash-dialog-foot"><span class="hint">Les demandes restent conservées jusqu’à leur restauration.</span><button type="button" class="button secondary" id="quote-trash-close-bottom">Fermer</button></footer>
+        <footer class="quote-trash-dialog-foot"><span class="hint">Les demandes restent conservées jusqu’à leur restauration.</span><div class="quote-trash-foot-actions"><button type="button" class="button quote-trash-empty-button" id="quote-trash-empty" disabled>Vider la corbeille</button><button type="button" class="button secondary" id="quote-trash-close-bottom">Fermer</button></div></footer>
       </section>
     </div>
     <section class="panel hidden" id="editor-panel"><div class="editor-heading"><h2 id="editor-title">Modifier un circuit</h2><button type="button" class="button secondary" id="manage-circuit-program" disabled>Gérer le programme</button></div><form id="circuit-form">
@@ -1377,6 +1377,7 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
     const query = ($('#quote-trash-search').value || '').trim().toLocaleLowerCase('fr');
     const visible = trashedQuoteRequests.filter(q => [q.full_name,q.email,q.circuit_title_fr,q.circuit_title_en,q.message].filter(Boolean).join(' ').toLocaleLowerCase('fr').includes(query));
     $('#quote-trash-count').textContent = trashedQuoteRequests.length+' demande(s)';
+    $('#quote-trash-empty').disabled = trashedQuoteRequests.length === 0;
     $('#quote-trash-list').innerHTML = visible.map(q => '<tr><td><strong>'+esc(q.full_name || 'Client')+'</strong><div class="hint">'+esc(q.email || '')+'</div></td><td>'+esc(q.circuit_title_fr || q.circuit_title_en || 'Voyage sur mesure')+'<div class="hint">'+esc(q.message || '')+'</div></td><td>'+esc(formatQuoteDate(q.deleted_at || q.created_at))+'</td><td><div class="quote-trash-actions"><button type="button" data-restore-quote="'+Number(q.id)+'">↶ Restaurer</button></div></td></tr>').join('') || '<tr><td colspan="4" class="quote-trash-empty">'+(trashedQuoteRequests.length?'Aucune demande ne correspond à la recherche.':'La corbeille est vide.')+'</td></tr>';
     $('#quote-trash-list').querySelectorAll('[data-restore-quote]').forEach(button => button.addEventListener('click', async () => {
       const id = Number(button.dataset.restoreQuote);
@@ -1432,6 +1433,27 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !$('#quote-trash-modal').hidden) closeQuoteTrash();
+  });
+  $('#quote-trash-empty').addEventListener('click', async () => {
+    if (!trashedQuoteRequests.length) return;
+    const count = trashedQuoteRequests.length;
+    const confirmed = window.confirm('Vider définitivement la corbeille et supprimer '+count+' demande(s) ? Cette action est irréversible.');
+    if (!confirmed) return;
+    const button = $('#quote-trash-empty');
+    button.disabled = true;
+    button.textContent = 'Suppression…';
+    try {
+      const result = await request('admin/quotes.php', {method:'DELETE', mutate:true, body:JSON.stringify({action:'empty_trash'})});
+      trashedQuoteRequests = [];
+      renderQuoteTrash();
+      $('#quote-trash-notice').textContent = (result.data?.deleted_count ?? count)+' demande(s) supprimée(s) définitivement.';
+      await loadQuotes();
+    } catch (error) {
+      $('#quote-trash-notice').textContent = error.message || 'Impossible de vider la corbeille.';
+      button.disabled = trashedQuoteRequests.length === 0;
+    } finally {
+      button.textContent = 'Vider la corbeille';
+    }
   });
   $('#quote-trash-search').addEventListener('input', renderQuoteTrash);
   $('#quote-search').addEventListener('input', renderQuoteList);
