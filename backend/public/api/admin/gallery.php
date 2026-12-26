@@ -56,6 +56,12 @@ if ($method === 'GET') {
         // Show published circuit imagery in the admin library without copying it
         // into miaradi_gallery_items. Derived records are read-only in the UI.
         $derivedSeen = [];
+        foreach ($rows as $existingRow) {
+            $existingPath = trim((string)($existingRow['file_path'] ?? ''));
+            if ($existingPath !== '') {
+                $derivedSeen[(string)($existingRow['circuit_id'] ?? '') . '|' . strtolower(rtrim($existingPath, '/'))] = true;
+            }
+        }
         $addDerived = static function (array $item) use (&$rows, &$derivedSeen): void {
             $path = trim((string)($item['file_path'] ?? ''));
             if ($path === '') return;
