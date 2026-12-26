@@ -791,7 +791,7 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
     </div></div>
 <div class="topnav-group" data-topnav-group="1"><button type="button" class="topnav-trigger" aria-expanded="false"><span>Demandes clients</span><span class="topnav-chevron" aria-hidden="true">⌄</span></button><div class="topnav-dropdown">
       <nav class="side-nav">
-        <button data-tab="quotes"><span class="nav-icon">✉</span> Demandes de devis</button>
+        <a href="quotes-dashboard.php"><span class="nav-icon">✉</span> Demandes de devis</a>
       </nav>
     </div></div>
 <div class="topnav-group" data-topnav-group="2"><button type="button" class="topnav-trigger" aria-expanded="false"><span>Pages du site à modifier</span><span class="topnav-chevron" aria-hidden="true">⌄</span></button><div class="topnav-dropdown">
@@ -816,8 +816,8 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
   <button id="admin-startup-retry" class="button secondary" type="button" style="display:none;margin-top:12px">Réessayer</button>
 </section>
 <main id="dashboard" class="hidden">
-    <section class="kpi-grid" aria-label="Indicateurs du site"><article class="kpi"><span class="kpi-mark">▦</span><div class="kpi-label">Circuits au catalogue</div><div class="kpi-value" id="kpi-circuits">—</div><div class="kpi-note" id="kpi-circuits-note">Chargement des données</div></article><article class="kpi"><span class="kpi-mark">✉</span><div class="kpi-label">Demandes de devis</div><div class="kpi-value" id="kpi-quotes">—</div><div class="kpi-note">Demandes enregistrées en base</div></article><article class="kpi"><span class="kpi-mark">◷</span><div class="kpi-label">À traiter</div><div class="kpi-value" id="kpi-pending">—</div><div class="kpi-note">Nouvelles demandes et en cours</div></article><article class="kpi"><span class="kpi-mark">✓</span><div class="kpi-label">Clients contactés</div><div class="kpi-value" id="kpi-replied">—</div><div class="kpi-note">Réponses enregistrées</div></article></section>
-    <nav class="tabs"><button class="active" data-tab="circuits">Catalogue des circuits</button><button data-tab="quotes">Demandes de devis</button></nav>
+    <section class="kpi-grid" aria-label="Indicateurs du catalogue"><article class="kpi"><span class="kpi-mark">▦</span><div class="kpi-label">Circuits au catalogue</div><div class="kpi-value" id="kpi-circuits">—</div><div class="kpi-note" id="kpi-circuits-note">Chargement des données</div></article></section>
+    <nav class="tabs"><button class="active" data-tab="circuits">Catalogue des circuits</button></nav>
     <section class="panel hidden" id="account-panel"><div class="eyebrow">Espace sécurisé</div><h2>Administration du compte</h2><p class="muted">Consultez l’état de votre session et gérez votre accès à l’espace d’administration MIARADI-TRAVEL.</p><div class="account-card"><div class="account-card-icon" aria-hidden="true">♙</div><div class="account-card-copy"><h3>Session administrateur</h3><p class="muted">Votre session est actuellement authentifiée. Déconnectez-vous lorsque vous avez terminé vos opérations.</p></div><button class="button" type="button" id="account-logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg> Déconnexion</button></div></section>
     <p class="notice" id="notice" role="status"></p>
     <section class="panel circuits-workspace" id="circuits-panel">
@@ -847,26 +847,6 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
           <p class="notice" id="filter-option-notice" role="status"></p>
         </form>
         <div class="table-wrap"><table><thead><tr><th>Catégorie</th><th>Libellé public</th><th>Valeur</th><th>Ordre</th><th>Action</th></tr></thead><tbody id="filter-options-list"><tr><td colspan="5">Chargement des options…</td></tr></tbody></table></div>
-    </section>
-    <section class="panel hidden" id="quotes-panel">
-      <div class="actions" style="justify-content:space-between;align-items:center">
-        <div><div class="eyebrow">Service clientèle</div><h2>Boîte de réception</h2><p class="muted">Sélectionnez une demande pour consulter le voyage, répondre au client et suivre son statut.</p></div>
-        <button class="button secondary" id="refresh-quotes" type="button">↻ Actualiser</button>
-      </div>
-      <div class="crm-layout">
-        <div class="crm-list-panel">
-          <div class="crm-list-heading"><div><strong>Boîte de réception</strong><p class="muted">Suivez les projets de voyage de vos clients.</p></div><span id="crm-quote-count" class="hint">Chargement…</span></div>
-          <label class="quote-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="quote-search" type="search" placeholder="Rechercher un client, un circuit…" aria-label="Rechercher une demande de devis"></label>
-          <div class="quote-filter-tabs" role="group" aria-label="Filtrer les demandes">
-            <button type="button" class="active" data-quote-filter="all">Toutes <span id="quote-count-all">0</span></button>
-            <button type="button" data-quote-filter="new">Nouvelles <span id="quote-count-new">0</span></button>
-            <button type="button" data-quote-filter="in_progress">En cours <span id="quote-count-progress">0</span></button>
-            <button type="button" data-quote-filter="replied">Répondues <span id="quote-count-replied">0</span></button>
-          </div>
-          <div class="quote-list" id="quotes-list" aria-live="polite"></div>
-        </div>
-        <section class="panel quote-conversation hidden" id="quote-detail-panel" aria-labelledby="quote-detail-title"><div class="actions" style="justify-content:space-between;align-items:center"><h2 id="quote-detail-title">Détail de la demande</h2><button class="button secondary" id="close-quote-detail" type="button">Fermer</button></div><div id="quote-detail-content"></div><form id="quote-reply-form" style="margin-top:20px;border-top:1px solid var(--line);padding-top:18px"><h3>Répondre au client</h3><label class="field">Objet de l’e-mail<input id="quote-reply-subject" name="subject" required maxlength="200" value="Votre demande de voyage — MIARADI-TRAVEL"></label><label class="field">Message<textarea id="quote-reply-message" name="message" required maxlength="10000" rows="8" placeholder="Rédigez votre réponse au client…"></textarea></label><div class="actions"><button class="button" id="quote-send-reply" type="submit">Envoyer la réponse</button><span class="hint">Le statut et la date ne changent que si le serveur de messagerie accepte l’envoi.</span></div><p class="notice" id="quote-reply-status" role="status"></p></form><div class="actions" style="margin-top:18px"><button class="button secondary" id="quote-detail-close-status" type="button">Clôturer la demande</button></div></section>
-      </div>
     </section>
     <section class="panel hidden" id="editor-panel"><div class="editor-heading"><h2 id="editor-title">Modifier un circuit</h2><button type="button" class="button secondary" id="manage-circuit-program" disabled>Gérer le programme</button></div><form id="circuit-form">
       <input type="hidden" name="id">
@@ -928,7 +908,7 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
     csrf = session.csrfToken || '';
     $('#admin-startup-status').classList.add('hidden');
     $('#dashboard').classList.remove('hidden');
-    loadCircuits(); loadQuotes();
+    loadCircuits();
   }
   async function checkSession() {
     const status = $('#admin-startup-status');
@@ -1101,180 +1081,19 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
       await loadCircuits();
     } catch (error) { notice(error.message); }
   });
-  const quoteStatusLabels = {new:'Nouvelle demande',in_progress:'En cours de traitement',replied:'Client contacté',closed:'Clôturée',spam:'Indésirable'};
-  let quoteRequests = [];
-  let selectedQuote = null;
-  function quoteStatusBadge(status) {
-    const label = quoteStatusLabels[status] || quoteStatusLabels.new;
-    const tone = ({new:'status-new',in_progress:'status-progress',replied:'status-replied',closed:'status-closed',spam:'status-spam'})[status] || 'status-new';
-    return '<span class="status '+tone+'">'+esc(label)+'</span>';
-  }
-  function formatQuoteDate(value) {
-    if (!value) return 'Non renseignée';
-    const parsed = new Date(String(value).replace(' ', 'T'));
-    return Number.isNaN(parsed.getTime()) ? String(value) : parsed.toLocaleString('fr-FR');
-  }
-  async function saveQuoteStatus(id, status, reload) {
-    await request('admin/quotes.php', {method:'PATCH', mutate:true, body:JSON.stringify({id:Number(id),status})});
-    const quote = quoteRequests.find(item => Number(item.id) === Number(id));
-    if (quote) quote.status = status;
-    notice('Statut enregistré : ' + quoteStatusLabels[status] + '.');
-    if (reload) await loadQuotes();
-    if (selectedQuote && Number(selectedQuote.id) === Number(id)) renderQuoteDetail(selectedQuote);
-  }
-  function renderQuoteDetail(q) {
-    selectedQuote = q;
-    const fields = [
-      ['Nom du client', q.full_name],
-      ['Adresse e-mail', q.email],
-      ['Téléphone / WhatsApp', q.phone || 'Non renseigné'],
-      ['Circuit demandé', q.circuit_title_fr || q.circuit_title_en || 'Voyage sur mesure'],
-      ['Date de départ souhaitée', q.desired_departure_date || 'À définir'],
-      ['Date de retour souhaitée', q.desired_return_date || 'À définir'],
-      ['Nombre de voyageurs', q.traveler_count ?? 'Non précisé'],
-      ['Langue préférée', q.preferred_language === 'en' ? 'Anglais' : 'Français'],
-      ['Date de réception', formatQuoteDate(q.created_at)],
-      ['Date de réponse envoyée', formatQuoteDate(q.replied_at)],
-      ['Consentement de confidentialité', q.privacy_consent_at ? 'Consentement enregistré' : 'Non indiqué'],
-      ['Message du client', q.message || 'Aucun message fourni', true],
-      ...(q.reply_message ? [['Dernière réponse envoyée', q.reply_message, true]] : [])
-    ];
-    const initials = quoteInitials(q.full_name);
-    const thread = '<div class="quote-thread"><span class="quote-day-divider">'+esc(formatQuoteDate(q.created_at))+'</span><div class="quote-bubble-row"><span class="quote-avatar">'+esc(initials)+'</span><div class="quote-bubble-wrap"><div class="quote-bubble">'+esc(q.message || 'Aucun message fourni.')+'</div><div class="quote-bubble-meta">Demande initiale · '+esc(formatQuoteDate(q.created_at))+'</div></div></div>'+(q.reply_message ? '<div class="quote-bubble-row outgoing"><span class="quote-avatar">M</span><div class="quote-bubble-wrap"><div class="quote-bubble">'+esc(q.reply_message)+'</div><div class="quote-bubble-meta">MIARADI · '+esc(formatQuoteDate(q.replied_at || q.updated_at || q.created_at))+'</div></div></div>' : '<div class="quote-thread-empty">Aucune réponse envoyée. Vous pouvez répondre au client ci-dessous.</div>')+'</div>';
-    const clientHeader = '<div class="quote-client-header"><span class="quote-avatar">'+esc(initials)+'</span><div><strong>'+esc(q.full_name || 'Client')+'</strong><a href="mailto:'+esc(q.email || '')+'">'+esc(q.email || 'E-mail non renseigné')+'</a>'+(q.phone ? '<a href="https://wa.me/'+esc(String(q.phone).replace(/\\D/g,''))+'" target="_blank" rel="noopener noreferrer">WhatsApp : '+esc(q.phone)+'</a>' : '')+'</div><div class="quote-client-meta">'+quoteStatusBadge(q.status)+'<br>'+esc(q.traveler_count ?? '—')+' voyageur(s)</div></div>';
-    const detailGrid = '<div class="detail-grid">' + fields.filter(([label]) => !['Nom du client','Adresse e-mail','Téléphone / WhatsApp','Message du client','Dernière réponse envoyée'].includes(label)).map(([label,value,wide]) => '<div class="detail-item '+(wide?'detail-wide':'')+'"><strong>'+esc(label)+'</strong><p>'+esc(value)+'</p></div>').join('') + '<div class="detail-item"><strong>Statut actuel</strong><p>'+quoteStatusBadge(q.status)+'</p><p class="hint">Le statut évolue automatiquement selon le traitement de la demande.</p></div></div>';
-    $('#quote-detail-content').innerHTML = clientHeader + thread + detailGrid;
-    const subject = q.reply_subject || 'Votre demande de voyage — MIARADI-TRAVEL';
-    const firstName = String(q.full_name || '').trim().split(/\s+/)[0] || 'Bonjour';
-    const defaultBody = q.preferred_language === 'en'
-      ? 'Thank you for contacting MIARADI-TRAVEL. We are reviewing your travel project and will get back to you with the next steps.'
-      : 'Nous vous remercions d’avoir contacté MIARADI-TRAVEL. Nous étudions votre projet de voyage à Madagascar et reviendrons vers vous avec les prochaines étapes.';
-    $('#quote-reply-subject').value = subject;
-    $('#quote-reply-message').value = q.reply_message || defaultBody;
-    $('#quote-reply-status').textContent = '';
-    const closeButton = $('#quote-detail-close-status');
-    closeButton.textContent = q.status === 'closed' ? 'Demande clôturée' : 'Clôturer la demande';
-    closeButton.disabled = q.status === 'closed';
-    closeButton.onclick = async () => {
-      try { await saveQuoteStatus(q.id, 'closed', true); }
-      catch (error) { notice(error.message); }
-    };
-    $('#quote-detail-panel').classList.remove('hidden');
-    $('#quote-detail-panel').scrollIntoView({behavior:'smooth',block:'start'});
-  }
-  $('#quote-reply-form').addEventListener('submit', async event => {
-    event.preventDefault();
-    if (!selectedQuote) return;
-    const button = $('#quote-send-reply');
-    const status = $('#quote-reply-status');
-    const subject = $('#quote-reply-subject').value.trim();
-    const message = $('#quote-reply-message').value.trim();
-    if (!subject || !message) { status.textContent = 'Renseignez l’objet et le message.'; return; }
-    button.disabled = true;
-    status.textContent = 'Envoi en cours…';
-    try {
-      const result = await request('admin/quote-reply.php', {
-        method: 'POST',
-        mutate: true,
-        body: JSON.stringify({id: Number(selectedQuote.id), subject, message})
-      });
-      selectedQuote.reply_subject = subject;
-      selectedQuote.reply_message = message;
-      selectedQuote.replied_at = result.data.replied_at;
-      selectedQuote.status = 'replied';
-      status.textContent = result.message || 'Réponse acceptée par le serveur de messagerie.';
-      notice('Réponse envoyée au transport de messagerie. Statut mis à jour : Client contacté.');
-      await loadQuotes();
-      const refreshed = quoteRequests.find(item => Number(item.id) === Number(selectedQuote.id)) || selectedQuote;
-      renderQuoteDetail(refreshed);
-    } catch (error) {
-      status.textContent = error.message;
-      notice(error.message);
-    } finally {
-      button.disabled = false;
-    }
-  });
-  async function loadQuotes() {
-    try {
-      const result = await request('admin/quotes.php');
-      quoteRequests = result.data || [];
-      $('#kpi-quotes').textContent = quoteRequests.length;
-      $('#kpi-pending').textContent = quoteRequests.filter(q => ['new','in_progress'].includes(q.status)).length;
-      $('#kpi-replied').textContent = quoteRequests.filter(q => q.status === 'replied').length;
-      $('#crm-quote-count').textContent = quoteRequests.length + (quoteRequests.length === 1 ? ' demande' : ' demandes');
-      $('#quote-count-all').textContent = quoteRequests.length;
-      $('#quote-count-new').textContent = quoteRequests.filter(q => q.status === 'new').length;
-      $('#quote-count-progress').textContent = quoteRequests.filter(q => q.status === 'in_progress').length;
-      $('#quote-count-replied').textContent = quoteRequests.filter(q => q.status === 'replied').length;
-      renderQuoteList();
-    } catch (error) { notice(error.message); }
-  }
-  let activeQuoteFilter = 'all';
-  function quoteInitials(name) {
-    return String(name || '?').trim().split(/\\s+/).filter(Boolean).slice(0,2).map(part => part[0]).join('').toLocaleUpperCase('fr') || '?';
-  }
-  function renderQuoteList() {
-    const query = ($('#quote-search')?.value || '').trim().toLocaleLowerCase('fr');
-    const visible = quoteRequests.filter(q => {
-      const content = [q.full_name,q.email,q.circuit_title_fr,q.circuit_title_en,q.message].filter(Boolean).join(' ').toLocaleLowerCase('fr');
-      return (!query || content.includes(query)) && (activeQuoteFilter === 'all' || q.status === activeQuoteFilter);
-    });
-    $('#quotes-list').innerHTML = visible.map(q => {
-      const active = selectedQuote && Number(selectedQuote.id) === Number(q.id);
-      return '<button type="button" class="quote-list-item '+(active?'active':'')+'" data-detail="'+Number(q.id)+'" aria-pressed="'+Boolean(active)+'"><span class="quote-avatar">'+esc(quoteInitials(q.full_name))+'</span><span class="quote-list-copy"><span class="quote-list-top"><strong>'+esc(q.full_name || 'Client')+'</strong><span class="quote-list-date">'+esc(formatQuoteDate(q.created_at))+'</span></span><span class="quote-list-circuit">'+esc(q.circuit_title_fr || q.circuit_title_en || 'Voyage sur mesure')+'</span><span class="quote-list-message">'+esc(q.message || 'Aucun message')+'</span><span class="quote-list-bottom">'+quoteStatusBadge(q.status)+'<span class="hint">'+esc(q.preferred_language === 'en' ? 'EN' : 'FR')+'</span></span></span></button>';
-    }).join('') || '<div class="quote-empty"><strong>'+(quoteRequests.length?'Aucun résultat':'Votre boîte de réception est vide')+'</strong>'+(quoteRequests.length?'Essayez un autre filtre ou un autre terme de recherche.':'Les nouvelles demandes de devis apparaîtront ici.')+'</div>';
-    $('#quotes-list').querySelectorAll('[data-detail]').forEach(button => button.addEventListener('click', async () => {
-        const quote = quoteRequests.find(item => Number(item.id) === Number(button.dataset.detail));
-        if (!quote) return;
-
-        // Prendre automatiquement en charge une nouvelle demande dès son ouverture.
-        if (quote.status === 'new') {
-          button.disabled = true;
-          try {
-            await request('admin/quotes.php', {
-              method: 'PATCH',
-              mutate: true,
-              body: JSON.stringify({id: Number(quote.id), status: 'in_progress'})
-            });
-            quote.status = 'in_progress';
-            notice('Demande prise en charge automatiquement.');
-            await loadQuotes();
-            const refreshedQuote = quoteRequests.find(item => Number(item.id) === Number(quote.id)) || quote;
-            renderQuoteDetail(refreshedQuote);
-          } catch (error) {
-            notice(error.message);
-            renderQuoteDetail(quote);
-          } finally {
-            button.disabled = false;
-          }
-          return;
-        }
-
-        renderQuoteDetail(quote);
-      }));
-  }
-  $('#quote-search').addEventListener('input', renderQuoteList);
-  document.querySelectorAll('[data-quote-filter]').forEach(button => button.addEventListener('click', () => {
-    activeQuoteFilter = button.dataset.quoteFilter;
-    document.querySelectorAll('[data-quote-filter]').forEach(item => item.classList.toggle('active', item === button));
-    renderQuoteList();
-  }));
-  $('#refresh-quotes').addEventListener('click', loadQuotes);
-  $('#close-quote-detail').addEventListener('click', () => $('#quote-detail-panel').classList.add('hidden'));
   document.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', async () => {
     const tab=button.dataset.tab;
     document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-    const account=tab==='account', quotes=tab==='quotes';
+    const account=tab==='account';
     $('#dashboard').classList.toggle('account-active',account);
-    const title=account?'Administration':quotes?'Demandes de devis':'Catalogue des circuits';
+    const title=account?'Administration':'Catalogue des circuits';
     $('#breadcrumb-current').textContent=title;
     document.querySelector('.page-heading h1').textContent=title;
-    document.querySelector('.page-heading .eyebrow').textContent=account?'Administration':quotes?'Service clientèle':'Vue d’ensemble';
+    document.querySelector('.page-heading .eyebrow').textContent=account?'Administration':'Vue d’ensemble';
     $('#account-panel').classList.toggle('hidden',!account);
     $('#circuits-panel').classList.toggle('hidden',quotes||account);
-    $('#quotes-panel').classList.toggle('hidden',!quotes);
-    $('#filter-options-panel').classList.add('hidden'); $('#site-management-shortcut').classList.remove('active'); $('#editor-panel').classList.add('hidden'); $('#quote-detail-panel').classList.add('hidden');
-    if(quotes) await loadQuotes(); else if(!account) await loadCircuits();
+    $('#filter-options-panel').classList.add('hidden'); $('#site-management-shortcut').classList.remove('active'); $('#editor-panel').classList.add('hidden');
+    if(!account) await loadCircuits();
   }));
   const sidebarToggle = $('#sidebar-toggle');
   if (sidebarToggle) {
@@ -1331,9 +1150,7 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
     document.querySelector('.page-heading .eyebrow').textContent = 'Configuration du catalogue';
     document.querySelector('.page-heading p').textContent = 'Configurez les régions, thématiques et durées proposées dans les filtres publics, sans modifier les fiches des circuits.';
     $('#circuits-panel').classList.add('hidden');
-    $('#quotes-panel').classList.add('hidden');
     $('#editor-panel').classList.add('hidden');
-    $('#quote-detail-panel').classList.add('hidden');
     filterOptionPanel.classList.remove('hidden');
     filterOptionPanel.scrollIntoView({behavior:'smooth', block:'start'});
     await loadFilterOptions();
@@ -1422,10 +1239,12 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
     }
   });
   const requestedTab = new URLSearchParams(window.location.search).get('tab');
-  if (['circuits', 'quotes', 'account'].includes(requestedTab)) {
+  if (requestedTab === 'quotes') {
+    window.location.replace('quotes-dashboard.php');
+  } else if (['circuits', 'account'].includes(requestedTab)) {
     const requestedTabButton = document.querySelector('[data-tab="' + requestedTab + '"]');
     requestedTabButton?.click();
-    if (requestedTab) history.replaceState(null, '', window.location.pathname);
+    history.replaceState(null, '', window.location.pathname);
   }
   checkSession();
 })();
