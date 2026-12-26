@@ -235,7 +235,7 @@
       tile.append(caption);
       tile.addEventListener("click", () => {
         if (photo.type === "video") {
-          window.location.href = "galerie.html?media=video";
+          window.open(imageUrl(photo.image), "_blank", "noopener");
           return;
         }
         openPhoto(photo);
