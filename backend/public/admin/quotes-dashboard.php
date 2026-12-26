@@ -26,10 +26,10 @@ require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
 .quote-bulk-toolbar{display:flex;align-items:center;gap:5px;min-height:48px;margin:12px 0 8px;padding:7px 9px;border:1px solid #eceaf2;border-radius:9px;background:#fff}
 .quote-bulk-toolbar .quote-select-all{display:flex;align-items:center;gap:7px;padding:0 10px 0 2px;margin-right:5px;border-right:1px solid #eceaf2;color:#5d5968}
 .quote-bulk-toolbar input[type=checkbox],.quote-row-select{width:16px;height:16px;accent-color:#685acb;cursor:pointer;flex-shrink:0}
-.quote-toolbar-button{display:grid;place-items:center;width:36px;height:34px;border:1px solid transparent;border-radius:7px;background:transparent;color:#5d5968}
-.quote-toolbar-button:hover:not(:disabled){background:#f5f3fb;color:#685acb}
+.quote-toolbar-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:36px;height:36px;padding:0 12px;border:1px solid #ead0cc;border-radius:9px;background:#fff;color:#922d20;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.quote-toolbar-button:hover:not(:disabled){background:#fff1ef;border-color:#d9a8a0;color:#7d2117}
 .quote-toolbar-button:disabled{opacity:.35;cursor:not-allowed}
-.quote-toolbar-button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.quote-toolbar-button svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .quote-list-row{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:5px}
 .quote-row-select{justify-self:center}
 .quote-list-row .quote-list-item{min-width:0}
@@ -882,7 +882,7 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
           <div class="quote-bulk-toolbar" role="toolbar" aria-label="Actions sur les demandes sélectionnées">
             <label class="quote-select-all" title="Tout sélectionner"><input type="checkbox" id="quote-select-all" aria-label="Sélectionner toutes les demandes visibles"><span id="quote-selected-count">0</span></label>
             <button type="button" class="quote-toolbar-button" id="quote-bulk-trash" aria-label="Ouvrir la corbeille des demandes" title="Ouvrir la corbeille">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-11 0 1 14h12l1-14M10 10v6m4-6v6"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-11 0 1 14h12l1-14M10 10v6m4-6v6"/></svg><span>Corbeille</span>
             </button>
           </div>
           <div class="quote-list" id="quotes-list" aria-live="polite"></div>
