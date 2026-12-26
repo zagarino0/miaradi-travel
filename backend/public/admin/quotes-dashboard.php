@@ -13,6 +13,15 @@ require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
 .workspace{min-width:0}.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;gap:18px;position:sticky;top:0;z-index:5}.topbar-left{display:flex;align-items:center;gap:15px}.crumb{color:#7d7771;font-size:12px}.topbar-actions{display:flex;align-items:center;gap:12px}.topbar-icon{width:35px;height:35px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:#5d5a57;background:#fff}.avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#f0ddd5;color:var(--red);font-weight:800}.content{max-width:1600px;margin:auto;padding:28px 30px 60px}.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:23px}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:800}.page-heading h1{font-size:29px;line-height:1.2;letter-spacing:-.035em;margin:5px 0 7px}.page-heading p{margin:0;color:var(--muted)}.button{border:1px solid var(--red);border-radius:5px;padding:11px 16px;background:var(--red);color:#fff;font-weight:650;box-shadow:none}.button:hover{background:var(--red-dark);border-color:var(--red-dark);transform:translateY(-1px)}.button:disabled{opacity:.55;cursor:wait;transform:none}.button.secondary{background:#fff;color:var(--ink);border:1px solid #d8d2cc;box-shadow:none}.button.secondary:hover{background:#f7f2ed;border-color:#bba99e;color:var(--red)}
 .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:0 0 22px}.kpi{min-height:118px;border-radius:6px;color:#fff;padding:17px 18px;position:relative;overflow:hidden;box-shadow:0 4px 12px #27211b0d}.kpi:nth-child(1){background:#5d57d9}.kpi:nth-child(2){background:#3296ef}.kpi:nth-child(3){background:#e9a91b}.kpi:nth-child(4){background:#d95c61}.kpi-label{font-size:12px;opacity:.92}.kpi-value{font-size:29px;line-height:1.15;font-weight:800;letter-spacing:-.04em;margin:8px 0 3px}.kpi-note{font-size:11px;opacity:.88}.kpi-mark{position:absolute;right:16px;top:12px;font-size:19px;opacity:.65}
 .panel{margin-top:20px;padding:25px;background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:0 3px 12px #2c201408}.panel h2{font-size:21px;letter-spacing:-.025em;margin:0 0 9px}.panel h3{font-size:18px;margin:0 0 15px}.login{max-width:480px;margin:9vh auto}.field{display:grid;gap:7px;margin:13px 0;font-weight:600}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #d9d3cd;border-radius:3px;background:#fcfaf8;color:var(--ink);font-weight:400}.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 3px #922d2012}.field textarea{min-height:90px;resize:vertical}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tabs{display:flex;gap:5px;margin:0 0 20px;padding:0;border-bottom:1px solid var(--line);width:100%;max-width:100%}.tabs button{padding:12px 17px;border:0;border-bottom:3px solid transparent;background:transparent;color:#716963;font-weight:700}.tabs button:hover{background:#eee8e2}.tabs button.active{border-bottom-color:var(--red);color:var(--red);background:transparent}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:5px;margin-top:18px}table{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;background:#fff}th,td{text-align:left;padding:14px 13px;border-bottom:1px solid #eee9e4;vertical-align:top}th{position:sticky;top:64px;background:#f8f6f3;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#756b63;font-weight:800;white-space:nowrap}tbody tr:last-child td{border-bottom:0}tbody tr:hover td{background:#fcfaf8}td{overflow-wrap:anywhere}td strong{font-size:14px;font-weight:750}.status{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:3px;background:#f2eee9;font-size:11px;font-weight:750;white-space:nowrap}.status-new{background:#fff4dc;color:#8a5a00}.status-progress{background:#edf3fb;color:#245b9e}.status-replied{background:#e9f5ee;color:#237344}.status-closed{background:#eeeae6;color:#655b54}.status-spam{background:#fcebea;color:#a52a24}.notice{min-height:24px;margin:12px 0;color:var(--red);font-weight:600}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.quote-message{max-width:300px;white-space:pre-wrap;overflow-wrap:anywhere;color:#554b45;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.quote-status{min-width:155px;max-width:100%;padding:9px 30px 9px 11px;border:1px solid #ded4cc;border-radius:3px;background:#fff;color:var(--ink);font-weight:600}.quote-status[value="new"]{border-color:#e7c37d;background:#fff4dc}.quote-status[value="in_progress"]{border-color:#b8cbea;background:#edf3fb}.quote-status[value="replied"]{border-color:#a9d5ba;background:#e9f5ee}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.detail-item{padding:15px 16px;background:#fcfaf8;border:1px solid var(--line);border-radius:5px;min-width:0}.detail-item strong{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#82756c;margin-bottom:7px}.detail-item p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.detail-wide{grid-column:1/-1}.hint{font-size:12px;color:var(--muted);font-weight:400}.cover-tools{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:16px;align-items:start}.cover-preview{width:100%;aspect-ratio:4/3;object-fit:cover;background:#f5efe9;border:1px solid var(--line);border-radius:5px;display:block}.cover-preview-wrap{display:grid;gap:6px}.upload-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 15px;border:1px solid var(--red);border-radius:4px;background:var(--red);color:#fff;cursor:pointer;width:max-content;max-width:100%;font-weight:650}.upload-button:hover{background:var(--red-dark)}.cover-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.upload-progress{font-size:12px;color:var(--muted)}#quote-detail-panel{scroll-margin-top:80px}#quote-reply-form{margin-top:24px!important;padding-top:24px!important;border-top:1px solid var(--line)}#quote-send-reply{min-width:175px}#quote-reply-status{margin-top:12px}.top #logout{flex-shrink:0}
+/* Corbeille des demandes : fenêtre modale avec consultation et restauration. */
+.quote-trash-modal[hidden]{display:none!important}.quote-trash-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:rgba(28,25,38,.48);backdrop-filter:blur(3px)}
+.quote-trash-dialog{width:min(980px,100%);max-height:min(84vh,820px);display:flex;flex-direction:column;background:#fff;border:1px solid #e9e6ef;border-radius:16px;box-shadow:0 24px 80px #17132340;overflow:hidden}
+.quote-trash-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px 16px;border-bottom:1px solid #efedf3}.quote-trash-dialog-head h2{margin:0;font-size:21px;letter-spacing:-.03em;color:#302c3a}.quote-trash-dialog-head p{margin:6px 0 0;color:#817b8d;font-size:12px}
+.quote-trash-dialog-body{padding:18px 22px;overflow:auto;min-height:130px}.quote-trash-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.quote-trash-search{display:flex;align-items:center;gap:9px;max-width:520px;flex:1;padding:10px 12px;border:1px solid #e5e2ed;border-radius:9px;background:#fbfaff}.quote-trash-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:12px}
+.quote-trash-table{width:100%;min-width:620px;border:1px solid #eceaf2;border-radius:10px;overflow:hidden;border-collapse:separate;border-spacing:0}.quote-trash-table th{position:static;background:#f8f7fb;padding:11px 12px!important;font-size:10px!important}.quote-trash-table td{padding:12px!important;font-size:12px;border-bottom:1px solid #efedf3!important}.quote-trash-table tr:last-child td{border-bottom:0!important}
+.quote-trash-actions{display:flex;gap:6px;justify-content:flex-end;white-space:nowrap}.quote-trash-actions button{padding:7px 9px;border:1px solid #e5e2ed;border-radius:7px;background:#fff;color:#514b60;font-size:11px;font-weight:650}.quote-trash-actions button:hover{background:#f4f1ff;border-color:#d7d0f8;color:#685acb}
+.quote-trash-dialog-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px;border-top:1px solid #efedf3;background:#fcfbfe}.quote-trash-empty{padding:34px 12px;text-align:center;color:#817b8d;font-size:13px}
+@media(max-width:600px){.quote-trash-modal{padding:10px}.quote-trash-dialog{max-height:92vh;border-radius:12px}.quote-trash-dialog-head{padding:17px}.quote-trash-dialog-body{padding:12px}.quote-trash-tools{align-items:stretch;flex-direction:column}.quote-trash-dialog-foot{padding:12px;flex-wrap:wrap}}
 /* Barre d’actions groupées inspirée de Gmail : aucune corbeille dans chaque ligne. */
 .quote-bulk-toolbar{display:flex;align-items:center;gap:5px;min-height:48px;margin:12px 0 8px;padding:7px 9px;border:1px solid #eceaf2;border-radius:9px;background:#fff}
 .quote-bulk-toolbar .quote-select-all{display:flex;align-items:center;gap:7px;padding:0 10px 0 2px;margin-right:5px;border-right:1px solid #eceaf2;color:#5d5968}
@@ -872,7 +881,7 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
           </div>
           <div class="quote-bulk-toolbar" role="toolbar" aria-label="Actions sur les demandes sélectionnées">
             <label class="quote-select-all" title="Tout sélectionner"><input type="checkbox" id="quote-select-all" aria-label="Sélectionner toutes les demandes visibles"><span id="quote-selected-count">0</span></label>
-            <button type="button" class="quote-toolbar-button" id="quote-bulk-trash" data-trash-selected disabled aria-label="Placer les demandes sélectionnées dans la corbeille" title="Corbeille">
+            <button type="button" class="quote-toolbar-button" id="quote-bulk-trash" aria-label="Ouvrir la corbeille des demandes" title="Ouvrir la corbeille">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-11 0 1 14h12l1-14M10 10v6m4-6v6"/></svg>
             </button>
           </div>
@@ -881,6 +890,17 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
         <section class="panel quote-conversation hidden" id="quote-detail-panel" aria-labelledby="quote-detail-title"><div class="actions" style="justify-content:space-between;align-items:center"><h2 id="quote-detail-title">Détail de la demande</h2><button class="button secondary" id="close-quote-detail" type="button">Fermer</button></div><div id="quote-detail-content"></div><form id="quote-reply-form" style="margin-top:20px;border-top:1px solid var(--line);padding-top:18px"><h3>Répondre au client</h3><label class="field">Objet de l’e-mail<input id="quote-reply-subject" name="subject" required maxlength="200" value="Votre demande de voyage — MIARADI-TRAVEL"></label><label class="field">Message<textarea id="quote-reply-message" name="message" required maxlength="10000" rows="8" placeholder="Rédigez votre réponse au client…"></textarea></label><div class="actions"><button class="button" id="quote-send-reply" type="submit">Envoyer la réponse</button><span class="hint">Le statut et la date ne changent que si le serveur de messagerie accepte l’envoi.</span></div><p class="notice" id="quote-reply-status" role="status"></p></form><div class="actions" style="margin-top:18px"><button class="button secondary" id="quote-detail-close-status" type="button">Clôturer la demande</button></div></section>
       </div>
     </section>
+    <div class="quote-trash-modal" id="quote-trash-modal" hidden>
+      <section class="quote-trash-dialog" role="dialog" aria-modal="true" aria-labelledby="quote-trash-title">
+        <header class="quote-trash-dialog-head"><div><h2 id="quote-trash-title">Corbeille des demandes</h2><p>Toutes les demandes de devis déplacées ici restent récupérables. Vous pouvez les restaurer dans la boîte de réception.</p></div><button type="button" class="button secondary" id="quote-trash-close" aria-label="Fermer la corbeille">Fermer</button></header>
+        <div class="quote-trash-dialog-body">
+          <div class="quote-trash-tools"><label class="quote-trash-search"><span aria-hidden="true">⌕</span><input id="quote-trash-search" type="search" placeholder="Rechercher un client ou un circuit…" aria-label="Rechercher dans la corbeille"></label><span class="hint" id="quote-trash-count">Chargement…</span></div>
+          <div class="table-wrap" style="margin-top:0"><table class="quote-trash-table"><thead><tr><th>Client</th><th>Voyage / Demande</th><th>Date de suppression</th><th>Action</th></tr></thead><tbody id="quote-trash-list"><tr><td colspan="4">Chargement de la corbeille…</td></tr></tbody></table></div>
+          <p class="notice" id="quote-trash-notice" role="status"></p>
+        </div>
+        <footer class="quote-trash-dialog-foot"><span class="hint">Les demandes restent conservées jusqu’à leur restauration.</span><button type="button" class="button secondary" id="quote-trash-close-bottom">Fermer</button></footer>
+      </section>
+    </div>
     <section class="panel hidden" id="editor-panel"><div class="editor-heading"><h2 id="editor-title">Modifier un circuit</h2><button type="button" class="button secondary" id="manage-circuit-program" disabled>Gérer le programme</button></div><form id="circuit-form">
       <input type="hidden" name="id">
       <div class="row"><label class="field">Slug (URL)<input name="slug" required maxlength="180" pattern="[a-z0-9]+(-[a-z0-9]+)*"></label><label class="field">Ordre d'affichage<input name="sort_order" type="number" value="0" required></label></div>
@@ -1281,7 +1301,7 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
     selectAll.checked = visibleIds.length > 0 && selectedVisible === visibleIds.length;
     selectAll.indeterminate = selectedVisible > 0 && selectedVisible < visibleIds.length;
     $('#quote-selected-count').textContent = String(selectedQuoteIds.size);
-    $('#quote-bulk-trash').disabled = selectedQuoteIds.size === 0;
+    $('#quote-bulk-trash').disabled = false;
   }
   $('#quote-select-all').addEventListener('change', () => {
     const query = ($('#quote-search')?.value || '').trim().toLocaleLowerCase('fr');
@@ -1292,30 +1312,58 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
     visible.forEach(q => $('#quote-select-all').checked ? selectedQuoteIds.add(Number(q.id)) : selectedQuoteIds.delete(Number(q.id)));
     renderQuoteList();
   });
-  $('#quote-bulk-trash').addEventListener('click', async () => {
-    const ids = [...selectedQuoteIds];
-    if (!ids.length) return;
-    if (!window.confirm('Placer les '+ids.length+' demande(s) sélectionnée(s) dans la corbeille ? Elles pourront être restaurées.')) return;
-    const button = $('#quote-bulk-trash');
-    button.disabled = true;
+  let trashedQuoteRequests = [];
+  function closeQuoteTrash() {
+    $('#quote-trash-modal').hidden = true;
+    document.body.style.overflow = '';
+  }
+  async function openQuoteTrash() {
+    $('#quote-trash-modal').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('#quote-trash-list').innerHTML = '<tr><td colspan="4">Chargement de la corbeille…</td></tr>';
+    $('#quote-trash-count').textContent = 'Chargement…';
+    $('#quote-trash-notice').textContent = '';
+    $('#quote-trash-search').value = '';
     try {
-      for (const id of ids) {
-        await request('admin/quotes.php', {method:'DELETE', mutate:true, body:JSON.stringify({id, action:'trash'})});
-        selectedQuoteIds.delete(id);
-        if (selectedQuote && Number(selectedQuote.id) === id) {
-          selectedQuote = null;
-          $('#quote-detail-panel').classList.add('hidden');
-        }
-      }
-      notice(ids.length+' demande(s) déplacée(s) dans la corbeille. Les données restent récupérables.');
-      await loadQuotes();
+      const result = await request('admin/quotes.php?view=trash');
+      trashedQuoteRequests = result.data || [];
+      renderQuoteTrash();
     } catch (error) {
-      notice(error.message);
-      await loadQuotes();
-    } finally {
-      syncQuoteSelection([]);
+      trashedQuoteRequests = [];
+      $('#quote-trash-list').innerHTML = '<tr><td colspan="4" class="quote-trash-empty">'+esc(error.message)+'</td></tr>';
+      $('#quote-trash-count').textContent = 'Indisponible';
     }
+  }
+  function renderQuoteTrash() {
+    const query = ($('#quote-trash-search').value || '').trim().toLocaleLowerCase('fr');
+    const visible = trashedQuoteRequests.filter(q => [q.full_name,q.email,q.circuit_title_fr,q.circuit_title_en,q.message].filter(Boolean).join(' ').toLocaleLowerCase('fr').includes(query));
+    $('#quote-trash-count').textContent = trashedQuoteRequests.length+' demande(s)';
+    $('#quote-trash-list').innerHTML = visible.map(q => '<tr><td><strong>'+esc(q.full_name || 'Client')+'</strong><div class="hint">'+esc(q.email || '')+'</div></td><td>'+esc(q.circuit_title_fr || q.circuit_title_en || 'Voyage sur mesure')+'<div class="hint">'+esc(q.message || '')+'</div></td><td>'+esc(formatQuoteDate(q.deleted_at || q.created_at))+'</td><td><div class="quote-trash-actions"><button type="button" data-restore-quote="'+Number(q.id)+'">↶ Restaurer</button></div></td></tr>').join('') || '<tr><td colspan="4" class="quote-trash-empty">'+(trashedQuoteRequests.length?'Aucune demande ne correspond à la recherche.':'La corbeille est vide.')+'</td></tr>';
+    $('#quote-trash-list').querySelectorAll('[data-restore-quote]').forEach(button => button.addEventListener('click', async () => {
+      const id = Number(button.dataset.restoreQuote);
+      button.disabled = true;
+      try {
+        await request('admin/quotes.php', {method:'DELETE', mutate:true, body:JSON.stringify({id, action:'restore'})});
+        trashedQuoteRequests = trashedQuoteRequests.filter(q => Number(q.id) !== id);
+        renderQuoteTrash();
+        $('#quote-trash-notice').textContent = 'Demande restaurée dans la boîte de réception.';
+        await loadQuotes();
+      } catch (error) {
+        $('#quote-trash-notice').textContent = error.message;
+        button.disabled = false;
+      }
+    }));
+  }
+  $('#quote-bulk-trash').addEventListener('click', openQuoteTrash);
+  $('#quote-trash-close').addEventListener('click', closeQuoteTrash);
+  $('#quote-trash-close-bottom').addEventListener('click', closeQuoteTrash);
+  $('#quote-trash-modal').addEventListener('click', event => {
+    if (event.target === $('#quote-trash-modal')) closeQuoteTrash();
   });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !$('#quote-trash-modal').hidden) closeQuoteTrash();
+  });
+  $('#quote-trash-search').addEventListener('input', renderQuoteTrash);
   $('#quote-search').addEventListener('input', renderQuoteList);
   document.querySelectorAll('[data-quote-filter]').forEach(button => button.addEventListener('click', () => {
     activeQuoteFilter = button.dataset.quoteFilter;
