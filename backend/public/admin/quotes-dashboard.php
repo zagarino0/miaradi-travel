@@ -29,6 +29,9 @@ require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
 .quote-toolbar-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:36px;height:36px;padding:0 12px;border:0;border-radius:0;background:transparent;color:#922d20;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:none}
 .quote-toolbar-button:hover:not(:disabled){background:transparent;border-color:transparent;color:#7d2117;text-decoration:underline}
 .quote-toolbar-button:disabled{opacity:.35;cursor:not-allowed}
+.quote-toolbar-button.quote-delete-selected{margin-left:2px}
+.quote-toolbar-button.quote-delete-selected:hover:not(:disabled){background:transparent;border-color:transparent;color:#7d2117;text-decoration:underline}
+
 .quote-toolbar-button svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .quote-list-row{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:5px}
 .quote-row-select{justify-self:center}
@@ -884,6 +887,9 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
             <button type="button" class="quote-toolbar-button" id="quote-bulk-trash" aria-label="Ouvrir la corbeille des demandes" title="Ouvrir la corbeille">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-11 0 1 14h12l1-14M10 10v6m4-6v6"/></svg><span>Corbeille</span>
             </button>
+            <button type="button" class="quote-toolbar-button quote-delete-selected" id="quote-delete-selected" aria-label="Supprimer les demandes sélectionnées" title="Placer les demandes sélectionnées dans la corbeille" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5"/></svg><span>Suppression</span>
+            </button>
           </div>
           <div class="quote-list" id="quotes-list" aria-live="polite"></div>
         </div>
@@ -1302,6 +1308,7 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
     selectAll.indeterminate = selectedVisible > 0 && selectedVisible < visibleIds.length;
     $('#quote-selected-count').textContent = String(selectedQuoteIds.size);
     $('#quote-bulk-trash').disabled = false;
+    $('#quote-delete-selected').disabled = selectedQuoteIds.size === 0;
   }
   $('#quote-select-all').addEventListener('change', () => {
     const query = ($('#quote-search')?.value || '').trim().toLocaleLowerCase('fr');
@@ -1354,6 +1361,37 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
       }
     }));
   }
+  $('#quote-delete-selected').addEventListener('click', async () => {
+    const ids = [...selectedQuoteIds].filter(id => quoteRequests.some(q => Number(q.id) === Number(id)));
+    if (!ids.length) {
+      $('#quote-trash-notice').textContent = 'Sélectionnez au moins une demande à supprimer.';
+      return;
+    }
+    const confirmed = window.confirm('Placer '+ids.length+' demande(s) sélectionnée(s) dans la corbeille ? Vous pourrez les restaurer ensuite.');
+    if (!confirmed) return;
+    const button = $('#quote-delete-selected');
+    button.disabled = true;
+    button.dataset.originalLabel = button.innerHTML;
+    button.innerHTML = '<span>Suppression…</span>';
+    const failures = [];
+    for (const id of ids) {
+      try {
+        await request('admin/quotes.php', {method:'DELETE', mutate:true, body:JSON.stringify({id, action:'trash'})});
+        selectedQuoteIds.delete(id);
+      } catch (error) {
+        failures.push(error.message || 'Erreur inconnue');
+      }
+    }
+    await loadQuotes();
+    if (failures.length) {
+      window.alert('Certaines demandes n’ont pas pu être placées dans la corbeille :\n'+failures.join('\n'));
+    } else {
+      window.alert(ids.length+' demande(s) placée(s) dans la corbeille. Vous pouvez les restaurer depuis Corbeille.');
+    }
+    button.innerHTML = button.dataset.originalLabel || '<span>Suppression</span>';
+    delete button.dataset.originalLabel;
+    syncQuoteSelection(quoteRequests);
+  });
   $('#quote-bulk-trash').addEventListener('click', openQuoteTrash);
   $('#quote-trash-close').addEventListener('click', closeQuoteTrash);
   $('#quote-trash-close-bottom').addEventListener('click', closeQuoteTrash);
