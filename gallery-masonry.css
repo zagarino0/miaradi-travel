@@ -644,3 +644,7 @@ body.gallery-page dialog#gallery-masonry-lightbox.gallery-masonry-lightbox[open]
   -webkit-backdrop-filter: blur(5px) !important;
   backdrop-filter: blur(5px) !important;
 }
+
+/* Vidéos publiées dans la mosaïque publique */
+.gallery-masonry-page .gallery-video-placeholder{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#302b28,#8f3b2d);color:#fff;font-weight:700;font-size:14px}
+.gallery-masonry-page .gallery-video-play{position:absolute;z-index:2;top:13px;right:13px;display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(20,20,20,.35);color:#fff;font-size:14px}
