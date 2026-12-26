@@ -80,7 +80,7 @@ main{max-width:1600px;margin:0 auto;padding:32px clamp(14px,3vw,42px) 60px}.head
   function card(q){
     const h=ageHours(q),waiting=['new','in_progress'].includes(q.status);
     const title=q.circuit_title_fr||q.circuit_title_en||'Voyage sur mesure';
-    return '<article class="request"><strong>'+esc(q.full_name||'Client')+'</strong><div class="route">'+esc(title)+'</div><div class="meta"><span>'+esc(formatDate(q.created_at))+'</span><span>'+esc(labelStatus(q.status))+'</span></div>'+(waiting?'<div class="age '+(h<48?'ok':'')+'">'+(h>=48?'En attente depuis '+Math.floor(h/24)+' j':'Reçue il y a '+Math.max(1,Math.floor(h))+' h')+'</div>':'')+'<a href="index.php?tab=quotes" title="Ouvrir la boîte de réception">Consulter la demande →</a></article>';
+    return '<article class="request"><strong>'+esc(q.full_name||'Client')+'</strong><div class="route">'+esc(title)+'</div><div class="meta"><span>'+esc(formatDate(q.created_at))+'</span><span>'+esc(labelStatus(q.status))+'</span></div>'+(waiting?'<div class="age '+(h<48?'ok':'')+'">'+(h>=48?'En attente depuis '+Math.floor(h/24)+' j':'Reçue il y a '+Math.max(1,Math.floor(h))+' h')+'</div>':'')+'<a href="https://miaradi-travel.com/backend/public/admin/quotes-dashboard.php" title="Ouvrir la boîte de réception">Consulter la demande →</a></article>';
   }
   function render(){
     const filtered=requests.filter(visible);
