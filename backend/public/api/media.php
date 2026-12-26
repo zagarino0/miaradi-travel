@@ -72,7 +72,7 @@ try {
             'description' => trim((string)($item['description'] ?? '')),
             'alt' => trim((string)($item['alt'] ?? $item['title'] ?? '')),
             'url' => $url,
-            'thumbnail' => $publicUrl($item['thumbnail'] ?? '') ?: $url,
+            'thumbnail' => $publicUrl($item['thumbnail'] ?? '') ?: ($type === 'video' ? null : $url),
             'updatedAt' => $item['updatedAt'] ?? null,
         ];
     };
