@@ -771,6 +771,11 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
 }
 </style>
 
+<style id="miaradi-remove-legacy-quote-inbox">
+/* Les demandes sont désormais gérées exclusivement dans Suivi des demandes. */
+#quotes-panel, .tabs button[data-tab="quotes"],
+.topnav-group[data-topnav-group="1"] .topnav-dropdown [data-tab="quotes"] { display:none!important; }
+</style>
 </head>
 <body>
 <?php require_once __DIR__ . '/_navbar.php'; ?>
