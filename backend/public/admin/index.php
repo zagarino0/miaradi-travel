@@ -243,6 +243,25 @@ td strong{color:#34303e;font-size:12px}
 
 
 .filter-options-panel{margin-top:22px;background:#fffdfc;border-color:#e8d9d4}.filter-options-panel .catalogue-heading{margin-bottom:16px}.filter-options-panel form{padding:18px;background:#fbf8f6;border:1px solid #eee3df;border-radius:12px}.filter-options-panel .table-wrap{margin-top:18px}.filter-options-panel table{min-width:560px}.filter-options-panel .button.secondary{box-shadow:none}.filter-option-delete{padding:7px 10px!important;color:#922D20!important;background:#fff!important;border:1px solid #ecd2cb!important;border-radius:8px!important}
+
+/* Nettoyage visuel global de l’administration : moins d’encadrements et de reliefs. */
+.panel,.crm-list-panel,.detail-item,.filter-options-panel{border-color:#eeecf1;border-radius:8px;box-shadow:none}
+.panel{padding:22px}
+.crm-list-panel{border-radius:8px;box-shadow:none}
+.detail-item{background:#fbfafc}
+.table-wrap{border-color:#eeecf1;border-radius:8px;box-shadow:none}
+table{background:#fff}
+th{background:#f8f7fa;color:#777383}
+td,th{border-bottom-color:#efedf2}
+.field input,.field select,.field textarea,.quote-status{border-radius:6px}
+.button,.button.secondary,.upload-button{border-radius:6px;box-shadow:none}
+.tabs{gap:7px}
+.tabs button{border-radius:6px 6px 0 0}
+.filter-options-panel{background:#fff}
+.filter-options-panel form{background:#fff;border-color:#eeecf1;border-radius:8px}
+.filter-option-delete{border:0!important;background:transparent!important;border-radius:5px!important}
+@media(max-width:760px){.panel{padding:16px}.crm-list-panel{padding:12px}}
+
 </style>
 
 <style id="miaradi-dashboard-style-fix">
