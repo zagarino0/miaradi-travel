@@ -43,6 +43,28 @@ require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
 #quote-delete-selected:focus-visible{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;color:#7d2117;text-decoration:underline}
 #quote-bulk-trash svg,#quote-delete-selected svg{color:inherit}
 
+/* Lisibilité garantie des actions : styles explicites contre les règles globales du thème. */
+.quote-bulk-toolbar #quote-bulk-trash,
+.quote-bulk-toolbar #quote-delete-selected{
+  display:inline-flex!important;visibility:visible!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;min-width:max-content!important;max-width:none!important;flex:0 0 auto!important;
+  gap:8px!important;padding:4px 8px!important;margin:0 2px!important;
+  color:#922d20!important;font-size:13px!important;font-weight:700!important;line-height:1.4!important;
+  opacity:1!important;text-indent:0!important;overflow:visible!important;
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+.quote-bulk-toolbar #quote-bulk-trash svg,
+.quote-bulk-toolbar #quote-delete-selected svg{display:inline-block!important;visibility:visible!important;width:18px!important;height:18px!important;flex:0 0 18px!important;stroke:#922d20!important;opacity:1!important}
+.quote-bulk-toolbar #quote-bulk-trash span,
+.quote-bulk-toolbar #quote-delete-selected span{display:inline!important;visibility:visible!important;white-space:nowrap!important;color:#922d20!important;opacity:1!important}
+.quote-bulk-toolbar #quote-delete-selected:disabled{color:#922d20!important;opacity:.55!important;cursor:not-allowed!important}
+.quote-bulk-toolbar #quote-bulk-trash:hover,
+.quote-bulk-toolbar #quote-delete-selected:hover:not(:disabled){background:transparent!important;border:0!important;color:#7d2117!important;text-decoration:underline}
+@media(max-width:480px){
+ .quote-bulk-toolbar #quote-bulk-trash,.quote-bulk-toolbar #quote-delete-selected{width:auto!important;min-width:max-content!important;padding:4px 5px!important;font-size:12px!important;gap:5px!important}
+}
+
+
 
 .quote-toolbar-button svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .quote-list-row{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:5px}
