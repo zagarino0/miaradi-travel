@@ -3510,28 +3510,6 @@ html body #quotes-panel .crm-list-panel .quote-filter-tabs button.active span {
   color: #4e438e !important;
 }
 
-/* Nettoyage visuel de la boîte de réception : suppression des cadres imbriqués. */
-body{background:#f7f7f9;color:#242833}
-.content{max-width:1540px;padding-top:26px}
-.page-heading{padding-bottom:16px;border-bottom:1px solid #e7e7eb;margin-bottom:20px}
-.kpi-grid{gap:14px;margin-bottom:22px}
-.kpi{background:#fff!important;color:#242833!important;border:1px solid #e8e8ed!important;border-radius:12px!important;box-shadow:none!important;min-height:108px}
-.kpi-label{color:#5f6470!important;opacity:1!important}
-.kpi-value{color:#202431!important}
-.kpi-note{color:#747986!important;opacity:1!important}
-.panel{background:transparent;border:0;border-radius:0;box-shadow:none;padding:18px 0;margin-top:18px}
-.panel h2,.panel h3{color:#242833}
-.crm-layout{display:block!important;margin-top:14px!important}
-.crm-list-panel{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;max-width:none!important}
-.crm-list-heading{padding-bottom:10px;border-bottom:1px solid #e8e8ed}
-.crm-list,.crm-list-items,.quote-list{border:0!important;box-shadow:none!important;background:transparent!important}
-.crm-list-item,.quote-list-item,.quote-item{box-shadow:none!important;border:0!important;border-bottom:1px solid #e9e9ee!important;border-radius:0!important;background:transparent!important}
-.crm-list-item:hover,.quote-list-item:hover,.quote-item:hover{background:#f1f1f5!important}
-.quote-bulk-toolbar{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;border-bottom:1px solid #e8e8ed!important}
-input,select,textarea{box-shadow:none}
-.button,.button.secondary{box-shadow:none}
-@media(max-width:760px){.content{padding:20px 16px 40px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
 </style>
 
 </body>
