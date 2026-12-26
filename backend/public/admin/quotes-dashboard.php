@@ -13,14 +13,18 @@ require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
 .workspace{min-width:0}.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;gap:18px;position:sticky;top:0;z-index:5}.topbar-left{display:flex;align-items:center;gap:15px}.crumb{color:#7d7771;font-size:12px}.topbar-actions{display:flex;align-items:center;gap:12px}.topbar-icon{width:35px;height:35px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:#5d5a57;background:#fff}.avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#f0ddd5;color:var(--red);font-weight:800}.content{max-width:1600px;margin:auto;padding:28px 30px 60px}.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:23px}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:800}.page-heading h1{font-size:29px;line-height:1.2;letter-spacing:-.035em;margin:5px 0 7px}.page-heading p{margin:0;color:var(--muted)}.button{border:1px solid var(--red);border-radius:5px;padding:11px 16px;background:var(--red);color:#fff;font-weight:650;box-shadow:none}.button:hover{background:var(--red-dark);border-color:var(--red-dark);transform:translateY(-1px)}.button:disabled{opacity:.55;cursor:wait;transform:none}.button.secondary{background:#fff;color:var(--ink);border:1px solid #d8d2cc;box-shadow:none}.button.secondary:hover{background:#f7f2ed;border-color:#bba99e;color:var(--red)}
 .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:0 0 22px}.kpi{min-height:118px;border-radius:6px;color:#fff;padding:17px 18px;position:relative;overflow:hidden;box-shadow:0 4px 12px #27211b0d}.kpi:nth-child(1){background:#5d57d9}.kpi:nth-child(2){background:#3296ef}.kpi:nth-child(3){background:#e9a91b}.kpi:nth-child(4){background:#d95c61}.kpi-label{font-size:12px;opacity:.92}.kpi-value{font-size:29px;line-height:1.15;font-weight:800;letter-spacing:-.04em;margin:8px 0 3px}.kpi-note{font-size:11px;opacity:.88}.kpi-mark{position:absolute;right:16px;top:12px;font-size:19px;opacity:.65}
 .panel{margin-top:20px;padding:25px;background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:0 3px 12px #2c201408}.panel h2{font-size:21px;letter-spacing:-.025em;margin:0 0 9px}.panel h3{font-size:18px;margin:0 0 15px}.login{max-width:480px;margin:9vh auto}.field{display:grid;gap:7px;margin:13px 0;font-weight:600}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #d9d3cd;border-radius:3px;background:#fcfaf8;color:var(--ink);font-weight:400}.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 3px #922d2012}.field textarea{min-height:90px;resize:vertical}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tabs{display:flex;gap:5px;margin:0 0 20px;padding:0;border-bottom:1px solid var(--line);width:100%;max-width:100%}.tabs button{padding:12px 17px;border:0;border-bottom:3px solid transparent;background:transparent;color:#716963;font-weight:700}.tabs button:hover{background:#eee8e2}.tabs button.active{border-bottom-color:var(--red);color:var(--red);background:transparent}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:5px;margin-top:18px}table{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;background:#fff}th,td{text-align:left;padding:14px 13px;border-bottom:1px solid #eee9e4;vertical-align:top}th{position:sticky;top:64px;background:#f8f6f3;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#756b63;font-weight:800;white-space:nowrap}tbody tr:last-child td{border-bottom:0}tbody tr:hover td{background:#fcfaf8}td{overflow-wrap:anywhere}td strong{font-size:14px;font-weight:750}.status{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:3px;background:#f2eee9;font-size:11px;font-weight:750;white-space:nowrap}.status-new{background:#fff4dc;color:#8a5a00}.status-progress{background:#edf3fb;color:#245b9e}.status-replied{background:#e9f5ee;color:#237344}.status-closed{background:#eeeae6;color:#655b54}.status-spam{background:#fcebea;color:#a52a24}.notice{min-height:24px;margin:12px 0;color:var(--red);font-weight:600}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.quote-message{max-width:300px;white-space:pre-wrap;overflow-wrap:anywhere;color:#554b45;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.quote-status{min-width:155px;max-width:100%;padding:9px 30px 9px 11px;border:1px solid #ded4cc;border-radius:3px;background:#fff;color:var(--ink);font-weight:600}.quote-status[value="new"]{border-color:#e7c37d;background:#fff4dc}.quote-status[value="in_progress"]{border-color:#b8cbea;background:#edf3fb}.quote-status[value="replied"]{border-color:#a9d5ba;background:#e9f5ee}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.detail-item{padding:15px 16px;background:#fcfaf8;border:1px solid var(--line);border-radius:5px;min-width:0}.detail-item strong{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#82756c;margin-bottom:7px}.detail-item p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.detail-wide{grid-column:1/-1}.hint{font-size:12px;color:var(--muted);font-weight:400}.cover-tools{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:16px;align-items:start}.cover-preview{width:100%;aspect-ratio:4/3;object-fit:cover;background:#f5efe9;border:1px solid var(--line);border-radius:5px;display:block}.cover-preview-wrap{display:grid;gap:6px}.upload-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 15px;border:1px solid var(--red);border-radius:4px;background:var(--red);color:#fff;cursor:pointer;width:max-content;max-width:100%;font-weight:650}.upload-button:hover{background:var(--red-dark)}.cover-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.upload-progress{font-size:12px;color:var(--muted)}#quote-detail-panel{scroll-margin-top:80px}#quote-reply-form{margin-top:24px!important;padding-top:24px!important;border-top:1px solid var(--line)}#quote-send-reply{min-width:175px}#quote-reply-status{margin-top:12px}.top #logout{flex-shrink:0}
-/* Suppression réversible depuis la liste des demandes. */
-.quote-list-row{display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:stretch;gap:6px}
+/* Barre d’actions groupées inspirée de Gmail : aucune corbeille dans chaque ligne. */
+.quote-bulk-toolbar{display:flex;align-items:center;gap:5px;min-height:48px;margin:12px 0 8px;padding:7px 9px;border:1px solid #eceaf2;border-radius:9px;background:#fff}
+.quote-bulk-toolbar .quote-select-all{display:flex;align-items:center;gap:7px;padding:0 10px 0 2px;margin-right:5px;border-right:1px solid #eceaf2;color:#5d5968}
+.quote-bulk-toolbar input[type=checkbox],.quote-row-select{width:16px;height:16px;accent-color:#685acb;cursor:pointer;flex-shrink:0}
+.quote-toolbar-button{display:grid;place-items:center;width:36px;height:34px;border:1px solid transparent;border-radius:7px;background:transparent;color:#5d5968}
+.quote-toolbar-button:hover:not(:disabled){background:#f5f3fb;color:#685acb}
+.quote-toolbar-button:disabled{opacity:.35;cursor:not-allowed}
+.quote-toolbar-button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.quote-list-row{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:5px}
+.quote-row-select{justify-self:center}
 .quote-list-row .quote-list-item{min-width:0}
-.quote-trash-button{display:grid;place-items:center;align-self:center;width:34px;height:34px;border:1px solid #eee7e5;border-radius:9px;background:#fff;color:#922d20;cursor:pointer}
-.quote-trash-button:hover{background:#fff1ef;border-color:#e8c4bd}
-.quote-trash-button:disabled{opacity:.55;cursor:wait}
-.quote-trash-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:480px){.quote-list-row{grid-template-columns:minmax(0,1fr) 32px;gap:4px}.quote-trash-button{width:30px;height:30px}}
+@media(max-width:480px){.quote-bulk-toolbar{gap:2px;padding:6px}.quote-toolbar-button{width:32px}.quote-list-row{grid-template-columns:20px minmax(0,1fr);gap:3px}}
 /* CRM inbox split view */
 .crm-layout{display:grid;grid-template-columns:minmax(300px,.88fr) minmax(360px,1.12fr);gap:16px;align-items:start;margin-top:22px}
 .crm-list-panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:15px}
@@ -866,6 +870,12 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
             <button type="button" data-quote-filter="in_progress">En cours <span id="quote-count-progress">0</span></button>
             <button type="button" data-quote-filter="replied">Répondues <span id="quote-count-replied">0</span></button>
           </div>
+          <div class="quote-bulk-toolbar" role="toolbar" aria-label="Actions sur les demandes sélectionnées">
+            <label class="quote-select-all" title="Tout sélectionner"><input type="checkbox" id="quote-select-all" aria-label="Sélectionner toutes les demandes visibles"><span id="quote-selected-count">0</span></label>
+            <button type="button" class="quote-toolbar-button" id="quote-bulk-trash" data-trash-selected disabled aria-label="Placer les demandes sélectionnées dans la corbeille" title="Corbeille">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-11 0 1 14h12l1-14M10 10v6m4-6v6"/></svg>
+            </button>
+          </div>
           <div class="quote-list" id="quotes-list" aria-live="polite"></div>
         </div>
         <section class="panel quote-conversation hidden" id="quote-detail-panel" aria-labelledby="quote-detail-title"><div class="actions" style="justify-content:space-between;align-items:center"><h2 id="quote-detail-title">Détail de la demande</h2><button class="button secondary" id="close-quote-detail" type="button">Fermer</button></div><div id="quote-detail-content"></div><form id="quote-reply-form" style="margin-top:20px;border-top:1px solid var(--line);padding-top:18px"><h3>Répondre au client</h3><label class="field">Objet de l’e-mail<input id="quote-reply-subject" name="subject" required maxlength="200" value="Votre demande de voyage — MIARADI-TRAVEL"></label><label class="field">Message<textarea id="quote-reply-message" name="message" required maxlength="10000" rows="8" placeholder="Rédigez votre réponse au client…"></textarea></label><div class="actions"><button class="button" id="quote-send-reply" type="submit">Envoyer la réponse</button><span class="hint">Le statut et la date ne changent que si le serveur de messagerie accepte l’envoi.</span></div><p class="notice" id="quote-reply-status" role="status"></p></form><div class="actions" style="margin-top:18px"><button class="button secondary" id="quote-detail-close-status" type="button">Clôturer la demande</button></div></section>
@@ -1213,6 +1223,7 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
     } catch (error) { notice(error.message); }
   }
   let activeQuoteFilter = 'all';
+  const selectedQuoteIds = new Set();
   function quoteInitials(name) {
     return String(name || '?').trim().split(/\\s+/).filter(Boolean).slice(0,2).map(part => part[0]).join('').toLocaleUpperCase('fr') || '?';
   }
@@ -1224,27 +1235,14 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
     });
     $('#quotes-list').innerHTML = visible.map(q => {
       const active = selectedQuote && Number(selectedQuote.id) === Number(q.id);
-      return '<article class="quote-list-row"><button type="button" class="quote-list-item '+(active?'active':'')+'" data-detail="'+Number(q.id)+'" aria-pressed="'+Boolean(active)+'"><span class="quote-avatar">'+esc(quoteInitials(q.full_name))+'</span><span class="quote-list-copy"><span class="quote-list-top"><strong>'+esc(q.full_name || 'Client')+'</strong><span class="quote-list-date">'+esc(formatQuoteDate(q.created_at))+'</span></span><span class="quote-list-circuit">'+esc(q.circuit_title_fr || q.circuit_title_en || 'Voyage sur mesure')+'</span><span class="quote-list-message">'+esc(q.message || 'Aucun message')+'</span><span class="quote-list-bottom">'+quoteStatusBadge(q.status)+'<span class="hint">'+esc(q.preferred_language === 'en' ? 'EN' : 'FR')+'</span></span></span></button><button type="button" class="quote-trash-button" data-trash-quote="'+Number(q.id)+'" aria-label="Placer la demande de '+esc(q.full_name || 'client')+' dans la corbeille" title="Supprimer la demande"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-11 0 1 14h12l1-14M10 10v6m4-6v6"/></svg></button></article>';
+      const checked = selectedQuoteIds.has(Number(q.id));
+      return '<article class="quote-list-row"><input type="checkbox" class="quote-row-select" data-select-quote="'+Number(q.id)+'" aria-label="Sélectionner la demande de '+esc(q.full_name || 'client')+'" '+(checked?'checked':'')+'><button type="button" class="quote-list-item '+(active?'active':'')+'" data-detail="'+Number(q.id)+'" aria-pressed="'+Boolean(active)+'"><span class="quote-avatar">'+esc(quoteInitials(q.full_name))+'</span><span class="quote-list-copy"><span class="quote-list-top"><strong>'+esc(q.full_name || 'Client')+'</strong><span class="quote-list-date">'+esc(formatQuoteDate(q.created_at))+'</span></span><span class="quote-list-circuit">'+esc(q.circuit_title_fr || q.circuit_title_en || 'Voyage sur mesure')+'</span><span class="quote-list-message">'+esc(q.message || 'Aucun message')+'</span><span class="quote-list-bottom">'+quoteStatusBadge(q.status)+'<span class="hint">'+esc(q.preferred_language === 'en' ? 'EN' : 'FR')+'</span></span></span></button></article>';
     }).join('') || '<div class="quote-empty"><strong>'+(quoteRequests.length?'Aucun résultat':'Votre boîte de réception est vide')+'</strong>'+(quoteRequests.length?'Essayez un autre filtre ou un autre terme de recherche.':'Les nouvelles demandes de devis apparaîtront ici.')+'</div>';
-    $('#quotes-list').querySelectorAll('[data-trash-quote]').forEach(button => button.addEventListener('click', async event => {
-      event.preventDefault();
-      event.stopPropagation();
-      const id = Number(button.dataset.trashQuote);
-      const quote = quoteRequests.find(item => Number(item.id) === id);
-      if (!quote || !window.confirm('Placer cette demande dans la corbeille ? Elle pourra être restaurée depuis la corbeille.')) return;
-      button.disabled = true;
-      try {
-        await request('admin/quotes.php', {method:'DELETE', mutate:true, body:JSON.stringify({id, action:'trash'})});
-        if (selectedQuote && Number(selectedQuote.id) === id) {
-          selectedQuote = null;
-          $('#quote-detail-panel').classList.add('hidden');
-        }
-        notice('Demande déplacée dans la corbeille. Les données restent récupérables.');
-        await loadQuotes();
-      } catch (error) {
-        notice(error.message);
-        button.disabled = false;
-      }
+    syncQuoteSelection(visible);
+    $('#quotes-list').querySelectorAll('[data-select-quote]').forEach(checkbox => checkbox.addEventListener('change', () => {
+      const id = Number(checkbox.dataset.selectQuote);
+      if (checkbox.checked) selectedQuoteIds.add(id); else selectedQuoteIds.delete(id);
+      syncQuoteSelection(visible);
     }));
     $('#quotes-list').querySelectorAll('[data-detail]').forEach(button => button.addEventListener('click', async () => {
         const quote = quoteRequests.find(item => Number(item.id) === Number(button.dataset.detail));
@@ -1276,6 +1274,48 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
         renderQuoteDetail(quote);
       }));
   }
+  function syncQuoteSelection(visibleQuotes) {
+    const visibleIds = visibleQuotes.map(q => Number(q.id));
+    const selectedVisible = visibleIds.filter(id => selectedQuoteIds.has(id)).length;
+    const selectAll = $('#quote-select-all');
+    selectAll.checked = visibleIds.length > 0 && selectedVisible === visibleIds.length;
+    selectAll.indeterminate = selectedVisible > 0 && selectedVisible < visibleIds.length;
+    $('#quote-selected-count').textContent = String(selectedQuoteIds.size);
+    $('#quote-bulk-trash').disabled = selectedQuoteIds.size === 0;
+  }
+  $('#quote-select-all').addEventListener('change', () => {
+    const query = ($('#quote-search')?.value || '').trim().toLocaleLowerCase('fr');
+    const visible = quoteRequests.filter(q => {
+      const content = [q.full_name,q.email,q.circuit_title_fr,q.circuit_title_en,q.message].filter(Boolean).join(' ').toLocaleLowerCase('fr');
+      return (!query || content.includes(query)) && (activeQuoteFilter === 'all' || q.status === activeQuoteFilter);
+    });
+    visible.forEach(q => $('#quote-select-all').checked ? selectedQuoteIds.add(Number(q.id)) : selectedQuoteIds.delete(Number(q.id)));
+    renderQuoteList();
+  });
+  $('#quote-bulk-trash').addEventListener('click', async () => {
+    const ids = [...selectedQuoteIds];
+    if (!ids.length) return;
+    if (!window.confirm('Placer les '+ids.length+' demande(s) sélectionnée(s) dans la corbeille ? Elles pourront être restaurées.')) return;
+    const button = $('#quote-bulk-trash');
+    button.disabled = true;
+    try {
+      for (const id of ids) {
+        await request('admin/quotes.php', {method:'DELETE', mutate:true, body:JSON.stringify({id, action:'trash'})});
+        selectedQuoteIds.delete(id);
+        if (selectedQuote && Number(selectedQuote.id) === id) {
+          selectedQuote = null;
+          $('#quote-detail-panel').classList.add('hidden');
+        }
+      }
+      notice(ids.length+' demande(s) déplacée(s) dans la corbeille. Les données restent récupérables.');
+      await loadQuotes();
+    } catch (error) {
+      notice(error.message);
+      await loadQuotes();
+    } finally {
+      syncQuoteSelection([]);
+    }
+  });
   $('#quote-search').addEventListener('input', renderQuoteList);
   document.querySelectorAll('[data-quote-filter]').forEach(button => button.addEventListener('click', () => {
     activeQuoteFilter = button.dataset.quoteFilter;
