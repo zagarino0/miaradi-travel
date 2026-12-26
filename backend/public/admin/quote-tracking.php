@@ -26,24 +26,6 @@ main{max-width:1600px;margin:0 auto;padding:32px clamp(14px,3vw,42px) 60px}.head
   .stage-head{position:sticky;top:64px;z-index:20}
 }
 
-/* Suivi : colonnes sobres, sans empilement de cartes et de bordures. */
-:root{--paper:#f7f7f9;--line:#e8e8ed;--muted:#737987;--accent:#922d20}
-body{background:#f7f7f9;color:#242833}
-main{max-width:1540px;padding-top:26px}
-.head{background:#f7f7f9;border-bottom:1px solid #e7e7eb;padding:12px 0 18px;margin-bottom:18px}
-.summary{background:#f7f7f9;gap:14px;padding:4px 0 12px}
-.metric{border:1px solid #e8e8ed;border-radius:10px;box-shadow:none;min-height:100px;padding-top:17px;padding-bottom:15px}
-.toolbar{background:#f7f7f9;margin:0 0 16px;padding:8px 0 14px}
-.toolbar input,.toolbar select{border-radius:7px;border-color:#e2e3e8;box-shadow:none}
-.pipeline{gap:16px}
-.stage{border:0;border-top:2px solid #e3e3e9;border-radius:0;background:transparent;box-shadow:none}
-.stage-head{position:static;border:0;border-bottom:1px solid #e7e7eb;border-radius:0;background:transparent;padding:13px 2px}
-.stage-list{padding:10px 0;gap:0}
-.request{border:0;border-bottom:1px solid #e7e7eb;border-radius:0;padding:14px 3px;background:transparent}
-.request:hover{border-color:#d8d5e5;background:#f0eff4}
-.empty{padding:28px 10px}
-@media(max-width:760px){main{padding:20px 14px 40px}.summary{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{position:static}.stage-head{position:static}}
-
 </style>
 </head>
 <body>
