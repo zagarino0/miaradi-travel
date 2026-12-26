@@ -32,6 +32,18 @@ require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
 .quote-toolbar-button.quote-delete-selected{margin-left:2px}
 .quote-toolbar-button.quote-delete-selected:hover:not(:disabled){background:transparent;border-color:transparent;color:#7d2117;text-decoration:underline}
 
+/* Force les deux actions à rester sans fond ni bordure, même si des styles globaux de boutons existent. */
+#quote-bulk-trash,
+#quote-delete-selected,
+#quote-bulk-trash:disabled,
+#quote-delete-selected:disabled{background:transparent!important;background-color:transparent!important;border:0!important;border-color:transparent!important;border-radius:0!important;box-shadow:none!important}
+#quote-bulk-trash:hover,
+#quote-bulk-trash:focus-visible,
+#quote-delete-selected:hover:not(:disabled),
+#quote-delete-selected:focus-visible{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;color:#7d2117;text-decoration:underline}
+#quote-bulk-trash svg,#quote-delete-selected svg{color:inherit}
+
+
 .quote-toolbar-button svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .quote-list-row{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:5px}
 .quote-row-select{justify-self:center}
