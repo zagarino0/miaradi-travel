@@ -1,0 +1,65 @@
+/* MIARADI admin shared button system — single source of truth */
+:where(body) button,
+:where(body) input[type="button"],
+:where(body) input[type="submit"],
+:where(body) input[type="reset"],
+:where(body) a.button,
+:where(body) .button,
+:where(body) .btn,
+:where(body) .upload-button,
+:where(body) [role="button"] {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 15px;
+  border: 1px solid #922d20;
+  border-radius: 6px;
+  background: #922d20;
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.25;
+  text-decoration: none;
+  box-shadow: none;
+  cursor: pointer;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+:where(body) button:not(:disabled):not([aria-disabled="true"]):hover,
+:where(body) input[type="button"]:not(:disabled):hover,
+:where(body) input[type="submit"]:not(:disabled):hover,
+:where(body) input[type="reset"]:not(:disabled):hover,
+:where(body) a.button:hover,
+:where(body) .button:not(:disabled):hover,
+:where(body) .btn:not(:disabled):hover,
+:where(body) .upload-button:not(:disabled):hover,
+:where(body) [role="button"]:not([aria-disabled="true"]):hover {
+  background: #762319;
+  border-color: #762319;
+  color: #fff;
+  box-shadow: 0 3px 9px rgba(118, 35, 25, .16);
+}
+:where(body) button:disabled,
+:where(body) input:disabled,
+:where(body) .button[aria-disabled="true"],
+:where(body) [role="button"][aria-disabled="true"] {
+  opacity: .55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+:where(body) button:focus-visible,
+:where(body) input[type="button"]:focus-visible,
+:where(body) input[type="submit"]:focus-visible,
+:where(body) input[type="reset"]:focus-visible,
+:where(body) a.button:focus-visible,
+:where(body) .button:focus-visible,
+:where(body) .btn:focus-visible,
+:where(body) [role="button"]:focus-visible {
+  outline: 3px solid rgba(146, 45, 32, .3);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(body) button, :where(body) input, :where(body) .button, :where(body) .btn, :where(body) [role="button"] { transition: none; }
+}
