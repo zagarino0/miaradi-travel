@@ -91,6 +91,7 @@ td button{min-height:34px;padding:7px 10px;font-size:11px}
  #team-partners-panel .team-actions button{width:100%}
 }
 </style>
+<link rel="stylesheet" href="admin-buttons.css?v=1">
 </head><body>
 <?php require_once __DIR__ . '/_navbar.php'; ?><main class="wrap">
 <div class="top"><div><h1>Gestion des utilisateurs</h1><p>Créez des comptes et gérez les niveaux d’accès de l’équipe MIARADI.</p></div><a class="btn" href="index.php">Retour au tableau de bord</a></div>
