@@ -103,3 +103,11 @@
   outline: 3px solid rgba(146, 45, 32, .3);
   outline-offset: 2px;
 }
+
+/* Keep adjacent icon actions visually distinct instead of touching. */
+:where(body) button.icon-only + button.icon-only,
+:where(body) a.icon-only + button.icon-only,
+:where(body) button.icon-only + a.icon-only,
+:where(body) .icon-button.icon-only + .icon-button.icon-only {
+  margin-left: 6px;
+}
