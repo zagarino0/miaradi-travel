@@ -25,6 +25,7 @@ h1{text-align:center;margin:0;font-size:clamp(27px,4vw,35px);line-height:1.2;let
 .status{min-height:22px;margin:14px 0 0;text-align:center;font-size:13px;color:#756861}.status.error{color:#a3261b}.status.success{color:#246c45}.back{display:block;margin-top:23px;text-align:center;color:#5d4940;text-underline-offset:3px;font-size:14px}.security{text-align:center;margin:0;color:#74665d;font-size:11px}
 :focus-visible{outline:3px solid #c98c7e;outline-offset:3px}@media(max-width:500px){.card{border-radius:17px}.brand img{width:105px;height:82px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="admin-buttons.css?v=1">
 </head>
 <body><main class="shell">
 <a class="brand" href="../../../index.html" aria-label="Accueil MIARADI"><img src="../../../assets/miaradi-logo.png" alt="Logo MIARADI-TRAVEL"></a>
