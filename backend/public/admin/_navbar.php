@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 ?>
+<link rel="stylesheet" href="admin-buttons.css?v=1">
 <style id="miaradi-admin-shared-navbar">
   :root{--miaradi-nav-ink:#34312f;--miaradi-nav-muted:#77716c;--miaradi-nav-line:#ece8e4;--miaradi-nav-hover:#f7f3f0;--miaradi-nav-accent:#922d20}
   body{padding-left:0!important}
