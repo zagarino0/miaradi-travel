@@ -3195,5 +3195,100 @@ html body #quotes-panel .crm-list-panel .quote-filter-tabs button.active span {
 }
 </style>
 
+
+<style id="miaradi-admin-identical-button-css">
+/* Une seule apparence pour tous les boutons de l'administration, y compris les onglets et actions secondaires. */
+#dashboard button,
+#dashboard .button,
+#dashboard .btn,
+#dashboard .upload-button,
+#dashboard input[type="button"],
+#dashboard input[type="submit"],
+#dashboard input[type="reset"],
+#dashboard [role="button"],
+button.admin-button,
+.button.admin-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 15px;
+  border: 1px solid #922d20 !important;
+  border-radius: 6px;
+  background: #922d20 !important;
+  color: #fff !important;
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.25;
+  text-decoration: none;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease !important;
+}
+/* Tous les boutons partagent exactement le même état hover : aucun texte sombre sur fond foncé. */
+#dashboard button:not(:disabled):hover,
+#dashboard .button:not(:disabled):hover,
+#dashboard .btn:not(:disabled):hover,
+#dashboard .upload-button:not(:disabled):hover,
+#dashboard input[type="button"]:not(:disabled):hover,
+#dashboard input[type="submit"]:not(:disabled):hover,
+#dashboard input[type="reset"]:not(:disabled):hover,
+#dashboard [role="button"]:not([aria-disabled="true"]):hover,
+button.admin-button:not(:disabled):hover,
+.button.admin-button:not(:disabled):hover {
+  background: #762319 !important;
+  border-color: #762319 !important;
+  color: #fff !important;
+  box-shadow: 0 3px 9px rgba(118, 35, 25, .16) !important;
+  transform: none !important;
+}
+/* Les onglets restent fonctionnels mais utilisent la même apparence de bouton. */
+#dashboard .tabs button,
+#dashboard .quote-filter-tabs button,
+#dashboard [role="tab"] {
+  border: 1px solid #922d20 !important;
+  border-radius: 6px !important;
+  background: #922d20 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+#dashboard .tabs button.active,
+#dashboard .quote-filter-tabs button.active,
+#dashboard [role="tab"][aria-selected="true"] {
+  background: #762319 !important;
+  border-color: #762319 !important;
+  color: #fff !important;
+}
+#dashboard button:disabled,
+#dashboard .button:disabled,
+#dashboard .btn:disabled,
+#dashboard .upload-button:disabled,
+#dashboard input[type="button"]:disabled,
+#dashboard input[type="submit"]:disabled,
+#dashboard input[type="reset"]:disabled {
+  opacity: .55;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+#dashboard button:focus-visible,
+#dashboard .button:focus-visible,
+#dashboard .btn:focus-visible,
+#dashboard .upload-button:focus-visible,
+#dashboard input[type="button"]:focus-visible,
+#dashboard input[type="submit"]:focus-visible,
+#dashboard input[type="reset"]:focus-visible,
+#dashboard [role="button"]:focus-visible {
+  outline: 3px solid rgba(146, 45, 32, .3) !important;
+  outline-offset: 2px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #dashboard button, #dashboard .button, #dashboard .btn, #dashboard .upload-button,
+  #dashboard input[type="button"], #dashboard input[type="submit"], #dashboard input[type="reset"],
+  #dashboard [role="button"] { transition: none !important; }
+}
+</style>
 </body>
 </html>
