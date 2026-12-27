@@ -83,6 +83,7 @@ input[type="button"]:focus-visible,input[type="submit"]:focus-visible,input[type
   button,.button,.btn,.upload-button,.action-button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"] {transition:none !important}
 }
 </style>
+<link rel="stylesheet" href="admin-buttons.css?v=1">
 </head><body>
 <?php require_once __DIR__ . '/_navbar.php'; ?>
 <header class="top"><div class="brand"><img src="../../../assets/miaradi-logo.png" alt=""><span>MIARADI<small>ESPACE ADMIN · PAGES CIRCUITS</small></span></div><div class="toolbar"><a href="index.php">← Retour à l’administration</a></div></header>
