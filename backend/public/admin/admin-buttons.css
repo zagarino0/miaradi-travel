@@ -1,3 +1,4 @@
+/* Production 404 fix: keep this stylesheet in the deployed admin public directory. */
 /* MIARADI admin shared button system — single source of truth */
 :where(body) .miaradi-admin-button,
 :where(body) button,
