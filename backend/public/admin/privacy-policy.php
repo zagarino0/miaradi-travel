@@ -28,6 +28,7 @@ textarea{min-height:340px;resize:vertical;line-height:1.65}.hint{font-size:12px;
 .status{font-size:13px;color:var(--muted)}.status.error{color:#a52a24}.status.success{color:#247447}.preview{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}.preview h2{font:clamp(23px,3vw,32px)/1.2 Georgia,serif;margin:0 0 12px}.preview-copy{white-space:pre-wrap;color:#514c4a;max-width:850px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}textarea{min-height:250px}.privacy-page-header{align-items:flex-start}}
 </style>
+<link rel="stylesheet" href="admin-buttons.css?v=1">
 </head>
 <body>
 <?php require_once __DIR__ . '/_navbar.php'; ?>
