@@ -3117,5 +3117,83 @@ html body #quotes-panel .crm-list-panel .quote-filter-tabs button.active span {
 
 </style>
 
+
+<style id="miaradi-admin-global-button-hover-consistency">
+/* Politique commune des états hover pour toutes les sections du back-office intégrées à index.php. */
+#dashboard button,
+#dashboard .button,
+#dashboard .btn,
+#dashboard [role="button"],
+#dashboard input[type="button"],
+#dashboard input[type="submit"],
+#dashboard input[type="reset"],
+#dashboard .upload-button {
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease,
+              box-shadow .16s ease, transform .16s ease !important;
+}
+/* Actions principales : même fond, texte et contraste sur toutes les sections. */
+#dashboard button:not(:disabled):not(.secondary):not(.soft):not(.active):not([role="tab"]):hover,
+#dashboard .button:not(:disabled):not(.secondary):not(.soft):hover,
+#dashboard .btn:not(:disabled):not(.secondary):not(.soft):hover,
+#dashboard [role="button"]:not(:disabled):not(.secondary):not(.soft):hover,
+#dashboard input[type="button"]:not(:disabled):hover,
+#dashboard input[type="submit"]:not(:disabled):hover,
+#dashboard input[type="reset"]:not(:disabled):hover,
+#dashboard .upload-button:hover {
+  color: #fff !important;
+  background-color: #762319 !important;
+  border-color: #762319 !important;
+  box-shadow: 0 3px 9px rgba(118, 35, 25, .15) !important;
+}
+/* Actions secondaires : surface claire et texte toujours lisible. */
+#dashboard button.secondary:not(:disabled):hover,
+#dashboard .button.secondary:not(:disabled):hover,
+#dashboard .btn.secondary:not(:disabled):hover,
+#dashboard .btn.soft:not(:disabled):hover,
+#dashboard [role="button"].secondary:not(:disabled):hover {
+  color: #762319 !important;
+  background-color: #fff7f5 !important;
+  border-color: #d9a59d !important;
+  box-shadow: 0 3px 9px rgba(118, 35, 25, .07) !important;
+}
+/* Les onglets et la navigation gardent leur code couleur propre, mais un contraste explicite. */
+#dashboard .side-nav button:not(.active):hover,
+#dashboard .side-nav a:hover {
+  color: #fff !important;
+}
+#dashboard .tabs button:hover,
+#dashboard .quote-filter-tabs button:hover,
+#dashboard [role="tab"]:hover {
+  box-shadow: none !important;
+  transform: none !important;
+}
+/* Focus clavier et états désactivés cohérents. */
+#dashboard button:focus-visible,
+#dashboard .button:focus-visible,
+#dashboard .btn:focus-visible,
+#dashboard [role="button"]:focus-visible,
+#dashboard input[type="button"]:focus-visible,
+#dashboard input[type="submit"]:focus-visible,
+#dashboard input[type="reset"]:focus-visible {
+  outline: 3px solid rgba(146, 45, 32, .3) !important;
+  outline-offset: 2px !important;
+}
+#dashboard button:disabled,
+#dashboard .button:disabled,
+#dashboard .btn:disabled,
+#dashboard input[type="button"]:disabled,
+#dashboard input[type="submit"]:disabled {
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #dashboard button, #dashboard .button, #dashboard .btn,
+  #dashboard [role="button"], #dashboard .upload-button {
+    transition: none !important;
+  }
+}
+</style>
+
 </body>
 </html>
