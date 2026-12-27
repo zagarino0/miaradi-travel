@@ -848,6 +848,7 @@ html body .app-shell #quotes-panel .quote-list .quote-list-item .quote-list-circ
 }
 </style>
 
+<link rel="stylesheet" href="admin-buttons.css?v=1">
 </head>
 <body>
 <?php require_once __DIR__ . '/_navbar.php'; ?>
