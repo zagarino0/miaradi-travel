@@ -10,6 +10,61 @@ require_once dirname(__DIR__, 2) . '/src/bootstrap.php';
 :root{--red:#922d20;--paper:#f6f3ef;--ink:#25211f;--muted:#817872;--line:#e5ded8}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--red)}button,input{font:inherit}.shell{max-width:960px;margin:0 auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.top a{font-weight:700;text-decoration:none}.eyebrow{color:var(--red);font-size:10px;letter-spacing:.15em;font-weight:800;text-transform:uppercase}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,32px);box-shadow:0 8px 28px #2b201009}.panel h1{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:6px 0 8px;letter-spacing:-.04em}.muted{color:var(--muted);margin-top:0}.field{display:grid;gap:7px;margin:22px 0 12px;font-weight:700}.field input{width:100%;border:1px solid #d9d0ca;border-radius:7px;padding:13px;background:#fff}.hint{font-size:12px;color:var(--muted);font-weight:400}.preview{min-height:240px;border-radius:10px;display:grid;place-items:center;text-align:center;padding:24px;margin:18px 0;background:#f8f4ef;color:#25211f;border:1px solid var(--line);background-size:cover;background-position:center}.preview blockquote{max-width:620px;margin:0;padding:24px;background:#fbf8f5e8;border-radius:8px;font:clamp(18px,3vw,27px)/1.5 Georgia,serif}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.button{border:1px solid var(--red);border-radius:7px;padding:11px 16px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}.button.secondary{background:#fff;color:var(--ink);border-color:var(--line)}.status{min-height:24px;margin-top:14px;color:var(--muted)}.status.error{color:#a1261b}.status.ok{color:#18794e}@media(max-width:520px){.shell{padding:16px 12px 36px}.top{align-items:flex-start;flex-direction:column}.preview{min-height:200px}}
 </style>
+<style id="miaradi-admin-global-button-system">
+/* Système commun : mêmes dimensions, typographie, couleurs et états pour tous les boutons admin. */
+button, .button, .btn, .upload-button, .action-button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"] {
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:40px;
+  padding:10px 15px;
+  border:1px solid #922d20 !important;
+  border-radius:6px !important;
+  background:#922d20 !important;
+  color:#fff !important;
+  font:inherit;
+  font-weight:650;
+  line-height:1.25;
+  text-decoration:none;
+  box-shadow:none !important;
+  transform:none !important;
+  cursor:pointer;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease !important;
+}
+button:not(:disabled):not([aria-disabled="true"]):hover,
+.button:not(:disabled):not([aria-disabled="true"]):hover,
+.btn:not(:disabled):not([aria-disabled="true"]):hover,
+.upload-button:not(:disabled):hover,
+.action-button:not(:disabled):hover,
+input[type="button"]:not(:disabled):hover,
+input[type="submit"]:not(:disabled):hover,
+input[type="reset"]:not(:disabled):hover,
+[role="button"]:not([aria-disabled="true"]):hover {
+  background:#762319 !important;
+  border-color:#762319 !important;
+  color:#fff !important;
+  box-shadow:0 3px 9px rgba(118,35,25,.16) !important;
+  transform:none !important;
+}
+button:disabled,.button:disabled,.btn:disabled,.upload-button:disabled,
+input[type="button"]:disabled,input[type="submit"]:disabled,input[type="reset"]:disabled {
+  opacity:.55;
+  cursor:not-allowed !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+button:focus-visible,.button:focus-visible,.btn:focus-visible,.upload-button:focus-visible,
+input[type="button"]:focus-visible,input[type="submit"]:focus-visible,input[type="reset"]:focus-visible,
+[role="button"]:focus-visible {
+  outline:3px solid rgba(146,45,32,.3) !important;
+  outline-offset:2px !important;
+}
+@media(prefers-reduced-motion:reduce) {
+  button,.button,.btn,.upload-button,.action-button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"] {transition:none !important}
+}
+</style>
 </head>
 <body>
 <main class="shell">
