@@ -77,6 +77,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c98c
 @media(max-width:520px){body{padding:24px 14px 75px}.login-shell{gap:20px}.brand img{width:108px;height:92px}.card{padding:27px 20px 24px;border-radius:17px}.intro{font-size:15px;margin-bottom:24px}input{height:54px}.submit{min-height:55px}.security{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 </style>
+<link rel="stylesheet" href="admin-buttons.css?v=1">
 </head>
 <body>
 <main class="login-shell">
