@@ -14,8 +14,8 @@ $longFields = ['faqIntro','faq1A','faq2A','faq3A','faq4A','faq5A','faq6A','faq7A
 ?>
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gestion de la FAQ — MIARADI</title>
 
-<link rel="stylesheet" href="admin-buttons.css?v=1">
 <link rel="stylesheet" href="assets/css/pages/faq-content.css?v=1">
+<link rel="stylesheet" href="admin-buttons.css?v=2">
 <link rel="stylesheet" href="admin-buttons.css?v=2">
 </head><body>
 <?php require_once __DIR__ . '/_navbar.php'; ?>
