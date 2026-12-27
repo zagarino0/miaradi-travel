@@ -57,7 +57,62 @@ body main button.button:disabled{opacity:.6!important;cursor:wait!important;tran
 .sticky{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);border-top:1px solid var(--line);backdrop-filter:blur(14px);padding:14px max(30px,calc((100vw - 1260px)/2));display:flex;align-items:center;gap:18px;z-index:10;box-shadow:0 -8px 24px rgba(32,42,59,.04)}
 .status{font-size:13px}.sticky .button{flex-shrink:0}
 @media(max-width:760px){.shell{padding:24px 14px 130px}.top{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:20px}.top a{white-space:normal}.panel{margin:14px 0;border-radius:14px}.panel-copy{padding:20px 16px}.fields{grid-template-columns:1fr;gap:15px}.field.wide{grid-column:auto}.notice{padding:14px 15px}.sticky{padding:12px 14px;align-items:stretch;flex-direction:column;gap:5px}.sticky .button{width:100%}.status{font-size:12px}}
-</style></head><body>
+</style><style id="miaradi-admin-global-button-system">
+/* Système commun : mêmes dimensions, typographie, couleurs et états pour tous les boutons admin. */
+button, .button, .btn, .upload-button, .action-button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"] {
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:40px;
+  padding:10px 15px;
+  border:1px solid #922d20 !important;
+  border-radius:6px !important;
+  background:#922d20 !important;
+  color:#fff !important;
+  font:inherit;
+  font-weight:650;
+  line-height:1.25;
+  text-decoration:none;
+  box-shadow:none !important;
+  transform:none !important;
+  cursor:pointer;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease !important;
+}
+button:not(:disabled):not([aria-disabled="true"]):hover,
+.button:not(:disabled):not([aria-disabled="true"]):hover,
+.btn:not(:disabled):not([aria-disabled="true"]):hover,
+.upload-button:not(:disabled):hover,
+.action-button:not(:disabled):hover,
+input[type="button"]:not(:disabled):hover,
+input[type="submit"]:not(:disabled):hover,
+input[type="reset"]:not(:disabled):hover,
+[role="button"]:not([aria-disabled="true"]):hover {
+  background:#762319 !important;
+  border-color:#762319 !important;
+  color:#fff !important;
+  box-shadow:0 3px 9px rgba(118,35,25,.16) !important;
+  transform:none !important;
+}
+button:disabled,.button:disabled,.btn:disabled,.upload-button:disabled,
+input[type="button"]:disabled,input[type="submit"]:disabled,input[type="reset"]:disabled {
+  opacity:.55;
+  cursor:not-allowed !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+button:focus-visible,.button:focus-visible,.btn:focus-visible,.upload-button:focus-visible,
+input[type="button"]:focus-visible,input[type="submit"]:focus-visible,input[type="reset"]:focus-visible,
+[role="button"]:focus-visible {
+  outline:3px solid rgba(146,45,32,.3) !important;
+  outline-offset:2px !important;
+}
+@media(prefers-reduced-motion:reduce) {
+  button,.button,.btn,.upload-button,.action-button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"] {transition:none !important}
+}
+</style>
+</head><body>
 <?php require_once __DIR__ . '/_navbar.php'; ?>
 <main class="shell"><header class="top"><div><div class="eyebrow">Administration MIARADI · Pages du site</div><h1>Gestion de la FAQ</h1><p class="muted">Modifiez ici l’introduction, les 12 questions et leurs réponses affichées sur la page publique FAQ. Les numéros et la mise en page restent automatiques.</p></div><a href="index.php">← Retour au tableau de bord</a></header>
 <div class="notice"><strong>À savoir :</strong> cette page gère uniquement le contenu de la FAQ. Les modifications sont enregistrées dans les paramètres de contenu existants et apparaissent sur la page FAQ après actualisation.</div>
