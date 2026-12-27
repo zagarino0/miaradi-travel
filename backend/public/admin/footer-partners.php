@@ -7,8 +7,8 @@ $csrf = (string)$_SESSION['csrf_token'];
 ?><!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Partenaires du pied de page — MIARADI</title>
 
 
-<link rel="stylesheet" href="admin-buttons.css?v=1">
 <link rel="stylesheet" href="assets/css/pages/footer-partners.css?v=1">
+<link rel="stylesheet" href="admin-buttons.css?v=2">
 <link rel="stylesheet" href="admin-buttons.css?v=2">
 </head><body>
 <?php require_once __DIR__ . '/_navbar.php'; ?><div class="layout"><aside class="side"><div class="brand">MIARADI<small>ESPACE ADMIN</small></div><a href="index.php">▦ Catalogue des circuits</a><a href="index.php">✉ Demandes de devis</a><p class="hint">PARAMÈTRES DU SITE</p><a href="network.php">▧ Images du réseau local</a><a href="gallery.php">▧ Galerie médias</a><a href="content.php">✎ Contenu de la page d’accueil</a><a href="about-content.php">✎ Contenu de la page À propos</a><a class="active" href="footer-partners.php">♧ Partenaires du pied de page</a><div class="sidefoot">MIARADI-TRAVEL<br>Administration sécurisée</div></aside><main class="main"><header class="top">Espace de travail / <strong>Partenaires du pied de page</strong><a href="index.php">Tableau de bord</a></header><div class="content"><div class="heading"><div class="eyebrow">PARAMÈTRES DU SITE</div><h1>Partenaires du pied de page</h1><p>Ajoutez les logos des partenaires affichés au bas de toutes les pages.</p></div>
