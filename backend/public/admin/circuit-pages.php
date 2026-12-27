@@ -28,7 +28,62 @@ $geoRegions = $geoRegistry['regions'] ?? [];
   border-color: #cfc6fa !important;
 }
 #pages-list .page-item .tag { background: #eaf7ef !important; color: #23824b !important; }
-</style></head><body>
+</style><style id="miaradi-admin-global-button-system">
+/* Système commun : mêmes dimensions, typographie, couleurs et états pour tous les boutons admin. */
+button, .button, .btn, .upload-button, .action-button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"] {
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:40px;
+  padding:10px 15px;
+  border:1px solid #922d20 !important;
+  border-radius:6px !important;
+  background:#922d20 !important;
+  color:#fff !important;
+  font:inherit;
+  font-weight:650;
+  line-height:1.25;
+  text-decoration:none;
+  box-shadow:none !important;
+  transform:none !important;
+  cursor:pointer;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease !important;
+}
+button:not(:disabled):not([aria-disabled="true"]):hover,
+.button:not(:disabled):not([aria-disabled="true"]):hover,
+.btn:not(:disabled):not([aria-disabled="true"]):hover,
+.upload-button:not(:disabled):hover,
+.action-button:not(:disabled):hover,
+input[type="button"]:not(:disabled):hover,
+input[type="submit"]:not(:disabled):hover,
+input[type="reset"]:not(:disabled):hover,
+[role="button"]:not([aria-disabled="true"]):hover {
+  background:#762319 !important;
+  border-color:#762319 !important;
+  color:#fff !important;
+  box-shadow:0 3px 9px rgba(118,35,25,.16) !important;
+  transform:none !important;
+}
+button:disabled,.button:disabled,.btn:disabled,.upload-button:disabled,
+input[type="button"]:disabled,input[type="submit"]:disabled,input[type="reset"]:disabled {
+  opacity:.55;
+  cursor:not-allowed !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+button:focus-visible,.button:focus-visible,.btn:focus-visible,.upload-button:focus-visible,
+input[type="button"]:focus-visible,input[type="submit"]:focus-visible,input[type="reset"]:focus-visible,
+[role="button"]:focus-visible {
+  outline:3px solid rgba(146,45,32,.3) !important;
+  outline-offset:2px !important;
+}
+@media(prefers-reduced-motion:reduce) {
+  button,.button,.btn,.upload-button,.action-button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"] {transition:none !important}
+}
+</style>
+</head><body>
 <?php require_once __DIR__ . '/_navbar.php'; ?>
 <header class="top"><div class="brand"><img src="../../../assets/miaradi-logo.png" alt=""><span>MIARADI<small>ESPACE ADMIN · PAGES CIRCUITS</small></span></div><div class="toolbar"><a href="index.php">← Retour à l’administration</a></div></header>
 <main class="wrap"><div class="heading"><div><div class="eyebrow">Éditeur de pages de voyage</div><h1>Pages détaillées des circuits</h1><p>Créez des pages immersives avec une introduction, un hero et un programme jour par jour.</p></div><button class="btn" id="new-page">＋ Nouvelle page</button></div>
