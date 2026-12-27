@@ -26,6 +26,7 @@ button{width:100%;min-height:57px;margin-top:22px;border:1px solid var(--red);bo
 @media(max-width:500px){.card{border-radius:17px}.brand img{width:105px;height:82px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="admin-buttons.css?v=1">
 </head>
 <body><main class="shell">
 <a class="brand" href="../../../index.html" aria-label="Accueil MIARADI"><img src="../../../assets/miaradi-logo.png" alt="Logo MIARADI-TRAVEL"></a>
