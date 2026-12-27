@@ -112,6 +112,7 @@ input[type="button"]:focus-visible,input[type="submit"]:focus-visible,input[type
   button,.button,.btn,.upload-button,.action-button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"] {transition:none !important}
 }
 </style>
+<link rel="stylesheet" href="admin-buttons.css?v=1">
 </head><body>
 <?php require_once __DIR__ . '/_navbar.php'; ?>
 <main class="shell"><header class="top"><div><div class="eyebrow">Administration MIARADI · Pages du site</div><h1>Gestion de la FAQ</h1><p class="muted">Modifiez ici l’introduction, les 12 questions et leurs réponses affichées sur la page publique FAQ. Les numéros et la mise en page restent automatiques.</p></div><a href="index.php">← Retour au tableau de bord</a></header>
