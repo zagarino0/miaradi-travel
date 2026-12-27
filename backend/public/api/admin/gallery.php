@@ -325,7 +325,18 @@ try {
                     $activeCount=(int)$used->fetchColumn();
                     $trashUse=$pdo->prepare('SELECT COUNT(*) FROM miaradi_gallery_trash WHERE payload_json LIKE :needle');
                     $trashUse->execute(['needle'=>'%'.str_replace(['%','_'],['\\%','\\_'],$filePath).'%']);
-                    if($activeCount===0 && (int)$trashUse->fetchColumn()===0) @unlink($file);
+                    $trashCount=(int)$trashUse->fetchColumn();
+                    $sourceCount=0;
+                    foreach ([
+                        'SELECT COUNT(*) FROM miaradi_circuits WHERE image_path = ?',
+                        'SELECT COUNT(*) FROM miaradi_circuit_pages WHERE hero_image = ?',
+                        'SELECT COUNT(*) FROM miaradi_circuit_pages WHERE itinerary_json LIKE ?'
+                    ] as $sql) {
+                        $sourceCheck=$pdo->prepare($sql);
+                        $sourceCheck->execute([str_contains($sql,'itinerary_json') ? '%'.$filePath.'%' : $filePath]);
+                        $sourceCount+=(int)$sourceCheck->fetchColumn();
+                    }
+                    if($activeCount===0 && $trashCount===0 && $sourceCount===0) @unlink($file);
                 }
             }
             api_json(['data'=>['purged'=>true]]);
