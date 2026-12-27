@@ -161,7 +161,7 @@ api_require_csrf();
 try {
     $pdo = database_connection();
     if ($method === 'PATCH') {
-        $input = api_read_json();
+        $input = isset($_FILES['media']) ? $_POST : api_read_json();
         $sourceType = (string)($input['source_type'] ?? '');
         if (in_array($sourceType, ['circuit-cover','circuit-page-hero','itinerary'], true)) {
             $circuitId = filter_var($input['source_circuit_id'] ?? null, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1]]);
