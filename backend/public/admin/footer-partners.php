@@ -14,6 +14,61 @@ $csrf = (string)$_SESSION['csrf_token'];
 .layout>.main>.top{display:none!important}
 .layout>.main{width:100%!important;min-width:0!important}
 </style>
+<style id="miaradi-admin-global-button-system">
+/* Système commun : mêmes dimensions, typographie, couleurs et états pour tous les boutons admin. */
+button, .button, .btn, .upload-button, .action-button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"] {
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:40px;
+  padding:10px 15px;
+  border:1px solid #922d20 !important;
+  border-radius:6px !important;
+  background:#922d20 !important;
+  color:#fff !important;
+  font:inherit;
+  font-weight:650;
+  line-height:1.25;
+  text-decoration:none;
+  box-shadow:none !important;
+  transform:none !important;
+  cursor:pointer;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease !important;
+}
+button:not(:disabled):not([aria-disabled="true"]):hover,
+.button:not(:disabled):not([aria-disabled="true"]):hover,
+.btn:not(:disabled):not([aria-disabled="true"]):hover,
+.upload-button:not(:disabled):hover,
+.action-button:not(:disabled):hover,
+input[type="button"]:not(:disabled):hover,
+input[type="submit"]:not(:disabled):hover,
+input[type="reset"]:not(:disabled):hover,
+[role="button"]:not([aria-disabled="true"]):hover {
+  background:#762319 !important;
+  border-color:#762319 !important;
+  color:#fff !important;
+  box-shadow:0 3px 9px rgba(118,35,25,.16) !important;
+  transform:none !important;
+}
+button:disabled,.button:disabled,.btn:disabled,.upload-button:disabled,
+input[type="button"]:disabled,input[type="submit"]:disabled,input[type="reset"]:disabled {
+  opacity:.55;
+  cursor:not-allowed !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+button:focus-visible,.button:focus-visible,.btn:focus-visible,.upload-button:focus-visible,
+input[type="button"]:focus-visible,input[type="submit"]:focus-visible,input[type="reset"]:focus-visible,
+[role="button"]:focus-visible {
+  outline:3px solid rgba(146,45,32,.3) !important;
+  outline-offset:2px !important;
+}
+@media(prefers-reduced-motion:reduce) {
+  button,.button,.btn,.upload-button,.action-button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"] {transition:none !important}
+}
+</style>
 </head><body>
 <?php require_once __DIR__ . '/_navbar.php'; ?><div class="layout"><aside class="side"><div class="brand">MIARADI<small>ESPACE ADMIN</small></div><a href="index.php">▦ Catalogue des circuits</a><a href="index.php">✉ Demandes de devis</a><p class="hint">PARAMÈTRES DU SITE</p><a href="network.php">▧ Images du réseau local</a><a href="gallery.php">▧ Galerie médias</a><a href="content.php">✎ Contenu de la page d’accueil</a><a href="about-content.php">✎ Contenu de la page À propos</a><a class="active" href="footer-partners.php">♧ Partenaires du pied de page</a><div class="sidefoot">MIARADI-TRAVEL<br>Administration sécurisée</div></aside><main class="main"><header class="top">Espace de travail / <strong>Partenaires du pied de page</strong><a href="index.php">Tableau de bord</a></header><div class="content"><div class="heading"><div class="eyebrow">PARAMÈTRES DU SITE</div><h1>Partenaires du pied de page</h1><p>Ajoutez les logos des partenaires affichés au bas de toutes les pages.</p></div>
 <section class="panel"><h2 id="form-title">Ajouter un partenaire</h2><p class="hint">Le nom et le logo sont obligatoires. Le lien du site est facultatif.</p><form id="form" enctype="multipart/form-data"><input type="hidden" name="id" id="id" value="0"><div class="formgrid"><label class="field">Nom du partenaire<input name="name" id="name" maxlength="120" required placeholder="Nom du partenaire"></label><label class="field">Site web (facultatif)<input name="website_url" id="url" type="url" maxlength="500" placeholder="https://exemple.mg"></label><label class="field">Logo (PNG, JPG, WebP ou SVG)<input name="logo" id="logo" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"><span class="hint" id="logo-hint">5 Mo maximum. Obligatoire pour un nouveau partenaire.</span></label><label class="field">Texte alternatif<input name="alt_text" id="alt" maxlength="180" placeholder="Logo du partenaire"></label><label class="field">Ordre d’affichage<input name="sort_order" id="order" type="number" min="0" max="10000" value="0"></label><label class="check"><input name="is_published" id="published" type="checkbox" checked> Publier dans le pied de page</label></div><div class="actions"><button class="btn" id="save" type="submit">Enregistrer le partenaire</button><button class="btn secondary" id="cancel" type="button" hidden>Annuler</button><span class="status" id="status" role="status"></span></div></form></section>
