@@ -76,6 +76,7 @@ input[type="button"]:focus-visible,input[type="submit"]:focus-visible,input[type
   button,.button,.btn,.upload-button,.action-button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"] {transition:none !important}
 }
 </style>
+<link rel="stylesheet" href="admin-buttons.css?v=1">
 </head><body>
 <?php require_once __DIR__ . '/_navbar.php'; ?><main class="shell"><header class="top"><div><div class="eyebrow">Administration MIARADI · Paramètres du site</div><h1>Contenu de la page « À propos »</h1><p class="muted">Modifiez les textes de la page a-propos.html et les images qui leur correspondent. Chaque panneau suit l’ordre de lecture de la page publique. Les changements sont publiés après enregistrement.</p></div><a href="index.php">← Retour au tableau de bord</a></header>
 <div class="notice"><strong>Conseil :</strong> gardez les titres courts. Les questions fréquentes se gèrent désormais dans la page dédiée « FAQ » du menu Pages du site.</div>
