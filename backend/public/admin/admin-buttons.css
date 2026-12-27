@@ -141,3 +141,49 @@
   border-color: #922d20 !important;
   color: #fff !important;
 }
+
+/* Stable placement for action groups across admin list rows and cards. */
+:where(body) .faq-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 16px;
+}
+:where(body) .faq-row-main {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:where(body) .faq-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: max-content;
+}
+:where(body) .faq-row-actions > button {
+  margin: 0;
+}
+:where(body) .faq-row-actions > button.icon-only {
+  flex: 0 0 40px;
+}
+:where(body) .faq-row-actions > button:not(.icon-only) {
+  min-height: 40px;
+}
+:where(body) .users-table td:last-child .actions,
+:where(body) .users-table td:last-child,
+:where(body) .form-actions,
+:where(body) .actions {
+  vertical-align: middle;
+}
+@media (max-width: 760px) {
+  :where(body) .faq-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+    row-gap: 12px;
+  }
+  :where(body) .faq-row-actions {
+    grid-column: 2;
+    justify-content: flex-start;
+    min-width: 0;
+  }
+}
