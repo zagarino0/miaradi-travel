@@ -165,9 +165,29 @@ try {
         $sourceType = (string)($input['source_type'] ?? '');
         if (in_array($sourceType, ['circuit-cover','circuit-page-hero','itinerary'], true)) {
             $circuitId = filter_var($input['source_circuit_id'] ?? null, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1]]);
-            $newPath = gallery_text($input, 'file_path', 1000, true);
-            if (!$circuitId || !$newPath || !preg_match('~^(https?://|/|assets/|uploads/|backend/public/)~i', $newPath)) {
-                api_json(['error'=>['code'=>'invalid_source','message'=>'Indiquez un chemin d’image valide.']],422);
+            $uploadedPath = null;
+            if (isset($_FILES['media']) && is_array($_FILES['media'])) {
+                $file = $_FILES['media'];
+                if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+                    api_json(['error'=>['code'=>'upload_failed','message'=>'Le fichier n’a pas pu être transféré. Vérifiez les limites PHP.']],422);
+                }
+                $tmp = (string)($file['tmp_name'] ?? '');
+                $size = (int)($file['size'] ?? 0);
+                if ($size < 1 || $size > 10 * 1024 * 1024) api_json(['error'=>['code'=>'file_size_invalid','message'=>'L’image doit peser 10 Mo maximum.']],422);
+                $finfo = new finfo(FILEINFO_MIME_TYPE);
+                $mime = is_uploaded_file($tmp) ? $finfo->file($tmp) : false;
+                $extensions = ['image/jpeg'=>'jpg','image/png'=>'png','image/webp'=>'webp'];
+                if (!is_string($mime) || !isset($extensions[$mime]) || @getimagesize($tmp) === false) {
+                    api_json(['error'=>['code'=>'invalid_file_type','message'=>'Utilisez une image JPG, PNG ou WebP valide.']],422);
+                }
+                if (!is_dir($uploadDir) && !mkdir($uploadDir, 0755, true) && !is_dir($uploadDir)) throw new RuntimeException('Unable to create gallery upload directory.');
+                $filename = bin2hex(random_bytes(18)).'.'.$extensions[$mime];
+                if (!move_uploaded_file($tmp, $uploadDir.'/'.$filename)) throw new RuntimeException('Unable to store uploaded image.');
+                $uploadedPath = 'uploads/gallery/'.$filename;
+            }
+            $newPath = $uploadedPath ?? gallery_text($input, 'file_path', 1000, true);
+            if (!$circuitId || !$newPath || (!$uploadedPath && !preg_match('~^(https?://|/|assets/|uploads/|backend/public/)~i', $newPath))) {
+                api_json(['error'=>['code'=>'invalid_source','message'=>'Choisissez une image ou indiquez un chemin valide.']],422);
             }
             $pdo->beginTransaction();
             try {
