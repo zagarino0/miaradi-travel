@@ -1,9 +1,11 @@
 (function (window, document) {
   'use strict';
+  const resolverScript = document.currentScript;
   function mediaBase() {
-    const script = document.querySelector('script[src*="/backend/public/media-url.js"], script[src="backend/public/media-url.js"]');
-    if (script && script.src) return new URL('uploads/homepage-media/', script.src);
-    return new URL('backend/public/uploads/homepage-media/', document.baseURI);
+    if (resolverScript && resolverScript.src) return new URL('uploads/homepage-media/', resolverScript.src);
+    const path = window.location.pathname;
+    const publicRoot = path.includes('/backend/public/admin/') ? '/backend/public/' : '/backend/public/';
+    return new URL(publicRoot + 'uploads/homepage-media/', window.location.origin);
   }
   window.miaradiImageUrl = function (value) {
     if (typeof value !== 'string' || !value.trim()) return '';
