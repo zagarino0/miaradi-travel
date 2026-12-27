@@ -247,3 +247,26 @@ table{width:100%;border-collapse:separate!important;border-spacing:0!important}t
 }
 </style>
 
+
+
+<style id="miaradi-gallery-button-hover-contrast">
+/* Contraste explicite : le hover global ne doit jamais assombrir le texte des boutons. */
+#dashboard .button:not(.secondary):not(:disabled):hover,
+#dashboard button:not(.secondary):not(:disabled):hover,
+#dashboard .button.danger:hover {
+  color: #fff !important;
+  background-color: #762319 !important;
+  border-color: #762319 !important;
+}
+#dashboard .button.secondary:hover,
+#dashboard button.secondary:not(:disabled):hover {
+  color: #762319 !important;
+  background-color: #fff7f5 !important;
+  border-color: #d9a59d !important;
+}
+#dashboard .button:focus-visible,
+#dashboard button:focus-visible {
+  outline: 3px solid rgba(146, 45, 32, .28) !important;
+  outline-offset: 2px !important;
+}
+</style>
