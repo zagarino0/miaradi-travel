@@ -240,7 +240,7 @@ $('#create').addEventListener('submit',async e=>{e.preventDefault();const f=new 
     if(role)role.textContent=get('Role')||'Fonction non renseignée';
     if(bio)bio.textContent=get('Bio');
     const edit=card.querySelector('[data-edit-member]');
-    if(edit){edit.textContent=card.classList.contains('is-editing')?'Terminer':'Modifier';edit.setAttribute('aria-expanded',card.classList.contains('is-editing')?'true':'false');}
+    if(edit){edit.innerHTML=card.classList.contains('is-editing')?'<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 4 4 4M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z"/></svg>':'<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 4 4 4M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z"/></svg>';edit.title=card.classList.contains('is-editing')?'Terminer la modification':'Modifier';edit.setAttribute('aria-expanded',card.classList.contains('is-editing')?'true':'false');}
     const heading=card.querySelector('.team-card-heading h3');if(heading)heading.textContent='Membre '+card.dataset.memberCard;
   }
   function memberHasContent(card){return [...card.querySelectorAll('[data-team-field]')].some(el=>el.value.trim()!=='');}
@@ -257,7 +257,7 @@ $('#create').addEventListener('submit',async e=>{e.preventDefault();const f=new 
     card.querySelectorAll('[data-team-field]').forEach(el=>{el.dataset.teamField=el.dataset.teamField.replace(/^team\\d+/, 'team'+id);el.value='';});
     card.querySelectorAll('[data-team-upload]').forEach(el=>{el.dataset.teamUpload=el.dataset.teamUpload.replace(/^team\\d+/, 'team'+id);el.value='';});
     card.querySelectorAll('[data-team-preview]').forEach(img=>{img.dataset.teamPreview=img.dataset.teamPreview.replace(/^team\\d+/, 'team'+id);img.removeAttribute('src');img.alt='';});
-    card.querySelectorAll('[data-edit-member]').forEach(el=>{el.dataset.editMember=String(id);el.setAttribute('aria-expanded','false');el.textContent='Modifier';});
+    card.querySelectorAll('[data-edit-member]').forEach(el=>{el.dataset.editMember=String(id);el.setAttribute('aria-expanded','false');el.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 4 4 4M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z"/></svg>';el.title='Modifier';});
     card.querySelectorAll('[data-remove-member]').forEach(el=>{el.dataset.removeMember=String(id);el.disabled=true;});
     const heading=card.querySelector('.team-card-heading h3');if(heading)heading.textContent='Membre '+id;
     card.querySelectorAll('[data-member-name]').forEach(el=>el.textContent='Nom du membre');
