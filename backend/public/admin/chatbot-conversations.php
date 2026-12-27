@@ -62,6 +62,7 @@ input[type="button"]:focus-visible,input[type="submit"]:focus-visible,input[type
   button,.button,.btn,.upload-button,.action-button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"] {transition:none !important}
 }
 </style>
+<link rel="stylesheet" href="admin-buttons.css?v=1">
 </head><body><?php require __DIR__.'/_navbar.php'; ?><main class="wrap"><small style="color:#922d20;font-weight:800;letter-spacing:.13em">ASSISTANT VIRTUEL</small><h1>Conversations IA & prospects</h1><p class="muted">Historique des échanges du chatbot web. Les conversations sont enregistrées uniquement après consentement.</p><section class="panel"><div id="status" class="status" role="status">Chargement…</div><table><thead><tr><th>Prospect</th><th>Projet de voyage</th><th>Dernier message</th><th>Échanges</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="rows"><tr><td colspan="6">Chargement…</td></tr></tbody></table></section></main>
 <dialog id="history-dialog"><div class="modal-head"><div><strong id="dialog-title">Historique de conversation</strong><div id="lead" class="lead"></div></div><button type="button" id="close-dialog">Fermer ✕</button></div><div id="history" class="history" aria-live="polite"></div></dialog>
 <script>
