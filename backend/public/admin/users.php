@@ -195,6 +195,7 @@ $('#cancel-edit-user').onclick=()=>$('#edit-user-modal').close();$('#edit-user-f
   function imageUrl(path){
     if(!path)return '';
     path=String(path).trim().replace(/^\.\//,'');
+    if(window.miaradiImageUrl&&(/uploads\\//i.test(path)||/^team[1-9][0-9]*Image-/i.test(path))){const resolved=window.miaradiImageUrl(path);if(resolved)return resolved;}
     if(/^https?:\/\//i.test(path)||path.startsWith('data:'))return path;
     const marker='backend/public/uploads/';
     const index=path.indexOf(marker);
