@@ -42,6 +42,30 @@ function gallery_external(string $url): array {
 if ($method === 'GET') {
     try {
         $pdo = database_connection();
+        $pdo->exec("CREATE TABLE IF NOT EXISTS miaradi_gallery_trash (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            original_id BIGINT UNSIGNED NOT NULL,
+            payload_json LONGTEXT NOT NULL,
+            deleted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            KEY idx_gallery_trash_deleted_at (deleted_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+        if (($_GET['view'] ?? '') === 'trash') {
+            $trash = $pdo->query('SELECT id, original_id, payload_json, deleted_at FROM miaradi_gallery_trash ORDER BY deleted_at DESC, id DESC')->fetchAll();
+            $data = [];
+            foreach ($trash as $entry) {
+                $item = json_decode((string)$entry['payload_json'], true);
+                if (!is_array($item)) continue;
+                $item['id'] = (int)$entry['id'];
+                $item['trash_id'] = (int)$entry['id'];
+                $item['original_id'] = (int)$entry['original_id'];
+                $item['deleted_at'] = $entry['deleted_at'];
+                $item['is_managed'] = true;
+                $item['is_trashed'] = true;
+                $item['circuit_title_fr'] = null;
+                $data[] = $item;
+            }
+            api_json(['data'=>$data, 'view'=>'trash']);
+        }
         $rows = $pdo->query('SELECT g.*, c.slug AS circuit_slug, c.title_fr AS circuit_title_fr FROM miaradi_gallery_items g LEFT JOIN miaradi_circuits c ON c.id = g.circuit_id ORDER BY g.sort_order ASC, g.id DESC')->fetchAll();
         foreach ($rows as &$row) {
             $row['id']=(int)$row['id'];
@@ -237,18 +261,75 @@ try {
             api_json(['data'=>['saved'=>true,'source_type'=>$sourceType,'circuit_id'=>(int)$circuitId]]);
         }
     }
+    $pdo->exec("CREATE TABLE IF NOT EXISTS miaradi_gallery_trash (
+        id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        original_id BIGINT UNSIGNED NOT NULL,
+        payload_json LONGTEXT NOT NULL,
+        deleted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        KEY idx_gallery_trash_deleted_at (deleted_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
     if ($method === 'DELETE') {
         $id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1]]);
         if (!$id) api_json(['error'=>['code'=>'invalid_id','message'=>'A valid media ID is required.']],422);
-        $stmt=$pdo->prepare('SELECT file_path FROM miaradi_gallery_items WHERE id=:id');
-        $stmt->execute(['id'=>$id]); $row=$stmt->fetch();
+        $stmt=$pdo->prepare('SELECT * FROM miaradi_gallery_items WHERE id=:id');
+        $stmt->execute(['id'=>$id]); $row=$stmt->fetch(PDO::FETCH_ASSOC);
         if (!$row) api_json(['error'=>['code'=>'not_found','message'=>'Media item not found.']],404);
-        $pdo->prepare('DELETE FROM miaradi_gallery_items WHERE id=:id')->execute(['id'=>$id]);
-        if (!empty($row['file_path'])) {
-            $base=realpath($uploadDir); $file=realpath(dirname(__DIR__,2).'/'.ltrim($row['file_path'],'/'));
-            if ($base && $file && str_starts_with($file, $base.DIRECTORY_SEPARATOR) && is_file($file)) @unlink($file);
+        $pdo->beginTransaction();
+        try {
+            $save=$pdo->prepare('INSERT INTO miaradi_gallery_trash (original_id,payload_json) VALUES (:id,:payload)');
+            $save->execute(['id'=>$id,'payload'=>json_encode($row,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)]);
+            $pdo->prepare('DELETE FROM miaradi_gallery_items WHERE id=:id')->execute(['id'=>$id]);
+            $pdo->commit();
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) $pdo->rollBack();
+            throw $e;
         }
-        api_json(['data'=>['deleted'=>true]]);
+        api_json(['data'=>['deleted'=>true,'soft_deleted'=>true]]);
+    }
+    if ($method === 'POST') {
+        $actionInput = isset($_FILES['media']) ? $_POST : api_read_json();
+        $action = (string)($actionInput['action'] ?? '');
+        if (in_array($action, ['restore','purge'], true)) {
+            $trashId = filter_var($actionInput['trash_id'] ?? null, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1]]);
+            if (!$trashId) api_json(['error'=>['code'=>'invalid_id','message'=>'Un identifiant de corbeille valide est requis.']],422);
+            $stmt=$pdo->prepare('SELECT * FROM miaradi_gallery_trash WHERE id=:id');
+            $stmt->execute(['id'=>$trashId]); $entry=$stmt->fetch(PDO::FETCH_ASSOC);
+            if (!$entry) api_json(['error'=>['code'=>'not_found','message'=>'Élément introuvable dans la corbeille.']],404);
+            if ($action === 'restore') {
+                $item=json_decode((string)$entry['payload_json'],true);
+                if (!is_array($item)) api_json(['error'=>['code'=>'invalid_trash_payload','message'=>'Les données de cet élément sont illisibles.']],409);
+                $columns=['circuit_id','region','media_type','source_type','title_fr','title_en','description_fr','description_en','alt_text','file_path','external_url','thumbnail_path','is_published','is_hero','sort_order'];
+                $params=[]; foreach($columns as $column) $params[$column]=$item[$column]??null;
+                $insert=$pdo->prepare('INSERT INTO miaradi_gallery_items ('.implode(',',$columns).') VALUES (:'.implode(',:',$columns).')');
+                $pdo->beginTransaction();
+                try {
+                    $insert->execute($params);
+                    $pdo->prepare('DELETE FROM miaradi_gallery_trash WHERE id=:id')->execute(['id'=>$trashId]);
+                    $pdo->commit();
+                } catch(Throwable $e) {
+                    if($pdo->inTransaction())$pdo->rollBack();
+                    throw $e;
+                }
+                api_json(['data'=>['restored'=>true]]);
+            }
+            $item=json_decode((string)$entry['payload_json'],true);
+            $filePath=is_array($item)?(string)($item['file_path']??''):'';
+            $pdo->prepare('DELETE FROM miaradi_gallery_trash WHERE id=:id')->execute(['id'=>$trashId]);
+            if ($filePath !== '' && !preg_match('~^https?://~i',$filePath)) {
+                $base=realpath($uploadDir);
+                $candidate=dirname(__DIR__,2).'/'.ltrim($filePath,'/');
+                $file=realpath($candidate);
+                if ($base && $file && str_starts_with($file,$base.DIRECTORY_SEPARATOR) && is_file($file)) {
+                    $used=$pdo->prepare('SELECT COUNT(*) FROM miaradi_gallery_items WHERE file_path=:path OR thumbnail_path=:path');
+                    $used->execute(['path'=>$filePath]);
+                    $activeCount=(int)$used->fetchColumn();
+                    $trashUse=$pdo->prepare('SELECT COUNT(*) FROM miaradi_gallery_trash WHERE payload_json LIKE :needle');
+                    $trashUse->execute(['needle'=>'%'.str_replace(['%','_'],['\\%','\\_'],$filePath).'%']);
+                    if($activeCount===0 && (int)$trashUse->fetchColumn()===0) @unlink($file);
+                }
+            }
+            api_json(['data'=>['purged'=>true]]);
+        }
     }
 
     $isUpload = $method === 'POST' && isset($_FILES['media']);
