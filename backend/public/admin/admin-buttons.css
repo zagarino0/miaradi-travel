@@ -111,3 +111,33 @@
 :where(body) .icon-button.icon-only + .icon-button.icon-only {
   margin-left: 6px;
 }
+
+/* Icon-only edit/delete actions share the same neutral default appearance. */
+:where(body) button.icon-only,
+:where(body) .icon-button.icon-only,
+:where(body) a.icon-only,
+:where(body) .team-edit-member,
+:where(body) .team-remove-member {
+  background: #fff;
+  color: #922d20;
+  border: 1px solid #dedbd8;
+  border-radius: 8px;
+  box-shadow: none;
+}
+:where(body) button.icon-only svg,
+:where(body) .icon-button.icon-only svg,
+:where(body) a.icon-only svg,
+:where(body) .team-edit-member svg,
+:where(body) .team-remove-member svg {
+  color: currentColor;
+  stroke: currentColor;
+}
+:where(body) button.icon-only:not(:disabled):hover,
+:where(body) .icon-button.icon-only:not(:disabled):hover,
+:where(body) a.icon-only:hover,
+:where(body) .team-edit-member:not(:disabled):hover,
+:where(body) .team-remove-member:not(:disabled):hover {
+  background: #922d20 !important;
+  border-color: #922d20 !important;
+  color: #fff !important;
+}
