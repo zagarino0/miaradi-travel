@@ -187,3 +187,12 @@
     min-width: 0;
   }
 }
+
+/* Keep row actions compact and consistently aligned. */
+:where(body) .faq-row-actions {
+  gap: 4px;
+}
+:where(body) .users-table td:last-child .actions,
+:where(body) .actions {
+  gap: 4px;
+}
