@@ -68,6 +68,7 @@ input[type="button"]:focus-visible,input[type="submit"]:focus-visible,input[type
   button,.button,.btn,.upload-button,.action-button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"] {transition:none !important}
 }
 </style>
+<link rel="stylesheet" href="admin-buttons.css?v=1">
 </head><body>
 <?php require_once __DIR__ . '/_navbar.php'; ?>
 <header><strong>MIARADI-TRAVEL · Pages éditoriales</strong><a href="index.php">← Retour à l’administration</a></header>
