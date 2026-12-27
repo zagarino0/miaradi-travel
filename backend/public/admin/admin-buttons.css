@@ -38,10 +38,18 @@
 :where(body) .btn:not(:disabled):hover,
 :where(body) .upload-button:not(:disabled):hover,
 :where(body) [role="button"]:not([aria-disabled="true"]):hover {
-  background: #762319;
-  border-color: #762319;
-  color: #fff;
-  box-shadow: 0 3px 9px rgba(118, 35, 25, .16);
+  /* Force the same high-contrast hover even when page-specific CSS exists. */
+  background-color: #762319 !important;
+  border-color: #762319 !important;
+  color: #fff !important;
+  text-decoration: none !important;
+  box-shadow: 0 3px 9px rgba(118, 35, 25, .16) !important;
+}
+:where(body) button:not(:disabled):hover *,
+:where(body) .button:not(:disabled):hover *,
+:where(body) .btn:not(:disabled):hover *,
+:where(body) [role="button"]:not([aria-disabled="true"]):hover * {
+  color: #fff !important;
 }
 :where(body) button:disabled,
 :where(body) input:disabled,
