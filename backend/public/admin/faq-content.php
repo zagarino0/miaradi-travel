@@ -16,7 +16,6 @@ $longFields = ['faqIntro','faq1A','faq2A','faq3A','faq4A','faq5A','faq6A','faq7A
 
 <link rel="stylesheet" href="assets/css/pages/faq-content.css?v=1">
 <link rel="stylesheet" href="admin-buttons.css?v=2">
-<link rel="stylesheet" href="admin-buttons.css?v=2">
 </head><body>
 <?php require_once __DIR__ . '/_navbar.php'; ?>
 <main class="shell"><header class="top"><div><div class="eyebrow">Administration MIARADI · Pages du site</div><h1>Gestion de la FAQ</h1><p class="muted">Modifiez ici l’introduction, les 12 questions et leurs réponses affichées sur la page publique FAQ. Les numéros et la mise en page restent automatiques.</p></div><a href="index.php">← Retour au tableau de bord</a></header>
