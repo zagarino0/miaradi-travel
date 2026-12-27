@@ -194,10 +194,14 @@ $('#cancel-edit-user').onclick=()=>$('#edit-user-modal').close();$('#edit-user-f
   function imageUrl(path){
     if(!path)return '';
     path=String(path).trim().replace(/^\.\//,'');
-    if(/^https?:\/\//i.test(path)||path.startsWith('data:')||path.startsWith('/'))return path;
+    if(/^https?:\/\//i.test(path)||path.startsWith('data:'))return path;
     const marker='backend/public/uploads/';
     const index=path.indexOf(marker);
     if(index>=0)return '../uploads/'+path.slice(index+marker.length);
+    if(path.startsWith('/backend/public/uploads/'))return '../uploads/'+path.slice('/backend/public/uploads/'.length);
+    if(path.startsWith('uploads/homepage-media/'))return '../'+path;
+    if(/^team[1-9][0-9]*Image-[a-f0-9]+\.(?:jpe?g|png|webp)$/i.test(path)||/^[a-f0-9-]+\.(?:jpe?g|png|webp)$/i.test(path))return '../uploads/homepage-media/'+path;
+    if(path.startsWith('/'))return path;
     if(path.startsWith('images/'))return '../../../'+path;
     if(path.startsWith('assets/'))return '../../../'+path;
     return path;
