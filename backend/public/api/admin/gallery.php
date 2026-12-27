@@ -89,6 +89,9 @@ if ($method === 'GET') {
                 'sort_order' => (int)($item['sort_order'] ?? 0),
                 'updated_at' => $item['updated_at'] ?? null,
                 'is_managed' => false,
+                'source_circuit_id' => (int)($item['source_circuit_id'] ?? $item['circuit_id'] ?? 0),
+                'source_day_index' => $item['source_day_index'] ?? null,
+                'source_media_index' => $item['source_media_index'] ?? null,
             ];
         };
 
@@ -101,12 +104,14 @@ if ($method === 'GET') {
                        ORDER BY c.sort_order ASC, c.id ASC";
         foreach ($pdo->query($derivedSql)->fetchAll() as $circuit) {
             $title = trim((string)($circuit['circuit_title_fr'] ?? '')) ?: 'Image de circuit';
-            $cover = trim((string)($circuit['hero_image'] ?? '')) ?: trim((string)($circuit['image_path'] ?? ''));
+            $hasPageHero = trim((string)($circuit['hero_image'] ?? '')) !== '';
+            $cover = $hasPageHero ? trim((string)$circuit['hero_image']) : trim((string)($circuit['image_path'] ?? ''));
             if ($cover !== '') {
                 $addDerived([
                     'circuit_id' => $circuit['circuit_id'], 'circuit_slug' => $circuit['circuit_slug'],
                     'circuit_title_fr' => $title, 'title_fr' => $title, 'region' => $circuit['region'],
-                    'file_path' => $cover, 'source_type' => 'circuit-cover', 'is_hero' => true,
+                    'file_path' => $cover, 'source_type' => $hasPageHero ? 'circuit-page-hero' : 'circuit-cover', 'is_hero' => true,
+                    'source_circuit_id' => $circuit['circuit_id'],
                     'updated_at' => $circuit['updated_at'] ?? null,
                 ]);
             }
@@ -129,6 +134,8 @@ if ($method === 'GET') {
                         'region' => $circuit['region'], 'file_path' => $path,
                         'thumbnail_path' => $media['thumbnail'] ?? $media['thumbnail_url'] ?? $path,
                         'source_type' => 'itinerary', 'is_hero' => false,
+                        'source_circuit_id' => $circuit['circuit_id'], 'source_day_index' => $dayIndex,
+                        'source_media_index' => $mediaIndex,
                         'alt_text' => $media['alt'] ?? $mediaTitle,
                         'updated_at' => $circuit['updated_at'] ?? null,
                     ]);
@@ -153,6 +160,63 @@ api_require_csrf();
 
 try {
     $pdo = database_connection();
+    if ($method === 'PATCH') {
+        $input = api_read_json();
+        $sourceType = (string)($input['source_type'] ?? '');
+        if (in_array($sourceType, ['circuit-cover','circuit-page-hero','itinerary'], true)) {
+            $circuitId = filter_var($input['source_circuit_id'] ?? null, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1]]);
+            $newPath = gallery_text($input, 'file_path', 1000, true);
+            if (!$circuitId || !$newPath || !preg_match('~^(https?://|/|assets/|uploads/|backend/public/)~i', $newPath)) {
+                api_json(['error'=>['code'=>'invalid_source','message'=>'Indiquez un chemin d’image valide.']],422);
+            }
+            $pdo->beginTransaction();
+            try {
+                if ($sourceType === 'circuit-cover') {
+                    $stmt = $pdo->prepare('UPDATE miaradi_circuits SET image_path = :path WHERE id = :id');
+                    $stmt->execute(['path'=>$newPath,'id'=>$circuitId]);
+                } elseif ($sourceType === 'circuit-page-hero') {
+                    $stmt = $pdo->prepare('UPDATE miaradi_circuit_pages SET hero_image = :path WHERE circuit_id = :id');
+                    $stmt->execute(['path'=>$newPath,'id'=>$circuitId]);
+                } else {
+                    $dayIndex = filter_var($input['source_day_index'] ?? null, FILTER_VALIDATE_INT, ['options'=>['min_range'=>0]]);
+                    $mediaIndex = filter_var($input['source_media_index'] ?? null, FILTER_VALIDATE_INT, ['options'=>['min_range'=>0]]);
+                    if ($dayIndex === false || $mediaIndex === false) api_json(['error'=>['code'=>'invalid_source','message'=>'La journée ou l’image source est invalide.']],422);
+                    $stmt = $pdo->prepare('SELECT itinerary_json FROM miaradi_circuit_pages WHERE circuit_id = :id FOR UPDATE');
+                    $stmt->execute(['id'=>$circuitId]); $json = $stmt->fetchColumn();
+                    $days = is_string($json) ? json_decode($json, true) : null;
+                    if (!is_array($days) || !isset($days[$dayIndex]) || !is_array($days[$dayIndex])) {
+                        $pdo->rollBack(); api_json(['error'=>['code'=>'source_not_found','message'=>'La journée source est introuvable.']],404);
+                    }
+                    $listKey = isset($days[$dayIndex]['images']) && is_array($days[$dayIndex]['images']) ? 'images' : 'media';
+                    if (!isset($days[$dayIndex][$listKey]) || !is_array($days[$dayIndex][$listKey]) || !array_key_exists($mediaIndex, $days[$dayIndex][$listKey])) {
+                        $pdo->rollBack(); api_json(['error'=>['code'=>'source_not_found','message'=>'L’image source est introuvable.']],404);
+                    }
+                    $media = $days[$dayIndex][$listKey][$mediaIndex];
+                    if (is_string($media)) $days[$dayIndex][$listKey][$mediaIndex] = $newPath;
+                    elseif (is_array($media)) {
+                        $key = array_key_exists('url',$media) ? 'url' : (array_key_exists('src',$media) ? 'src' : (array_key_exists('path',$media) ? 'path' : 'file_path'));
+                        $media[$key] = $newPath;
+                        foreach (['thumbnail','thumbnail_url'] as $thumbKey) if (isset($media[$thumbKey])) $media[$thumbKey] = $newPath;
+                        $days[$dayIndex][$listKey][$mediaIndex] = $media;
+                    } else {
+                        $pdo->rollBack(); api_json(['error'=>['code'=>'source_not_found','message'=>'Le format de l’image source n’est pas reconnu.']],422);
+                    }
+                    $stmt = $pdo->prepare('UPDATE miaradi_circuit_pages SET itinerary_json = :json WHERE circuit_id = :id');
+                    $stmt->execute(['json'=>json_encode($days,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR),'id'=>$circuitId]);
+                }
+                if ($stmt->rowCount() === 0) {
+                    $check = $pdo->prepare($sourceType === 'circuit-cover' ? 'SELECT id FROM miaradi_circuits WHERE id=?' : 'SELECT id FROM miaradi_circuit_pages WHERE circuit_id=?');
+                    $check->execute([$circuitId]);
+                    if (!$check->fetchColumn()) { $pdo->rollBack(); api_json(['error'=>['code'=>'source_not_found','message'=>'La source du média est introuvable.']],404); }
+                }
+                $pdo->commit();
+            } catch (Throwable $e) {
+                if ($pdo->inTransaction()) $pdo->rollBack();
+                throw $e;
+            }
+            api_json(['data'=>['saved'=>true,'source_type'=>$sourceType,'circuit_id'=>(int)$circuitId]]);
+        }
+    }
     if ($method === 'DELETE') {
         $id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1]]);
         if (!$id) api_json(['error'=>['code'=>'invalid_id','message'=>'A valid media ID is required.']],422);
