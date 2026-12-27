@@ -13,7 +13,62 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 main{max-width:1000px;margin:0 auto;padding:36px 18px 80px}h1{margin:0 0 8px;font-size:clamp(26px,4vw,38px);letter-spacing:-.04em}.intro{margin:0 0 28px;color:var(--muted)}
 fieldset{border:1px solid var(--line);border-radius:14px;background:#fff;padding:22px;margin:0 0 20px;min-width:0}legend{padding:0 8px;font-weight:800;font-size:18px}.field{display:grid;gap:6px;margin:14px 0}label{font-weight:700;font-size:13px}input,textarea{width:100%;border:1px solid #dcd3cc;border-radius:8px;padding:11px 12px;background:#fff;color:var(--ink);font:inherit}textarea{min-height:100px;resize:vertical}input:focus,textarea:focus{outline:3px solid #c98c7e66;border-color:var(--red)}
 .actions{position:sticky;bottom:12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 8px 28px #211d1a18}.save{background:var(--red);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-weight:800}.save:disabled{opacity:.5;cursor:not-allowed}#status{color:var(--muted);flex:1}
-</style></head><body>
+</style><style id="miaradi-admin-global-button-system">
+/* Système commun : mêmes dimensions, typographie, couleurs et états pour tous les boutons admin. */
+button, .button, .btn, .upload-button, .action-button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"] {
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:40px;
+  padding:10px 15px;
+  border:1px solid #922d20 !important;
+  border-radius:6px !important;
+  background:#922d20 !important;
+  color:#fff !important;
+  font:inherit;
+  font-weight:650;
+  line-height:1.25;
+  text-decoration:none;
+  box-shadow:none !important;
+  transform:none !important;
+  cursor:pointer;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease !important;
+}
+button:not(:disabled):not([aria-disabled="true"]):hover,
+.button:not(:disabled):not([aria-disabled="true"]):hover,
+.btn:not(:disabled):not([aria-disabled="true"]):hover,
+.upload-button:not(:disabled):hover,
+.action-button:not(:disabled):hover,
+input[type="button"]:not(:disabled):hover,
+input[type="submit"]:not(:disabled):hover,
+input[type="reset"]:not(:disabled):hover,
+[role="button"]:not([aria-disabled="true"]):hover {
+  background:#762319 !important;
+  border-color:#762319 !important;
+  color:#fff !important;
+  box-shadow:0 3px 9px rgba(118,35,25,.16) !important;
+  transform:none !important;
+}
+button:disabled,.button:disabled,.btn:disabled,.upload-button:disabled,
+input[type="button"]:disabled,input[type="submit"]:disabled,input[type="reset"]:disabled {
+  opacity:.55;
+  cursor:not-allowed !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+button:focus-visible,.button:focus-visible,.btn:focus-visible,.upload-button:focus-visible,
+input[type="button"]:focus-visible,input[type="submit"]:focus-visible,input[type="reset"]:focus-visible,
+[role="button"]:focus-visible {
+  outline:3px solid rgba(146,45,32,.3) !important;
+  outline-offset:2px !important;
+}
+@media(prefers-reduced-motion:reduce) {
+  button,.button,.btn,.upload-button,.action-button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"] {transition:none !important}
+}
+</style>
+</head><body>
 <?php require_once __DIR__ . '/_navbar.php'; ?>
 <header><strong>MIARADI-TRAVEL · Pages éditoriales</strong><a href="index.php">← Retour à l’administration</a></header>
 <main><h1>Modifier les pages des engagements</h1><p class="intro">Modifiez les textes des trois pages accessibles depuis les cartes de la page d’accueil. Les changements sont enregistrés dans le contenu du site et affichés sur les pages publiques.</p>
