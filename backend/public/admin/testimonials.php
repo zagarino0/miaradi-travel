@@ -5,7 +5,8 @@ if (empty($_SESSION['admin_id']) || empty($_SESSION['admin_email'])) { header('L
 if (empty($_SESSION['csrf_token'])) $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 $csrf = (string)$_SESSION['csrf_token'];
 ?><!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Avis clients — MIARADI-TRAVEL</title>
-<link rel="stylesheet" href="admin-buttons.css?v=1"><link rel="stylesheet" href="assets/css/pages/testimonials.css?v=1">
+<link rel="stylesheet" href="assets/css/pages/testimonials.css?v=2">
+<link rel="stylesheet" href="admin-buttons.css?v=2">
 </head><body><?php require_once __DIR__ . '/_navbar.php'; ?>
 <main class="content"><div class="heading"><div class="eyebrow">CONTENU DU SITE</div><h1>Gestion des avis clients</h1><p class="hint">Créez, modifiez et publiez les témoignages affichés dans « Ce que disent nos voyageurs ». Seuls les avis publiés apparaissent sur le site public.</p></div>
 <button class="btn" id="add-review" type="button" style="margin-bottom:16px">+ Ajouter un avis client</button>
