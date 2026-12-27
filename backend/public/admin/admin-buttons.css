@@ -73,3 +73,33 @@
 @media (prefers-reduced-motion: reduce) {
   :where(body) button, :where(body) input, :where(body) .button, :where(body) .btn, :where(body) [role="button"] { transition: none; }
 }
+/* Icon-only actions: consistent size, alignment and accessible focus. */
+:where(body) button.icon-only,
+:where(body) .icon-button.icon-only,
+:where(body) a.icon-only,
+:where(body) .team-edit-member,
+:where(body) .team-remove-member {
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  gap: 0;
+  flex: 0 0 40px;
+}
+:where(body) button.icon-only svg,
+:where(body) .icon-button.icon-only svg,
+:where(body) a.icon-only svg,
+:where(body) .team-edit-member svg,
+:where(body) .team-remove-member svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  flex: 0 0 auto;
+}
+:where(body) button.icon-only:focus-visible,
+:where(body) .icon-button.icon-only:focus-visible,
+:where(body) a.icon-only:focus-visible {
+  outline: 3px solid rgba(146, 45, 32, .3);
+  outline-offset: 2px;
+}
