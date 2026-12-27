@@ -249,24 +249,48 @@ table{width:100%;border-collapse:separate!important;border-spacing:0!important}t
 
 
 
-<style id="miaradi-gallery-button-hover-contrast">
-/* Contraste explicite : le hover global ne doit jamais assombrir le texte des boutons. */
-#dashboard .button:not(.secondary):not(:disabled):hover,
-#dashboard button:not(.secondary):not(:disabled):hover,
-#dashboard .button.danger:hover {
+<style id="miaradi-gallery-unified-button-states">
+/* États homogènes pour tous les boutons de cette page, malgré les anciens styles globaux. */
+button, .button, .btn {
+  -webkit-tap-highlight-color: transparent;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease,
+              box-shadow .16s ease, transform .16s ease !important;
+}
+button:not(:disabled):not(.secondary):not(.soft):hover,
+.button:not(:disabled):not(.secondary):not(.soft):hover,
+.btn:not(:disabled):not(.secondary):not(.soft):hover {
   color: #fff !important;
-  background-color: #762319 !important;
+  background: #762319 !important;
+  border-color: #762319 !important;
+  box-shadow: 0 3px 9px rgba(118, 35, 25, .16) !important;
+}
+button.secondary:not(:disabled):hover,
+.button.secondary:not(:disabled):hover,
+.btn.secondary:not(:disabled):hover,
+.btn.soft:not(:disabled):hover,
+.secondary:not(:disabled):hover {
+  color: #762319 !important;
+  background: #fff7f5 !important;
+  border-color: #d9a59d !important;
+  box-shadow: 0 3px 9px rgba(118, 35, 25, .08) !important;
+}
+button.danger:not(:disabled):hover,
+.button.danger:not(:disabled):hover,
+.btn.danger:not(:disabled):hover {
+  color: #fff !important;
+  background: #762319 !important;
   border-color: #762319 !important;
 }
-#dashboard .button.secondary:hover,
-#dashboard button.secondary:not(:disabled):hover {
-  color: #762319 !important;
-  background-color: #fff7f5 !important;
-  border-color: #d9a59d !important;
+button:disabled, .button:disabled, .btn:disabled {
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
 }
-#dashboard .button:focus-visible,
-#dashboard button:focus-visible {
-  outline: 3px solid rgba(146, 45, 32, .28) !important;
+button:focus-visible, .button:focus-visible, .btn:focus-visible {
+  outline: 3px solid rgba(146, 45, 32, .3) !important;
   outline-offset: 2px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .button, .btn { transition: none !important; }
 }
 </style>
