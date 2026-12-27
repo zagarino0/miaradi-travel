@@ -27,6 +27,7 @@ main{max-width:1600px;margin:0 auto;padding:32px clamp(14px,3vw,42px) 60px}.head
 }
 
 </style>
+<link rel="stylesheet" href="admin-buttons.css?v=1">
 </head>
 <body>
 <?php require __DIR__ . '/_navbar.php'; ?>
