@@ -15,8 +15,19 @@
   window.miaradiImageUrl = function (value) {
     if (typeof value !== 'string' || !value.trim()) return '';
 
-    const path = value.trim().replace(/^\.\//, '');
+    let path = value.trim().replace(/^\.\//, '');
     if (/^(?:https?:|data:|blob:)/i.test(path)) return path;
+
+    // Repair legacy About-page references whose original filenames are no longer
+    // present on OVH. Use the filenames confirmed in the live homepage-media folder.
+    const legacyAboutImages = {
+      'team3Image-4e5b128a31c091dad4564043.jpg': 'team3Image.jpg',
+      'team5Image-efe93998cbb71f91bdaa9873.png': 'team5Image-a9dfb80162a041856d7d1f5e.jpg'
+    };
+    const basename = path.split('/').pop();
+    if (legacyAboutImages[basename]) {
+      path = path.slice(0, path.length - basename.length) + legacyAboutImages[basename];
+    }
 
     // Older database values may use backend/public/uploads; resolve them to the live OVH directory.
     const marker = 'backend/public/uploads/homepage-media/';
