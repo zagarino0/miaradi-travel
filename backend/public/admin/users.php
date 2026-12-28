@@ -300,7 +300,7 @@ $('#cancel-edit-user').onclick=()=>$('#edit-user-modal').close();$('#edit-user-f
   form.addEventListener('click',async e=>{
     const edit=e.target.closest('[data-edit-member]');
     if(edit){const card=edit.closest('[data-member-card]');if(!card)return;const wasEditing=card.classList.contains('is-editing');memberCards.forEach(item=>item.classList.remove('is-editing'));if(!wasEditing){card.hidden=false;card.classList.add('is-editing');refreshMemberSummary(card);card.querySelector('[data-team-field$="Name"]')?.focus();}return;}
-    const modalAction=e.target.closest('[data-team-modal-action]');if(modalAction){const card=modalAction.closest('[data-member-card]');if(!card)return;modalAction.disabled=true;try{await saveChanges();card.classList.remove('is-editing');syncMemberCards();}catch(error){message.textContent=error.message;}finally{modalAction.disabled=false;}return;}
+    const modalAction=e.target.closest('[data-team-modal-action]');if(modalAction){const card=modalAction.closest('[data-member-card]');if(!card)return;if(modalAction.dataset.teamModalAction==='cancel'){card.classList.remove('is-editing');syncMemberCards();return;}modalAction.disabled=true;try{await saveChanges();card.classList.remove('is-editing');syncMemberCards();}catch(error){message.textContent=error.message;}finally{modalAction.disabled=false;}return;}
     const removeButton=e.target.closest('[data-remove-member]');
     if(removeButton){const card=removeButton.closest('[data-member-card]');if(!card||!memberHasContent(card))return;if(!confirm('Supprimer ce membre de la page publique ?'))return;
       card.querySelectorAll('[data-team-field]').forEach(el=>{el.value='';dirty.add(el.dataset.teamField);});
