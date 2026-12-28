@@ -31,4 +31,4 @@ $name = $slot . '-' . bin2hex(random_bytes(12)) . '.' . $extensions[$mime];
 if (!move_uploaded_file($tmp, $directory . '/' . $name)) {
     api_json(['error' => ['code' => 'image_save_failed', 'message' => 'Impossible d’enregistrer cette image.']], 500);
 }
-api_json(['data' => ['slot' => $slot, 'path' => 'backend/public/public/uploads/homepage-media/' . $name]]);
+api_json(['data' => ['slot' => $slot, 'path' => 'backend/public/uploads/homepage-media/' . $name]]);
