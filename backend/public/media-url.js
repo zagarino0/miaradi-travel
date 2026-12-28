@@ -7,7 +7,7 @@
 
   function mediaBase() {
     if (resolverScript && resolverScript.src) {
-      return new URL('public/uploads/homepage-media/', resolverScript.src);
+      return new URL('/backend/public/public/uploads/homepage-media/', window.location.origin);
     }
     return new URL('/backend/public/public/uploads/homepage-media/', window.location.origin);
   }
@@ -19,10 +19,20 @@
     if (/^(?:https?:|data:|blob:)/i.test(path)) return path;
 
     // Older database values may use backend/public/uploads; resolve them to the live OVH directory.
+    const physicalMarker = 'backend/public/public/uploads/homepage-media/';
+    const physicalIndex = path.indexOf(physicalMarker);
+    if (physicalIndex >= 0) {
+      return new URL(path.slice(physicalIndex + physicalMarker.length), mediaBase()).href;
+    }
+
     const marker = 'backend/public/uploads/homepage-media/';
     const markerIndex = path.indexOf(marker);
     if (markerIndex >= 0) {
       return new URL(path.slice(markerIndex + marker.length), mediaBase()).href;
+    }
+
+    if (path.startsWith('/backend/public/public/uploads/homepage-media/')) {
+      return new URL(path.slice('/backend/public/public/uploads/homepage-media/'.length), mediaBase()).href;
     }
 
     if (path.startsWith('/backend/public/uploads/homepage-media/')) {
