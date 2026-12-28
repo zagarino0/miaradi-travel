@@ -3124,7 +3124,13 @@ html body #quotes-panel .crm-list-panel .quote-filter-tabs button.active span {
 
 
 <style id="miaradi-account-panel-visibility-fix">
-/* Respecter l'état des vues : le catalogue ne doit pas apparaître dans Mon compte. */
+/* La vue Administration du compte ne doit afficher que le panneau du compte. */
+#dashboard.account-active #circuits-panel,
+#dashboard.account-active #filter-options-panel,
+#dashboard.account-active #editor-panel {
+  display: none !important;
+}
+/* Préserver le masquage normal des panneaux dans les autres vues. */
 #account-panel.hidden,
 #circuits-panel.hidden,
 #filter-options-panel.hidden,
