@@ -156,6 +156,12 @@ td button{min-height:34px;padding:7px 10px;font-size:11px}
 #team-partners-panel .team-member-editor>label input[type=file]{min-height:32px;margin-top:5px;padding:5px;font-size:10px;border-radius:6px}
 #team-partners-panel .team-member-card small{font-size:9px;line-height:1.4;margin-top:4px}
 #team-partners-panel .team-member-card[hidden]{display:none!important}
+/* Edition des membres dans une vraie fenêtre visuelle superposée */
+#team-partners-panel:has(.team-member-card.is-editing)::before{content:"";position:fixed;inset:0;background:rgba(25,20,18,.52);backdrop-filter:blur(3px);z-index:1000}
+#team-partners-panel .team-member-card.is-editing .team-member-editor{position:fixed;z-index:1001;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 36px);overflow:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:24px;background:#fff;border:1px solid var(--user-line);border-radius:16px;box-shadow:0 24px 90px rgba(0,0,0,.24)}
+#team-partners-panel .team-member-card.is-editing .team-member-editor::before{content:"Modifier le membre";grid-column:1/-1;font-size:19px;font-weight:800;color:var(--user-ink);padding-bottom:12px;border-bottom:1px solid var(--user-line)}
+#team-partners-panel .team-member-card.is-editing .team-member-editor .team-modal-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:10px;padding-top:14px;border-top:1px solid var(--user-line)}
+@media(max-width:560px){#team-partners-panel .team-member-card.is-editing .team-member-editor{grid-template-columns:1fr;padding:18px;max-height:calc(100vh - 24px)}#team-partners-panel .team-member-card.is-editing .team-member-editor>label{grid-column:1/-1!important}}
 @media(max-width:900px){
  #team-partners-panel .team-member-card{grid-template-columns:52px minmax(0,1fr) auto;gap:8px 10px;padding:12px}
  #team-partners-panel .team-member-card>img{width:44px;height:44px}
@@ -238,7 +244,17 @@ $('#cancel-edit-user').onclick=()=>$('#edit-user-modal').close();$('#edit-user-f
   let memberCards=[...form.querySelectorAll('[data-member-card]')];
   const addMemberButton=document.getElementById('team-add-member');
   const grid=form.querySelector('.team-member-grid');
-  function refreshFields(){fields=[...form.querySelectorAll('[data-team-field]')];fieldMap=Object.fromEntries(fields.map(el=>[el.dataset.teamField,el]));memberCards=[...form.querySelectorAll('[data-member-card]')];}
+  function refreshFields(){fields=[...form.querySelectorAll('[data-team-field]')];fieldMap=Object.fromEntries(fields.map(el=>[el.dataset.teamField,el]));memberCards=[...form.querySelectorAll('[data-member-card]')];addMemberModalActions();}
+  function addMemberModalActions(){
+    memberCards.forEach(card=>{
+      const editor=card.querySelector('.team-member-editor');
+      if(editor&&!editor.querySelector('.team-modal-actions')){
+        const actions=document.createElement('div');actions.className='team-modal-actions';
+        actions.innerHTML='<button type="button" class="secondary" data-team-modal-action="cancel">Annuler</button><button type="button" data-team-modal-action="done">Terminé</button>';
+        editor.appendChild(actions);
+      }
+    });
+  }
   function refreshMemberSummary(card){
     const get=suffix=>card.querySelector('[data-team-field="team'+card.dataset.memberCard+suffix+'"]')?.value.trim()||'';
     const name=card.querySelector('[data-member-name]'),role=card.querySelector('[data-member-role]'),bio=card.querySelector('[data-member-bio]');
@@ -273,7 +289,8 @@ $('#cancel-edit-user').onclick=()=>$('#edit-user-modal').close();$('#edit-user-f
   }
   form.addEventListener('click',e=>{
     const edit=e.target.closest('[data-edit-member]');
-    if(edit){const card=edit.closest('[data-member-card]');if(!card)return;card.classList.toggle('is-editing');refreshMemberSummary(card);if(card.classList.contains('is-editing'))card.querySelector('[data-team-field$="Name"]')?.focus();return;}
+    if(edit){const card=edit.closest('[data-member-card]');if(!card)return;const wasEditing=card.classList.contains('is-editing');memberCards.forEach(item=>item.classList.remove('is-editing'));if(!wasEditing){card.hidden=false;card.classList.add('is-editing');refreshMemberSummary(card);card.querySelector('[data-team-field$="Name"]')?.focus();}return;}
+    const modalAction=e.target.closest('[data-team-modal-action]');if(modalAction){const card=modalAction.closest('[data-member-card]');if(card)card.classList.remove('is-editing');return;}
     const removeButton=e.target.closest('[data-remove-member]');
     if(removeButton){const card=removeButton.closest('[data-member-card]');if(!card||!memberHasContent(card))return;if(!confirm('Supprimer ce membre de la page publique ?'))return;
       card.querySelectorAll('[data-team-field]').forEach(el=>{el.value='';dirty.add(el.dataset.teamField);});
@@ -286,7 +303,7 @@ $('#cancel-edit-user').onclick=()=>$('#edit-user-modal').close();$('#edit-user-f
     refreshFields();
     let card=memberCards.find(item=>item.hidden);
     if(!card){const max=memberCards.reduce((n,item)=>Math.max(n,Number(item.dataset.memberCard)||0),0);card=makeMemberCard(max+1);}
-    card.hidden=false;card.classList.add('is-editing');refreshMemberSummary(card);
+    memberCards.forEach(item=>item.classList.remove('is-editing'));card.hidden=false;card.classList.add('is-editing');refreshMemberSummary(card);
     card.querySelector('[data-team-field$="Name"]')?.focus();
     message.textContent='Renseignez le nouveau profil puis enregistrez.';
   });
