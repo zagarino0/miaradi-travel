@@ -198,6 +198,23 @@ $('#cancel-edit-user').onclick=()=>$('#edit-user-modal').close();$('#edit-user-f
   const uploads=new Map();
   let csrf='';
   let fieldMap=Object.fromEntries(fields.map(el=>[el.dataset.teamField,el]));
+  const modalSnapshots=new WeakMap();
+  function snapshotMember(card){
+    modalSnapshots.set(card,{hidden:card.hidden,fields:[...card.querySelectorAll('[data-team-field]')].map(el=>({key:el.dataset.teamField,value:el.value})),previews:[...card.querySelectorAll('[data-team-preview]')].map(img=>({el:img,src:img.getAttribute('src')}))});
+  }
+  function cancelMemberEdit(card){
+    const snapshot=modalSnapshots.get(card);
+    if(snapshot){
+      snapshot.fields.forEach(item=>{const field=fieldMap[item.key];if(field)field.value=item.value;dirty.delete(item.key);});
+      snapshot.previews.forEach(item=>{if(item.src===null)item.el.removeAttribute('src');else item.el.setAttribute('src',item.src);});
+      card.querySelectorAll('input[type="file"]').forEach(input=>{input.value='';});
+      card.hidden=snapshot.hidden;
+      modalSnapshots.delete(card);
+    }
+    card.classList.remove('is-editing');
+    syncMemberCards();
+    message.textContent='Modifications annulées.';
+  }
   function imageUrl(path){
     if(!path)return '';
     path=String(path).trim().replace(/^\.\//,'');
@@ -295,12 +312,13 @@ $('#cancel-edit-user').onclick=()=>$('#edit-user-modal').close();$('#edit-user-f
     const data=await response.json();
     if(!response.ok)throw new Error(data.error?.message||'Impossible d’enregistrer les informations.');
     dirty.clear();
+    memberCards.forEach(card=>{if(card.classList.contains('is-editing'))modalSnapshots.delete(card);});
     message.textContent='Modifications enregistrées automatiquement.';
   }
   form.addEventListener('click',async e=>{
     const edit=e.target.closest('[data-edit-member]');
-    if(edit){const card=edit.closest('[data-member-card]');if(!card)return;const wasEditing=card.classList.contains('is-editing');memberCards.forEach(item=>item.classList.remove('is-editing'));if(!wasEditing){card.hidden=false;card.classList.add('is-editing');refreshMemberSummary(card);card.querySelector('[data-team-field$="Name"]')?.focus();}return;}
-    const modalAction=e.target.closest('[data-team-modal-action]');if(modalAction){const card=modalAction.closest('[data-member-card]');if(!card)return;if(modalAction.dataset.teamModalAction==='cancel'){card.classList.remove('is-editing');syncMemberCards();return;}modalAction.disabled=true;try{await saveChanges();card.classList.remove('is-editing');syncMemberCards();}catch(error){message.textContent=error.message;}finally{modalAction.disabled=false;}return;}
+    if(edit){const card=edit.closest('[data-member-card]');if(!card)return;const wasEditing=card.classList.contains('is-editing');memberCards.forEach(item=>item.classList.remove('is-editing'));if(!wasEditing){snapshotMember(card);card.hidden=false;card.classList.add('is-editing');refreshMemberSummary(card);card.querySelector('[data-team-field$="Name"]')?.focus();}return;}
+    const modalAction=e.target.closest('[data-team-modal-action]');if(modalAction){const card=modalAction.closest('[data-member-card]');if(!card)return;if(modalAction.dataset.teamModalAction==='cancel'){cancelMemberEdit(card);return;}modalAction.disabled=true;try{await saveChanges();card.classList.remove('is-editing');syncMemberCards();}catch(error){message.textContent=error.message;}finally{modalAction.disabled=false;}return;}
     const removeButton=e.target.closest('[data-remove-member]');
     if(removeButton){const card=removeButton.closest('[data-member-card]');if(!card||!memberHasContent(card))return;if(!confirm('Supprimer ce membre de la page publique ?'))return;
       card.querySelectorAll('[data-team-field]').forEach(el=>{el.value='';dirty.add(el.dataset.teamField);});
@@ -313,7 +331,7 @@ $('#cancel-edit-user').onclick=()=>$('#edit-user-modal').close();$('#edit-user-f
     refreshFields();
     let card=memberCards.find(item=>item.hidden);
     if(!card){const max=memberCards.reduce((n,item)=>Math.max(n,Number(item.dataset.memberCard)||0),0);card=makeMemberCard(max+1);}
-    memberCards.forEach(item=>item.classList.remove('is-editing'));card.hidden=false;card.classList.add('is-editing');refreshMemberSummary(card);
+    memberCards.forEach(item=>item.classList.remove('is-editing'));snapshotMember(card);card.hidden=false;card.classList.add('is-editing');refreshMemberSummary(card);
     card.querySelector('[data-team-field$="Name"]')?.focus();
     message.textContent='Renseignez le nouveau profil puis enregistrez.';
   });
