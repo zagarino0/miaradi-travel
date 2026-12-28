@@ -19,7 +19,7 @@ if ($method === 'POST') {
   $role=(string)($input['role']??'editor');
   if ($name==='' || mb_strlen($name)>180) api_json(['error'=>['code'=>'invalid_name','message'=>'Nom complet obligatoire (180 caractères maximum).']],422);
   if (!filter_var($email,FILTER_VALIDATE_EMAIL) || strlen($email)>254) api_json(['error'=>['code'=>'invalid_email','message'=>'Adresse e-mail invalide.']],422);
-  if (!is_string($password) || strlen($password)<12 || strlen($password)>72) api_json(['error'=>['code'=>'invalid_password','message'=>'Le mot de passe doit contenir entre 12 et 72 octets.']],422);
+  if (!is_string($password) || $password==='' || strlen($password)>8) api_json(['error'=>['code'=>'invalid_password','message'=>'Le mot de passe temporaire doit contenir 8 caractères maximum.']],422);
   if (!in_array($role,['super_admin','manager','editor'],true)) api_json(['error'=>['code'=>'invalid_role','message'=>'Rôle invalide.']],422);
   try {
     $stmt=$pdo->prepare('INSERT INTO miaradi_admin_users (display_name,email,password_hash,role,is_active,auth_version) VALUES (:name,:email,:hash,:role,1,1)');
