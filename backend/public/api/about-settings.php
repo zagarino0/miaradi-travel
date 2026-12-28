@@ -89,9 +89,10 @@ try {
         if (mb_strlen($value, 'UTF-8') > $max) {
             api_json(['error' => ['code' => 'field_too_long', 'message' => 'Un champ dépasse la longueur autorisée : '.$key]], 422);
         }
-        if ((in_array($key, $imageKeys, true) || $isTeamImage) && $value !== '' && !preg_match('~^(https?://|assets/|backend/public/uploads/)~i', $value)) {
+        if ((in_array($key, $imageKeys, true) || $isTeamImage) && $value !== '' && !preg_match('~^(https?://|assets/|backend/public/(?:public/)?uploads/)~i', $value)) {
             api_json(['error' => ['code' => 'invalid_image_path', 'message' => 'Chemin d’image invalide : '.$key]], 422);
         }
+        if ((in_array($key, $imageKeys, true) || $isTeamImage) && str_starts_with($value, 'backend/public/public/uploads/')) { $value = substr($value, strlen('backend/public/public/')); }
         if (preg_match('/^faqPublished(?:[1-9]|1[0-2])$/', $key)) $value = in_array(strtolower($value), ['false','0','off','no'], true) ? 'false' : 'true';
         $data[$key] = $value;
     }
