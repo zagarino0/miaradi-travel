@@ -1,15 +1,15 @@
 (function (window, document) {
   'use strict';
 
-  // On the current OVH deployment, uploaded media is physically served from
-  // /backend/public/public/uploads/homepage-media/.
+  // Keep public URLs aligned with page-content-image.php, which stores files
+  // in backend/public/uploads/homepage-media and returns that canonical path.
   const resolverScript = document.currentScript;
 
   function mediaBase() {
     if (resolverScript && resolverScript.src) {
-      return new URL('public/uploads/homepage-media/', resolverScript.src);
+      return new URL('uploads/homepage-media/', resolverScript.src);
     }
-    return new URL('/backend/public/public/uploads/homepage-media/', window.location.origin);
+    return new URL('/backend/public/uploads/homepage-media/', window.location.origin);
   }
 
   window.miaradiImageUrl = function (value) {
@@ -18,8 +18,7 @@
     const path = value.trim().replace(/^\.\//, '');
     if (/^(?:https?:|data:|blob:)/i.test(path)) return path;
 
-    // Database values use the canonical backend/public/uploads path, while
-    // OVH currently serves the files from backend/public/public/uploads.
+    // Database values use the canonical backend/public/uploads path.
     const marker = 'backend/public/uploads/homepage-media/';
     const markerIndex = path.indexOf(marker);
     if (markerIndex >= 0) {
