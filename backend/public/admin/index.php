@@ -3121,3 +3121,9 @@ html body #quotes-panel .crm-list-panel .quote-filter-tabs button.active span {
 
 </body>
 </html>
+
+
+<style id="miaradi-account-panel-visibility-fix">
+/* Le panneau Mon compte ne doit apparaître que lorsque son onglet est sélectionné. */
+#account-panel.hidden { display: none !important; }
+</style>
